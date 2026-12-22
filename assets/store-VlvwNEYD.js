@@ -1,1 +1,0 @@
-import{P as i}from"./index-BAX8_CJQ.js";import{e as r}from"./history-D3IEkHBi.js";const e=i("survivorshipHistory",{state:()=>({history:r(),ask:{radiation:[],surgery:!1,addOns:[]}}),actions:{reset(s="D"){this.history={...r(),stratum:s},this.ask={radiation:[],surgery:!1,addOns:[]}},set(s,t={radiation:[],surgery:!1,addOns:[]}){this.history=s,this.ask=t}}});export{e as u};
