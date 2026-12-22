@@ -1,0 +1,30 @@
+{
+  "status": "placeholder",
+  "note": "ARIA has not yet adapted survivorship recommendations to resource strata. The definitions and the lower-stratum alternatives marked 'placeholder' exist so that the design can be tested. The content panel must decide them.",
+  "levels": [
+    {
+      "id": "A",
+      "dots": 1,
+      "name": "Stratum A",
+      "description": "History, examination and basic laboratory tests"
+    },
+    {
+      "id": "B",
+      "dots": 2,
+      "name": "Stratum B",
+      "description": "Adds ultrasound, X-ray and wider laboratory tests"
+    },
+    {
+      "id": "C",
+      "dots": 3,
+      "name": "Stratum C",
+      "description": "Adds echocardiography, audiometry and mammography"
+    },
+    {
+      "id": "D",
+      "dots": 4,
+      "name": "Stratum D",
+      "description": "Adds MRI, DXA and specialist laboratory tests"
+    }
+  ]
+}

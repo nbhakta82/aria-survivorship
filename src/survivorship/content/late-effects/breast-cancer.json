@@ -1,0 +1,229 @@
+{
+  "id": "breast-cancer",
+  "name": "Breast cancer",
+  "system": "cancers",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": "2020 and 2025",
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      3,
+      7
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/breast-cancer/",
+    "citation": "IGHG breast cancer surveillance recommendations, 2020 and 2025 update"
+  },
+  "summary": "Women whose breast tissue received radiation have a higher risk of breast cancer at a younger age. High doses of doxorubicin also raise the risk.",
+  "riskFactors": [
+    {
+      "text": "Chest radiation, 10 Gy or more",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Upper abdominal radiation reaching breast tissue at a young age",
+      "evidence": "Moderate quality"
+    },
+    {
+      "text": "Doxorubicin, 200 mg/m2 or more, without chest radiation",
+      "evidence": "High quality"
+    }
+  ],
+  "filters": [
+    "site:chest",
+    "site:abdomen_upper",
+    "site:abdomen",
+    "site:craniospinal",
+    "site:spine",
+    "site:tbi",
+    "agent:doxorubicin",
+    "agent:daunorubicin",
+    "agent:epirubicin",
+    "agent:idarubicin"
+  ],
+  "risk": [
+    {
+      "id": "chest",
+      "label": "High risk after chest radiation",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "rt": "breast",
+            "gte": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "abdominal",
+      "label": "Increased risk after upper abdominal radiation",
+      "level": "reasonable",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "rt": "breastUpperAbdomen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "doxorubicin",
+      "label": "Moderately increased risk after doxorubicin",
+      "level": "shared",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "agent": "doxorubicin",
+            "gte": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "otherAnthracycline",
+      "label": "Evidence inconclusive for other anthracyclines",
+      "level": "shared",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "any": [
+              {
+                "agent": "daunorubicin"
+              },
+              {
+                "agent": "epirubicin"
+              },
+              {
+                "agent": "idarubicin"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "breast_imaging",
+      "text": "Mammogram and breast MRI every year from age 25 or 8 years after radiation, whichever is later, to at least age 60",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "High-quality evidence, strong recommendation",
+      "when": {
+        "tier": [
+          "chest"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "minAge": 25,
+        "yearsAfterRt": 8
+      },
+      "end": {
+        "afterAge": 60,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "breast_imaging",
+      "text": "Mammogram and breast MRI every year from age 25 or 8 years after radiation is reasonable. Decide with the survivor",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, moderate recommendation",
+      "when": {
+        "tier": [
+          "abdominal"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "minAge": 25,
+        "yearsAfterRt": 8
+      },
+      "end": {
+        "afterAge": 60,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "breast_mammogram",
+      "text": "If the survivor chooses surveillance: mammogram from age 30 or 8 years after treatment, whichever is later, as often as national guidelines advise for moderate risk",
+      "strength": "shared",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence and expert opinion",
+      "when": {
+        "tier": [
+          "doxorubicin"
+        ]
+      },
+      "schedule": {
+        "shared": true
+      },
+      "start": {
+        "minAge": 30,
+        "yearsAfterEot": 8
+      }
+    },
+    {
+      "test": "breast_mammogram",
+      "text": "No recommendation can be made. Discuss harms and benefits with the survivor",
+      "strength": "shared",
+      "basis": "ighg",
+      "evidence": "Inconclusive evidence",
+      "when": {
+        "tier": [
+          "otherAnthracycline"
+        ]
+      },
+      "schedule": {
+        "shared": true
+      },
+      "start": {
+        "minAge": 30,
+        "yearsAfterEot": 8
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer for diagnostic evaluation when a breast change or an abnormal image is found (local pathway)."
+  ],
+  "considerations": [
+    "Clinical breast examination is reasonable where access to imaging is through clinical referral.",
+    "Survivors with a genetic predisposition need country-specific guidance.",
+    "IGHG publishes a survivor information form to support the decision."
+  ],
+  "ros": [
+    "breast_change"
+  ],
+  "exam": [
+    "breast"
+  ],
+  "openQuestions": [
+    "Does total body irradiation count as chest radiation of 10 Gy or more?",
+    "Is the age limit for 'young age' at upper abdominal radiation to be defined?",
+    "Are the lower-stratum alternatives acceptable?",
+    "IGHG does not state the referral step after an abnormal image; the wording here needs a source."
+  ]
+}

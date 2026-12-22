@@ -1,0 +1,87 @@
+{
+  "comment": "The parts of the project that one person can check out. The first matching rule wins, so order matters. <topic> and <disease> stand for one file name.",
+  "areas": [
+    {
+      "id": "content/<topic>",
+      "name": "One late effect",
+      "description": "Risk rules, surveillance, actions and sources for one late effect",
+      "paths": ["src/survivorship/content/late-effects/<topic>.json"]
+    },
+    {
+      "id": "regimens/<disease>",
+      "name": "Treatment plans for one cancer",
+      "description": "Cumulative exposures of the treatment plans for one cancer",
+      "paths": ["src/survivorship/content/regimens/<disease>.json"]
+    },
+    {
+      "id": "landing-learn",
+      "name": "Landing and Learn pages",
+      "description": "The first page, the what/why/who pages and their text",
+      "paths": [
+        "src/survivorship/views/LandingView.vue",
+        "src/survivorship/views/LearnView.vue",
+        "src/survivorship/content/learn.json"
+      ]
+    },
+    {
+      "id": "late-effects-pages",
+      "name": "Late effects screens",
+      "description": "The list of late effects and the page for one guideline",
+      "paths": ["src/survivorship/views/LateEffectsView.vue", "src/survivorship/views/TopicView.vue"]
+    },
+    {
+      "id": "regimen-pages",
+      "name": "Treatment plan screens",
+      "description": "Choosing a cancer and the survivorship tab of a disease page",
+      "paths": ["src/survivorship/views/RegimensView.vue", "src/survivorship/views/DiseaseSurvivorshipView.vue"]
+    },
+    {
+      "id": "generator",
+      "name": "Care plan generator",
+      "description": "The screens where a treatment history is entered",
+      "paths": ["src/survivorship/views/GeneratorView.vue", "src/survivorship/components/generator/**"]
+    },
+    {
+      "id": "care-plan",
+      "name": "Care plan",
+      "description": "The care plan screens: visit, overview and risks",
+      "paths": ["src/survivorship/views/CarePlanView.vue", "src/survivorship/components/plan/**"]
+    },
+    {
+      "id": "pdf",
+      "name": "PDF export",
+      "description": "The fillable PDF",
+      "paths": ["src/survivorship/pdf/**"]
+    },
+    {
+      "id": "engine",
+      "name": "Rules engine and tests",
+      "description": "The code that turns a treatment history into risks and a schedule",
+      "paths": ["src/survivorship/engine/**", "tests/**"]
+    },
+    {
+      "id": "shared-content",
+      "name": "Shared lists and text",
+      "description": "Exposure lists, resource levels, tests, risk levels, visit note, education text",
+      "paths": ["src/survivorship/content/*.json"]
+    },
+    {
+      "id": "look",
+      "name": "Look and feel",
+      "description": "Styles and the small shared screen parts",
+      "paths": ["src/survivorship/styles/**", "src/survivorship/components/*.vue"]
+    },
+    {
+      "id": "host",
+      "name": "Stand-in ARIA site",
+      "description": "Header, menus, team and review pages, public files, build settings",
+      "paths": ["src/host/**", "public/**", "index.html", "vite*.js"]
+    },
+    {
+      "id": "project",
+      "name": "Everything else",
+      "description": "Documents, tools, automation and package files",
+      "paths": ["**"]
+    }
+  ]
+}

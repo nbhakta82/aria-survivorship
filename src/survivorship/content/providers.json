@@ -1,0 +1,58 @@
+[
+  {
+    "id": "oncology",
+    "name": "Oncology or late effects clinic"
+  },
+  {
+    "id": "primary",
+    "name": "Primary care"
+  },
+  {
+    "id": "nurse",
+    "name": "Nurse"
+  },
+  {
+    "id": "cardiology",
+    "name": "Cardiology"
+  },
+  {
+    "id": "endocrinology",
+    "name": "Endocrinology"
+  },
+  {
+    "id": "radiology",
+    "name": "Imaging service"
+  },
+  {
+    "id": "audiology",
+    "name": "Audiology"
+  },
+  {
+    "id": "gynecology",
+    "name": "Gynecology or obstetrics"
+  },
+  {
+    "id": "reproductive",
+    "name": "Reproductive medicine"
+  },
+  {
+    "id": "pulmonology",
+    "name": "Pulmonology"
+  },
+  {
+    "id": "dentist",
+    "name": "Dentist"
+  },
+  {
+    "id": "social",
+    "name": "Social work or school service"
+  },
+  {
+    "id": "psychology",
+    "name": "Psychology"
+  },
+  {
+    "id": "patient",
+    "name": "Survivor or family"
+  }
+]

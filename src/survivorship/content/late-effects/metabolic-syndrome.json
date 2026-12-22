@@ -1,0 +1,191 @@
+{
+  "id": "metabolic-syndrome",
+  "name": "Metabolic syndrome",
+  "system": "endocrine",
+  "status": "ighg-published",
+  "ariaStatus": "Listed in ARIA as pending; IGHG has now published recommendations",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2024,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      54,
+      55
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/metabolic-syndrome/",
+    "citation": "van den Oever SR, et al. Eur J Endocrinol 2025;192(4):S27-S40"
+  },
+  "summary": "Radiation to the brain or whole body raises the risk of high blood pressure, high lipids, diabetes and weight gain, which together lead to heart disease.",
+  "riskFactors": [
+    {
+      "text": "Cranial or craniospinal radiation",
+      "evidence": "Moderate quality"
+    },
+    {
+      "text": "Total body irradiation",
+      "evidence": "Moderate quality"
+    }
+  ],
+  "filters": [
+    "site:cranial",
+    "site:craniospinal",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "tbi",
+      "label": "At risk after total body irradiation",
+      "level": "recommended",
+      "when": {
+        "site": "tbi"
+      }
+    },
+    {
+      "id": "cranial",
+      "label": "At risk after cranial or craniospinal radiation",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "site": "craniospinal"
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "bmi_waist",
+      "text": "Height, weight, BMI and waist at least every 2 years",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "tbi",
+          "cranial"
+        ]
+      },
+      "schedule": {
+        "everyYears": 2
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "bp",
+      "text": "Blood pressure at least every 2 years",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "tbi",
+          "cranial"
+        ]
+      },
+      "schedule": {
+        "everyYears": 2
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "glucose",
+      "text": "Fasting glucose at least every 2 years after TBI",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "tbi"
+        ]
+      },
+      "schedule": {
+        "everyYears": 2
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "lipids",
+      "text": "Fasting lipids at least every 2 years after TBI",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "tbi"
+        ]
+      },
+      "schedule": {
+        "everyYears": 2
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "glucose",
+      "text": "Fasting glucose at least every 5 years, from age 40 at the latest",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "cranial"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5
+      },
+      "start": {
+        "minAge": 40
+      },
+      "beforeStart": "Consider earlier if any component is already present"
+    },
+    {
+      "test": "lipids",
+      "text": "Fasting lipids at least every 5 years, from age 40 at the latest",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "cranial"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5
+      },
+      "start": {
+        "minAge": 40
+      },
+      "beforeStart": "Consider earlier if any component is already present"
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "When one part is abnormal, look for the others, refer for treatment, and consider an endocrinologist."
+  ],
+  "considerations": [
+    "Counsel on healthy lifestyle and consider referral to a dietitian."
+  ],
+  "ros": [
+    "weight_change"
+  ],
+  "exam": [
+    "general",
+    "cardiovascular"
+  ],
+  "openQuestions": []
+}

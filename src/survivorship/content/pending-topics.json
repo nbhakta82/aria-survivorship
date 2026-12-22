@@ -1,0 +1,195 @@
+{
+  "note": "Topics on the ARIA or IGHG list without published IGHG surveillance recommendations as of July 2026. The plan names them when they may matter, and gives no schedule. The link between exposure and topic is a draft for expert review.",
+  "topics": [
+    {
+      "id": "colorectal-cancer",
+      "name": "Colorectal cancer",
+      "system": "cancers",
+      "when": {
+        "any": [
+          {
+            "site": "abdomen"
+          },
+          {
+            "site": "abdomen_upper"
+          },
+          {
+            "site": "pelvis"
+          },
+          {
+            "site": "tbi"
+          }
+        ]
+      },
+      "why": "Radiation to the abdomen or pelvis",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "growth-hormone-treatment",
+      "name": "Growth hormone treatment",
+      "system": "endocrine",
+      "when": {
+        "any": [
+          {
+            "rt": "hp"
+          },
+          {
+            "site": "tbi"
+          }
+        ]
+      },
+      "why": "Radiation near the pituitary",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "neurocognitive-problems",
+      "name": "Neurocognitive problems",
+      "system": "cns",
+      "when": {
+        "any": [
+          {
+            "rt": "brain"
+          },
+          {
+            "surgery": "tumor_resection_brain"
+          },
+          {
+            "diagnosis": [
+              "LGG",
+              "CNS"
+            ]
+          }
+        ]
+      },
+      "why": "Brain tumor, brain surgery or brain radiation",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "splenic-dysfunction",
+      "name": "Splenic dysfunction",
+      "system": "general",
+      "when": {
+        "any": [
+          {
+            "surgery": "splenectomy"
+          },
+          {
+            "site": "abdomen_upper"
+          },
+          {
+            "site": "abdomen"
+          }
+        ]
+      },
+      "why": "Splenectomy or radiation near the spleen",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "thyroid-dysfunction",
+      "name": "Thyroid dysfunction",
+      "system": "endocrine",
+      "when": {
+        "rt": "thyroid"
+      },
+      "why": "Radiation that includes the thyroid",
+      "note": "IGHG recommendations are in development. The MURAL shows yearly TSH and free T4 after neck radiation; this needs a source before it can be scheduled."
+    },
+    {
+      "id": "dyslipidemia",
+      "name": "Dyslipidemia",
+      "system": "endocrine",
+      "when": {
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "site": "craniospinal"
+          },
+          {
+            "site": "tbi"
+          }
+        ]
+      },
+      "why": "Radiation to the brain or whole body",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "osteonecrosis",
+      "name": "Osteonecrosis",
+      "system": "musculoskeletal",
+      "when": {
+        "any": [
+          {
+            "agent": "corticosteroids"
+          },
+          {
+            "hct": "any"
+          }
+        ]
+      },
+      "why": "Corticosteroids or transplant",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "overweight-obesity",
+      "name": "Overweight and obesity",
+      "system": "endocrine",
+      "when": {
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "rt": "hp"
+          }
+        ]
+      },
+      "why": "Radiation to the brain",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "underweight",
+      "name": "Underweight",
+      "system": "endocrine",
+      "when": {
+        "never": true
+      },
+      "why": "",
+      "note": "IGHG recommendations are in development."
+    },
+    {
+      "id": "health-promotion",
+      "name": "Health promotion",
+      "system": "general",
+      "when": {
+        "never": true
+      },
+      "why": "",
+      "note": "IGHG recommendations are in development."
+    }
+  ],
+  "duringTreatment": [
+    {
+      "id": "fertility-preservation",
+      "name": "Fertility preservation",
+      "system": "reproductive",
+      "note": "Guidance for before and during treatment (IGHG 2020, pages 41 to 51).",
+      "url": "https://www.ighg.org/guidelines/topics/fertility-preservation/"
+    },
+    {
+      "id": "dexrazoxane",
+      "name": "Dexrazoxane for heart protection",
+      "system": "cardiovascular",
+      "note": "Guidance for during treatment (IGHG 2022, page 52).",
+      "url": "https://www.ighg.org/guidelines/topics/dexrazoxane/"
+    },
+    {
+      "id": "anthracycline-equivalence",
+      "name": "Anthracycline equivalence ratios",
+      "system": "cardiovascular",
+      "note": "Used in the dose calculator (IGHG 2025, page 59).",
+      "url": "https://www.ighg.org/guidelines/topics/anthracycline-cardiotoxicity-equivalence-ratio/"
+    }
+  ]
+}

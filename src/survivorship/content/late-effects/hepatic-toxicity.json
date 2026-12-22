@@ -1,0 +1,186 @@
+{
+  "id": "hepatic-toxicity",
+  "name": "Liver injury and iron overload",
+  "system": "hepatic",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      38,
+      40
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/hepatic-toxicity/",
+    "citation": "IGHG hepatic toxicity surveillance recommendations, 2021"
+  },
+  "summary": "Radiation to the liver, some chemotherapy, transplant and hepatitis can damage the liver. Transplant and repeated transfusions can overload it with iron.",
+  "riskFactors": [
+    {
+      "text": "Radiation that may reach the liver, including TBI",
+      "evidence": "Moderate to high quality"
+    },
+    {
+      "text": "Busulfan, thioguanine, liver surgery or chronic hepatitis",
+      "evidence": "Low quality"
+    },
+    {
+      "text": "Mercaptopurine, methotrexate or dactinomycin, usually after acute liver injury",
+      "evidence": "Expert opinion"
+    },
+    {
+      "text": "Transplant or multiple transfusions (iron)",
+      "evidence": "Very low quality or expert opinion"
+    }
+  ],
+  "filters": [
+    "site:abdomen_upper",
+    "site:abdomen",
+    "site:chest",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi",
+    "agent:busulfan",
+    "agent:thioguanine",
+    "agent:mercaptopurine",
+    "agent:methotrexate",
+    "agent:dactinomycin",
+    "surgery:hepatic_surgery",
+    "hct"
+  ],
+  "risk": [
+    {
+      "id": "rt",
+      "label": "At risk after radiation",
+      "level": "recommended",
+      "when": {
+        "rt": "liver"
+      }
+    },
+    {
+      "id": "other",
+      "label": "At risk after chemotherapy, transplant, surgery or hepatitis",
+      "level": "reasonable",
+      "when": {
+        "any": [
+          {
+            "agent": "busulfan"
+          },
+          {
+            "agent": "thioguanine"
+          },
+          {
+            "agent": "mercaptopurine"
+          },
+          {
+            "agent": "methotrexate"
+          },
+          {
+            "agent": "dactinomycin"
+          },
+          {
+            "hct": "any"
+          },
+          {
+            "surgery": "hepatic_surgery"
+          },
+          {
+            "condition": "chronic_hepatitis"
+          },
+          {
+            "condition": "sos"
+          }
+        ]
+      }
+    },
+    {
+      "id": "iron",
+      "label": "At risk of iron overload",
+      "level": "recommended",
+      "when": {
+        "condition": "transfusions"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "liver_enzymes",
+      "text": "ALT, AST, GGT and ALP once on entry to long-term follow-up, then if clinically indicated",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion and existing guidelines, strong recommendation",
+      "when": {
+        "tier": [
+          "rt"
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "liver_enzymes",
+      "text": "ALT, AST, GGT and ALP once on entry to long-term follow-up, then if clinically indicated",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Expert opinion and existing guidelines",
+      "when": {
+        "tier": [
+          "other"
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "ferritin",
+      "text": "Serum ferritin once on entry to long-term follow-up, then if clinically indicated",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion and existing guidelines, strong recommendation",
+      "when": {
+        "any": [
+          {
+            "hct": "any"
+          },
+          {
+            "condition": "transfusions"
+          }
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Enzymes 1 to 2 times the upper limit: repeat within 1 year. 2 to 5 times: repeat in 3 to 6 months. Over 5 times: repeat within 2 weeks.",
+    "Persistent abnormality or signs of liver disease: discuss with or refer to hepatology or gastroenterology."
+  ],
+  "considerations": [
+    "Consider hepatitis A and B vaccination if not immune.",
+    "Advise caution with alcohol and medicines that harm the liver, and a healthy weight."
+  ],
+  "ros": [
+    "nausea"
+  ],
+  "exam": [
+    "gastrointestinal"
+  ],
+  "openQuestions": []
+}

@@ -1,0 +1,95 @@
+{
+  "id": "thyroid-cancer",
+  "name": "Thyroid cancer",
+  "system": "cancers",
+  "status": "ighg-published",
+  "ariaStatus": "ARIA draft under content panel review",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2018,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      11,
+      13
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/thyroid-cancer/",
+    "citation": "Clement SC, et al. Cancer Treat Rev 2018;63:28-39"
+  },
+  "summary": "Radiation that includes the thyroid, and 131I-MIBG treatment, raise the risk of thyroid cancer. Most of these cancers can be cured, so surveillance is a choice to make together.",
+  "riskFactors": [
+    {
+      "text": "Radiation that includes the thyroid",
+      "evidence": "Level A"
+    },
+    {
+      "text": "Therapeutic 131I-MIBG",
+      "evidence": "Level C"
+    }
+  ],
+  "filters": [
+    "site:neck",
+    "site:head_neck",
+    "site:chest",
+    "site:craniospinal",
+    "site:spine",
+    "site:tbi",
+    "agent:mibg"
+  ],
+  "risk": [
+    {
+      "id": "rt",
+      "label": "At risk after radiation",
+      "level": "shared",
+      "when": {
+        "rt": "thyroid"
+      }
+    },
+    {
+      "id": "mibg",
+      "label": "Possible risk after 131I-MIBG",
+      "level": "shared",
+      "when": {
+        "agent": "mibg"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "thyroid_check",
+      "text": "If the survivor chooses surveillance: neck palpation every 1 to 2 years, or thyroid ultrasound every 3 to 5 years, from 5 years after radiation",
+      "strength": "shared",
+      "basis": "ighg",
+      "evidence": "Level A and B evidence, expert opinion",
+      "when": {
+        "tier": [
+          "rt",
+          "mibg"
+        ]
+      },
+      "schedule": {
+        "shared": true
+      },
+      "start": {
+        "yearsAfterRt": 5
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer to a thyroid specialist when a nodule is found by any route."
+  ],
+  "considerations": [
+    "Include the neck in every physical examination, even when the survivor does not choose surveillance.",
+    "Ask survivors to report any lump in the neck."
+  ],
+  "ros": [
+    "neck_lump"
+  ],
+  "exam": [
+    "neck"
+  ],
+  "openQuestions": []
+}

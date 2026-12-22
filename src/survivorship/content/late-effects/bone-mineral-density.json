@@ -1,0 +1,155 @@
+{
+  "id": "bone-mineral-density",
+  "name": "Low bone mineral density",
+  "system": "musculoskeletal",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      34,
+      37
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/bone-abnormalities/",
+    "citation": "van Atteveld JE, et al. Lancet Diabetes Endocrinol 2021;9:622-637"
+  },
+  "summary": "Radiation to the brain or whole body can leave bones thinner than expected. Steroids may do so in the short term.",
+  "riskFactors": [
+    {
+      "text": "Cranial or craniospinal radiation",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Total body irradiation",
+      "evidence": "High quality for low density"
+    },
+    {
+      "text": "Corticosteroids as cancer treatment",
+      "evidence": "Moderate quality"
+    },
+    {
+      "text": "Hypogonadism, growth hormone deficiency, low weight, smoking, inactivity",
+      "evidence": "Moderate to high quality"
+    }
+  ],
+  "filters": [
+    "site:cranial",
+    "site:craniospinal",
+    "site:tbi",
+    "agent:corticosteroids"
+  ],
+  "risk": [
+    {
+      "id": "cranial",
+      "label": "At risk after cranial or craniospinal radiation",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "site": "craniospinal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tbi",
+      "label": "At risk after total body irradiation",
+      "level": "reasonable",
+      "when": {
+        "site": "tbi"
+      }
+    },
+    {
+      "id": "steroids",
+      "label": "Possible risk after corticosteroids",
+      "level": "shared",
+      "when": {
+        "agent": "corticosteroids"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "dxa",
+      "text": "DXA on entry to long-term follow-up (2 to 5 years after treatment). If normal, repeat at age 25",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion; high-quality evidence for risk",
+      "when": {
+        "tier": [
+          "cranial"
+        ]
+      },
+      "schedule": {
+        "onceThenAges": [
+          25
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "dxa",
+      "text": "DXA on entry to long-term follow-up is reasonable. If normal, repeat at age 25",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Expert opinion; high-quality evidence for risk",
+      "when": {
+        "tier": [
+          "tbi"
+        ]
+      },
+      "schedule": {
+        "onceThenAges": [
+          25
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "dxa",
+      "text": "No recommendation for or against DXA after steroids alone. Decide with the survivor",
+      "strength": "shared",
+      "basis": "ighg",
+      "evidence": "Insufficient evidence",
+      "when": {
+        "tier": [
+          "steroids"
+        ]
+      },
+      "schedule": {
+        "shared": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Z-score of -2 or lower: refer to a bone health specialist.",
+    "Z-score above -2 and up to -1: look for hormone problems and repeat DXA after 2 years.",
+    "Refer survivors with low-trauma fractures."
+  ],
+  "considerations": [
+    "Advise weight-bearing activity, no smoking, little or no alcohol, and enough vitamin D and calcium."
+  ],
+  "ros": [
+    "bone_pain"
+  ],
+  "exam": [
+    "musculoskeletal"
+  ],
+  "openQuestions": []
+}

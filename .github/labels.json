@@ -1,0 +1,7 @@
+[
+  {"name": "check-out", "color": "1d76db", "description": "Somebody is working on this area"},
+  {"name": "content-comment", "color": "0e8a16", "description": "Comment on clinical content"},
+  {"name": "design-comment", "color": "5319e7", "description": "Comment on screens or design"},
+  {"name": "needs-expert", "color": "d93f0b", "description": "Waiting for a clinical expert"},
+  {"name": "ready-to-merge", "color": "fbca04", "description": "Reviewed and ready to go in"}
+]

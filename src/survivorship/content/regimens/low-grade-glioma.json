@@ -1,0 +1,880 @@
+{
+  "disease": "LGG",
+  "name": "Pediatric Low-Grade Glioma",
+  "slug": "low-grade-glioma",
+  "source": {
+    "title": "ARIA Guide Low-Grade Glioma Adapted Management Guideline",
+    "version": "1.4",
+    "date": "July 2025",
+    "url": "https://aria.stjude.org/library",
+    "pdf": "https://aria.stjude.org/library"
+  },
+  "reviewed": false,
+  "notes": [
+    "ARIA plan IDs shown beside a regimen were read in the live ARIA Guide 6.3.0 on 22 December 2026; the other LGG plan IDs still have to be matched.",
+    "Strata are resource levels (page 41): A = CT only, no neurosurgery, radiotherapy or molecular testing; B adds neurosurgery and radiotherapy; C adds MRI and molecular testing. They are not risk groups.",
+    "Treatment is often sequential (surgery, chemotherapy, second-line chemotherapy, radiotherapy). A patient's cumulative exposure is the sum of every line received; each entry here is one line only.",
+    "Hypothalamic-pituitary region (pages 36, 43, 73, 80): the guideline discusses it. Suprasellar, optic pathway and chiasmatic-hypothalamic tumours carry endocrine risk from tumour, surgery, hydrocephalus and radiation; endocrine work-up before therapy and follow-up every 4-6 months in years 1-2, then annually, in years 3-5 for suprasellar RT or hypothalamic optic pathway glioma.",
+    "Radiation thresholds stated on page 73: mean hypothalamus/pituitary dose 18 Gy or more raises risk of growth hormone deficiency and central precocious puberty; 30 Gy or more is linked to LH/FSH, TSH and ACTH deficiency. A 54 Gy tumour dose near this region would be well above both if the region is in the field (inference).",
+    "Other radiation late effects the guideline raises: circle of Willis vasculopathy (suprasellar tumours), cochlear hearing loss, neurocognitive impairment (especially under 7 years), second malignancy (NF1 in particular) (pages 73-74).",
+    "NF1: chemotherapy preferred and radiotherapy avoided (relative, not absolute, contraindication); selumetinib NF1 dose 25 mg/m2 twice daily, max 50 mg per dose (pages 47, 56, 99).",
+    "CSF shunts: avoid where possible; ETV may be preferred; stratum A large tumours may need referral for external drain or ventriculoperitoneal shunt (pages 42, 51-54). A shunt can occur with any regimen.",
+    "No craniospinal dose is given for metastatic disease. No stem cell transplant is described.",
+    "Temsirolimus is named as an mTOR alternative without dosing (page 46). sirolimus is used here although it is not in the schema agent vocabulary.",
+    "Carboplatin ototoxicity is a particular concern under 1 year of age and with visual loss (page 60)."
+  ],
+  "regimens": [
+    {
+      "id": "LGG-P-OBS",
+      "idStatus": "prototype",
+      "name": "Observation only",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Newly diagnosed, asymptomatic, no resection",
+      "components": [
+        {
+          "label": "Surveillance",
+          "cycles": 1
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Optional, only if safe (strata B and C)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Late effects can still come from the tumour itself (vision, endocrine, hydrocephalus).",
+        "Large or advanced tumours and special sites may be treated even without symptoms (stratum A)."
+      ],
+      "ariaPlanIds": [
+        "LGG-A-S",
+        "LGG-B-S"
+      ]
+    },
+    {
+      "id": "LGG-P-SURG",
+      "idStatus": "prototype",
+      "name": "Tumour resection then observation",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Resectable tumour (newly diagnosed or progressive)",
+      "components": [
+        {
+          "label": "Resection",
+          "cycles": 1
+        },
+        {
+          "label": "Observation",
+          "cycles": 1
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "tumor_resection_brain",
+          "label": "tumor resection brain",
+          "relevant": true,
+          "note": "Gross total resection preferred; second-look surgery possible. Spinal cord tumours may also be resected"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Neurological deficit depends on tumour site and extent of resection; record both.",
+        "Hydrocephalus may need external drainage, endoscopic third ventriculostomy or a permanent shunt; shunts are to be avoided when possible.",
+        "Spinal cord resection is not brain surgery; the vocabulary has no separate spinal procedure."
+      ]
+    },
+    {
+      "id": "LGG-P-TECTAL-CSF",
+      "idStatus": "prototype",
+      "name": "CSF diversion then observation (tectal glioma)",
+      "stratum": "B/C",
+      "subtype": "Tectal glioma",
+      "riskGroup": "Obstructive hydrocephalus, symptoms resolve after diversion",
+      "components": [
+        {
+          "label": "CSF diversion",
+          "cycles": 1
+        },
+        {
+          "label": "Observation",
+          "cycles": 1
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "csf_shunt",
+          "label": "csf shunt",
+          "relevant": true,
+          "note": "Shunt or endoscopic third ventriculostomy (ETV); ETV avoids lifelong shunt dependence"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Confirm whether a shunt or an ETV was done; only a shunt carries lifelong shunt-related follow-up."
+      ],
+      "ariaPlanIds": [
+        "LGG-B-3"
+      ]
+    },
+    {
+      "id": "LGG-P-CARBO",
+      "idStatus": "prototype",
+      "name": "Monthly carboplatin, 12-18 months",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Chemotherapy indicated (newly diagnosed or progressive)",
+      "components": [
+        {
+          "label": "Carboplatin every 4 weeks",
+          "cycles": 12
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 6600,
+          "unit": "mg/m2",
+          "basis": "550 mg/m2 IV x 12 doses (12 months, one dose per month, minimum planned). Upper end 18 doses = 9900 mg/m2. Strict 28-day cycles would give about 13 to 19 doses (7150 to 10450)",
+          "pages": [
+            46,
+            59,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Duration is a range (12-18 months); the number of doses is not stated. 6600 mg/m2 assumes 12 doses.",
+        "Below 0.6 m2 BSA, band dosing in mg replaces mg/m2.",
+        "Dose is reduced or stopped for kidney dysfunction, hearing loss, hypersensitivity or delays."
+      ]
+    },
+    {
+      "id": "LGG-P-CV-COG",
+      "idStatus": "prototype",
+      "name": "COG weekly carboplatin/vincristine (10-wk induction + 8 maintenance)",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Chemotherapy indicated (newly diagnosed or progressive)",
+      "components": [
+        {
+          "label": "CV induction",
+          "cycles": 1
+        },
+        {
+          "label": "CV maintenance",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 7000,
+          "unit": "mg/m2",
+          "basis": "175 mg/m2 x (8 induction doses + 4 doses x 8 cycles = 40 doses)",
+          "pages": [
+            96
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 51,
+          "unit": "mg/m2",
+          "basis": "1.5 mg/m2 (max 2 mg) x (10 induction doses + 3 doses x 8 cycles = 34 doses)",
+          "pages": [
+            96
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Tables 9 and 11 call induction a 12-week cycle; Appendix IV says 10 weeks of treatment then rest (next cycle day 85). Doses are unaffected.",
+        "Vincristine 2 mg cap and BSA band dosing lower the delivered mg/m2 for some patients."
+      ]
+    },
+    {
+      "id": "LGG-P-CV-HIT",
+      "idStatus": "prototype",
+      "name": "HIT carboplatin/vincristine (induction + 10 consolidation)",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Chemotherapy indicated",
+      "components": [
+        {
+          "label": "HIT induction",
+          "cycles": 1
+        },
+        {
+          "label": "HIT consolidation",
+          "cycles": 10
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 7700,
+          "unit": "mg/m2",
+          "basis": "550 mg/m2 x (4 induction doses + 1 dose x 10 cycles = 14 doses)",
+          "pages": [
+            98
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 30,
+          "unit": "mg/m2",
+          "basis": "1.5 mg/m2 (max 2 mg) x (10 induction doses + 1 dose x 10 cycles = 20 doses)",
+          "pages": [
+            98
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Listed in Appendix IV but not in the first-line tables (Tables 9 and 11); confirm it is used in ARIA.",
+        "Consolidation is labelled 4-week cycles but the footnote starts the next cycle on day 42; dose count is unaffected."
+      ],
+      "ariaPlanIds": [
+        "LGG-A-1"
+      ]
+    },
+    {
+      "id": "LGG-P-CV-SIOP",
+      "idStatus": "prototype",
+      "name": "SIOP carboplatin/vincristine (24-wk induction + 10 consolidation)",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Chemotherapy indicated",
+      "components": [
+        {
+          "label": "SIOP induction",
+          "cycles": 1
+        },
+        {
+          "label": "SIOP consolidation",
+          "cycles": 10
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 9350,
+          "unit": "mg/m2",
+          "basis": "550 mg/m2 x (7 induction doses + 1 dose x 10 cycles = 17 doses)",
+          "pages": [
+            101
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 64.5,
+          "unit": "mg/m2",
+          "basis": "1.5 mg/m2 (max 2 mg) x (13 induction doses + 3 doses x 10 cycles = 43 doses)",
+          "pages": [
+            101
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Listed in Appendix IV but not in the first-line tables (Tables 9 and 11); confirm it is used in ARIA.",
+        "The cited reference for this appendix table is the COG NF1 report, not a SIOP protocol; confirm the schedule."
+      ],
+      "ariaPlanIds": [
+        "LGG-B-N",
+        "LGG-B-NP"
+      ]
+    },
+    {
+      "id": "LGG-P-VBL-6",
+      "idStatus": "prototype",
+      "name": "Weekly vinblastine 6 mg/m2 x 70 weeks",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Carboplatin allergy or shortage, second line, or first choice (e.g. young with vision loss)",
+      "components": [
+        {
+          "label": "Vinblastine weekly",
+          "cycles": 70
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vinblastine",
+          "dose": 420,
+          "unit": "mg/m2",
+          "basis": "6 mg/m2 x 70 weekly doses",
+          "pages": [
+            46,
+            59
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Guideline gives both 6 mg/m2 (Tables 9 and 11) and 5 mg/m2 (Appendix IV, and suggested starting dose); confirm which is the plan."
+      ]
+    },
+    {
+      "id": "LGG-P-VBL-5",
+      "idStatus": "prototype",
+      "name": "ARIA-modified weekly vinblastine 5 mg/m2 x 70 weeks",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "History of carboplatin allergy",
+      "components": [
+        {
+          "label": "Vinblastine weekly",
+          "cycles": 70
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vinblastine",
+          "dose": 350,
+          "unit": "mg/m2",
+          "basis": "5 mg/m2 x 70 weekly doses",
+          "pages": [
+            104
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "If given after partial carboplatin therapy, add the carboplatin already received."
+      ]
+    },
+    {
+      "id": "LGG-P-TPCV",
+      "idStatus": "prototype",
+      "name": "TPCV x 8 cycles",
+      "stratum": "A/B/C",
+      "subtype": "",
+      "riskGroup": "Alternative or refractory disease",
+      "components": [
+        {
+          "label": "TPCV (6-week cycles)",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "thioguanine",
+          "dose": 2880,
+          "unit": "mg/m2",
+          "basis": "30 mg/m2 x 12 doses x 8 cycles",
+          "pages": [
+            97
+          ]
+        },
+        {
+          "agent": "procarbazine",
+          "dose": 1600,
+          "unit": "mg/m2",
+          "basis": "50 mg/m2 x 4 doses x 8 cycles",
+          "pages": [
+            97
+          ]
+        },
+        {
+          "agent": "lomustine",
+          "dose": 880,
+          "unit": "mg/m2",
+          "basis": "110 mg/m2 x 1 dose x 8 cycles",
+          "pages": [
+            97
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 24,
+          "unit": "mg/m2",
+          "basis": "1.5 mg/m2 (max 2 mg) x 2 doses x 8 cycles",
+          "pages": [
+            97
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Strata for TPCV are not stated in Appendix IV; it appears as a less-used or refractory option (pages 47, 57).",
+        "Procarbazine may be stopped for allergy; lomustine reduced 25% for myelosuppression.",
+        "COG did not randomise NF1 patients to TPCV because of second-cancer concern (page 57); confirm it is not used in NF1."
+      ]
+    },
+    {
+      "id": "LGG-P-RT-BRAIN",
+      "idStatus": "prototype",
+      "name": "Focal cranial radiotherapy 54 Gy",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Symptomatic unresectable, progressive or relapsed (brain)",
+      "components": [
+        {
+          "label": "Focal RT, 30 fractions of 1.8 Gy",
+          "cycles": 1
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 54,
+          "conditional": false,
+          "note": "PTV 50.4-54 Gy in 1.8 Gy fractions; 54 Gy for supratentorial, infratentorial and optic chiasm. Focal field (tumour plus 5 mm, or 10 mm without MRI)",
+          "pages": [
+            70,
+            71
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Only some patients"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Actual dose may be 50.4-54 Gy.",
+        "Tumour site decides organ doses: record whether hypothalamus/pituitary, optic chiasm, cochlea, temporal lobes or circle of Willis are near the field.",
+        "Table 3 shows no radiotherapy in stratum A, but Table 5 offers chemotherapy or RT there (presumably by referral).",
+        "Usually avoided as first line under age 5 and in NF1 or TSC; previous chemotherapy exposure may need adding."
+      ]
+    },
+    {
+      "id": "LGG-P-RT-SPINE",
+      "idStatus": "prototype",
+      "name": "Focal spinal radiotherapy 45-50 Gy (+/- boost)",
+      "stratum": "B/C",
+      "subtype": "Spinal cord LGG",
+      "riskGroup": "Symptomatic unresectable or progressive spinal tumour",
+      "components": [
+        {
+          "label": "Focal spinal RT, 1.8 Gy fractions",
+          "cycles": 1
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "spine",
+          "doseGy": 50,
+          "conditional": false,
+          "note": "45-50 Gy; boost to 52.2-54 Gy for gross disease may be considered",
+          "pages": [
+            71
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Actual dose 45-54 Gy; spinal level decides which organs and growth plates are exposed."
+      ]
+    },
+    {
+      "id": "LGG-P-SELU",
+      "idStatus": "prototype",
+      "name": "Selumetinib, about 2 years",
+      "stratum": "B/C",
+      "subtype": "BRAF fusion/duplication or NF1",
+      "riskGroup": "Targeted therapy (not proposed as routine first or second line)",
+      "components": [
+        {
+          "label": "Selumetinib 28-day cycles",
+          "cycles": 26
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "selumetinib: 25 mg/m2/dose twice daily (max 100 mg/day), 26 cycles x 28 days (about 2 years)",
+          "pages": [
+            47,
+            99,
+            100
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Table 9 lists strata B and C, but stratum B has no molecular testing (Table 3).",
+        "Duration may differ with response and tolerance."
+      ]
+    },
+    {
+      "id": "LGG-P-TRAM",
+      "idStatus": "prototype",
+      "name": "Trametinib, about 2 years",
+      "stratum": "B/C",
+      "subtype": "BRAF fusion/duplication or NF1",
+      "riskGroup": "Targeted therapy (not proposed as routine first or second line)",
+      "components": [
+        {
+          "label": "Trametinib 8-week cycles",
+          "cycles": 13
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "trametinib: Daily: 0.032 mg/kg (<6 years) or 0.025 mg/kg (6 years and over), max 2 mg/day, 13 cycles x 8 weeks",
+          "pages": [
+            47,
+            102
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Duration may differ with response and tolerance."
+      ]
+    },
+    {
+      "id": "LGG-P-DAB",
+      "idStatus": "prototype",
+      "name": "Dabrafenib, about 2 years or longer",
+      "stratum": "B/C",
+      "subtype": "BRAF V600E",
+      "riskGroup": "Targeted therapy",
+      "components": [
+        {
+          "label": "Dabrafenib 56-day cycles",
+          "cycles": 13
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "dabrafenib: 5.25 mg/kg/day (<12 years) or 4.5 mg/kg/day (12 years and over) in 2 doses, max 300 mg/day, 13 cycles x 56 days",
+          "pages": [
+            46,
+            106
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Page 64 says V600E inhibitors may need years of uninterrupted therapy, beyond the 2 years in Appendix IV.",
+        "Trametinib may be added for resistance or toxicity (page 64); add that exposure if so."
+      ]
+    },
+    {
+      "id": "LGG-P-VEM",
+      "idStatus": "prototype",
+      "name": "Vemurafenib, about 2 years or longer",
+      "stratum": "B/C",
+      "subtype": "BRAF V600E",
+      "riskGroup": "Targeted therapy",
+      "components": [
+        {
+          "label": "Vemurafenib 10-week cycles",
+          "cycles": 13
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "vemurafenib: Twice daily, BSA-banded (240 to 960 mg per dose), 13 cycles x 10 weeks",
+          "pages": [
+            46,
+            107
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "13 cycles of 10 weeks is 130 weeks although the text says around 2 years.",
+        "Page 64 says V600E inhibitors may need years of uninterrupted therapy."
+      ]
+    },
+    {
+      "id": "LGG-P-SIRO",
+      "idStatus": "prototype",
+      "name": "Sirolimus (SEGA), about 2 years",
+      "stratum": "B/C",
+      "subtype": "SEGA (tuberous sclerosis)",
+      "riskGroup": "Symptomatic unresectable SEGA; mTOR inhibitor",
+      "components": [
+        {
+          "label": "Sirolimus cycles",
+          "cycles": 13
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "sirolimus: 1.5 mg/m2 daily, adjusted to trough 10-15 ng/mL, 13 cycles (10 weeks each in Appendix IV)",
+          "pages": [
+            46,
+            47,
+            103
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Cycle length is 10 weeks in Appendix IV but 56 days in the Table 9 footnote.",
+        "SEGA may need therapy longer than 2 years; the guideline gives no longer duration."
+      ],
+      "ariaPlanIds": [
+        "LGG-B-2"
+      ]
+    },
+    {
+      "id": "LGG-P-EVER",
+      "idStatus": "prototype",
+      "name": "Everolimus, at least 1 year",
+      "stratum": "B/C",
+      "subtype": "SEGA or recurrent/progressive LGG",
+      "riskGroup": "mTOR inhibitor (alternative to sirolimus)",
+      "components": [
+        {
+          "label": "Everolimus 10-week cycles",
+          "cycles": 13
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "everolimus: Daily 2.5 mg (BSA 0.5-1.2), 5 mg (1.3-2.1) or 7.5 mg (2.2 and over); at least 1 year, 13 cycles x 10 weeks anticipated; trough 5-10 ng/mL",
+          "pages": [
+            46,
+            105
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Duration is at physician discretion."
+      ]
+    },
+    {
+      "id": "LGG-P-REF-CISV",
+      "idStatus": "prototype",
+      "name": "Cisplatin + vincristine (refractory; no doses given)",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Refractory disease, targeted therapy unavailable",
+      "components": [
+        {
+          "label": "Cisplatin + vincristine",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cisplatin",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Named only; no dose or cycle count",
+          "pages": [
+            47
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Named only; no dose or cycle count",
+          "pages": [
+            47
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Dose, cycles and strata must be supplied by a clinician."
+      ]
+    },
+    {
+      "id": "LGG-P-REF-CYCV",
+      "idStatus": "prototype",
+      "name": "Cyclophosphamide + vincristine (refractory; no doses given)",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Refractory disease, targeted therapy unavailable",
+      "components": [
+        {
+          "label": "Cyclophosphamide + vincristine",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cyclophosphamide",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Named only; no dose or cycle count",
+          "pages": [
+            47
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Named only; no dose or cycle count",
+          "pages": [
+            47
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Dose, cycles and strata must be supplied by a clinician."
+      ]
+    },
+    {
+      "id": "LGG-P-REF-BEV",
+      "idStatus": "prototype",
+      "name": "Bevacizumab +/- irinotecan (refractory; no doses given)",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Refractory disease",
+      "components": [
+        {
+          "label": "Bevacizumab +/- irinotecan",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "bevacizumab: Named only; no dose or duration",
+          "pages": [
+            47,
+            57
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Dose, duration and strata must be supplied by a clinician.",
+        "Irinotecan is not in the agent vocabulary and is not listed as an exposure."
+      ]
+    }
+  ]
+}

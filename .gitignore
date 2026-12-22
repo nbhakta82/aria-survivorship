@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-lib/
+.DS_Store
+*.local
+.worktrees/
+coverage/
+__pycache__/
+tests_tools/.scratch/

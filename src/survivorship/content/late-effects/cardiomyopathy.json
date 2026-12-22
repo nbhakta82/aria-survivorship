@@ -1,0 +1,302 @@
+{
+  "id": "cardiomyopathy",
+  "name": "Cardiomyopathy",
+  "system": "cardiovascular",
+  "status": "ighg-published",
+  "ariaStatus": "ARIA draft under content panel review",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2022,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      14,
+      15
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/cardiomyopathy/",
+    "citation": "Ehrhardt MJ, et al. Lancet Oncol 2023;24(3):e108-e120"
+  },
+  "summary": "Anthracyclines and radiation to the chest can weaken the heart muscle, sometimes many years later and without symptoms. The risk follows the total dose.",
+  "riskFactors": [
+    {
+      "text": "Anthracyclines or mitoxantrone, 100 mg/m2 or more in doxorubicin equivalents",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Chest radiation, 15 Gy or more",
+      "evidence": "High quality"
+    }
+  ],
+  "filters": [
+    "class:anthracycline",
+    "site:chest",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "high",
+      "label": "High risk",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "doxEq": true,
+            "gte": 250
+          },
+          {
+            "rt": "heart",
+            "gte": 30
+          },
+          {
+            "all": [
+              {
+                "doxEq": true,
+                "gte": 100
+              },
+              {
+                "rt": "heart",
+                "gte": 15
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate risk",
+      "level": "reasonable",
+      "when": {
+        "any": [
+          {
+            "doxEq": true,
+            "gte": 100
+          },
+          {
+            "rt": "heart",
+            "gte": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "low",
+      "label": "Low risk",
+      "level": "aware",
+      "when": {
+        "any": [
+          {
+            "doxEq": true,
+            "gt": 0
+          },
+          {
+            "rt": "heart"
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "echo",
+      "text": "Echocardiogram every 2 years, starting no later than 2 years after treatment, for life",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, strong recommendation; lifelong: expert opinion, moderate recommendation",
+      "when": {
+        "tier": [
+          "high"
+        ]
+      },
+      "schedule": {
+        "everyYears": 2
+      },
+      "start": {
+        "yearsAfterEot": 2
+      }
+    },
+    {
+      "test": "echo",
+      "text": "Echocardiogram no later than 2 years after treatment, again 5 years after diagnosis, then every 5 years for life",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Low-quality evidence, moderate recommendation",
+      "when": {
+        "tier": [
+          "moderate"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5,
+        "alsoYearsAfterDx": 5
+      },
+      "start": {
+        "yearsAfterEot": 2
+      }
+    },
+    {
+      "test": "echo",
+      "text": "Routine echocardiogram is not recommended at this dose",
+      "strength": "notRecommended",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence",
+      "when": {
+        "tier": [
+          "low"
+        ]
+      },
+      "schedule": {
+        "none": true
+      }
+    },
+    {
+      "test": "cv_risk",
+      "text": "Check and treat blood pressure, diabetes, lipids, weight, smoking and alcohol use",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Evidence-based guidelines, strong recommendation",
+      "when": {
+        "tier": [
+          "high",
+          "moderate",
+          "low"
+        ]
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    },
+    {
+      "test": "pregnancy_echo",
+      "text": "Echocardiogram before pregnancy or in the first trimester",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, moderate recommendation",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "any": [
+              {
+                "doxEq": true,
+                "gt": 0
+              },
+              {
+                "rt": "heart"
+              }
+            ]
+          }
+        ]
+      },
+      "schedule": {
+        "onModifier": [
+          "pregnant",
+          "planning_pregnancy"
+        ]
+      },
+      "label": "Before pregnancy or in the first trimester"
+    }
+  ],
+  "specialPopulations": [
+    {
+      "name": "Pregnancy",
+      "text": "Echocardiogram before pregnancy or in the first trimester for all women treated with anthracyclines or chest radiation. Continue during pregnancy if there was previous left ventricular dysfunction, even if it has resolved."
+    }
+  ],
+  "tables": [
+    {
+      "title": "How often to repeat the echocardiogram",
+      "rowHead": "Total anthracycline dose (doxorubicin equivalents)",
+      "colHead": "Radiation dose to the heart",
+      "cols": [
+        "None to under 15 Gy",
+        "15 to under 30 Gy",
+        "30 Gy or more"
+      ],
+      "rows": [
+        {
+          "name": "None to under 100 mg/m2",
+          "cells": [
+            [
+              "Not recommended",
+              "none"
+            ],
+            [
+              "Every 5 years",
+              "moderate"
+            ],
+            [
+              "Every 2 years",
+              "strong"
+            ]
+          ]
+        },
+        {
+          "name": "100 to under 250 mg/m2",
+          "cells": [
+            [
+              "Every 5 years",
+              "moderate"
+            ],
+            [
+              "Every 2 years",
+              "strong"
+            ],
+            [
+              "Every 2 years",
+              "strong"
+            ]
+          ]
+        },
+        {
+          "name": "250 mg/m2 or more",
+          "cells": [
+            [
+              "Every 2 years",
+              "strong"
+            ],
+            [
+              "Every 2 years",
+              "strong"
+            ],
+            [
+              "Every 2 years",
+              "strong"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    "Refer to or consult a cardiologist when left ventricular systolic or diastolic function is abnormal, even without symptoms.",
+    "Heart failure medicines (for example ACE inhibitors, ARBs, beta-blockers) are recommended when ejection fraction is below 40%, following general population guidelines.",
+    "No recommendation can be made on heart failure medicines for borderline function."
+  ],
+  "considerations": [
+    "Cardiology advice on exercise limits is recommended for survivors with asymptomatic cardiomyopathy, and reasonable for high-risk survivors planning high-intensity exercise.",
+    "Cardiac MRI may be reasonable when echocardiography is not feasible or optimal.",
+    "Do not use blood biomarkers as the only surveillance test.",
+    "Previous dexrazoxane does not change surveillance."
+  ],
+  "ros": [
+    "chest_pain",
+    "palpitations",
+    "rapid_heartbeat",
+    "swelling",
+    "dyspnea"
+  ],
+  "exam": [
+    "cardiovascular"
+  ],
+  "openQuestions": [
+    "Which factors should ARIA use for epirubicin and idarubicin?",
+    "Should spinal and craniospinal fields count as radiation to the heart?",
+    "What should strata A and B do without echocardiography?"
+  ]
+}

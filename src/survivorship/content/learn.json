@@ -1,0 +1,101 @@
+{
+  "status": "Draft text for review by the education and design team",
+  "pages": [
+    {
+      "slug": "what",
+      "title": "What is survivorship care?",
+      "short": "What it is",
+      "icon": "fa-seedling",
+      "lead": "Care that continues after cancer treatment ends, for life.",
+      "blocks": [
+        {
+          "h": "A new phase, not the end of care",
+          "p": "Treatment that cures cancer can also affect the heart, hormones, hearing, bones, mood and more. Some of these late effects appear years later, often without symptoms at first."
+        },
+        {
+          "h": "What it includes",
+          "list": [
+            "Knowing which treatments were given and what they can cause",
+            "Checking for late effects at the right time",
+            "Support for mental health, school, work and family life",
+            "Healthy living and general health care",
+            "A clear plan shared by everyone involved"
+          ]
+        }
+      ],
+      "journey": [
+        [
+          "Diagnosis",
+          "Record the treatment plan"
+        ],
+        [
+          "Treatment",
+          "Keep a running total of doses"
+        ],
+        [
+          "End of treatment",
+          "Give a treatment summary and care plan"
+        ],
+        [
+          "Long-term follow-up",
+          "Yearly visit, tests when due"
+        ],
+        [
+          "Adult care",
+          "Hand over the plan and keep it up to date"
+        ]
+      ],
+      "next": "why"
+    },
+    {
+      "slug": "why",
+      "title": "Why is survivorship care important?",
+      "short": "Why it matters",
+      "icon": "fa-heart",
+      "lead": "Finding late effects early gives more ways to treat them.",
+      "blocks": [
+        {
+          "h": "Late effects are common",
+          "p": "In a large British study of childhood cancer survivors other than leukemia, the chance of any serious health problem by 45 years after diagnosis ranged from 21% in the lowest follow-up level to 69% in the highest.",
+          "source": {
+            "text": "Frobisher C, et al. Br J Cancer 2017;117:1723-1731",
+            "url": "https://doi.org/10.1038/bjc.2017.347"
+          }
+        },
+        {
+          "h": "What makes the difference",
+          "list": [
+            "The type and total dose of treatment decide most of the risk",
+            "Many problems can be found before symptoms",
+            "Survivors and families who know their history can ask for the right care"
+          ]
+        }
+      ],
+      "next": "who"
+    },
+    {
+      "slug": "who",
+      "title": "Who can provide survivorship care?",
+      "short": "Who provides it",
+      "icon": "fa-users",
+      "lead": "No single role owns it. The plan makes clear who does what.",
+      "blocks": [
+        {
+          "h": "Roles that can share the work",
+          "list": [
+            "Oncology team: treatment summary, first care plan, complex cases",
+            "Primary care: yearly visit, blood tests, general health",
+            "Nurses: coordination, education, screening questions",
+            "Specialists: cardiology, endocrinology, audiology and others when needed",
+            "Survivors and families: keep the plan and bring it to visits"
+          ]
+        },
+        {
+          "h": "Adapt it to your setting",
+          "p": "In one clinic an oncologist does most of the work; in another, a nurse or generalist does. The care plan lets you assign each test to a role."
+        }
+      ],
+      "next": null
+    }
+  ]
+}

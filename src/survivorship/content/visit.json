@@ -1,0 +1,355 @@
+{
+  "baseline": [
+    {
+      "test": "history_physical",
+      "text": "History and physical examination every year",
+      "strength": "context",
+      "basis": "wireframe",
+      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "everyYears": 1
+      }
+    },
+    {
+      "test": "dental",
+      "text": "Dental examination and cleaning every 6 months",
+      "strength": "context",
+      "basis": "wireframe",
+      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "everyMonths": 6
+      }
+    },
+    {
+      "test": "cervical",
+      "text": "Follow the national program",
+      "strength": "context",
+      "basis": "wireframe",
+      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
+      "when": {
+        "sex": "female"
+      },
+      "schedule": {
+        "context": true
+      },
+      "start": {
+        "minAge": 21
+      },
+      "label": "National program"
+    },
+    {
+      "test": "colorectal",
+      "text": "Follow the national program for the general population",
+      "strength": "context",
+      "basis": "wireframe",
+      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "context": true
+      },
+      "label": "National program"
+    }
+  ],
+  "reviewOfSystems": [
+    {
+      "id": "constitutional",
+      "name": "Constitutional",
+      "items": [
+        {
+          "id": "fatigue",
+          "name": "Fatigue"
+        },
+        {
+          "id": "weight_change",
+          "name": "Weight gain or loss"
+        },
+        {
+          "id": "heat_cold",
+          "name": "Heat or cold intolerance"
+        }
+      ]
+    },
+    {
+      "id": "heent",
+      "name": "Head, eyes, ears, nose, throat",
+      "items": [
+        {
+          "id": "vision",
+          "name": "Change in vision"
+        },
+        {
+          "id": "hearing",
+          "name": "Hearing loss or ringing in the ears"
+        },
+        {
+          "id": "dry_mouth",
+          "name": "Dry mouth"
+        },
+        {
+          "id": "jaw",
+          "name": "Jaw pain, swelling or trouble opening the mouth"
+        },
+        {
+          "id": "neck_lump",
+          "name": "Lump in the neck"
+        }
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "name": "Cardiovascular",
+      "items": [
+        {
+          "id": "chest_pain",
+          "name": "Chest pain"
+        },
+        {
+          "id": "palpitations",
+          "name": "Palpitations"
+        },
+        {
+          "id": "rapid_heartbeat",
+          "name": "Rapid heartbeat"
+        },
+        {
+          "id": "swelling",
+          "name": "Swelling of arms, hands, legs or feet"
+        },
+        {
+          "id": "raynaud",
+          "name": "Fingers or toes numb, painful or changing color in the cold"
+        }
+      ]
+    },
+    {
+      "id": "respiratory",
+      "name": "Respiratory",
+      "items": [
+        {
+          "id": "dyspnea",
+          "name": "Shortness of breath on exertion"
+        },
+        {
+          "id": "cough",
+          "name": "Chronic cough"
+        }
+      ]
+    },
+    {
+      "id": "gastrointestinal",
+      "name": "Gastrointestinal",
+      "items": [
+        {
+          "id": "nausea",
+          "name": "Nausea or vomiting"
+        },
+        {
+          "id": "constipation",
+          "name": "Constipation"
+        }
+      ]
+    },
+    {
+      "id": "genitourinary",
+      "name": "Genitourinary",
+      "items": [
+        {
+          "id": "urinary",
+          "name": "Blood in urine, pain, urgency, frequency or incontinence"
+        },
+        {
+          "id": "menstrual",
+          "name": "Irregular, absent or early-ending periods"
+        },
+        {
+          "id": "sexual",
+          "name": "Sexual or fertility concerns"
+        },
+        {
+          "id": "breast_change",
+          "name": "Change in a breast"
+        }
+      ]
+    },
+    {
+      "id": "endocrine",
+      "name": "Endocrine",
+      "items": [
+        {
+          "id": "skin_hair",
+          "name": "Dry skin or brittle hair"
+        },
+        {
+          "id": "appetite",
+          "name": "Change in appetite or thirst"
+        }
+      ]
+    },
+    {
+      "id": "musculoskeletal",
+      "name": "Musculoskeletal",
+      "items": [
+        {
+          "id": "bone_pain",
+          "name": "Bone, back or joint pain"
+        },
+        {
+          "id": "mobility",
+          "name": "Reduced mobility or range of motion"
+        }
+      ]
+    },
+    {
+      "id": "neurologic",
+      "name": "Neurologic and mood",
+      "items": [
+        {
+          "id": "headache",
+          "name": "New or worsening headache"
+        },
+        {
+          "id": "seizures",
+          "name": "Seizures"
+        },
+        {
+          "id": "memory",
+          "name": "Memory or thinking problems"
+        },
+        {
+          "id": "weakness",
+          "name": "Weakness, numbness or tingling"
+        },
+        {
+          "id": "balance",
+          "name": "Difficulty with walking or balance"
+        },
+        {
+          "id": "mood",
+          "name": "Low mood, worry or distress"
+        }
+      ]
+    },
+    {
+      "id": "hematologic",
+      "name": "Hematologic",
+      "items": [
+        {
+          "id": "bruising",
+          "name": "Easy bruising or bleeding"
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "insurance",
+      "name": "Insurance and access",
+      "prompt": "Can the survivor reach and pay for the care in this plan?"
+    },
+    {
+      "id": "pain",
+      "name": "Pain and physical function",
+      "prompt": "Does pain or physical limitation affect daily life?"
+    },
+    {
+      "id": "psychosocial",
+      "name": "Psychosocial function",
+      "prompt": "Ask about mood, worry, coping, self-harm, school and work.",
+      "topic": "mental-health"
+    },
+    {
+      "id": "fatigue",
+      "name": "Fatigue and sleep",
+      "prompt": "Do you get tired easily? Are you too tired to enjoy the things you like to do?",
+      "topic": "fatigue",
+      "tools": [
+        {
+          "name": "PROMIS Pediatric Fatigue",
+          "url": "https://www.healthmeasures.net/"
+        },
+        {
+          "name": "PedsQL Multidimensional Fatigue Scale",
+          "url": "https://eprovide.mapi-trust.org/instruments/pediatric-quality-of-life-inventory-multidimensional-fatigue-scale"
+        }
+      ]
+    },
+    {
+      "id": "behaviors",
+      "name": "Health behaviors",
+      "prompt": "Ask about tobacco, alcohol, diet, activity and sun protection."
+    }
+  ],
+  "exam": [
+    {
+      "id": "general",
+      "name": "General",
+      "text": "Height, weight, BMI, pubertal development"
+    },
+    {
+      "id": "heent",
+      "name": "HEENT",
+      "text": "Visual acuity, funduscopy, hearing, dental and oral"
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "text": "Thyroid"
+    },
+    {
+      "id": "breast",
+      "name": "Breast",
+      "text": "Breast examination"
+    },
+    {
+      "id": "cardiovascular",
+      "name": "Cardiovascular",
+      "text": "Blood pressure, heart, vascular assessment"
+    },
+    {
+      "id": "pulmonary",
+      "name": "Pulmonary",
+      "text": "Lung auscultation"
+    },
+    {
+      "id": "gastrointestinal",
+      "name": "Gastrointestinal",
+      "text": "Abdomen, liver and spleen"
+    },
+    {
+      "id": "genitourinary",
+      "name": "Genitourinary",
+      "text": "Tanner stage"
+    },
+    {
+      "id": "musculoskeletal",
+      "name": "Musculoskeletal",
+      "text": "Bones, joints and spine"
+    },
+    {
+      "id": "neurologic",
+      "name": "Neurologic",
+      "text": "Cranial nerves, reflexes, sensation, strength"
+    },
+    {
+      "id": "skin",
+      "name": "Skin",
+      "text": "Whole body, especially radiation fields"
+    }
+  ],
+  "guidance": [
+    "Advised on regular self-examination (for example, skin)",
+    "Healthy lifestyle counseling: nutrition, exercise, sun protection",
+    "Reproductive health and fertility discussed",
+    "Survivorship care plan reviewed; updated copy given if needed",
+    "If relevant: transition of care plan discussed (for example, pediatric to adult)"
+  ],
+  "source": "Structure from the co-design workshops (MURAL section 7.3 and the printed templates). Items linked to a late effect come from the IGHG text or were matched to it, and need clinical review."
+}

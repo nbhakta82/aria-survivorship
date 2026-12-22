@@ -1,0 +1,185 @@
+import datetime as dt
+import unittest
+
+from helpers import CARDIAC, NOW, Project, sh, stamp, work, write
+
+import stale
+
+
+class Areas(unittest.TestCase):
+    def test_first_match_wins(self):
+        areas = work.load_areas(work.Path(__file__).resolve().parent.parent)
+        s = "src/survivorship/"
+        expected = {
+            s + "content/late-effects/cardiac.json": "content/cardiac",
+            s + "content/regimens/osteosarcoma.json": "regimens/osteosarcoma",
+            s + "content/learn.json": "landing-learn",
+            s + "content/tests.json": "shared-content",
+            s + "views/TopicView.vue": "late-effects-pages",
+            s + "components/generator/a/B.vue": "generator",
+            s + "components/plan/Visit.vue": "care-plan",
+            s + "components/Badge.vue": "look",
+            s + "styles/main.css": "look",
+            s + "engine/rules.js": "engine",
+            "tests/engine.test.js": "engine",
+            "tests_tools/test_work.py": "project",
+            "src/host/team.js": "host",
+            "vite.lib.config.js": "host",
+            "index.html": "host",
+            "docs/index.html": "project",
+            "package.json": "project",
+        }
+        self.assertEqual({p: work.area_of(p, areas) for p in expected}, expected)
+        self.assertIsNone(work.find_area("content/../../x", areas))
+        self.assertIsNone(work.find_area("nonsense", areas))
+
+
+class CheckOut(Project):
+    def test_start_creates_issue_and_work_folder_without_pushing(self):
+        folder = self.work().start("content/cardiac", "update echo intervals", agent="Copilot")
+        co = work.checkouts(self.gh)[0]
+        self.assertEqual((co["area"], co["person"], co["agent"]), ("content/cardiac", "maria", "Copilot"))
+        self.assertEqual(co["branch"], "work/content-cardiac-maria-261222")
+        self.assertEqual(sh(folder, "branch", "--show-current"), co["branch"])
+        self.assertEqual(sh(self.remote, "branch", "--list", "work/*"), "")
+
+    def test_start_refused_when_taken(self):
+        self.gh.add_issue("[check-out] content/cardiac: mine", "", "ben")
+        with self.assertRaisesRegex(work.Stop, "taken by ben.*(.|\n)*issues/1"):
+            self.work().start("content/cardiac", "x")
+        self.assertEqual(len(self.gh.issues), 1)
+
+    def test_start_refuses_misspelt_topic(self):
+        with self.assertRaisesRegex(work.Stop, "--new"):
+            self.work().start("content/cardiak", "x")
+        self.work().start("content/brand-new", "x", new=True)
+
+    def test_race_lowest_number_wins(self):
+        self.gh.rival = "content/cardiac"
+        with self.assertRaisesRegex(work.Stop, "ben took content/cardiac a moment before you"):
+            self.work().start("content/cardiac", "x")
+        self.assertEqual([i["state"] for i in self.gh.issues.values()], ["open", "closed"])
+        self.assertFalse((self.local / ".worktrees").exists())
+
+    def test_without_permission_to_label(self):
+        self.gh.drop_label = True
+        with self.assertRaisesRegex(work.Stop, "add you"):
+            self.work().start("content/cardiac", "x")
+        self.assertEqual(self.gh.issues[1]["state"], "closed")
+
+    def test_release_only_own(self):
+        self.gh.add_issue("[check-out] pdf: theirs", "", "ben")
+        with self.assertRaisesRegex(work.Stop, "not one of your"):
+            self.work().release(issue=1)
+        self.work().start("content/cardiac", "x")
+        self.work().release()
+        self.assertEqual([i["state"] for i in self.gh.issues.values()], ["open", "closed"])
+
+
+class SaveSyncFinish(Project):
+    def setUp(self):
+        super().setUp()
+        self.folder = self.work().start("content/cardiac", "x")
+
+    def test_save_pushes_and_warns_about_other_areas(self):
+        self.gh.add_issue("[check-out] project: docs", "", "ben")
+        write(self.folder, CARDIAC, "line one changed\n")
+        write(self.folder, "docs/notes.md", "changed\n")
+        self.work().save("edit")  # from the main folder: finds the work folder
+        self.assertIn("TAKEN by ben", self.said())
+        self.assertIn("docs/notes.md", self.said())
+        branch = work.checkouts(self.gh)[0]["branch"]
+        self.assertEqual(sh(self.remote, "log", "-1", "--format=%s %ae", branch),
+                         "edit maria@users.noreply.github.com")
+
+    def test_save_refuses_possible_patient_data(self):
+        write(self.folder, "patients.xlsx", "x")
+        with self.assertRaisesRegex(work.Stop, "patients.xlsx"):
+            self.work(self.folder).save("oops")
+        self.assertEqual(sh(self.remote, "branch", "--list", "work/*"), "")
+
+    def test_sync_conflict_is_explained_and_undone(self):
+        write(self.folder, CARDIAC, "mine\n")
+        self.work(self.folder).save("mine")
+        write(self.seed, CARDIAC, "theirs\n")
+        self.upstream("theirs")
+        head = sh(self.folder, "rev-parse", "HEAD")
+        with self.assertRaisesRegex(work.Stop, "cannot be combined(.|\n)*cardiac.json"):
+            self.work(self.folder).sync()
+        self.assertEqual(sh(self.folder, "rev-parse", "HEAD"), head)
+        self.assertEqual(sh(self.folder, "status", "--porcelain"), "")
+
+    def test_sync_brings_in_main(self):
+        write(self.seed, "docs/new.md", "new\n")
+        self.upstream("new doc")
+        self.work(self.folder).sync()
+        self.assertTrue((self.folder / "docs/new.md").exists())
+
+    def test_finish_opens_one_pull_request(self):
+        write(self.folder, CARDIAC, "better\n")
+        w = self.work(self.folder)
+        with self.assertRaisesRegex(work.Stop, "not saved"):
+            w.finish("Better intervals")
+        w.save("better")
+        w.finish("Better intervals")
+        w.finish("Better intervals")
+        self.assertEqual(len(self.gh.pulls), 1)
+        self.assertIn("Closes #1", self.gh.pulls[0]["body"])
+        self.assertIn("github.io/aria-survivorship/pr/100/", self.said())
+
+    def test_failing_checks_stop_finish(self):
+        write(self.folder, "package.json", "{}")
+        (self.folder / "node_modules").mkdir()
+        write(self.folder, ".gitignore", ".worktrees/\nnode_modules/\n")
+        fake_npm = self.tmp / "npm"
+        write(self.tmp, "npm", "#!/bin/sh\necho 'a test broke'\nexit 1\n")
+        fake_npm.chmod(0o755)
+        self.work(self.folder).save("x")
+        with self.assertRaisesRegex(work.Stop, "a test broke"):
+            self.work(self.folder, npm=str(fake_npm)).finish("x")
+        self.assertEqual(self.gh.pulls, [])
+
+
+class Takeover(Project):
+    def hold(self, hours_ago):
+        self.gh.add_issue("[check-out] content/cardiac: old work",
+                          '```json\n{"area":"content/cardiac","branch":"work/content-cardiac-ben-261201"}\n```',
+                          "ben", hours_ago=hours_ago)
+
+    def test_refused_while_fresh_allowed_with_agreement(self):
+        self.hold(hours_ago=3)
+        with self.assertRaisesRegex(work.Stop, "still using"):
+            self.work().takeover("content/cardiac")
+        self.work().takeover("content/cardiac", agreed=True)
+        self.assertEqual(self.gh.issues[1]["state"], "closed")
+        self.assertIn("as agreed", self.gh.notes[1][0]["body"])
+        self.assertEqual(work.checkouts(self.gh)[0]["person"], "maria")
+
+    def test_stale_can_be_taken_over(self):
+        self.hold(hours_ago=72)
+        self.gh.comment(1, "anyone there?", person="maria", hours_ago=1)  # not the holder: still stale
+        self.work().takeover("content/cardiac", "finish it")
+        self.assertEqual(work.checkouts(self.gh)[0]["what"], "finish it")
+
+    def test_recent_work_or_open_pull_request_is_not_stale(self):
+        self.hold(hours_ago=72)
+        self.gh.branch_dates["work/content-cardiac-ben-261201"] = stamp(2)
+        with self.assertRaisesRegex(work.Stop, "still using"):
+            self.work().takeover("content/cardiac")
+        self.gh.branch_dates.clear()
+        self.gh.pulls = [{"number": 9, "head": {"ref": "work/content-cardiac-ben-261201"},
+                          "user": {"login": "ben"}}]
+        with self.assertRaisesRegex(work.Stop, "still using"):
+            self.work().takeover("content/cardiac")
+
+    def test_status_flags_and_reminds_once(self):
+        self.hold(hours_ago=72)
+        self.work().status()
+        self.assertIn("STALE", self.said())
+        stale.remind(self.gh, NOW, out=self.log.append)
+        stale.remind(self.gh, NOW + dt.timedelta(hours=1), out=self.log.append)
+        self.assertEqual(len(self.gh.notes[1]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

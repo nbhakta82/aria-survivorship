@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ALL",
+    "name": "Acute lymphoblastic leukemia",
+    "ncsi": "ALL",
+    "slug": "acute-lymphoblastic-leukemia",
+    "aria": true
+  },
+  {
+    "id": "AML",
+    "name": "Acute myeloid leukemia",
+    "ncsi": null
+  },
+  {
+    "id": "HOD",
+    "name": "Hodgkin lymphoma",
+    "ncsi": "HODG",
+    "slug": "hodgkin-lymphoma",
+    "aria": true
+  },
+  {
+    "id": "NHL",
+    "name": "Non-Hodgkin lymphoma (including Burkitt)",
+    "ncsi": "NHL"
+  },
+  {
+    "id": "LGG",
+    "name": "Low-grade glioma",
+    "ncsi": "CNS",
+    "slug": "low-grade-glioma",
+    "aria": true
+  },
+  {
+    "id": "CNS",
+    "name": "Other brain or spinal tumor",
+    "ncsi": "CNS"
+  },
+  {
+    "id": "NBL",
+    "name": "Neuroblastoma",
+    "ncsi": "NEURO"
+  },
+  {
+    "id": "RBU",
+    "name": "Retinoblastoma, unilateral",
+    "ncsi": "RETINO",
+    "slug": "retinoblastoma-unilateral",
+    "aria": true
+  },
+  {
+    "id": "RBB",
+    "name": "Retinoblastoma, bilateral",
+    "ncsi": "RETINO"
+  },
+  {
+    "id": "WLM",
+    "name": "Wilms tumor",
+    "ncsi": "WILMS"
+  },
+  {
+    "id": "OST",
+    "name": "Osteosarcoma",
+    "ncsi": "BONE",
+    "slug": "osteosarcoma",
+    "aria": true
+  },
+  {
+    "id": "EWS",
+    "name": "Ewing sarcoma",
+    "ncsi": "BONE"
+  },
+  {
+    "id": "RMS",
+    "name": "Rhabdomyosarcoma or other soft tissue sarcoma",
+    "ncsi": "STS"
+  },
+  {
+    "id": "OTH",
+    "name": "Other childhood cancer",
+    "ncsi": "OTHER"
+  }
+]

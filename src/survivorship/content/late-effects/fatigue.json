@@ -1,0 +1,80 @@
+{
+  "id": "fatigue",
+  "name": "Fatigue",
+  "system": "psychosocial",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2020,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      23,
+      24
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/fatigue/",
+    "citation": "Christen S, et al. J Cancer Surviv 2020;14:923-938"
+  },
+  "summary": "Lasting tiredness that is out of proportion to activity is common after childhood cancer and can be treated.",
+  "riskFactors": [
+    {
+      "text": "Any childhood cancer",
+      "evidence": "Level A"
+    },
+    {
+      "text": "Psychological distress",
+      "evidence": "Level A"
+    },
+    {
+      "text": "Other late effects, pain, relapse, older age at follow-up",
+      "evidence": "Level B"
+    },
+    {
+      "text": "Radiation",
+      "evidence": "Level C"
+    }
+  ],
+  "filters": [
+    "any"
+  ],
+  "risk": [
+    {
+      "id": "all",
+      "label": "All survivors",
+      "level": "recommended",
+      "when": {
+        "always": true
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "fatigue_review",
+      "text": "Ask at every visit: \"Do you get tired easily?\" or \"Are you too tired to enjoy the things you like to do?\"",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "If fatigue is likely, use a validated measure (for example PROMIS Pediatric Fatigue or PedsQL Multidimensional Fatigue Scale).",
+    "Look for a medical cause.",
+    "Refer to a fatigue specialist, psychologist or physiotherapist. Physical activity and education help; relaxation, mindfulness and cognitive behavioral therapy may help."
+  ],
+  "considerations": [],
+  "ros": [
+    "fatigue"
+  ],
+  "exam": [],
+  "openQuestions": []
+}

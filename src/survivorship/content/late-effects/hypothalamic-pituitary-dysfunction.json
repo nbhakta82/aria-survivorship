@@ -1,0 +1,312 @@
+{
+  "id": "hypothalamic-pituitary-dysfunction",
+  "name": "Hypothalamic-pituitary dysfunction",
+  "system": "endocrine",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      30,
+      33
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/hypothalamic-pituitary-dysfunction/",
+    "citation": "van Iersel L, et al. Endocr Rev 2021"
+  },
+  "summary": "Radiation, tumor or surgery near the hypothalamus and pituitary can affect growth, puberty, thyroid and stress hormones.",
+  "riskFactors": [
+    {
+      "text": "Radiation reaching the hypothalamus or pituitary",
+      "evidence": "High quality for growth hormone deficiency; low to moderate for others"
+    },
+    {
+      "text": "Tumor near the hypothalamus or pituitary",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Surgery near the hypothalamus or pituitary",
+      "evidence": "Expert opinion"
+    },
+    {
+      "text": "Hydrocephalus or CSF shunt, or TBI (growth hormone deficiency)",
+      "evidence": "Low or very low quality"
+    }
+  ],
+  "filters": [
+    "site:cranial",
+    "site:craniospinal",
+    "site:eye_orbit",
+    "site:head_neck",
+    "site:tbi",
+    "surgery:hp_surgery",
+    "surgery:csf_shunt"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "rt": "hp"
+          },
+          {
+            "condition": "cns_tumor_hp"
+          },
+          {
+            "surgery": "hp_surgery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "limited",
+      "label": "Risk of growth hormone deficiency (and early puberty after a shunt)",
+      "level": "reasonable",
+      "when": {
+        "any": [
+          {
+            "site": "tbi"
+          },
+          {
+            "surgery": "csf_shunt"
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "growth_puberty",
+      "text": "Height and pubertal stage every 6 months while growing",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk",
+              "limited"
+            ]
+          },
+          {
+            "growing": true
+          }
+        ]
+      },
+      "schedule": {
+        "everyMonths": 6
+      },
+      "start": {
+        "yearsAfterRt": 1
+      }
+    },
+    {
+      "test": "hp_exam",
+      "text": "History and examination every year",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk",
+              "limited"
+            ]
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "ft4_tsh",
+      "text": "TSH and free T4 every year",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "cortisol",
+      "text": "Morning cortisol every year",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "igf1",
+      "text": "IGF-1 is reasonable in adults. A normal result does not exclude growth hormone deficiency",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Expert opinion, moderate recommendation",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "testosterone",
+      "text": "Morning testosterone and LH every year in adult men",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "sex": "male"
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    },
+    {
+      "test": "sex_hormones_f",
+      "text": "Estradiol, FSH and LH every year in adult women",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "sex": "female"
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterRt": 1
+      },
+      "end": {
+        "yearsAfterDx": 15,
+        "then": "shared"
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer to endocrinology for falling height velocity, signs of early or delayed puberty, or any suggestive symptom or result.",
+    "Low morning cortisol needs urgent endocrine advice and an interim plan.",
+    "Check the adrenal axis before starting thyroid hormone."
+  ],
+  "considerations": [
+    "Survivors with radiation over 30 Gy to this area, or tumor or surgery close to it, should be followed with an endocrinologist where possible.",
+    "Surveillance is reasonable for at least 15 years; continuing after that is a shared decision.",
+    "Watch for early puberty until age 8 in girls and 9 in boys."
+  ],
+  "ros": [
+    "fatigue",
+    "weight_change",
+    "heat_cold",
+    "appetite",
+    "menstrual",
+    "headache"
+  ],
+  "exam": [
+    "general"
+  ],
+  "openQuestions": [
+    "For TBI and shunts IGHG calls growth hormone surveillance reasonable; confirm that growth checks alone are the right plan."
+  ]
+}

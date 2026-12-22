@@ -1,0 +1,115 @@
+{
+  "id": "pulmonary-dysfunction",
+  "name": "Pulmonary dysfunction",
+  "system": "pulmonary",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2023,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      53,
+      53
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/pulmonary-dysfunction/",
+    "citation": "Otth M, et al. EClinicalMedicine 2024;69:102487"
+  },
+  "summary": "Radiation to the lungs, allogeneic transplant and chest surgery can reduce lung function. Testing survivors without symptoms has not been shown to help.",
+  "riskFactors": [
+    {
+      "text": "Allogeneic transplant",
+      "evidence": "Very low quality"
+    },
+    {
+      "text": "Radiation exposing lung tissue, including TBI",
+      "evidence": "Very low to moderate quality"
+    },
+    {
+      "text": "Surgery to the lung or chest wall",
+      "evidence": "Very low quality"
+    }
+  ],
+  "filters": [
+    "site:chest",
+    "site:abdomen_upper",
+    "site:abdomen",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi",
+    "surgery:lung_chest_surgery",
+    "hct"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "hct": "allogeneic"
+          },
+          {
+            "rt": "lung"
+          },
+          {
+            "surgery": "lung_chest_surgery"
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "flu_vaccine",
+      "text": "Yearly influenza vaccine; consider others under national guidance",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      }
+    },
+    {
+      "test": "pft",
+      "text": "Routine lung function tests are not recommended without symptoms",
+      "strength": "notRecommended",
+      "basis": "ighg",
+      "evidence": "Lack of evidence and expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "none": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Evaluate survivors with breathlessness on exertion or a chronic cough."
+  ],
+  "considerations": [
+    "All survivors: avoid tobacco and second-hand smoke."
+  ],
+  "ros": [
+    "dyspnea",
+    "cough"
+  ],
+  "exam": [
+    "pulmonary"
+  ],
+  "openQuestions": [
+    "The MURAL shows lung function tests at entry and before anesthesia after bleomycin. IGHG does not list bleomycin as a risk factor and recommends against routine testing. Which should ARIA follow?"
+  ]
+}

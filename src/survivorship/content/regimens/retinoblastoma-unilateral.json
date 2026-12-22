@@ -1,0 +1,2276 @@
+{
+  "disease": "RBU",
+  "name": "Unilateral Retinoblastoma",
+  "slug": "retinoblastoma-unilateral",
+  "source": {
+    "title": "ARIA Guide Unilateral Retinoblastoma (RBU) Adapted Management Guideline",
+    "version": "1.4",
+    "date": "October 2025",
+    "url": "https://aria.stjude.org/library",
+    "pdf": "https://aria.stjude.org/library"
+  },
+  "reviewed": false,
+  "notes": [
+    "Cumulative doses are planned totals of the principal regimen at full dose (p80-87); toxicity reductions, shortage substitutions and abandonment change actual exposure.",
+    "Infants <6 months: first cycle 50% of standard dose, second 75% if tolerated, 100% later only if criteria met; no vincristine at <=2 months (p94). Actual cumulative doses are then lower.",
+    "Vincristine is capped at 2 mg per dose, so mg/m2 totals overstate exposure in larger children.",
+    "The guideline gives no mg/kg regimens; it equates cyclophosphamide >1000 mg/m2 with >33 mg/kg (p54). Only the GALOP source-trial summary (p121) quotes mg/kg.",
+    "No idarubicin-to-doxorubicin conversion factor is given (p56, p58: consult local pharmacy).",
+    "Table 9 footnote (p43) defines VC and VCE with cyclophosphamide instead of carboplatin, conflicting with Appendix I and Tables 5-8.",
+    "ARIA app IDs RBU-B-21, RBU-B-31, RBU-C-21 and RBU-C-31 are not printed in this PDF and were not mapped (possibly IAC options of B-2/B-3/C-2/C-3; unconfirmed).",
+    "RB1: about 10-15% of unilateral patients have a constitutional RB1 abnormality (p16). With a family history, germline testing is indicated early; if unavailable, assume a mutation is present and keep surveying the other eye up to age 2 (p22). A negative blood test makes further EUA of the other eye unnecessary (p22). Genetic testing access defines stratum C (p31).",
+    "Second cancers: EBRT raises subsequent-neoplasm risk, especially in heritable RB (p60); germline carriers have a high rate, increased about threefold by EBRT, and are best candidates for protons (p97).",
+    "Second cancers: historically 35% cumulative incidence in irradiated vs 6% in non-irradiated heritable RB, higher if irradiated before age 1; subsequent cancers also arise outside the RT field (p99).",
+    "RT is restricted to children over 1 year with orbital disease and residual after enucleation and chemotherapy; not used for globe salvage (p60). Bony orbit >=20 Gy is the suggested threshold for impaired bone growth (p99).",
+    "Follow-up: audiology after carboplatin or cisplatin, metachronous tumour surveillance in young children, report any second malignancy (p70-71)."
+  ],
+  "regimens": [
+    {
+      "id": "RBU-A-1",
+      "idStatus": "guideline",
+      "name": "Upfront enucleation only",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Intraocular, no buphthalmos, no glaucoma, no anterior segment invasion",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront; no further treatment"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Guideline says 'consider no further treatment'; pathology risk assessment is not available in stratum A.",
+        "Enucleation is at ophthalmologist discretion considering the family's socioeconomic situation."
+      ]
+    },
+    {
+      "id": "RBU-A-2",
+      "idStatus": "guideline",
+      "name": "Enucleation + VCE x6",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Intraocular, no buphthalmos, with anterior segment invasion or iris neovascularisation with glaucoma",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide.",
+        "Enucleation is at ophthalmologist discretion considering the family's socioeconomic situation."
+      ]
+    },
+    {
+      "id": "RBU-A-3",
+      "idStatus": "guideline",
+      "name": "VCE x6 with delayed enucleation",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Intraocular with buphthalmos, or family refuses upfront enucleation (IRSS I after enucleation)",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total.",
+        "Enucleation is at ophthalmologist discretion considering the family's socioeconomic situation."
+      ]
+    },
+    {
+      "id": "RBU-A-4",
+      "idStatus": "guideline",
+      "name": "Enucleation + VCE x12 (+/- orbital RT)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "IRSS stage II (provisional intraocular)",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 12
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 6600,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 12 cycles = 6600; total 6600 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 3600,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 12 cycles = 3600; total 3600 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 18,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 12 cycles = 18; total 18 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "orbital EBRT called essential for stage II/III, but only by referral; 45 Gy in 1.8 Gy fractions (p99)",
+          "pages": [
+            37,
+            38,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Stratum A has no local radiotherapy: footnote lets the team use chemotherapy alone (6-12 cycles, team's choice) when EBRT is unavailable and the child cannot travel. Actual cycles and whether EBRT was given must be recorded.",
+        "Table 6 alternative: 12 cycles alternating VCE/VDC (assumed 6 + 6) -> carboplatin 3300, etoposide 1800, vincristine 18, doxorubicin 270, cyclophosphamide 7200 mg/m2.",
+        "Table 9 (drug shortage) does not list RBU-A-4."
+      ]
+    },
+    {
+      "id": "RBU-A-5",
+      "idStatus": "guideline",
+      "name": "VCE x12 with delayed enucleation (+/- orbital RT)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "IRSS IIIa, IIIb (extraocular)",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 12
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 6600,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 12 cycles = 6600; total 6600 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 3600,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 12 cycles = 3600; total 3600 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 18,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 12 cycles = 18; total 18 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            38,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "orbital EBRT called essential for stage II/III, but only by referral; 45 Gy in 1.8 Gy fractions (p99)",
+          "pages": [
+            37,
+            38,
+            99
+          ]
+        },
+        {
+          "site": "neck",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IIIb: involved preauricular/cervical nodes, only if RT available",
+          "pages": [
+            61
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Stratum A has no local radiotherapy: footnote lets the team use chemotherapy alone (6-12 cycles, team's choice) when EBRT is unavailable and the child cannot travel. Actual cycles and whether EBRT was given must be recorded.",
+        "Table 6 alternative: 12 cycles alternating VCE/VDC (assumed 6 + 6) -> carboplatin 3300, etoposide 1800, vincristine 18, doxorubicin 270, cyclophosphamide 7200 mg/m2.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total."
+      ]
+    },
+    {
+      "id": "RBU-A-P",
+      "idStatus": "guideline",
+      "name": "Palliative/metronomic (stage IV)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "IRSS IVa, IVb",
+      "components": [
+        {
+          "label": "VCE palliative or metronomic",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            38
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            38
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            38
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "at discretion"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+        "Table 6 alternative: VDC palliative (doxorubicin, cyclophosphamide, vincristine).",
+        "Metronomic regimen is only referenced (ICMR consensus), not described."
+      ]
+    },
+    {
+      "id": "RBU-B-1",
+      "idStatus": "guideline",
+      "name": "Focal therapy only (globe salvage)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "ICRB group A",
+      "components": [
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-B-2",
+      "idStatus": "guideline",
+      "name": "VC (vincristine-carboplatin) x6 or IAC + focal",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "ICRB group B",
+      "components": [
+        {
+          "label": "VC (vincristine + carboplatin)",
+          "cycles": 6
+        },
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VJ: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            80
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VJ: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            80
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "CONFLICT: the plan says 'VC (or IAC)'. Tables 5, 7 and 8 define VC as vincristine + carboplatin (= Appendix I 'VJ'), used here. Appendix I 'VC' and the Table 9 footnote define VC as vincristine + cyclophosphamide (1800 mg/m2 x 6 = 10800 mg/m2, no carboplatin). Clinician must confirm.",
+        "If IAC is used instead of systemic chemotherapy, systemic exposures are zero; IAC drugs and number of sessions vary (melphalan alone is standard for groups B and C; topotecan/carboplatin added by severity).",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-B-3",
+      "idStatus": "guideline",
+      "name": "VCE x6 or IAC + focal",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "ICRB group C",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        },
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "If IAC is used instead of systemic chemotherapy, systemic exposures are zero; IAC drugs and number of sessions vary (melphalan alone is standard for groups B and C; topotecan/carboplatin added by severity).",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-B-4",
+      "idStatus": "guideline",
+      "name": "IAC +/- intravitreal (globe salvage)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "ICRB group D without macular involvement",
+      "components": [
+        {
+          "label": "intra-arterial chemotherapy",
+          "cycles": null
+        },
+        {
+          "label": "intravitreal chemotherapy (optional)",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg",
+          "basis": "Intra-arterial (not systemic), added according to severity: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
+          "pages": [
+            47,
+            48
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)",
+        "topotecan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "IAC drug combination and number of sessions are individual; doses may follow local protocols.",
+        "Intravitreal melphalan 20-30 mcg or topotecan 30 mcg per injection (3-4 injections) may be added for vitreous seeds (p49).",
+        "CONFLICT: Table 9 lists RBU-B-4 under principal regimen VCE, but the treatment tables give IAC +/- intravitreal only. If 6 x VCE was given: carboplatin 3300, etoposide 1800, vincristine 9 mg/m2.",
+        "IAC is contraindicated below 6 kg; text says it is for children older than 6 months but doses are listed from 3 months.",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-B-5",
+      "idStatus": "guideline",
+      "name": "Upfront enucleation, observation (low risk)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Group D with macular involvement or group E; low-risk histology",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Enucleation is at ophthalmologist discretion considering the family's socioeconomic situation."
+      ]
+    },
+    {
+      "id": "RBU-B-6",
+      "idStatus": "guideline",
+      "name": "Enucleation + VCE x6 (high risk)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Group D with macular involvement or group E; high-risk histology",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide."
+      ]
+    },
+    {
+      "id": "RBU-B-7",
+      "idStatus": "guideline",
+      "name": "Enucleation + GALOP x6",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Group D (macular) or E; high risk with combined postlaminar optic nerve and massive choroidal invasion",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 3
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 3 cycles = 3000; total 3000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 900,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 3 cycles = 900; total 900 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 4.5,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 3 cycles = 4.5; total 4.5 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.15 mg/kg.",
+          "pages": [
+            39,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 5400,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 3 cycles = 5400; total 5400 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 195 mg/kg over 3 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            39,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 30,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 3 cycles = 30; total 30 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "6 alternating GALOP cycles assumed to be 3 of Reg. 1 and 3 of Reg. 2.",
+        "Alternative: 6 cycles alternating VCE/VDC (assumed 3 + 3) -> carboplatin 1650, etoposide 900, vincristine 9, doxorubicin 135, cyclophosphamide 3600 mg/m2."
+      ]
+    },
+    {
+      "id": "RBU-B-8",
+      "idStatus": "guideline",
+      "name": "VCE x6 with delayed enucleation (refusal)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Family refuses upfront enucleation; no buphthalmos",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            39,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total."
+      ]
+    },
+    {
+      "id": "RBU-B-9",
+      "idStatus": "guideline",
+      "name": "GALOP x6 with delayed enucleation",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Intraocular with buphthalmos",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 3
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 3 cycles = 3000; total 3000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 900,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 3 cycles = 900; total 900 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 4.5,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 3 cycles = 4.5; total 4.5 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.15 mg/kg.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 5400,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 3 cycles = 5400; total 5400 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 195 mg/kg over 3 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 30,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 3 cycles = 30; total 30 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "6 alternating GALOP cycles assumed to be 3 of Reg. 1 and 3 of Reg. 2.",
+        "Alternative: 6 cycles alternating VCE/VDC (assumed 3 + 3) -> carboplatin 1650, etoposide 900, vincristine 9, doxorubicin 135, cyclophosphamide 3600 mg/m2.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total."
+      ]
+    },
+    {
+      "id": "RBU-B-10",
+      "idStatus": "guideline",
+      "name": "GALOP x8 + orbital RT",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "IRSS stage II (microscopic residual after enucleation)",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 4
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 4 cycles = 4000; total 4000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 4 cycles = 1200; total 1200 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 6,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 4 cycles = 6; total 6 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.2 mg/kg.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 7200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 4 cycles = 7200; total 7200 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 260 mg/kg over 4 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 40,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 4 cycles = 40; total 40 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": false,
+          "note": "orbital EBRT including apex and optic chiasm; 45 Gy in 1.8 Gy fractions (typical range 35-45 Gy); start within 42 days of end of chemotherapy",
+          "pages": [
+            40,
+            61,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "already enucleated (stage II is defined after enucleation)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative: 8 cycles alternating VCE/VDC (assumed 4 + 4) -> carboplatin 2200, etoposide 1200, vincristine 12, doxorubicin 180, cyclophosphamide 4800 mg/m2.",
+        "Page 60 restricts RT to children over 1 year; how younger children in this plan are treated is not stated."
+      ]
+    },
+    {
+      "id": "RBU-B-11",
+      "idStatus": "guideline",
+      "name": "GALOP x8, enucleation + orbital/site RT",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "IRSS IIIa, IIIb or IVa",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 4
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 4 cycles = 4000; total 4000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 4 cycles = 1200; total 1200 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 6,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 4 cycles = 6; total 6 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.2 mg/kg.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 7200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 4 cycles = 7200; total 7200 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 260 mg/kg over 4 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            40,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 40,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 4 cycles = 40; total 40 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            40,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": false,
+          "note": "orbital EBRT including apex and optic chiasm; 45 Gy in 1.8 Gy fractions (typical range 35-45 Gy); start within 42 days of end of chemotherapy",
+          "pages": [
+            40,
+            61,
+            99
+          ]
+        },
+        {
+          "site": "neck",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IIIb: involved preauricular/cervical nodes; no separate nodal dose given",
+          "pages": [
+            61,
+            99
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "IVa only: initially involved/metastatic sites by response; 36 Gy if >5 mm residual (p100); p96 also gives 30 Gy in 10 fractions for metastatic sites",
+          "pages": [
+            61,
+            96,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative: 8 cycles alternating VCE/VDC (assumed 4 + 4) -> carboplatin 2200, etoposide 1200, vincristine 12, doxorubicin 180, cyclophosphamide 4800 mg/m2.",
+        "Page 60 restricts RT to children over 1 year; how younger children in this plan are treated is not stated.",
+        "For IVa in stratum B, RT dose to metastatic sites is individual."
+      ]
+    },
+    {
+      "id": "RBU-B-P",
+      "idStatus": "guideline",
+      "name": "Palliative: VCE/EBRT or metronomic (IVb)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Metastatic IRSS IVb",
+      "components": [
+        {
+          "label": "VCE palliative or metronomic",
+          "cycles": null
+        },
+        {
+          "label": "IT topotecan if leptomeningeal",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            34,
+            40
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            34,
+            40
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            34,
+            40
+          ]
+        }
+      ],
+      "otherAgents": [
+        "topotecan"
+      ],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "palliative; e.g. 4 Gy x5, 2.5 Gy x10-12, 3 Gy x10-12",
+          "pages": [
+            96,
+            100
+          ]
+        },
+        {
+          "site": "craniospinal",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "leptomeningeal dissemination",
+          "pages": [
+            96,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "at discretion (Table 5)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+        "Metronomic regimen is only referenced (ICMR consensus), not described."
+      ]
+    },
+    {
+      "id": "RBU-C-1",
+      "idStatus": "guideline",
+      "name": "Focal therapy only (globe salvage)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "ICRB group A",
+      "components": [
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-C-2",
+      "idStatus": "guideline",
+      "name": "VC (vincristine-carboplatin) x6 or IAC + focal",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "ICRB group B",
+      "components": [
+        {
+          "label": "VC (vincristine + carboplatin)",
+          "cycles": 6
+        },
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VJ: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            80
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VJ: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            80
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "CONFLICT: the plan says 'VC (or IAC)'. Tables 5, 7 and 8 define VC as vincristine + carboplatin (= Appendix I 'VJ'), used here. Appendix I 'VC' and the Table 9 footnote define VC as vincristine + cyclophosphamide (1800 mg/m2 x 6 = 10800 mg/m2, no carboplatin). Clinician must confirm.",
+        "If IAC is used instead of systemic chemotherapy, systemic exposures are zero; IAC drugs and number of sessions vary (melphalan alone is standard for groups B and C; topotecan/carboplatin added by severity).",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-C-3",
+      "idStatus": "guideline",
+      "name": "VCE x6 or IAC + focal",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "ICRB group C",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        },
+        {
+          "label": "focal therapy",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "If IAC is used instead of systemic chemotherapy, systemic exposures are zero; IAC drugs and number of sessions vary (melphalan alone is standard for groups B and C; topotecan/carboplatin added by severity).",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-C-4",
+      "idStatus": "guideline",
+      "name": "IAC +/- intravitreal (globe salvage)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "ICRB group D without macular involvement",
+      "components": [
+        {
+          "label": "intra-arterial chemotherapy",
+          "cycles": null
+        },
+        {
+          "label": "intravitreal chemotherapy (optional)",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg",
+          "basis": "Intra-arterial (not systemic), added according to severity: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
+          "pages": [
+            47,
+            48
+          ]
+        }
+      ],
+      "otherAgents": [
+        "melphalan (intra-arterial)",
+        "topotecan (intra-arterial)"
+      ],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "conditional: only if globe salvage fails (progression)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "IAC drug combination and number of sessions are individual; doses may follow local protocols.",
+        "Intravitreal melphalan 20-30 mcg or topotecan 30 mcg per injection (3-4 injections) may be added for vitreous seeds (p49).",
+        "CONFLICT: Table 9 lists RBU-C-4 under principal regimen VCE, but the treatment tables give IAC +/- intravitreal only. If 6 x VCE was given: carboplatin 3300, etoposide 1800, vincristine 9 mg/m2.",
+        "IAC is contraindicated below 6 kg; text says it is for children older than 6 months but doses are listed from 3 months.",
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+      ]
+    },
+    {
+      "id": "RBU-C-5",
+      "idStatus": "guideline",
+      "name": "Upfront enucleation, observation (low risk)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Group D with macular involvement or group E; low-risk histology",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Enucleation is at ophthalmologist discretion considering the family's socioeconomic situation."
+      ]
+    },
+    {
+      "id": "RBU-C-6",
+      "idStatus": "guideline",
+      "name": "Enucleation + VCE x6 (high risk)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Group D with macular involvement or group E; high-risk histology",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide."
+      ]
+    },
+    {
+      "id": "RBU-C-7",
+      "idStatus": "guideline",
+      "name": "Enucleation + GALOP x6",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Group D (macular) or E; high risk with combined postlaminar optic nerve and massive choroidal invasion",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 3
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 3 cycles = 3000; total 3000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 900,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 3 cycles = 900; total 900 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 4.5,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 3 cycles = 4.5; total 4.5 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.15 mg/kg.",
+          "pages": [
+            41,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 5400,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 3 cycles = 5400; total 5400 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 195 mg/kg over 3 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            41,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 30,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 3 cycles = 30; total 30 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "upfront"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "6 alternating GALOP cycles assumed to be 3 of Reg. 1 and 3 of Reg. 2.",
+        "Alternative: 6 cycles alternating VCE/VDC (assumed 3 + 3) -> carboplatin 1650, etoposide 900, vincristine 9, doxorubicin 135, cyclophosphamide 3600 mg/m2."
+      ]
+    },
+    {
+      "id": "RBU-C-8",
+      "idStatus": "guideline",
+      "name": "VCE x6 with delayed enucleation (refusal)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Family refuses upfront enucleation; no buphthalmos",
+      "components": [
+        {
+          "label": "VCE",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3300,
+          "unit": "mg/m2",
+          "basis": "VCE: 550 mg/m2 d1 x 6 cycles = 3300; total 3300 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1800,
+          "unit": "mg/m2",
+          "basis": "VCE: 100 mg/m2 x 3 days x 6 cycles = 1800; total 1800 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "VCE: 1.5 mg/m2 d1 (max 2 mg) x 6 cycles = 9; total 9 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            41,
+            81
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative (Tables 6-9; drug shortage or listed alternative): 6 x VDC instead of VCE -> doxorubicin 270, cyclophosphamide 7200, vincristine 9 mg/m2; no carboplatin or etoposide.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total."
+      ]
+    },
+    {
+      "id": "RBU-C-9",
+      "idStatus": "guideline",
+      "name": "GALOP x6 with delayed enucleation",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Intraocular with buphthalmos",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 3
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 3 cycles = 3000; total 3000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 900,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 3 cycles = 900; total 900 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 4.5,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 3 cycles = 4.5; total 4.5 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.15 mg/kg.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 5400,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 3 cycles = 5400; total 5400 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 195 mg/kg over 3 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 30,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 3 cycles = 30; total 30 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": true,
+          "note": "not planned; only if histopathology/response shows residual or regional disease (Table 24); 45 Gy is the stage II/III orbital dose",
+          "pages": [
+            64,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "6 alternating GALOP cycles assumed to be 3 of Reg. 1 and 3 of Reg. 2.",
+        "Alternative: 6 cycles alternating VCE/VDC (assumed 3 + 3) -> carboplatin 1650, etoposide 900, vincristine 9, doxorubicin 135, cyclophosphamide 3600 mg/m2.",
+        "Split of cycles before/after enucleation (2-3 before) does not change the total."
+      ]
+    },
+    {
+      "id": "RBU-C-10",
+      "idStatus": "guideline",
+      "name": "GALOP x8 + orbital RT",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "IRSS stage II (microscopic residual after enucleation)",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 4
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 4 cycles = 4000; total 4000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 4 cycles = 1200; total 1200 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 6,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 4 cycles = 6; total 6 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.2 mg/kg.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 7200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 4 cycles = 7200; total 7200 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 260 mg/kg over 4 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 40,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 4 cycles = 40; total 40 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": false,
+          "note": "orbital EBRT including apex and optic chiasm; 45 Gy in 1.8 Gy fractions (typical range 35-45 Gy); start within 42 days of end of chemotherapy",
+          "pages": [
+            42,
+            61,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "already enucleated (stage II is defined after enucleation)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative: 8 cycles alternating VCE/VDC (assumed 4 + 4) -> carboplatin 2200, etoposide 1200, vincristine 12, doxorubicin 180, cyclophosphamide 4800 mg/m2.",
+        "Page 60 restricts RT to children over 1 year; how younger children in this plan are treated is not stated."
+      ]
+    },
+    {
+      "id": "RBU-C-11",
+      "idStatus": "guideline",
+      "name": "GALOP x8, enucleation + orbital/site RT",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "IRSS IIIa, IIIb",
+      "components": [
+        {
+          "label": "GALOP Reg. 1",
+          "cycles": 4
+        },
+        {
+          "label": "GALOP Reg. 2",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 500 mg/m2 x 2 days x 4 cycles = 4000; total 4000 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 2: 100 mg/m2 x 3 days x 4 cycles = 1200; total 1200 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            84
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 6,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1.5 mg/m2 d1 (max 2 mg) x 4 cycles = 6; total 6 mg/m2. Weight-based convention: source-trial summary (p121) gives 0.05 mg/kg per cycle = 0.2 mg/kg.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 7200,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 1800 mg/m2 d1 x 4 cycles = 7200; total 7200 mg/m2. Weight-based convention: the source-trial summary (p121) gives 65 mg/kg per GALOP Reg. 1 cycle = 260 mg/kg over 4 cycles; Appendix I uses 1800 mg/m2, which is used here.",
+          "pages": [
+            42,
+            83,
+            121
+          ]
+        },
+        {
+          "agent": "idarubicin",
+          "dose": 40,
+          "unit": "mg/m2",
+          "basis": "GALOP Reg. 1: 10 mg/m2 d1 x 4 cycles = 40; total 40 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            83
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": 45,
+          "conditional": false,
+          "note": "orbital EBRT including apex and optic chiasm; 45 Gy in 1.8 Gy fractions (typical range 35-45 Gy); start within 42 days of end of chemotherapy",
+          "pages": [
+            42,
+            61,
+            99
+          ]
+        },
+        {
+          "site": "neck",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IIIb: involved preauricular/cervical nodes; no separate nodal dose given",
+          "pages": [
+            61,
+            99
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after 2-3 cycles"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Alternative: 8 cycles alternating VCE/VDC (assumed 4 + 4) -> carboplatin 2200, etoposide 1200, vincristine 12, doxorubicin 180, cyclophosphamide 4800 mg/m2.",
+        "Page 60 restricts RT to children over 1 year; how younger children in this plan are treated is not stated."
+      ]
+    },
+    {
+      "id": "RBU-C-12",
+      "idStatus": "guideline",
+      "name": "ARET0321 + enucleation + HDC/auto HSCT + RT",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Metastatic IRSS IVa",
+      "components": [
+        {
+          "label": "ARET0321 induction",
+          "cycles": 4
+        },
+        {
+          "label": "high-dose chemotherapy + stem cell rescue",
+          "cycles": 1
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "High-dose conditioning is not specified by the guideline; the evidence table (p122) describes ARET0321 as high-dose carboplatin, thiotepa and etoposide, without doses.",
+          "pages": [
+            42,
+            122
+          ]
+        },
+        {
+          "agent": "thiotepa",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "High-dose conditioning is not specified by the guideline; the evidence table (p122) describes ARET0321 as high-dose carboplatin, thiotepa and etoposide, without doses.",
+          "pages": [
+            42,
+            122
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Induction only: 120 mg/m2 x 2 days x 4 cycles = 960 mg/m2, plus an unstated high-dose conditioning dose, so the total cannot be calculated (at least 960 if induction completed).",
+          "pages": [
+            42,
+            85,
+            122
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 18,
+          "unit": "mg/m2",
+          "basis": "ARET0321: 1.5 mg/m2 d1,8,15 (max 2 mg) x 4 cycles = 18; total 18 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            85
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 15600,
+          "unit": "mg/m2",
+          "basis": "ARET0321: 1950 mg/m2 x 2 days x 4 cycles = 15600; total 15600 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            85
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 420,
+          "unit": "mg/m2",
+          "basis": "ARET0321: 105 mg/m2 d1 x 4 cycles = 420; total 420 mg/m2. No mg/kg dose given in the guideline for this drug.",
+          "pages": [
+            42,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "eye_orbit",
+          "doseGy": null,
+          "conditional": true,
+          "note": "EBRT after recovery from HSCT (within 42 days of transplant); fields by initial disease and response; orbital dose not stated for IVa",
+          "pages": [
+            42,
+            61
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "IVa with >5 mm pre-RT residual: 36 Gy in 1.8 Gy fractions",
+          "pages": [
+            61,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "after induction"
+        }
+      ],
+      "hct": "autologous",
+      "questions": [
+        "High-dose conditioning is not specified by the guideline; the evidence table (p122) describes ARET0321 as high-dose carboplatin, thiotepa and etoposide, without doses.",
+        "Appendix IV: HSCT only in responding patients.",
+        "Cisplatin plus carboplatin: ototoxicity and nephrotoxicity relevant."
+      ]
+    },
+    {
+      "id": "RBU-C-P",
+      "idStatus": "guideline",
+      "name": "Palliative: VCE/EBRT or metronomic (IVb)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Metastatic IRSS IVb",
+      "components": [
+        {
+          "label": "VCE palliative or metronomic",
+          "cycles": null
+        },
+        {
+          "label": "IT topotecan if leptomeningeal",
+          "cycles": null
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "carboplatin",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            36,
+            42
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            36,
+            42
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+          "pages": [
+            36,
+            42
+          ]
+        }
+      ],
+      "otherAgents": [
+        "topotecan"
+      ],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "palliative; e.g. 4 Gy x5, 2.5 Gy x10-12, 3 Gy x10-12",
+          "pages": [
+            96,
+            100
+          ]
+        },
+        {
+          "site": "craniospinal",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "leptomeningeal dissemination",
+          "pages": [
+            96,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "enucleation",
+          "label": "enucleation",
+          "relevant": true,
+          "note": "at discretion (Table 5)"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Palliative or metronomic; drug doses, schedule and number of cycles not specified.",
+        "Metronomic regimen is only referenced (ICMR consensus), not described.",
+        "Table 8 lists palliative EBRT or metronomic without VCE; Table 5 (p36) includes VCE."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<script setup>
+import { computed, nextTick, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { storeToRefs } from 'pinia'
+import { useSurvivorship } from '../context.js'
+import { useHistoryStore } from '../store.js'
+import { applyRegimen, missingEssentials, yearProblems } from '../engine/history.js'
+import { likelyExposures } from '../engine/estimate.js'
+import { encodePlan, decodePlan } from '../engine/codec.js'
+import AppCrumbs from '../components/AppCrumbs.vue'
+import ModalDialog from '../components/ModalDialog.vue'
+import ExposureList from '../components/generator/ExposureList.vue'
+import CommentLink from '../components/CommentLink.vue'
+
+const { content, defaultStratum } = useSurvivorship()
+const route = useRoute()
+const router = useRouter()
+const store = useHistoryStore()
+const { history: h, ask } = storeToRefs(store)
+const ex = content.exposures
+const editing = Boolean(route.query.p)
+if (editing) { try { store.set(decodePlan(String(route.query.p), content)) } catch { store.reset(defaultStratum()) } } else if (!h.value.regimen && !h.value.chemo.status) h.value.stratum = defaultStratum()
+
+const dialog = ref('')
+const problems = ref([])
+const errorBox = ref(null)
+const planId = ref(h.value.regimen || '')
+const notKnown = ref({ diagnosis: editing && !h.value.diagnosis, yod: editing && !h.value.yod, eot: editing && !h.value.eot })
+const countries = (() => {
+  const names = new Intl.DisplayNames(['en'], { type: 'region' })
+  const codes = []
+  for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b); const n = names.of(c); if (n && n !== c && !/Unknown|Pseudo|Outlying|European Union|Eurozone|United Nations/.test(n)) codes.push({ c, n }) }
+  return codes.sort((x, y) => x.n.localeCompare(y.n))
+})()
+
+const planGroups = computed(() => content.regimenSets.map((s) => ({ name: s.name, items: s.regimens.map((r) => ({ id: r.id, label: `${r.ariaPlanIds?.join(', ') || r.id}: ${r.name}` })) })))
+function fillFromPlan() {
+  const found = content.findRegimen(planId.value)
+  if (!found) return
+  const r = applyRegimen(h.value, found.set, found.regimen)
+  if (['A', 'B', 'C', 'D'].includes(found.regimen.stratum)) r.history.stratum = found.regimen.stratum
+  store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm })
+  notKnown.value.diagnosis = false
+}
+const askSites = computed(() => ask.value.radiation.filter((r) => r.site !== 'involved_site').filter((r, i, all) => all.findIndex((x) => x.site === r.site && x.doseGy === r.doseGy) === i))
+const siteName = (id) => content.siteById[id].name
+
+const chemoRows = computed(() => Object.entries(h.value.chemo.agents).map(([id, v]) => ({ id, ...v })))
+const rtRows = computed(() => h.value.rt.sites.map((s) => ({ id: s.site, dose: s.dose, assumed: s.assumed })))
+const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })))
+const surgeryRows = listRows('surgery')
+const conditionRows = listRows('conditions')
+const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
+const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') h.value.rt.sites = []; else h.value[key].items = [] } }
+const addAgent = (id, dose = null, assumed) => { h.value.chemo.agents[id] = { dose, ...(assumed ? { assumed } : {}) }; settle(h.value.chemo, 1) }
+const removeAgent = (id) => { delete h.value.chemo.agents[id]; settle(h.value.chemo, chemoRows.value.length) }
+const addSite = (site, dose = null, assumed) => { h.value.rt.sites = [...h.value.rt.sites.filter((s) => s.site !== site), { site, dose, ...(assumed ? { assumed } : {}) }]; settle(h.value.rt, 1) }
+const removeSite = (id) => { h.value.rt.sites = h.value.rt.sites.filter((s) => s.site !== id); settle(h.value.rt, rtRows.value.length) }
+const addItem = (key, id) => { h.value[key].items.push(id); settle(h.value[key], 1) }
+const removeItem = (key, id) => { h.value[key].items = h.value[key].items.filter((x) => x !== id); settle(h.value[key], h.value[key].items.length); if (key === 'conditions' && !h.value[key].items.length && h.value[key].status === null) h.value[key].status = 'no' }
+const doseUnknown = computed(() => h.value.chemo.status === 'unknown' || h.value.rt.status === 'unknown' || chemoRows.value.some((r) => r.dose == null && !['corticosteroids', 'methotrexate', 'targeted', 'cytarabine'].includes(r.id)))
+const likely = computed(() => (doseUnknown.value ? likelyExposures(h.value, content) : null))
+const range = (e, unit) => (e.min === null ? 'dose not stated' : e.min === e.max ? `${e.min} ${unit}` : `${e.min} to ${e.max} ${unit}`)
+const isRetino = computed(() => [h.value.diagnosis, ...h.value.otherDiagnoses].some((d) => ['RBU', 'RBB'].includes(d)))
+
+const year = (key, e) => { const v = Number(e.target.value); h.value[key] = e.target.value === '' ? null : v }
+async function submit() {
+  const gaps = missingEssentials(h.value).map((x) => `${x}: give an answer${['Chemotherapy', 'Radiation therapy', 'Surgery', 'Stem cell transplant'].includes(x) ? ' or tick "I don\'t know"' : ''}.`)
+  if (!h.value.diagnosis && !notKnown.value.diagnosis) gaps.push('Diagnosis: choose one or tick "I don\'t know".')
+  if (!h.value.yod && !notKnown.value.yod) gaps.push('Year of diagnosis: fill in or tick "I don\'t know".')
+  if (!h.value.eot && !notKnown.value.eot) gaps.push('End of treatment: fill in or tick "I don\'t know".')
+  problems.value = [...gaps, ...yearProblems(h.value)]
+  if (problems.value.length) { await nextTick(); errorBox.value.focus(); return }
+  router.push({ name: 'surv-plan', query: { p: encodePlan(h.value) } })
+}
+function startAgain() { store.reset(defaultStratum()); planId.value = ''; problems.value = []; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+</script>
+<template>
+  <div class="ag-surv container">
+    <AppCrumbs current="Generate a survivorship care plan" />
+    <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
+    <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
+    <div class="s-side">
+      <aside class="s-dark" aria-label="Help and autofill">
+        <p><button type="button" class="btn btn-link" @click="dialog = 'need'">What information do I need?</button></p>
+        <p><button type="button" class="btn btn-link" @click="dialog = 'how'">How are recommendations generated?</button></p>
+        <div class="autofill">
+          <h2 class="h6">Treated on an ARIA Guide plan?</h2>
+          <p class="s-small">Choose the plan to fill in the doses. Correct them if the patient received something else.</p>
+          <label for="plan-id">ARIA plan</label>
+          <select id="plan-id" v-model="planId" class="form-select mb-2"><option value="">Select</option><optgroup v-for="g in planGroups" :key="g.name" :label="g.name"><option v-for="r in g.items" :key="r.id" :value="r.id">{{ r.label }}</option></optgroup></select>
+          <button type="button" class="btn btn-light btn-sm" :disabled="!planId" @click="fillFromPlan">Fill in the doses</button>
+          <p v-if="h.regimen" class="s-small mt-2 mb-0" role="status"><i class="fas fa-check me-1" aria-hidden="true"></i>Filled in from {{ h.regimen }}.</p>
+        </div>
+        <label for="stratum" class="mt-3">Resource stratum</label>
+        <select id="stratum" v-model="h.stratum" class="form-select"><option v-for="l in content.strata.levels" :key="l.id" :value="l.id">{{ l.name }}: {{ l.description }}</option></select>
+        <p class="mt-3 mb-0"><button type="button" class="btn btn-link" @click="startAgain">Clear the form</button></p>
+      </aside>
+
+      <form class="s-card" novalidate @submit.prevent="submit">
+        <div v-if="problems.length" ref="errorBox" class="s-note error" role="alert" tabindex="-1"><strong>Before the plan can be made:</strong><ul class="s-list"><li v-for="p in problems" :key="p">{{ p }}</li></ul></div>
+        <fieldset>
+          <legend>Demographics and diagnosis</legend>
+          <div class="fields">
+            <div><label class="form-label" for="sex">Sex assigned at birth</label><select id="sex" v-model="h.sex" class="form-select"><option :value="null">Select</option><option value="female">Female</option><option value="male">Male</option></select></div>
+            <div><label class="form-label" for="yob">Year of birth</label><input id="yob" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.yob ?? ''" @change="year('yob', $event)"></div>
+            <div><label class="form-label" for="country">Country of treatment (optional)</label><select id="country" v-model="h.country" class="form-select" aria-describedby="country-note"><option value="">Select</option><option v-for="c in countries" :key="c.c" :value="c.c">{{ c.n }}</option></select><div id="country-note" class="s-small s-muted">Not used yet. Kept for estimating a missing history later.</div></div>
+            <div><label class="form-label" for="dx">Childhood cancer diagnosis</label><select id="dx" v-model="h.diagnosis" class="form-select" :disabled="notKnown.diagnosis"><option :value="null">Select</option><option v-for="d in content.diagnoses" :key="d.id" :value="d.id">{{ d.name }}</option></select><div class="form-check mt-1"><input id="dx-u" v-model="notKnown.diagnosis" class="form-check-input" type="checkbox" @change="notKnown.diagnosis && (h.diagnosis = null)"><label class="form-check-label" for="dx-u">I don't know</label></div></div>
+            <div><label class="form-label" for="yod">Year of diagnosis</label><input id="yod" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.yod ?? ''" :disabled="notKnown.yod" @change="year('yod', $event)"><div class="form-check mt-1"><input id="yod-u" v-model="notKnown.yod" class="form-check-input" type="checkbox" @change="notKnown.yod && (h.yod = null)"><label class="form-check-label" for="yod-u">I don't know</label></div></div>
+            <div><label class="form-label" for="eot">Year treatment ended</label><input id="eot" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.eot ?? ''" :disabled="notKnown.eot" @change="year('eot', $event)"><div class="form-check mt-1"><input id="eot-u" v-model="notKnown.eot" class="form-check-input" type="checkbox" @change="notKnown.eot && (h.eot = null)"><label class="form-check-label" for="eot-u">I don't know</label></div></div>
+          </div>
+          <div v-for="(d, i) in h.otherDiagnoses" :key="i" class="d-flex gap-2 align-items-end mt-2"><div class="flex-grow-1" style="max-width:26rem"><label class="form-label" :for="`dx-${i}`">Additional diagnosis</label><select :id="`dx-${i}`" v-model="h.otherDiagnoses[i]" class="form-select"><option v-for="x in content.diagnoses" :key="x.id" :value="x.id">{{ x.name }}</option></select></div><button type="button" class="btn btn-link" @click="h.otherDiagnoses.splice(i, 1)">Remove</button></div>
+          <p class="mt-2"><button type="button" class="btn btn-link" @click="h.otherDiagnoses.push('OTH')"><i class="fas fa-plus-circle me-1" aria-hidden="true"></i>Add another diagnosis</button><span v-if="h.otherDiagnoses.length" class="s-small s-muted d-block">Enter the treatment for all diagnoses together below.</span></p>
+          <div v-if="isRetino"><span id="her" class="form-label d-block">Heritable retinoblastoma (RB1)?</span><div class="s-yesno" role="group" aria-labelledby="her"><button v-for="o in [['yes','Yes'],['no','No'],['unknown','Not known']]" :key="o[0]" type="button" :aria-pressed="h.heritable === o[0]" @click="h.heritable = o[0]">{{ o[1] }}</button></div></div>
+        </fieldset>
+
+        <h2>Treatment received</h2>
+        <p class="s-muted">Enter total (cumulative) doses. Leave a dose empty if it is not known.</p>
+        <ExposureList id="chemo" title="Chemotherapy" none-label="No chemotherapy" add-label="Add a drug" :options="ex.agents" :rows="chemoRows" :status="h.chemo.status" :unit="(id) => content.agentById[id].unit" @status="(v) => setStatus('chemo', v)" @add="(id) => addAgent(id)" @remove="removeAgent" @dose="(id, d) => { h.chemo.agents[id] = { dose: d } }" />
+
+        <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
+        <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => addSite(id, d)" />
+
+        <section v-if="likely" class="s-note" aria-label="Help with a missing history">
+          <strong>What {{ likely.set.name }} plans in ARIA usually contain</strong>
+          <p class="s-small">A list to jog the memory, taken from {{ likely.total }} ARIA treatment plans. It is not a prediction for this patient and does not use the year or country of treatment. What you add is marked "assumed" throughout the plan.</p>
+          <ul class="list-unstyled mb-0"><li v-for="a in likely.agents" :key="a.agent" class="d-flex flex-wrap gap-2 justify-content-between border-bottom py-1"><span>{{ content.agentById[a.agent].name }} <span class="s-small s-muted">in {{ a.count }} of {{ a.total }} plans; {{ range(a, content.agentById[a.agent].unit) }}</span></span><button v-if="!h.chemo.agents[a.agent]" type="button" class="btn btn-link" @click="addAgent(a.agent, a.max, true)">Add as assumed{{ a.max !== null ? ` (${a.max}, the highest)` : '' }}</button></li>
+            <li v-for="s in likely.sites" :key="s.site" class="d-flex flex-wrap gap-2 justify-content-between border-bottom py-1"><span>Radiation: {{ siteName(s.site) }} <span class="s-small s-muted">possible in {{ s.count }} of {{ s.total }} plans; {{ range(s, 'Gy') }}</span></span><button v-if="!h.rt.sites.some((x) => x.site === s.site)" type="button" class="btn btn-link" @click="addSite(s.site, s.max, true)">Add as assumed</button></li></ul>
+        </section>
+
+        <div v-if="ask.surgery" class="s-note warn">This plan includes limb surgery. Limb-sparing surgery is filled in; change it if the limb was amputated.</div>
+        <ExposureList id="surgery" title="Surgery" none-label="No surgery" add-label="Add an operation" :options="ex.surgeries" :rows="surgeryRows" :status="h.surgery.status" @status="(v) => setStatus('surgery', v)" @add="(id) => addItem('surgery', id)" @remove="(id) => removeItem('surgery', id)" />
+
+        <fieldset><legend>Hematopoietic cell transplantation (HCT)</legend>
+          <div class="s-yesno" role="group" aria-label="Transplant"><button v-for="o in [['no','No'],['yes','Yes'],['unknown','I don\'t know']]" :key="o[0]" type="button" :aria-pressed="h.hct.status === o[0]" @click="h.hct = { status: o[0], type: o[0] === 'yes' ? h.hct.type || 'unspecified' : null }">{{ o[1] }}</button></div>
+          <div v-if="h.hct.status === 'yes'" class="mt-2"><label class="form-label" for="hct-type">Type</label><select id="hct-type" v-model="h.hct.type" class="form-select" style="max-width:26rem"><option v-for="t in ex.hct.filter((t) => t.id !== 'none')" :key="t.id" :value="t.id">{{ t.name }}</option></select></div>
+        </fieldset>
+        <ExposureList id="conditions" title="Other history that changes the plan" none-label="None of these" add-label="Add a condition" :options="ex.conditions.filter((c) => c.id !== 'rb1')" :rows="conditionRows" :status="h.conditions.status" @status="(v) => setStatus('conditions', v ?? 'no')" @add="(id) => addItem('conditions', id)" @remove="(id) => removeItem('conditions', id)" />
+
+        <div class="d-flex flex-wrap gap-3 align-items-center"><button type="submit" class="btn btn-primary btn-lg">See your plan</button><CommentLink id="generator" kind="design" label="Comment on this page" /></div>
+      </form>
+    </div>
+
+    <ModalDialog v-if="dialog === 'need'" title="What information do I need?" @close="dialog = ''"><ul class="s-list"><li>Sex assigned at birth and year of birth</li><li>Diagnosis, year of diagnosis and year treatment ended</li><li>Each drug with its total dose, if known</li><li>Radiation fields and doses</li><li>Operations, and any stem cell transplant</li></ul><p class="mt-3 mb-0">A treatment summary or discharge letter usually has these. If something is missing, tick "I don't know" and carry on.</p></ModalDialog>
+    <ModalDialog v-if="dialog === 'how'" title="How are recommendations generated?" @close="dialog = ''"><p>The plan compares the treatment you enter with the published IGHG recommendations (July 2026). Each recommendation shows where it comes from.</p><ul class="s-list"><li><strong>Risk:</strong> drugs, doses, radiation fields, surgery and sex are checked against the thresholds in each guideline.</li><li><strong>Missing information:</strong> shown as "Check history". It is never taken to mean no risk.</li><li><strong>Timing:</strong> ages are worked out from the year of birth, so they can be one year out.</li><li><strong>Follow-up level:</strong> from the published UK NCSI table.</li><li><strong>Resource strata:</strong> test alternatives marked "Placeholder" are not recommendations.</li></ul><p class="mt-3 mb-0">No artificial intelligence is used to make the plan. The content has not yet been reviewed by ARIA panels. Clinical judgement comes first.</p></ModalDialog>
+  </div>
+</template>
+<style scoped>
+.fields { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.autofill { background: var(--s-dark); padding: 1rem; border-radius: .35rem; margin-top: 1rem; }
+</style>

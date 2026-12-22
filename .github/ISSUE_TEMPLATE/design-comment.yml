@@ -1,0 +1,41 @@
+name: Comment on the design
+description: A screen that is confusing, hard to use or could look better
+title: "[design] "
+labels: [design-comment]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Never include patient information, also not in screenshots.
+  - type: input
+    id: screen
+    attributes:
+      label: Which screen
+      description: The page name or the address from your browser
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would be better
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a picture into this box
+  - type: input
+    id: role
+    attributes:
+      label: Your role as reviewer
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This contains no patient information
+          required: true

@@ -1,0 +1,516 @@
+{
+  "note": "Lists behind the generator and the filters. Which organs a radiation field reaches is a draft for expert review: 'yes' means the field is taken to include the organ, 'possible' means it depends on the field, so the plan asks for confirmation instead of assuming.",
+  "agents": [
+    {
+      "id": "doxorubicin",
+      "name": "Doxorubicin",
+      "classes": [
+        "anthracycline"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "daunorubicin",
+      "name": "Daunorubicin",
+      "classes": [
+        "anthracycline"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "epirubicin",
+      "name": "Epirubicin",
+      "classes": [
+        "anthracycline"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "idarubicin",
+      "name": "Idarubicin",
+      "classes": [
+        "anthracycline"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "mitoxantrone",
+      "name": "Mitoxantrone",
+      "classes": [
+        "anthracycline"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "cyclophosphamide",
+      "name": "Cyclophosphamide",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "ifosfamide",
+      "name": "Ifosfamide",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "procarbazine",
+      "name": "Procarbazine",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "busulfan",
+      "name": "Busulfan",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/kg"
+    },
+    {
+      "id": "melphalan",
+      "name": "Melphalan",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "lomustine",
+      "name": "Lomustine (CCNU)",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "carmustine",
+      "name": "Carmustine (BCNU)",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "chlorambucil",
+      "name": "Chlorambucil",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "mechlorethamine",
+      "name": "Mechlorethamine",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "thiotepa",
+      "name": "Thiotepa",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "temozolomide",
+      "name": "Temozolomide",
+      "classes": [
+        "alkylator"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "dacarbazine",
+      "name": "Dacarbazine",
+      "classes": [
+        "alkylator_nonclassical"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "cisplatin",
+      "name": "Cisplatin",
+      "classes": [
+        "platinum"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "carboplatin",
+      "name": "Carboplatin",
+      "classes": [
+        "platinum"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "bleomycin",
+      "name": "Bleomycin",
+      "classes": [],
+      "unit": "units/m2"
+    },
+    {
+      "id": "dactinomycin",
+      "name": "Dactinomycin",
+      "classes": [],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "etoposide",
+      "name": "Etoposide",
+      "classes": [],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "vincristine",
+      "name": "Vincristine",
+      "classes": [
+        "vinca"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "vinblastine",
+      "name": "Vinblastine",
+      "classes": [
+        "vinca"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "methotrexate",
+      "name": "Methotrexate (any route)",
+      "classes": [],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "mercaptopurine",
+      "name": "Mercaptopurine",
+      "classes": [
+        "thiopurine"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "thioguanine",
+      "name": "Thioguanine",
+      "classes": [
+        "thiopurine"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "cytarabine",
+      "name": "Cytarabine",
+      "classes": [],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "asparaginase",
+      "name": "Asparaginase",
+      "classes": [],
+      "unit": "units/m2"
+    },
+    {
+      "id": "corticosteroids",
+      "name": "Corticosteroids (prednisone or dexamethasone)",
+      "classes": [
+        "steroid"
+      ],
+      "unit": "mg/m2"
+    },
+    {
+      "id": "mibg",
+      "name": "Therapeutic 131I-MIBG",
+      "classes": [
+        "radionuclide"
+      ],
+      "unit": "mCi/kg"
+    },
+    {
+      "id": "targeted",
+      "name": "Targeted agent or antibody (any)",
+      "classes": [
+        "targeted"
+      ],
+      "unit": "mg/m2"
+    }
+  ],
+  "anthracyclineFactors": {
+    "factors": {
+      "doxorubicin": 1,
+      "daunorubicin": 0.6,
+      "epirubicin": 1,
+      "idarubicin": 5,
+      "mitoxantrone": 10.5
+    },
+    "basis": {
+      "doxorubicin": "ighg",
+      "daunorubicin": "ighg",
+      "epirubicin": "ighg",
+      "idarubicin": "aria-draft",
+      "mitoxantrone": "ighg"
+    },
+    "source": "IGHG 2025 equivalence ratios (JACC CardioOncol 2025), IGHG recommendations July 2026, p 59",
+    "openQuestion": "The ARIA cardiomyopathy draft in the MURAL uses 0.8 for epirubicin. IGHG 2025 makes no recommendation for a ratio other than 1, so 1 is used here (the more cautious value). IGHG makes no recommendation for idarubicin; 5 comes from the ARIA draft, which cites the COG guideline."
+  },
+  "radiationSites": [
+    {
+      "id": "cranial",
+      "name": "Brain (cranial)",
+      "reaches": {
+        "brain": "yes",
+        "hp": "yes",
+        "head": "yes"
+      }
+    },
+    {
+      "id": "craniospinal",
+      "name": "Craniospinal",
+      "reaches": {
+        "brain": "yes",
+        "hp": "yes",
+        "head": "yes",
+        "thyroid": "yes",
+        "heart": "possible",
+        "lung": "possible",
+        "breast": "possible",
+        "liver": "possible",
+        "kidney": "possible",
+        "ovary": "possible",
+        "uterus": "possible"
+      }
+    },
+    {
+      "id": "eye_orbit",
+      "name": "Eye or orbit",
+      "reaches": {
+        "head": "yes",
+        "brain": "possible",
+        "hp": "possible"
+      }
+    },
+    {
+      "id": "head_neck",
+      "name": "Head and neck (not brain)",
+      "reaches": {
+        "head": "yes",
+        "brain": "possible",
+        "hp": "possible",
+        "thyroid": "possible"
+      }
+    },
+    {
+      "id": "neck",
+      "name": "Neck",
+      "reaches": {
+        "thyroid": "yes"
+      }
+    },
+    {
+      "id": "chest",
+      "name": "Chest, mediastinum or mantle",
+      "reaches": {
+        "heart": "yes",
+        "breast": "yes",
+        "lung": "yes",
+        "thyroid": "possible",
+        "liver": "possible"
+      }
+    },
+    {
+      "id": "abdomen_upper",
+      "name": "Upper abdomen or flank",
+      "reaches": {
+        "liver": "yes",
+        "kidney": "yes",
+        "breastUpperAbdomen": "yes",
+        "heart": "possible",
+        "lung": "possible"
+      }
+    },
+    {
+      "id": "abdomen",
+      "name": "Whole abdomen",
+      "reaches": {
+        "liver": "yes",
+        "kidney": "yes",
+        "breastUpperAbdomen": "yes",
+        "ovary": "yes",
+        "uterus": "yes",
+        "heart": "possible",
+        "lung": "possible"
+      }
+    },
+    {
+      "id": "pelvis",
+      "name": "Pelvis",
+      "reaches": {
+        "ovary": "yes",
+        "uterus": "yes",
+        "pelvis": "yes",
+        "testis": "possible"
+      }
+    },
+    {
+      "id": "spine",
+      "name": "Spine only",
+      "reaches": {
+        "thyroid": "possible",
+        "heart": "possible",
+        "lung": "possible",
+        "breast": "possible",
+        "liver": "possible",
+        "kidney": "possible",
+        "ovary": "possible",
+        "uterus": "possible"
+      }
+    },
+    {
+      "id": "testes",
+      "name": "Testes",
+      "reaches": {
+        "testis": "yes",
+        "pelvis": "yes"
+      }
+    },
+    {
+      "id": "extremity",
+      "name": "Arm or leg",
+      "reaches": {}
+    },
+    {
+      "id": "tbi",
+      "name": "Total body irradiation (TBI)",
+      "reaches": {
+        "thyroid": "yes",
+        "lung": "yes",
+        "liver": "yes",
+        "kidney": "yes",
+        "ovary": "yes",
+        "uterus": "yes",
+        "testis": "yes",
+        "heart": "yes",
+        "breast": "possible",
+        "brain": "possible",
+        "head": "yes"
+      }
+    }
+  ],
+  "surgeries": [
+    {
+      "id": "tumor_resection_brain",
+      "name": "Brain tumor surgery"
+    },
+    {
+      "id": "hp_surgery",
+      "name": "Surgery near the hypothalamus or pituitary"
+    },
+    {
+      "id": "csf_shunt",
+      "name": "CSF shunt or treated hydrocephalus"
+    },
+    {
+      "id": "nephrectomy",
+      "name": "Nephrectomy"
+    },
+    {
+      "id": "hepatic_surgery",
+      "name": "Liver surgery"
+    },
+    {
+      "id": "lung_chest_surgery",
+      "name": "Lung or chest wall surgery"
+    },
+    {
+      "id": "pelvic_spinal_surgery",
+      "name": "Surgery to pelvis, spinal cord or sympathetic nerves"
+    },
+    {
+      "id": "enucleation",
+      "name": "Enucleation"
+    },
+    {
+      "id": "amputation",
+      "name": "Amputation"
+    },
+    {
+      "id": "limb_salvage",
+      "name": "Limb-sparing surgery"
+    },
+    {
+      "id": "splenectomy",
+      "name": "Splenectomy"
+    },
+    {
+      "id": "orchiectomy",
+      "name": "Orchiectomy"
+    },
+    {
+      "id": "oophorectomy",
+      "name": "Oophorectomy"
+    },
+    {
+      "id": "other",
+      "name": "Other surgery or biopsy only"
+    }
+  ],
+  "hct": [
+    {
+      "id": "none",
+      "name": "No transplant"
+    },
+    {
+      "id": "autologous",
+      "name": "Autologous"
+    },
+    {
+      "id": "allogeneic",
+      "name": "Allogeneic"
+    },
+    {
+      "id": "unspecified",
+      "name": "Yes, type not known"
+    }
+  ],
+  "conditions": [
+    {
+      "id": "cns_tumor_hp",
+      "name": "Tumor near the hypothalamus or pituitary"
+    },
+    {
+      "id": "transfusions",
+      "name": "Multiple red cell transfusions"
+    },
+    {
+      "id": "chronic_hepatitis",
+      "name": "Chronic hepatitis B or C"
+    },
+    {
+      "id": "sos",
+      "name": "Previous sinusoidal obstruction syndrome"
+    },
+    {
+      "id": "hypogonadism",
+      "name": "Known hypogonadism"
+    },
+    {
+      "id": "rb1",
+      "name": "Heritable retinoblastoma (RB1)"
+    },
+    {
+      "id": "relapse",
+      "name": "Treated for relapse"
+    }
+  ]
+}

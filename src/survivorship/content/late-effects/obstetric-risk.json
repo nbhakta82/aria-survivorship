@@ -1,0 +1,84 @@
+{
+  "id": "obstetric-risk",
+  "name": "Pregnancy and birth",
+  "system": "reproductive",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2020,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      22,
+      22
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/obstetric-care/",
+    "citation": "van der Kooi ALF, et al. Am J Obstet Gynecol 2020"
+  },
+  "summary": "Radiation that reaches the uterus raises the risk of miscarriage, premature birth and low birth weight. Survivors do not have a higher risk of having a child with birth defects.",
+  "riskFactors": [
+    {
+      "text": "Radiation that may reach the uterus",
+      "evidence": "High quality for premature birth and low birth weight; moderate for miscarriage"
+    }
+  ],
+  "filters": [
+    "site:abdomen",
+    "site:pelvis",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "rt": "uterus"
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "obstetric",
+      "text": "High-risk obstetric care during pregnancy; discuss risks before conception",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "High-quality evidence",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "onModifier": [
+          "pregnant",
+          "planning_pregnancy"
+        ]
+      },
+      "label": "During each pregnancy"
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Plan high-risk obstetric care as soon as pregnancy is confirmed."
+  ],
+  "considerations": [
+    "Discuss pregnancy risks with all female survivors of reproductive age, based on their treatment.",
+    "After anthracyclines or chest radiation, see also the cardiomyopathy guidance on pregnancy."
+  ],
+  "ros": [],
+  "exam": [],
+  "openQuestions": []
+}

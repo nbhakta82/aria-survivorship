@@ -1,0 +1,261 @@
+{
+  "id": "nephrotoxicity",
+  "name": "Kidney problems",
+  "system": "renal",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2024,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      56,
+      58
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/nephrotoxicity-surveillance/",
+    "citation": "Kooijmans ECM, et al. J Clin Oncol 2025;43(21):2433-2448"
+  },
+  "summary": "Ifosfamide, platinum drugs, kidney radiation and nephrectomy can reduce kidney function or cause loss of protein or salts.",
+  "riskFactors": [
+    {
+      "text": "Ifosfamide",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Cisplatin",
+      "evidence": "High quality"
+    },
+    {
+      "text": "Carboplatin",
+      "evidence": "Moderate quality"
+    },
+    {
+      "text": "Radiation reaching the kidney, including TBI",
+      "evidence": "High quality; TBI moderate"
+    },
+    {
+      "text": "Nephrectomy",
+      "evidence": "High quality"
+    }
+  ],
+  "filters": [
+    "agent:ifosfamide",
+    "agent:cisplatin",
+    "agent:carboplatin",
+    "site:abdomen_upper",
+    "site:abdomen",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi",
+    "surgery:nephrectomy"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "agent": "ifosfamide"
+          },
+          {
+            "agent": "cisplatin"
+          },
+          {
+            "rt": "kidney"
+          },
+          {
+            "surgery": "nephrectomy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carboplatin",
+      "label": "At risk after carboplatin",
+      "level": "reasonable",
+      "when": {
+        "agent": "carboplatin"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "egfr",
+      "text": "eGFR on entry to long-term follow-up, then at least every 2 to 5 years",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5,
+        "range": [
+          2,
+          5
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "egfr",
+      "text": "eGFR on entry to long-term follow-up, then at least every 2 to 5 years, is reasonable",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, moderate recommendation",
+      "when": {
+        "tier": [
+          "carboplatin"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5,
+        "range": [
+          2,
+          5
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "urine_protein",
+      "text": "Early morning urine albumin or protein to creatinine ratio with eGFR",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "High-quality evidence, strong recommendation",
+      "when": {
+        "agent": "ifosfamide"
+      },
+      "schedule": {
+        "everyYears": 5,
+        "range": [
+          2,
+          5
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "urine_protein",
+      "text": "Early morning urine albumin or protein to creatinine ratio is reasonable",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Very low to moderate-quality evidence, moderate recommendation",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "agent": "ifosfamide"
+            }
+          },
+          {
+            "rt": "kidney"
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 5,
+        "range": [
+          2,
+          5
+        ]
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "bp",
+      "text": "Blood pressure every year",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, strong recommendation",
+      "when": {
+        "tier": [
+          "risk",
+          "carboplatin"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "electrolytes",
+      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "High-quality evidence, strong recommendation",
+      "when": {
+        "agent": "ifosfamide"
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    },
+    {
+      "test": "electrolytes",
+      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry is reasonable",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence, moderate recommendation",
+      "when": {
+        "all": [
+          {
+            "not": {
+              "agent": "ifosfamide"
+            }
+          },
+          {
+            "agent": "cisplatin"
+          }
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "ltfuEntry": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "GFR below 90: confirm after 3 months or more, well hydrated.",
+    "GFR below 60, or albumin to creatinine ratio above 30 mg/mmol: refer to nephrology.",
+    "Under age 40 with GFR below 75, or ratio above 3 mg/mmol: referral is reasonable.",
+    "Correct abnormal salts and consider nephrology advice."
+  ],
+  "considerations": [
+    "A urine dipstick alone is not reliable.",
+    "Advise care with NSAIDs, good hydration, and prompt care for urinary infection."
+  ],
+  "ros": [
+    "urinary"
+  ],
+  "exam": [
+    "cardiovascular"
+  ],
+  "openQuestions": [
+    "IGHG gives a range of 2 to 5 years for eGFR. The plan uses 5 years as the longest interval; should strata or risk decide?"
+  ]
+}

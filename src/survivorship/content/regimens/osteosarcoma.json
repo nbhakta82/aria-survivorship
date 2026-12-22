@@ -1,0 +1,1439 @@
+{
+  "disease": "OST",
+  "name": "Osteosarcoma",
+  "slug": "osteosarcoma",
+  "source": {
+    "title": "ARIA Guide Osteosarcoma Adapted Management Guideline",
+    "version": "1.4",
+    "date": "July 2026",
+    "url": "https://aria.stjude.org/library",
+    "pdf": "https://aria.stjude.org/library"
+  },
+  "reviewed": false,
+  "notes": [
+    "Plan IDs were checked against the live ARIA Guide 6.3.0 on 22 December 2026.",
+    "Strata: A no HDMTX, G-CSF may be unavailable; B G-CSF, no HDMTX; C G-CSF and HDMTX (MAP only if age <25) (p32-36).",
+    "No ARIA regimen contains etoposide. It is mentioned in evidence and cautions only (p37); record it if given off-guideline.",
+    "Bridge therapy for delayed surgery is mentioned (p70) without doses; any bridge or relapse therapy is not captured.",
+    "Dexrazoxane 10:1 may be considered for doxorubicin (p130).",
+    "Radiotherapy is for unresectable or incompletely resected disease (also refusal of surgery, or palliation) (p29, p98); it can therefore occur in any group.",
+    "Severe malnutrition may lead to reduced initial doxorubicin doses (p31).",
+    "Ifosfamide cumulative dose above 45-80 g/m2 is flagged as a kidney toxicity risk factor (p124)."
+  ],
+  "regimens": [
+    {
+      "id": "OST-A-1",
+      "idStatus": "verified",
+      "name": "Cisplatin-doxorubicin x6, group 1 (localised, resectable)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Surgery group 1: localised, resectable",
+      "components": [
+        {
+          "label": "ARIA modified cisplatin-doxorubicin (standard or fractionated)",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "75 mg/m2 x 1 dose x 6 cycles = 450 (fractionated alternative 37.5 x 2 x 6 = 450)",
+          "pages": [
+            112,
+            113
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 600,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 1 dose x 6 cycles = 600 (fractionated alternative 50 x 2 x 6 = 600)",
+          "pages": [
+            112,
+            113
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 3 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 3 cycles."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
+        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-A-2",
+      "idStatus": "verified",
+      "name": "Cisplatin-doxorubicin x6, group 2 (metastatic, resectable)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Surgery group 2: metastatic, resectable",
+      "components": [
+        {
+          "label": "ARIA modified cisplatin-doxorubicin (standard or fractionated)",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "75 mg/m2 x 1 dose x 6 cycles = 450 (fractionated alternative 37.5 x 2 x 6 = 450)",
+          "pages": [
+            112,
+            113
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 600,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 1 dose x 6 cycles = 600 (fractionated alternative 50 x 2 x 6 = 600)",
+          "pages": [
+            112,
+            113
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 3 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 3 cycles."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
+        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-A-3",
+      "idStatus": "verified",
+      "name": "Cisplatin-doxorubicin x6, group 3 (localised, unresectable)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Surgery group 3: localised, unresectable",
+      "components": [
+        {
+          "label": "ARIA modified cisplatin-doxorubicin (standard or fractionated)",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "75 mg/m2 x 1 dose x 6 cycles = 450 (fractionated alternative 37.5 x 2 x 6 = 450)",
+          "pages": [
+            112,
+            113
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 600,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 1 dose x 6 cycles = 600 (fractionated alternative 50 x 2 x 6 = 600)",
+          "pages": [
+            112,
+            113
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible. Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            33,
+            98,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 3 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 3 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
+        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
+        "Stratum A states radiotherapy is not commonly available (p17).",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-A-4",
+      "idStatus": "verified",
+      "name": "Cisplatin-doxorubicin x6, group 4 (metastatic, unresectable)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Surgery group 4: metastatic, unresectable",
+      "components": [
+        {
+          "label": "ARIA modified cisplatin-doxorubicin (standard or fractionated)",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "75 mg/m2 x 1 dose x 6 cycles = 450 (fractionated alternative 37.5 x 2 x 6 = 450)",
+          "pages": [
+            112,
+            113
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 600,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 1 dose x 6 cycles = 600 (fractionated alternative 50 x 2 x 6 = 600)",
+          "pages": [
+            112,
+            113
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible and intent is curative (after chemotherapy). Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            33,
+            98,
+            100
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Unresected lung metastases, if available (SBRT, hypofractionated or conventional by size). Other metastatic sites may also be irradiated.",
+          "pages": [
+            100,
+            101
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 3 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 3 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated. Only if the local site remains controlled."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
+        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
+        "Stratum A states radiotherapy is not commonly available (p17).",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-B-1",
+      "idStatus": "verified",
+      "name": "OS99 x12, group 1 (localised, resectable)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Surgery group 1: localised, resectable",
+      "components": [
+        {
+          "label": "OS99",
+          "cycles": 12
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 375,
+          "unit": "mg/m2",
+          "basis": "cycle 4: 25 x 3 days = 75; cycles 5, 7, 8, 10, 11, 12: 25 x 2 days x 6 = 300; total 375",
+          "pages": [
+            115,
+            116
+          ]
+        },
+        {
+          "agent": "carboplatin",
+          "dose": 4800,
+          "unit": "mg/m2",
+          "basis": "IV: 600 mg/m2 x 8 cycles (1, 2, 3, 6, 9, 7, 10, 12) = 4800; or AUC 8 per dose if GFR measured",
+          "pages": [
+            115,
+            116
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 63600,
+          "unit": "mg/m2",
+          "basis": "2650 mg/m2 x 3 days x 8 cycles (1, 2, 3, 5, 6, 8, 9, 11) = 63600",
+          "pages": [
+            115,
+            116
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: stratum B surgery group matched by analogy with the OST-A numbering. Confirm against the ARIA app.",
+        "Alternative regimen OGS-12 (p34): doxorubicin 300, cisplatin 594, ifosfamide 54000 mg/m2 (as OST-B-2).",
+        "Carboplatin total assumes 600 mg/m2 per dose; AUC-8 dosing (GFR measured) gives a patient-specific total.",
+        "The cycle 7, 10, 12 table leaves the carboplatin day blank; one dose per cycle assumed.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-B-2",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, group 2 (metastatic, resectable)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Surgery group 2: metastatic, resectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: stratum B surgery group matched by analogy with the OST-A numbering. Confirm against the ARIA app.",
+        "Alternative regimen API-AI (p34) has different totals: see OST-ALT-APIAI.",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-B-3",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, group 3 (localised, unresectable)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Surgery group 3: localised, unresectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible. Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            34,
+            98,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: stratum B surgery group matched by analogy with the OST-A numbering. Confirm against the ARIA app.",
+        "Alternative regimen API-AI (p34) has different totals: see OST-ALT-APIAI.",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-B-4",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, group 4 (metastatic, unresectable)",
+      "stratum": "B",
+      "subtype": "",
+      "riskGroup": "Surgery group 4: metastatic, unresectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible and intent is curative (after chemotherapy). Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            34,
+            98,
+            100
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Unresected lung metastases, if available (SBRT, hypofractionated or conventional by size). Other metastatic sites may also be irradiated.",
+          "pages": [
+            100,
+            101
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated. Only if the local site remains controlled."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: stratum B surgery group matched by analogy with the OST-A numbering. Confirm against the ARIA app.",
+        "Alternative regimen API-AI (p34) has different totals: see OST-ALT-APIAI.",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-1",
+      "idStatus": "verified",
+      "name": "MAP x6, age <25, group 1 (localised, resectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age <25 years; surgery group 1: localised, resectable",
+      "components": [
+        {
+          "label": "MAP",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "37.5 mg/m2 x 2 days x 6 cycles = 450",
+          "pages": [
+            119,
+            120
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 480,
+          "unit": "mg/m2",
+          "basis": "60 mg/m2 x 2 days x 4 cycles (cycles 1-4) = 480",
+          "pages": [
+            119
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: 12 g/m2 x 2 doses x 6 cycles = 144 g/m2 = 144000 mg/m2 (12 doses; max 20 g per dose)",
+          "pages": [
+            119,
+            120
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 2 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 2 cycles."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-1 to C-4 assumed to be age <25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimens (p35), mg/m2: OS99 (doxorubicin 375, carboplatin 4800, ifosfamide 63600, no cisplatin) or OGS-12 (doxorubicin 300, cisplatin 594, ifosfamide 54000); neither has HDMTX.",
+        "HDMTX dose is capped at 20 g, so mg/m2 is lower for BSA above about 1.67 m2; doses may be skipped or omitted for mucositis or kidney injury.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-2",
+      "idStatus": "verified",
+      "name": "MAP x6, age <25, group 2 (metastatic, resectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age <25 years; surgery group 2: metastatic, resectable",
+      "components": [
+        {
+          "label": "MAP",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "37.5 mg/m2 x 2 days x 6 cycles = 450",
+          "pages": [
+            119,
+            120
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 480,
+          "unit": "mg/m2",
+          "basis": "60 mg/m2 x 2 days x 4 cycles (cycles 1-4) = 480",
+          "pages": [
+            119
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: 12 g/m2 x 2 doses x 6 cycles = 144 g/m2 = 144000 mg/m2 (12 doses; max 20 g per dose)",
+          "pages": [
+            119,
+            120
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 2 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 2 cycles."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-1 to C-4 assumed to be age <25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimen OGS-12 (p35): doxorubicin 300, cisplatin 594, ifosfamide 54000 mg/m2, no HDMTX.",
+        "HDMTX dose is capped at 20 g, so mg/m2 is lower for BSA above about 1.67 m2; doses may be skipped or omitted for mucositis or kidney injury.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-3",
+      "idStatus": "verified",
+      "name": "MAP x6, age <25, group 3 (localised, unresectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age <25 years; surgery group 3: localised, unresectable",
+      "components": [
+        {
+          "label": "MAP",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "37.5 mg/m2 x 2 days x 6 cycles = 450",
+          "pages": [
+            119,
+            120
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 480,
+          "unit": "mg/m2",
+          "basis": "60 mg/m2 x 2 days x 4 cycles (cycles 1-4) = 480",
+          "pages": [
+            119
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: 12 g/m2 x 2 doses x 6 cycles = 144 g/m2 = 144000 mg/m2 (12 doses; max 20 g per dose)",
+          "pages": [
+            119,
+            120
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible. Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            35,
+            98,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 2 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 2 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-1 to C-4 assumed to be age <25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimen OGS-12 (p35): doxorubicin 300, cisplatin 594, ifosfamide 54000 mg/m2, no HDMTX.",
+        "HDMTX dose is capped at 20 g, so mg/m2 is lower for BSA above about 1.67 m2; doses may be skipped or omitted for mucositis or kidney injury.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-4",
+      "idStatus": "verified",
+      "name": "MAP x6, age <25, group 4 (metastatic, unresectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age <25 years; surgery group 4: metastatic, unresectable",
+      "components": [
+        {
+          "label": "MAP",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 450,
+          "unit": "mg/m2",
+          "basis": "37.5 mg/m2 x 2 days x 6 cycles = 450",
+          "pages": [
+            119,
+            120
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 480,
+          "unit": "mg/m2",
+          "basis": "60 mg/m2 x 2 days x 4 cycles (cycles 1-4) = 480",
+          "pages": [
+            119
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: 12 g/m2 x 2 doses x 6 cycles = 144 g/m2 = 144000 mg/m2 (12 doses; max 20 g per dose)",
+          "pages": [
+            119,
+            120
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible and intent is curative (after chemotherapy). Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            35,
+            98,
+            100
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Unresected lung metastases, if available (SBRT, hypofractionated or conventional by size). Other metastatic sites may also be irradiated.",
+          "pages": [
+            100,
+            101
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 2 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 2 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated. Only if the local site remains controlled."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-1 to C-4 assumed to be age <25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimen OGS-12 (p35): doxorubicin 300, cisplatin 594, ifosfamide 54000 mg/m2, no HDMTX.",
+        "HDMTX dose is capped at 20 g, so mg/m2 is lower for BSA above about 1.67 m2; doses may be skipped or omitted for mucositis or kidney injury.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-5",
+      "idStatus": "verified",
+      "name": "OS99 x12, age >=25, group 1 (localised, resectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age >=25 years; surgery group 1: localised, resectable",
+      "components": [
+        {
+          "label": "OS99",
+          "cycles": 12
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 375,
+          "unit": "mg/m2",
+          "basis": "cycle 4: 25 x 3 days = 75; cycles 5, 7, 8, 10, 11, 12: 25 x 2 days x 6 = 300; total 375",
+          "pages": [
+            115,
+            116
+          ]
+        },
+        {
+          "agent": "carboplatin",
+          "dose": 4800,
+          "unit": "mg/m2",
+          "basis": "IV: 600 mg/m2 x 8 cycles (1, 2, 3, 6, 9, 7, 10, 12) = 4800; or AUC 8 per dose if GFR measured",
+          "pages": [
+            115,
+            116
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 63600,
+          "unit": "mg/m2",
+          "basis": "2650 mg/m2 x 3 days x 8 cycles (1, 2, 3, 5, 6, 8, 9, 11) = 63600",
+          "pages": [
+            115,
+            116
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-5 to C-8 assumed to be age >=25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimens OGS-12 or MAP (p36): totals as OST-B-2 or OST-C-1.",
+        "Carboplatin total assumes 600 mg/m2 per dose; AUC-8 dosing (GFR measured) gives a patient-specific total.",
+        "The cycle 7, 10, 12 table leaves the carboplatin day blank; one dose per cycle assumed.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-6",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, age >=25, group 2 (metastatic, resectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age >=25 years; surgery group 2: metastatic, resectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-5 to C-8 assumed to be age >=25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimens API-AI (see OST-ALT-APIAI) or MAP (totals as OST-C-1) (p36).",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-7",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, age >=25, group 3 (localised, unresectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age >=25 years; surgery group 3: localised, unresectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible. Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            36,
+            98,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-5 to C-8 assumed to be age >=25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimens API-AI (see OST-ALT-APIAI) or MAP (totals as OST-C-1) (p36).",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-C-8",
+      "idStatus": "verified",
+      "name": "OGS-12 x8, age >=25, group 4 (metastatic, unresectable)",
+      "stratum": "C",
+      "subtype": "",
+      "riskGroup": "Age >=25 years; surgery group 4: metastatic, unresectable",
+      "components": [
+        {
+          "label": "OGS-12",
+          "cycles": 8
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "25 mg/m2 x 3 days x 4 cycles (cycles 1-4) = 300",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 594,
+          "unit": "mg/m2",
+          "basis": "33 mg/m2 x 3 days x 6 cycles (cycles 1, 2, 5-8) = 594",
+          "pages": [
+            114
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "1800 mg/m2 x 5 days x 6 cycles (cycles 3-8) = 54000 (printed daily maximum 2000 mg not applied)",
+          "pages": [
+            114
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible and intent is curative (after chemotherapy). Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            36,
+            98,
+            100
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Unresected lung metastases, if available (SBRT, hypofractionated or conventional by size). Other metastatic sites may also be irradiated.",
+          "pages": [
+            100,
+            101
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 4 cycles; limb salvage (incl. rotationplasty) OR amputation. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 4 cycles. Classed as unresectable: resection may be subtotal or not possible."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated. Only if the local site remains controlled."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Plan ID not printed in the guideline: OST-C-5 to C-8 assumed to be age >=25 years, surgery groups 1-4, from the order of the stratum C tables (p35-36). Confirm against the ARIA app.",
+        "Alternative regimens API-AI (see OST-ALT-APIAI) or MAP (totals as OST-C-1) (p36).",
+        "OGS-12 ifosfamide prints 'maximum dose 2000 mg' (mesna 2000 mg/day). If this is an absolute daily cap, true mg/m2 is lower than 54000 for BSA above about 1.11 m2 (e.g. about 40000 at 1.5 m2). Confirm.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-A-noGCSF",
+      "idStatus": "prototype",
+      "name": "Cisplatin-doxorubicin x6, 25% reduced (no G-CSF)",
+      "stratum": "A",
+      "subtype": "",
+      "riskGroup": "Any surgery group, G-CSF not available",
+      "components": [
+        {
+          "label": "Cisplatin-doxorubicin, 25% dose reduction",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 337.5,
+          "unit": "mg/m2",
+          "basis": "75 mg/m2 x 0.75 (no G-CSF) x 6 cycles = 337.5",
+          "pages": [
+            112,
+            113
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 450.0,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 0.75 (no G-CSF) x 6 cycles = 450",
+          "pages": [
+            112,
+            113
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible. Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            33,
+            98,
+            100
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after 3 cycles; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after 3 cycles."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "Only for metastatic disease (groups 2 and 4)."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Not a separate ARIA plan: dose variant of OST-A-1 to A-4 (p112-113).",
+        "Surgery and radiation depend on the surgery group; radiation applies to groups 3-4 only.",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    },
+    {
+      "id": "OST-ALT-APIAI",
+      "idStatus": "prototype",
+      "name": "API-AI (API/AI/PI) x9, alternative regimen",
+      "stratum": "B/C",
+      "subtype": "",
+      "riskGroup": "Alternative for stratum B groups 2-4 and stratum C age >=25 groups 2-4",
+      "components": [
+        {
+          "label": "API-AI / PI",
+          "cycles": 9
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 420,
+          "unit": "mg/m2",
+          "basis": "60 mg/m2 x 7 cycles (API 1, 3, 5; AI 2, 4, 6, 8) = 420",
+          "pages": [
+            117,
+            118
+          ]
+        },
+        {
+          "agent": "cisplatin",
+          "dose": 500,
+          "unit": "mg/m2",
+          "basis": "100 mg/m2 x 5 cycles (API 1, 3, 5; PI 7, 9) = 500",
+          "pages": [
+            117,
+            118
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 54000,
+          "unit": "mg/m2",
+          "basis": "3000 mg/m2 x 2 days x 9 cycles (3 API + 4 AI + 2 PI) = 54000",
+          "pages": [
+            117,
+            118
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Primary tumour site, primary or adjuvant, if resection is subtotal or not technically possible and intent is curative (after chemotherapy). Curative dose without surgery 50-70 Gy; after MAP 56-62 Gy (microscopic) or 64-70 Gy (gross); COG 50.4 + 16.2 (+ 7.2) Gy.",
+          "pages": [
+            34,
+            36,
+            98,
+            100
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Unresected lung metastases, if available (SBRT, hypofractionated or conventional by size). Other metastatic sites may also be irradiated.",
+          "pages": [
+            100,
+            101
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "limb_salvage",
+          "label": "limb salvage",
+          "relevant": true,
+          "note": "Primary tumour resection after pre-operative chemotherapy; limb salvage (incl. rotationplasty) OR amputation."
+        },
+        {
+          "id": "amputation",
+          "label": "amputation",
+          "relevant": true,
+          "note": "Alternative to limb salvage for local control after pre-operative chemotherapy."
+        },
+        {
+          "id": "lung_chest_surgery",
+          "label": "lung metastasectomy",
+          "relevant": true,
+          "note": "For pulmonary metastases; may be repeated."
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Not a separate ARIA plan ID. Radiation applies to groups 3-4 only; lung metastasectomy to groups 2 and 4.",
+        "Named 'API-AI' in the stratum tables and 'API-PI' in the appendix (p117).",
+        "Appendix gives 5 pre-operative cycles (p117) but the stratum tables place surgery after 4 cycles (p34, p36).",
+        "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
+        "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ]
+    }
+  ]
+}

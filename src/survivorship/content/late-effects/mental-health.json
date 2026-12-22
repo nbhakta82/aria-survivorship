@@ -1,0 +1,72 @@
+{
+  "id": "mental-health",
+  "name": "Mental health",
+  "system": "psychosocial",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      27,
+      28
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/mental-health-problems/",
+    "citation": "Gilleland Marchak J, et al. Lancet Oncol 2022;23:e184-e196"
+  },
+  "summary": "Survivors can have depression, anxiety, distress, post-traumatic stress, behavioral problems and suicidal thoughts at any age.",
+  "riskFactors": [
+    {
+      "text": "Any childhood cancer",
+      "evidence": "Level A to C"
+    },
+    {
+      "text": "Unemployment, lower education, late effects, pain, female sex",
+      "evidence": "Level A to B"
+    }
+  ],
+  "filters": [
+    "any"
+  ],
+  "risk": [
+    {
+      "id": "all",
+      "label": "All survivors",
+      "level": "recommended",
+      "when": {
+        "always": true
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "psychosocial_review",
+      "text": "Ask about mood, worry, distressing memories, self-harm and wish for support at every visit",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Level C evidence, strong recommendation",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Severe problems or thoughts of self-harm: refer immediately to a mental health professional or crisis service.",
+    "Other symptoms: prompt referral for assessment with a validated measure.",
+    "Cognitive behavioral therapy is recommended for anxiety, depression and post-traumatic stress."
+  ],
+  "considerations": [],
+  "ros": [
+    "mood"
+  ],
+  "exam": [],
+  "openQuestions": []
+}

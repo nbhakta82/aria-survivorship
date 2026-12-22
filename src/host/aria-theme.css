@@ -1,0 +1,286 @@
+/*
+ * ARIA Guide look for the prototype: Bootstrap 5.3 variable overrides and the
+ * `.ag-*` classes the Survivorship module may rely on. Import after bootstrap.css.
+ */
+
+/* Open Sans, SIL Open Font License 1.1 (public/fonts/OFL.txt) */
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/OpenSans-latin-wght.woff2') format('woff2');
+}
+
+:root,
+[data-bs-theme='light'] {
+  --ag-primary: #712d91;
+  --ag-primary-dark: #491367;
+  --ag-lilac: #e3d5e9;
+  --ag-green: #71ab45;
+  --ag-shadow: 0 0.2rem 0.4rem #00000026;
+
+  --bs-primary: #712d91;
+  --bs-primary-rgb: 113, 45, 145;
+  --bs-primary-text-emphasis: #491367;
+  --bs-primary-bg-subtle: #e3d5e9;
+  --bs-primary-border-subtle: #c6abd3;
+  --bs-blue: #4871b7;
+  --bs-purple: #712d91;
+  --bs-green: #71ab45;
+  --bs-yellow: #fac013;
+  --bs-red: #c12026;
+  --bs-orange: #ec7c35;
+  --bs-success: #4b7a2b;
+  --bs-success-rgb: 75, 122, 43;
+  --bs-warning: #fac013;
+  --bs-warning-rgb: 250, 192, 19;
+  --bs-danger: #c12026;
+  --bs-danger-rgb: 193, 32, 38;
+
+  /* A shade darker than ARIA's #4871b7, which is 4.46:1 on the grey page */
+  --bs-link-color: #446cb0;
+  --bs-link-color-rgb: 68, 108, 176;
+  --bs-link-hover-color: #2f4e82;
+  --bs-link-hover-color-rgb: 47, 78, 130;
+
+  --bs-body-color: #212529;
+  --bs-body-color-rgb: 33, 37, 41;
+  --bs-body-bg: #f5f5f5;
+  --bs-body-bg-rgb: 245, 245, 245;
+  --bs-font-sans-serif: 'St. Jude Sans', 'Open Sans', Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-secondary-color: #5c636a;
+  --bs-focus-ring-color: rgba(113, 45, 145, 0.35);
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+h1,
+.h1 {
+  color: #343a40;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Buttons: ARIA uses a 15px radius and its own purple */
+.btn {
+  --bs-btn-border-radius: 15px;
+  --bs-btn-font-weight: 600;
+}
+.btn-sm {
+  --bs-btn-border-radius: 15px;
+}
+.btn-lg {
+  --bs-btn-border-radius: 15px;
+}
+.btn-primary {
+  --bs-btn-bg: #712d91;
+  --bs-btn-border-color: #712d91;
+  --bs-btn-hover-bg: #602678;
+  --bs-btn-hover-border-color: #5a2474;
+  --bs-btn-active-bg: #5a2474;
+  --bs-btn-active-border-color: #552270;
+  --bs-btn-disabled-bg: #712d91;
+  --bs-btn-disabled-border-color: #712d91;
+  --bs-btn-focus-shadow-rgb: 134, 77, 162;
+}
+.btn-outline-primary {
+  --bs-btn-color: #712d91;
+  --bs-btn-border-color: #712d91;
+  --bs-btn-hover-bg: #712d91;
+  --bs-btn-hover-border-color: #712d91;
+  --bs-btn-active-bg: #712d91;
+  --bs-btn-active-border-color: #712d91;
+  --bs-btn-disabled-color: #712d91;
+  --bs-btn-disabled-border-color: #712d91;
+  --bs-btn-focus-shadow-rgb: 113, 45, 145;
+}
+
+.card {
+  --bs-card-border-width: 0;
+  --bs-card-border-radius: 0.5rem;
+  --bs-card-inner-border-radius: 0.5rem;
+  box-shadow: var(--ag-shadow);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: #b896c8;
+  box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+.form-check-input:checked,
+.form-check-input[type='checkbox']:indeterminate {
+  background-color: #712d91;
+  border-color: #712d91;
+}
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #712d91;
+}
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: #712d91;
+}
+.progress {
+  --bs-progress-bar-bg: #712d91;
+}
+.pagination {
+  --bs-pagination-active-bg: #712d91;
+  --bs-pagination-active-border-color: #712d91;
+}
+
+:focus-visible {
+  outline: 3px solid #712d91;
+  outline-offset: 2px;
+}
+
+/* ---- .ag-* classes ------------------------------------------------------ */
+
+.ag-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 50px;
+  margin: 1rem 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ced4da;
+  font-size: 0.9rem;
+}
+.ag-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ag-breadcrumb a {
+  text-decoration: none;
+}
+.ag-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.ag-breadcrumb p {
+  display: inline-block;
+  margin: 0 auto 0 0;
+}
+.ag-breadcrumb li + li::before,
+.ag-breadcrumb p a::after {
+  content: '>';
+  content: '>' / '';
+  padding: 0 0.5rem;
+  color: #6c757d;
+}
+.ag-breadcrumb [aria-current='page'] {
+  font-weight: 600;
+}
+.ag-breadcrumb-routepath {
+  color: var(--bs-link-color);
+  cursor: pointer;
+}
+
+h4.ag-menu__title,
+.ag-menu__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 4px 15px;
+  border-radius: 0.25rem;
+  background-color: var(--ag-lilac);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.ag-list-basic {
+  padding-left: 1.25rem;
+}
+.ag-list-basic li {
+  padding: 0.2rem 0;
+  line-height: 1.8;
+  list-style: square;
+}
+.ag-list-basic li::marker {
+  color: #adb5bd;
+}
+.ag-list-basic a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.ag-list-basic a:hover {
+  text-decoration: underline;
+}
+
+/* Sub menu on the dark purple bar */
+.ag-plan-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+  margin: 0 auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ag-plan-nav .nav-link {
+  padding: 0.5rem 0;
+  border-bottom: 3px solid transparent;
+  color: #fff;
+}
+.ag-plan-nav .nav-link:hover {
+  color: #fff;
+  border-bottom-color: #ffffff66;
+}
+.ag-plan-nav .nav-link.active {
+  border-bottom-color: #b896c8;
+}
+
+/* Dark filter column of the disease pages */
+.ag-sidebar {
+  background: #495057;
+  color: #fff;
+}
+.ag-sidebar__header {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #6c757d;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.ag-sidebar__container {
+  padding: 1.5rem;
+  color: #fff;
+}
+.ag-sidebar__container label {
+  color: #fff;
+  font-weight: 600;
+}
+.ag-sidebar__container .form-select,
+.ag-sidebar__container .form-control {
+  border-color: #fff;
+  background-color: #495057;
+  color: #fff;
+}
+.ag-sidebar__container .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+.ag-sidebar__container .form-control::placeholder {
+  color: #dee2e6;
+}
+.ag-sidebar__container a {
+  color: #fff;
+}
+.ag-sidebar :focus-visible {
+  outline-color: #fff;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

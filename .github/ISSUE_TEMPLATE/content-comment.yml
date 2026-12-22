@@ -1,0 +1,44 @@
+name: Comment on the content
+description: Something clinical that is wrong, missing or unclear
+title: "[content] "
+labels: [content-comment]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Never include patient information.
+  - type: input
+    id: content_id
+    attributes:
+      label: Content id
+      description: The id or page shown next to the item you are commenting on
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Guideline, article or link that supports the change
+  - type: input
+    id: role
+    attributes:
+      label: Your role as reviewer
+      description: For example oncologist, nurse, pharmacist, survivor, designer
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: This contains no patient information
+          required: true

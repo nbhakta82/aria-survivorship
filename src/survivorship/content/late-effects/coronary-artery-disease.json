@@ -1,0 +1,80 @@
+{
+  "id": "coronary-artery-disease",
+  "name": "Coronary artery disease",
+  "system": "cardiovascular",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      29,
+      29
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/coronary-artery-disease/",
+    "citation": "van Dalen EC, et al. Eur J Cancer 2021;156:127-137"
+  },
+  "summary": "Radiation that reaches the heart raises the risk of early coronary artery disease. There is not enough evidence to screen the arteries themselves, so the focus is on risk factors that can be treated.",
+  "riskFactors": [
+    {
+      "text": "Radiation exposing the heart",
+      "evidence": "Moderate level"
+    }
+  ],
+  "filters": [
+    "site:chest",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "rt": "heart"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "cv_risk",
+      "text": "Check cardiovascular risk factors by age 40 at the latest, then at least every 5 years",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5
+      },
+      "start": {
+        "minAge": 40
+      },
+      "beforeStart": "Start earlier according to treatment dose, family history and other conditions"
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Treat every modifiable risk factor promptly: hypertension, dyslipidemia, diabetes, overweight and smoking."
+  ],
+  "considerations": [
+    "No recommendation can be made for routine coronary artery testing in survivors without symptoms."
+  ],
+  "ros": [
+    "chest_pain",
+    "dyspnea"
+  ],
+  "exam": [
+    "cardiovascular"
+  ],
+  "openQuestions": []
+}

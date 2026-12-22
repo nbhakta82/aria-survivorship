@@ -1,0 +1,152 @@
+{
+  "id": "premature-ovarian-insufficiency",
+  "name": "Premature ovarian insufficiency",
+  "system": "reproductive",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2016,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      16,
+      17
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/premature-ovarian-insufficiency/",
+    "citation": "van Dorp W, et al. J Clin Oncol 2016;34:3440-3450"
+  },
+  "summary": "Alkylating agents and radiation to the ovaries can stop the ovaries working early. This can delay puberty, end periods before age 40 and affect fertility.",
+  "riskFactors": [
+    {
+      "text": "Alkylating agents",
+      "evidence": "Level A"
+    },
+    {
+      "text": "Cyclophosphamide and procarbazine",
+      "evidence": "Level C"
+    },
+    {
+      "text": "Radiation that may reach the ovaries",
+      "evidence": "Level A"
+    }
+  ],
+  "filters": [
+    "class:alkylator",
+    "site:abdomen",
+    "site:pelvis",
+    "site:spine",
+    "site:craniospinal",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "any": [
+              {
+                "class": "alkylator"
+              },
+              {
+                "rt": "ovary"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "growth_puberty",
+      "text": "Height and pubertal stage at least every year until puberty is complete",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "growing": true
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      }
+    },
+    {
+      "test": "menstrual_history",
+      "text": "Ask about periods and symptoms of ovarian insufficiency at each visit after puberty",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    },
+    {
+      "test": "fsh_estradiol",
+      "text": "FSH and estradiol if puberty is delayed or stalls (from age 11), if periods are irregular or absent, or if the survivor wants to know about fertility",
+      "strength": "context",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "onModifier": [
+          "fertility_question"
+        ],
+        "context": true
+      },
+      "label": "If symptoms, delayed puberty or fertility questions"
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer to pediatric endocrinology or gynecology if there are no signs of puberty by age 13, no periods by age 16, or puberty does not progress.",
+    "Refer survivors past puberty with irregular or absent periods, or who ask about fertility, to gynecology, reproductive medicine or endocrinology.",
+    "Consider sex hormone replacement when the diagnosis is made."
+  ],
+  "considerations": [
+    "Stop hormone treatment before the blood tests, ideally for two months.",
+    "AMH is not recommended as the main test. It may be reasonable alongside FSH and estradiol from age 25."
+  ],
+  "ros": [
+    "menstrual"
+  ],
+  "exam": [
+    "genitourinary"
+  ],
+  "openQuestions": []
+}

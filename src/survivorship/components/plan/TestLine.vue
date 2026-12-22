@@ -1,0 +1,34 @@
+<script setup>
+/* One test in the visit: what, how in this stratum, why, who. */
+import { computed } from 'vue'
+import { useSurvivorship } from '../../context.js'
+import BasisTag from '../BasisTag.vue'
+import StatusPill from '../StatusPill.vue'
+import StratumDots from '../StratumDots.vue'
+import { modality } from '../../engine/schedule.js'
+const props = defineProps({ entry: { type: Object, required: true }, plan: { type: Object, required: true }, year: { type: Number, required: true } })
+const emit = defineEmits(['update', 'modality', 'open'])
+const { content } = useSurvivorship()
+const test = computed(() => props.entry.row.test)
+const via = computed(() => modality(test.value, props.plan.history, props.year, content))
+const why = computed(() => props.entry.cell.entries.filter((e) => e.assessment))
+const main = computed(() => (props.entry.cell.entry || props.entry.cell.entries[0]).item)
+const missing = computed(() => [...new Set(props.entry.cell.status === 'unknown' ? why.value.flatMap((e) => e.assessment.missing) : [])])
+const canChoose = computed(() => props.entry.row.entries.some((e) => e.item.schedule.shared))
+</script>
+<template>
+  <li class="line">
+    <div class="body">
+      <strong>{{ test.name }}</strong> <BasisTag :basis="main.basis" /> <StatusPill v-if="entry.cell.status !== 'due'" :status="entry.cell.status" :label="entry.cell.label" />
+      <div v-if="via && entry.cell.status !== 'not'" class="via"><StratumDots :level="via.stratum" /> <span>Stratum {{ via.stratum }}: {{ via.name }}</span> <BasisTag :basis="via.basis" /> <button type="button" class="btn btn-link s-small no-print" @click="emit('modality', entry.row)">{{ via.higher.length ? 'Higher stratum available: change' : 'Change' }}<span class="visually-hidden"> stratum for {{ test.name }}</span></button></div>
+      <div class="s-small">{{ main.text }}</div>
+      <div v-if="why.length" class="s-small s-muted">For: <template v-for="(e, i) in why" :key="i"><button v-if="why.findIndex((x) => x.assessment.topic.id === e.assessment.topic.id) === i" type="button" class="btn btn-link s-small me-2" @click="emit('open', e.assessment.topic.id)">{{ e.assessment.topic.name }}</button></template></div>
+      <div v-if="missing.length" class="s-small"><strong>Check:</strong> {{ missing.join('; ') }}</div>
+      <button v-if="canChoose && ['shared', 'due'].includes(entry.cell.status) || entry.row.chosen" type="button" class="btn btn-sm btn-outline-primary mt-1 no-print" :aria-pressed="entry.row.chosen" @click="emit('update', (h) => { if (h.choices[test.id]) delete h.choices[test.id]; else h.choices[test.id] = true })">{{ entry.row.chosen ? 'Survivor chose this. Undo' : 'Survivor chooses this test' }}</button>
+    </div>
+    <div class="who no-print"><label :for="`who-${test.id}`" class="s-small">Who</label><select :id="`who-${test.id}`" class="form-select form-select-sm" :value="plan.history.providers[test.id] || test.provider" @change="emit('update', (h) => { h.providers[test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select></div>
+  </li>
+</template>
+<style scoped>
+.line { display: flex; flex-wrap: wrap; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--s-line); } .body { flex: 1 1 20rem; min-width: 0; } .who { flex: 0 1 13rem; } .via { margin: .2rem 0; } .via .btn { min-height: 28px; }
+</style>

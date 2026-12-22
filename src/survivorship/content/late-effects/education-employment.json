@@ -1,0 +1,89 @@
+{
+  "id": "education-employment",
+  "name": "Education and employment",
+  "system": "psychosocial",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2021,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      25,
+      26
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/psychosocial-problems/",
+    "citation": "Devine KA, et al. Cancer 2022;128:2405-2419"
+  },
+  "summary": "Some survivors need extra help at school or finding and keeping work, especially after a brain tumor or treatment directed at the brain.",
+  "riskFactors": [
+    {
+      "text": "CNS tumor or CNS-directed treatment",
+      "evidence": "Level B for education; Level A for employment"
+    },
+    {
+      "text": "Impaired neurocognitive function",
+      "evidence": "Level A"
+    }
+  ],
+  "filters": [
+    "any"
+  ],
+  "risk": [
+    {
+      "id": "higher",
+      "label": "All survivors, with particular attention to this survivor",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "rt": "brain"
+          },
+          {
+            "surgery": "tumor_resection_brain"
+          },
+          {
+            "diagnosis": [
+              "LGG",
+              "CNS"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "all",
+      "label": "All survivors",
+      "level": "recommended",
+      "when": {
+        "always": true
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "education_work_review",
+      "text": "Ask about school each year until education is complete, and about work and career plans from adolescence",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "always": true
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Record problems in the notes and refer to an education specialist, vocational counselor, psychologist or social worker."
+  ],
+  "considerations": [],
+  "ros": [],
+  "exam": [],
+  "openQuestions": []
+}

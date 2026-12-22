@@ -1,0 +1,68 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useSurvivorship } from '../context.js'
+import { decodePlan, encodePlan } from '../engine/codec.js'
+import { buildPlan } from '../engine/plan.js'
+import { followUpYear, ageIn } from '../engine/schedule.js'
+import AppCrumbs from '../components/AppCrumbs.vue'
+import CommentLink from '../components/CommentLink.vue'
+import PlanSummary from '../components/plan/PlanSummary.vue'
+import VisitTab from '../components/plan/VisitTab.vue'
+import OverviewTab from '../components/plan/OverviewTab.vue'
+import RisksTab from '../components/plan/RisksTab.vue'
+import AdjustDialog from '../components/plan/AdjustDialog.vue'
+import ExportDialog from '../components/plan/ExportDialog.vue'
+import ModalityDialog from '../components/plan/ModalityDialog.vue'
+
+const { content, planUrl } = useSurvivorship()
+const route = useRoute()
+const router = useRouter()
+const code = computed(() => String(route.query.p || ''))
+const loaded = computed(() => { try { return { history: decodePlan(code.value, content) } } catch (e) { return { error: e.message } } })
+const plan = computed(() => (loaded.value.history ? buildPlan(loaded.value.history, content) : null))
+const history = computed(() => loaded.value.history)
+const thisYear = new Date().getFullYear()
+const year = computed(() => { const y = Number(route.query.year); return Number.isInteger(y) && y >= history.value.start && y < history.value.start + 90 ? y : Math.max(thisYear, history.value.start) })
+const TABS = ['visit', 'overview', 'risks']
+const tab = computed(() => (TABS.includes(route.query.tab) ? route.query.tab : 'visit'))
+const go = (change) => router.replace({ name: 'surv-plan', query: { ...route.query, ...change } })
+/** Every change rewrites the link, so the address bar always holds the current plan. */
+function update(change) { const next = JSON.parse(JSON.stringify(history.value)); change(next); go({ p: encodePlan(next) }) }
+const link = computed(() => (planUrl ? planUrl(code.value) : new URL(router.resolve({ name: 'surv-plan', query: { p: code.value } }).href, window.location.href).href))
+const dialog = ref('')
+const modalityRow = ref(null)
+const labels = computed(() => {
+  const n = followUpYear(history.value, year.value); const a = ageIn(history.value, year.value)
+  return { visit: `Visit ${year.value}${a !== null || n !== null ? ` (${[a !== null && `age ${a}`, n !== null && `year ${n}`].filter(Boolean).join(', ')})` : ''}`, overview: 'Surveillance overview', risks: 'Late effects risks' }
+})
+function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return; const next = TABS[(TABS.indexOf(tab.value) + step + 3) % 3]; go({ tab: next }); document.getElementById(`tab-${next}`)?.focus() }
+</script>
+<template>
+  <div class="ag-surv container">
+    <AppCrumbs :trail="[{ label: 'Generate a care plan', to: { name: 'surv-generator' } }]" current="Care plan" />
+    <div v-if="!plan" class="s-note error" role="alert"><strong>{{ code ? loaded.error : 'No care plan is open.' }}</strong><p><RouterLink :to="{ name: 'surv-generator' }">Make a care plan</RouterLink></p></div>
+    <template v-else>
+      <h1>Survivorship care plan</h1>
+      <PlanSummary :plan="plan" :year="year" :code="code" />
+      <div class="top no-print">
+        <details class="s-card how"><summary><i class="fas fa-info-circle me-1" aria-hidden="true"></i>How to use this plan</summary><ul class="s-list mt-2"><li><strong>Visit</strong> shows what to do this year. <strong>Surveillance overview</strong> shows the years ahead. <strong>Late effects risks</strong> explains why.</li><li>Change a test to fit local resources, choose who does it, or record when it was last done.</li><li>The plan is saved in its link. Bookmark it, copy it to the patient's record or print the QR code. When you change the plan, save the new link.</li><li>The link holds the treatment history and birth year, but no name. Share it as you would share a treatment summary.</li></ul></details>
+        <div class="actions"><button type="button" class="btn btn-primary" @click="dialog = 'export'"><i class="fas fa-print me-1" aria-hidden="true"></i>Export or print</button><button type="button" class="btn btn-outline-primary" @click="dialog = 'adjust'"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>Adjust care plan</button></div>
+      </div>
+      <div class="s-tabs no-print" role="tablist" aria-label="Views of the care plan" @keydown="keys"><button v-for="t in TABS" :id="`tab-${t}`" :key="t" type="button" role="tab" class="s-tab" :aria-selected="tab === t" :tabindex="tab === t ? 0 : -1" aria-controls="plan-panel" @click="go({ tab: t })">{{ labels[t] }}</button></div>
+      <div id="plan-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
+        <VisitTab v-if="tab === 'visit'" :plan="plan" :year="year" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
+        <OverviewTab v-else-if="tab === 'overview'" :plan="plan" :year="year" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
+        <RisksTab v-else :plan="plan" :year="year" :code="code" :topic="String(route.query.topic || '')" @select="(id) => go({ topic: id })" />
+      </div>
+      <div class="d-flex flex-wrap gap-3 justify-content-center align-items-center mt-4 no-print"><button type="button" class="btn btn-outline-primary" @click="dialog = 'adjust'">Adjust care plan</button><button type="button" class="btn btn-primary" @click="dialog = 'export'">Export or print</button><CommentLink :id="`care-plan/${tab}`" kind="design" label="Comment on this view" /></div>
+      <AdjustDialog v-if="dialog === 'adjust'" :plan="plan" :year="year" @update="update" @close="dialog = ''" />
+      <ExportDialog v-if="dialog === 'export'" :plan="plan" :year="year" :link="link" @close="dialog = ''" />
+      <ModalityDialog v-if="modalityRow" :row="modalityRow" :history="history" :year="year" @update="update" @close="modalityRow = null" />
+    </template>
+  </div>
+</template>
+<style scoped>
+.top { display: grid; gap: 1rem; align-items: start; } .how { margin: 0; padding: .85rem 1.25rem; } .how summary { font-weight: 600; cursor: pointer; min-height: 28px; } .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (min-width: 992px) { .top { grid-template-columns: 1fr auto; } .actions { flex-direction: column; } }
+</style>

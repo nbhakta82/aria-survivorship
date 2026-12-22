@@ -1,0 +1,3 @@
+# Clinical content and the rules engine need the owner's approval.
+src/survivorship/content/** @nbhakta82
+src/survivorship/engine/** @nbhakta82

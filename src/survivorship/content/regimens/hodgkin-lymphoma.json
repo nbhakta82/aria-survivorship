@@ -1,0 +1,3958 @@
+{
+  "disease": "HOD",
+  "name": "Hodgkin Lymphoma",
+  "slug": "hodgkin-lymphoma",
+  "source": {
+    "title": "ARIA Guide Hodgkin Lymphoma Adapted Management Guideline",
+    "version": "1.4",
+    "date": "June 2024",
+    "url": "https://aria.stjude.org/library",
+    "pdf": "https://aria.stjude.org/library"
+  },
+  "reviewed": false,
+  "notes": [
+    "Plan IDs were checked against the live ARIA Guide 6.3.0 on 22 December 2026. Relapse and drug-shortage regimens are left out because their cumulative doses are not stated.",
+    "Table 22 (page 56) lists published comparator regimens. Its OEPA/COP-Dac column (cyclophosphamide 2000 with dacarbazine 3000 and prednisone 4200) is internally inconsistent with Appendix I, which gives cyclophosphamide 4000 for OEPA x2 + COP-Dac x4. Appendix I values are used here."
+  ],
+  "regimens": [
+    {
+      "id": "HOD-A-1",
+      "idStatus": "verified",
+      "name": "ABVD x4",
+      "stratum": "A",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 200,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 4 cycles = 200",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 80,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 4 cycles = 80",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 48,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 4 cycles = 48",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record."
+      ]
+    },
+    {
+      "id": "HOD-A-2",
+      "idStatus": "verified",
+      "name": "ABVD x6",
+      "stratum": "A",
+      "subtype": "classical",
+      "riskGroup": "High risk (Stratum A): IA/IIA with E/bulk, IB, IIB, IIIA/B, IVA/B",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 6 cycles = 300",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 120,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 6 cycles = 120",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 6 cycles = 4500",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 72,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 6 cycles = 72",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record."
+      ]
+    },
+    {
+      "id": "HOD-A-3",
+      "idStatus": "verified",
+      "name": "NLPHL: resection and observation",
+      "stratum": "A",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA non-bulky, no extranodal extension, completely resected",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "other",
+          "relevant": false,
+          "note": "Complete resection of involved node at diagnosis or re-surgery"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages)."
+      ]
+    },
+    {
+      "id": "HOD-A-4",
+      "idStatus": "verified",
+      "name": "NLPHL: CVP x3",
+      "stratum": "A",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA not resected, IIA non-bulky, no extranodal extension",
+      "components": [
+        {
+          "label": "CVP",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "CVP: 500 x 1 (d1) = 500/cycle x 3 cycles = 1500",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: CVP: 40 x 8 (d1-8) = 320/cycle x 3 cycles = 960",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 36,
+          "unit": "mg/m2",
+          "basis": "CVP: 6 x 2 (d1,8) = 12/cycle x 3 cycles = 36",
+          "pages": [
+            67,
+            93
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": 25,
+          "conditional": true,
+          "note": "Only if less than CR after CVP (institutional choice): 20-25 Gy modified IFRT; upper value recorded.",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-A-5",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x2",
+      "stratum": "A",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA/IIA with bulk or extranodal extension, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Consider IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-A-6",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "stratum": "A",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        },
+        {
+          "label": "rituximab",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "rituximab: 6 x rituximab; dose per administration not stated",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF.",
+        "Rituximab per-dose amount is not given in the guideline."
+      ]
+    },
+    {
+      "id": "HOD-B-1",
+      "idStatus": "verified",
+      "name": "ABVD x4",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 200,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 4 cycles = 200",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 80,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 4 cycles = 80",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 48,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 4 cycles = 48",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record."
+      ]
+    },
+    {
+      "id": "HOD-B-2",
+      "idStatus": "verified",
+      "name": "ABVD x6",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 6 cycles = 300",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 120,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 6 cycles = 120",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 6 cycles = 4500",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 72,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 6 cycles = 72",
+          "pages": [
+            30,
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record."
+      ]
+    },
+    {
+      "id": "HOD-B-3",
+      "idStatus": "verified",
+      "name": "OEPA x2 + COP-Dac x4",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            30,
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            30,
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            30,
+            31,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            30,
+            31,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-B-4",
+      "idStatus": "verified",
+      "name": "NLPHL: resection and observation",
+      "stratum": "B",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA non-bulky, no extranodal extension, completely resected",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "other",
+          "relevant": false,
+          "note": "Complete resection of involved node at diagnosis or re-surgery"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages)."
+      ]
+    },
+    {
+      "id": "HOD-B-5",
+      "idStatus": "verified",
+      "name": "NLPHL: CVP x3",
+      "stratum": "B",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA not resected, IIA non-bulky, no extranodal extension",
+      "components": [
+        {
+          "label": "CVP",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "CVP: 500 x 1 (d1) = 500/cycle x 3 cycles = 1500",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: CVP: 40 x 8 (d1-8) = 320/cycle x 3 cycles = 960",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 36,
+          "unit": "mg/m2",
+          "basis": "CVP: 6 x 2 (d1,8) = 12/cycle x 3 cycles = 36",
+          "pages": [
+            67,
+            93
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": 25,
+          "conditional": true,
+          "note": "Only if less than CR after CVP (institutional choice): 20-25 Gy modified IFRT; upper value recorded.",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-B-6",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x2",
+      "stratum": "B",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA/IIA with bulk or extranodal extension, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Consider IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-B-7",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "stratum": "B",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        },
+        {
+          "label": "rituximab",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "rituximab: 6 x rituximab; dose per administration not stated",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF.",
+        "Rituximab per-dose amount is not given in the guideline."
+      ]
+    },
+    {
+      "id": "HOD-C-1",
+      "idStatus": "verified",
+      "name": "OEPA x2",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-C-2",
+      "idStatus": "verified",
+      "name": "OEPA x2 + COP-Dac x2",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-C-3",
+      "idStatus": "verified",
+      "name": "OEPA x2 + COP-Dac x4",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 19.8,
+          "conditional": true,
+          "note": "Stage IV lung only: 14.4 Gy to residual lesion or hemithorax, +5.4 Gy boost (19.8 Gy) for persistent lesion. Bilateral whole-lung RT not generally recommended.",
+          "pages": [
+            53,
+            54
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-C-4",
+      "idStatus": "verified",
+      "name": "NLPHL: resection and observation",
+      "stratum": "C",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA non-bulky, no extranodal extension, completely resected",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "other",
+          "relevant": false,
+          "note": "Complete resection of involved node at diagnosis or re-surgery"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages)."
+      ]
+    },
+    {
+      "id": "HOD-C-5",
+      "idStatus": "verified",
+      "name": "NLPHL: CVP x3",
+      "stratum": "C",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA not resected, IIA non-bulky, no extranodal extension",
+      "components": [
+        {
+          "label": "CVP",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "CVP: 500 x 1 (d1) = 500/cycle x 3 cycles = 1500",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: CVP: 40 x 8 (d1-8) = 320/cycle x 3 cycles = 960",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 36,
+          "unit": "mg/m2",
+          "basis": "CVP: 6 x 2 (d1,8) = 12/cycle x 3 cycles = 36",
+          "pages": [
+            67,
+            93
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": 25,
+          "conditional": true,
+          "note": "Only if less than CR after CVP (institutional choice): 20-25 Gy modified IFRT; upper value recorded.",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-C-6",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x2",
+      "stratum": "C",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA/IIA with bulk or extranodal extension, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Consider IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-C-7",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "stratum": "C",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        },
+        {
+          "label": "rituximab",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "rituximab: 6 x rituximab; dose per administration not stated",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF.",
+        "Rituximab per-dose amount is not given in the guideline."
+      ]
+    },
+    {
+      "id": "HOD-D-1",
+      "idStatus": "verified",
+      "name": "OEPA x2",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-D-2",
+      "idStatus": "verified",
+      "name": "OEPA x2 + COP-Dac x2",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-D-3",
+      "idStatus": "verified",
+      "name": "OEPA x2 + COP-Dac x4",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            30,
+            32,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            30,
+            32,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            30,
+            32,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 19.8,
+          "conditional": true,
+          "note": "Stage IV lung only: 14.4 Gy to residual lesion or hemithorax, +5.4 Gy boost (19.8 Gy) for persistent lesion. Bilateral whole-lung RT not generally recommended.",
+          "pages": [
+            53,
+            54
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose."
+      ]
+    },
+    {
+      "id": "HOD-D-4",
+      "idStatus": "verified",
+      "name": "NLPHL: resection and observation",
+      "stratum": "D",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA non-bulky, no extranodal extension, completely resected",
+      "components": [],
+      "exposures": [],
+      "otherAgents": [],
+      "radiation": [],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "other",
+          "relevant": false,
+          "note": "Complete resection of involved node at diagnosis or re-surgery"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages)."
+      ]
+    },
+    {
+      "id": "HOD-D-5",
+      "idStatus": "verified",
+      "name": "NLPHL: CVP x3",
+      "stratum": "D",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA not resected, IIA non-bulky, no extranodal extension",
+      "components": [
+        {
+          "label": "CVP",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "CVP: 500 x 1 (d1) = 500/cycle x 3 cycles = 1500",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: CVP: 40 x 8 (d1-8) = 320/cycle x 3 cycles = 960",
+          "pages": [
+            67,
+            93
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 36,
+          "unit": "mg/m2",
+          "basis": "CVP: 6 x 2 (d1,8) = 12/cycle x 3 cycles = 36",
+          "pages": [
+            67,
+            93
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": 25,
+          "conditional": true,
+          "note": "Only if less than CR after CVP (institutional choice): 20-25 Gy modified IFRT; upper value recorded.",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-D-6",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x2",
+      "stratum": "D",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IA/IIA with bulk or extranodal extension, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            67,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            67,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            67,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Consider IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            67
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-D-7",
+      "idStatus": "verified",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "stratum": "D",
+      "subtype": "Nodular lymphocyte predominant",
+      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 4
+        },
+        {
+          "label": "rituximab",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 4 cycles = 4000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            68,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            68,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 4 cycles = 2400; total 4200",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12; total 21",
+          "pages": [
+            68,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "rituximab: 6 x rituximab; dose per administration not stated",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "IFRT if less than CR. IFRT dose not stated for this group (20-25 Gy modified IFRT is stated only for the post-CVP option).",
+          "pages": [
+            68
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF.",
+        "Rituximab per-dose amount is not given in the guideline."
+      ]
+    },
+    {
+      "id": "HOD-ALT-A-HR",
+      "idStatus": "prototype",
+      "name": "ABVD x3 + COP-Dac x3 (alternating)",
+      "stratum": "A",
+      "subtype": "classical",
+      "riskGroup": "High risk (Stratum A): IA/IIA with E/bulk, IB, IIB, IIIA/B, IVA/B",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 3
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 150,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 3 cycles = 150",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 60,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 3 cycles = 60",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 3 cycles = 3000",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 3 cycles = 2250; COP-Dac: 250 x 3 (d1-3) = 750/cycle x 3 cycles = 2250; total 4500",
+          "pages": [
+            31,
+            85,
+            91
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: COP-Dac: 40 x 15 (d1-15) = 600/cycle x 3 cycles = 1800",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 3 cycles = 9",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 36,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 3 cycles = 36",
+          "pages": [
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-A-LR",
+      "idStatus": "prototype",
+      "name": "ABVD x2 + COP-Dac x2 (alternating)",
+      "stratum": "A",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 2 cycles = 100",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 40,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 2 cycles = 40",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 2 cycles = 1500; COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500; total 3000",
+          "pages": [
+            31,
+            85,
+            91
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 6,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 24,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 2 cycles = 24",
+          "pages": [
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-B-HR",
+      "idStatus": "prototype",
+      "name": "ABVD x6",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 6 cycles = 300",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 120,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 6 cycles = 120",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 6 cycles = 4500",
+          "pages": [
+            31,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 72,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 6 cycles = 72",
+          "pages": [
+            31,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-B-IR",
+      "idStatus": "prototype",
+      "name": "OEPA x2 + COP-Dac x2",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        },
+        {
+          "label": "COP-Dac",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 500 x 2 (d1,8) = 1000/cycle x 2 cycles = 2000",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "COP-Dac: 250 x 3 (d1-3) = 750/cycle x 2 cycles = 1500",
+          "pages": [
+            31,
+            91
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800; COP-Dac: 40 x 15 (d1-15) = 600/cycle x 2 cycles = 1200; total 3000",
+          "pages": [
+            31,
+            91,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9; COP-Dac: 1.5 x 2 (d1,8) = 3/cycle x 2 cycles = 6; total 15",
+          "pages": [
+            31,
+            91,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-B-LR",
+      "idStatus": "prototype",
+      "name": "OEPA x2",
+      "stratum": "B",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "OEPA",
+          "cycles": 2
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 160,
+          "unit": "mg/m2",
+          "basis": "OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+          "pages": [
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1250,
+          "unit": "mg/m2",
+          "basis": "OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+          "pages": [
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+          "pages": [
+            31,
+            95
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 9,
+          "unit": "mg/m2",
+          "basis": "OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+          "pages": [
+            31,
+            95
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "involved_site",
+          "doseGy": null,
+          "conditional": true,
+          "note": "No RT planned (no RT facility). Refer for RT if clinical residual disease at end of chemotherapy; dose/field (may include neck or chest) not stated for these patients.",
+          "pages": [
+            30,
+            43,
+            44,
+            46,
+            50
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-C-HR",
+      "idStatus": "prototype",
+      "name": "ABVD x6",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 6 cycles = 300",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 120,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 6 cycles = 120",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 6 cycles = 4500",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 72,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 6 cycles = 72",
+          "pages": [
+            32,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 19.8,
+          "conditional": true,
+          "note": "Stage IV lung only: 14.4 Gy to residual lesion or hemithorax, +5.4 Gy boost (19.8 Gy) for persistent lesion. Bilateral whole-lung RT not generally recommended.",
+          "pages": [
+            53,
+            54
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-C-IR",
+      "idStatus": "prototype",
+      "name": "ABVD x6",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 6
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 300,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 6 cycles = 300",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 120,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 6 cycles = 120",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 6 cycles = 4500",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 72,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 6 cycles = 72",
+          "pages": [
+            32,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-C-LR",
+      "idStatus": "prototype",
+      "name": "ABVD x4",
+      "stratum": "C",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "ABVD",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 200,
+          "unit": "mg/m2",
+          "basis": "ABVD: 25 x 2 (d1,15) = 50/cycle x 4 cycles = 200",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 80,
+          "unit": "units/m2",
+          "basis": "ABVD: 10 x 2 (d1,15) = 20/cycle x 4 cycles = 80",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "dacarbazine",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "ABVD: 375 x 2 (d1,15) = 750/cycle x 4 cycles = 3000",
+          "pages": [
+            32,
+            85
+          ]
+        },
+        {
+          "agent": "vinblastine",
+          "dose": 48,
+          "unit": "mg/m2",
+          "basis": "ABVD: 6 x 2 (d1,15) = 12/cycle x 4 cycles = 48",
+          "pages": [
+            32,
+            85
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF."
+      ]
+    },
+    {
+      "id": "HOD-ALT-D-HR",
+      "idStatus": "prototype",
+      "name": "ABVE-PC x5",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "High risk: IIB, IIIB, IVA, IVB",
+      "components": [
+        {
+          "label": "ABVE-PC (HR)",
+          "cycles": 5
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 250,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (HR): 25 x 2 (d1,2) = 50/cycle x 5 cycles = 250",
+          "pages": [
+            32,
+            87
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 75,
+          "unit": "units/m2",
+          "basis": "ABVE-PC (HR): 5 (d1) + 10 (d8) = 15/cycle x 5 cycles = 75",
+          "pages": [
+            32,
+            87
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 6000,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (HR): 600 x 2 (d1,2) = 1200/cycle x 5 cycles = 6000",
+          "pages": [
+            32,
+            87
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1875,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (HR): 125 x 3 (d1-3) = 375/cycle x 5 cycles = 1875",
+          "pages": [
+            32,
+            87
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: ABVE-PC (HR): 40 x 7 (d1-7) = 280/cycle x 5 cycles = 1400",
+          "pages": [
+            32,
+            87
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 15,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (HR): 1.5 x 2 (d1,8) = 3/cycle x 5 cycles = 15",
+          "pages": [
+            32,
+            87
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 19.8,
+          "conditional": true,
+          "note": "Stage IV lung only: 14.4 Gy to residual lesion or hemithorax, +5.4 Gy boost (19.8 Gy) for persistent lesion. Bilateral whole-lung RT not generally recommended.",
+          "pages": [
+            53,
+            54
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF.",
+        "ABVE-PC response: Deauville >4 after cycle 2 is positive (page 32), but the general adequate-response definition is Deauville <=3; confirm RT decision."
+      ]
+    },
+    {
+      "id": "HOD-ALT-D-IR",
+      "idStatus": "prototype",
+      "name": "ABVE-PC x4",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "Intermediate risk: IA/IIA with extranodal extension or bulk, IB, IIIA",
+      "components": [
+        {
+          "label": "ABVE-PC (IR)",
+          "cycles": 4
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 200,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (IR): 25 x 2 (d1,2) = 50/cycle x 4 cycles = 200",
+          "pages": [
+            32,
+            86
+          ]
+        },
+        {
+          "agent": "bleomycin",
+          "dose": 60,
+          "unit": "units/m2",
+          "basis": "ABVE-PC (IR): 5 (d1) + 10 (d8) = 15/cycle x 4 cycles = 60",
+          "pages": [
+            32,
+            86
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3200,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (IR): 800 x 1 (d1) = 800/cycle x 4 cycles = 3200",
+          "pages": [
+            32,
+            86
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 1500,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (IR): 125 x 3 (d1-3) = 375/cycle x 4 cycles = 1500",
+          "pages": [
+            32,
+            86
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: ABVE-PC (IR): 40 x 7 (d1-7) = 280/cycle x 4 cycles = 1120",
+          "pages": [
+            32,
+            86
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 12,
+          "unit": "mg/m2",
+          "basis": "ABVE-PC (IR): 1.5 x 2 (d1,8) = 3/cycle x 4 cycles = 12",
+          "pages": [
+            32,
+            86
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 30.6,
+          "conditional": true,
+          "note": "Optional reduced-volume boost: total up to 30.6 Gy to initially bulky mediastinum with persistent disease at end of chemotherapy.",
+          "pages": [
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF.",
+        "ABVE-PC response: Deauville >4 after cycle 2 is positive (page 32), but the general adequate-response definition is Deauville <=3; confirm RT decision."
+      ]
+    },
+    {
+      "id": "HOD-ALT-D-LR",
+      "idStatus": "prototype",
+      "name": "AVPC x3",
+      "stratum": "D",
+      "subtype": "classical",
+      "riskGroup": "Low risk: IA/IIA without extranodal extension or bulk",
+      "components": [
+        {
+          "label": "AVPC",
+          "cycles": 3
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 150,
+          "unit": "mg/m2",
+          "basis": "AVPC: 25 x 2 (d1,2) = 50/cycle x 3 cycles = 150",
+          "pages": [
+            32,
+            89
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3600,
+          "unit": "mg/m2",
+          "basis": "AVPC: 600 x 2 (d1,2) = 1200/cycle x 3 cycles = 3600",
+          "pages": [
+            32,
+            89
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: AVPC: 40 x 7 (d1-7) = 280/cycle x 3 cycles = 840",
+          "pages": [
+            32,
+            89
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 8.4,
+          "unit": "mg/m2",
+          "basis": "AVPC: 1.4 x 2 (d1,8) = 2.8/cycle x 3 cycles = 8.4",
+          "pages": [
+            32,
+            89
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "neck",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "chest",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "pages": [
+            33,
+            43,
+            44,
+            45,
+            53
+          ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 21,
+          "conditional": true,
+          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "pages": [
+            45,
+            46,
+            53
+          ]
+        }
+      ],
+      "surgery": [
+        {
+          "id": "other",
+          "label": "biopsy",
+          "relevant": false,
+          "note": "Excisional biopsy is the diagnostic gold standard"
+        }
+      ],
+      "hct": null,
+      "questions": [
+        "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
+        "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
+        "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
+        "Vincristine is capped at 2 mg per dose.",
+        "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF.",
+        "AVPC response: PET after cycle 1, Deauville >3 positive (page 32), which differs from the general cycle-2 rule; confirm RT decision."
+      ]
+    }
+  ]
+}

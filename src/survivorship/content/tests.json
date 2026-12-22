@@ -1,0 +1,413 @@
+[
+  {
+    "id": "history_physical",
+    "name": "History and physical examination",
+    "kind": "exam",
+    "system": "general",
+    "provider": "oncology"
+  },
+  {
+    "id": "psychosocial_review",
+    "name": "Psychosocial and mental health review",
+    "kind": "history",
+    "system": "general",
+    "provider": "nurse"
+  },
+  {
+    "id": "fatigue_review",
+    "name": "Fatigue questions",
+    "kind": "history",
+    "system": "general",
+    "provider": "nurse"
+  },
+  {
+    "id": "education_work_review",
+    "name": "Education and work review",
+    "kind": "history",
+    "system": "general",
+    "provider": "social"
+  },
+  {
+    "id": "dental",
+    "name": "Dental examination and cleaning",
+    "kind": "exam",
+    "system": "general",
+    "provider": "dentist"
+  },
+  {
+    "id": "echo",
+    "name": "Echocardiogram",
+    "kind": "imaging",
+    "system": "cardiovascular",
+    "provider": "cardiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Symptom and blood pressure review, refer for echocardiogram",
+        "basis": "placeholder",
+        "note": "No stratum A or B alternative has been agreed. An echocardiogram remains the recommended test."
+      },
+      {
+        "from": "C",
+        "name": "2D echocardiogram (ejection fraction)",
+        "basis": "ighg"
+      },
+      {
+        "from": "D",
+        "name": "2D or 3D echocardiogram; cardiac MRI if echo is not feasible",
+        "basis": "ighg",
+        "note": "IGHG: cardiac MRI may be reasonable where echocardiography is not feasible or optimal."
+      }
+    ]
+  },
+  {
+    "id": "cv_risk",
+    "name": "Cardiovascular risk factor check (blood pressure, lipids, glucose, weight, smoking)",
+    "kind": "lab",
+    "system": "cardiovascular",
+    "provider": "primary"
+  },
+  {
+    "id": "bp",
+    "name": "Blood pressure",
+    "kind": "exam",
+    "system": "cardiovascular",
+    "provider": "nurse"
+  },
+  {
+    "id": "bmi_waist",
+    "name": "Height, weight, BMI and waist",
+    "kind": "exam",
+    "system": "endocrine",
+    "provider": "nurse"
+  },
+  {
+    "id": "glucose",
+    "name": "Fasting glucose, with or without HbA1c",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "primary"
+  },
+  {
+    "id": "lipids",
+    "name": "Fasting lipid profile",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "primary"
+  },
+  {
+    "id": "pregnancy_echo",
+    "name": "Echocardiogram before or early in pregnancy",
+    "kind": "imaging",
+    "system": "cardiovascular",
+    "provider": "cardiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Refer for echocardiogram",
+        "basis": "placeholder"
+      },
+      {
+        "from": "C",
+        "name": "2D or 3D echocardiogram",
+        "basis": "ighg"
+      }
+    ]
+  },
+  {
+    "id": "breast_imaging",
+    "name": "Breast imaging",
+    "kind": "imaging",
+    "system": "cancers",
+    "provider": "radiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Clinical breast examination",
+        "basis": "placeholder",
+        "note": "IGHG: clinical breast exam is reasonable where imaging access is through referral. It does not replace imaging."
+      },
+      {
+        "from": "B",
+        "name": "Breast ultrasound with clinical breast examination",
+        "basis": "placeholder",
+        "note": "Taken from the MURAL example. IGHG does not list ultrasound as a surveillance test."
+      },
+      {
+        "from": "C",
+        "name": "Mammogram",
+        "basis": "placeholder",
+        "note": "IGHG recommends mammogram and MRI together after chest radiation. Mammogram alone is a possible adaptation."
+      },
+      {
+        "from": "D",
+        "name": "Mammogram and breast MRI",
+        "basis": "ighg"
+      }
+    ]
+  },
+  {
+    "id": "breast_mammogram",
+    "name": "Mammogram",
+    "kind": "imaging",
+    "system": "cancers",
+    "provider": "radiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Clinical breast examination",
+        "basis": "placeholder"
+      },
+      {
+        "from": "B",
+        "name": "Breast ultrasound with clinical breast examination",
+        "basis": "placeholder"
+      },
+      {
+        "from": "C",
+        "name": "Mammogram",
+        "basis": "ighg",
+        "note": "MRI can be considered under national guidelines for moderate-risk women."
+      }
+    ]
+  },
+  {
+    "id": "neuro_exam",
+    "name": "History and neurological examination for CNS tumor signs",
+    "kind": "exam",
+    "system": "cancers",
+    "provider": "oncology"
+  },
+  {
+    "id": "brain_mri",
+    "name": "Brain MRI in a survivor without symptoms",
+    "kind": "imaging",
+    "system": "cancers",
+    "provider": "oncology"
+  },
+  {
+    "id": "thyroid_check",
+    "name": "Thyroid cancer check",
+    "kind": "exam",
+    "system": "cancers",
+    "provider": "primary",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Neck palpation, every 1 to 2 years",
+        "basis": "ighg",
+        "note": "IGHG accepts palpation or ultrasound.",
+        "everyYears": 2
+      },
+      {
+        "from": "B",
+        "name": "Thyroid ultrasound, every 3 to 5 years",
+        "basis": "ighg",
+        "note": "Use where there is experience in assessing thyroid nodules.",
+        "everyYears": 5
+      }
+    ]
+  },
+  {
+    "id": "audiometry",
+    "name": "Hearing test",
+    "kind": "test",
+    "system": "auditory",
+    "provider": "audiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Hearing questions, refer for audiometry",
+        "basis": "placeholder"
+      },
+      {
+        "from": "C",
+        "name": "Pure tone audiometry, 1000 to 8000 Hz",
+        "basis": "ighg"
+      },
+      {
+        "from": "D",
+        "name": "Pure tone and high-frequency audiometry (above 8000 Hz)",
+        "basis": "ighg"
+      }
+    ]
+  },
+  {
+    "id": "growth_puberty",
+    "name": "Height and pubertal stage (Tanner)",
+    "kind": "exam",
+    "system": "endocrine",
+    "provider": "primary"
+  },
+  {
+    "id": "hp_exam",
+    "name": "History and examination for pituitary hormone problems",
+    "kind": "exam",
+    "system": "endocrine",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "ft4_tsh",
+    "name": "TSH and free T4",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "cortisol",
+    "name": "Morning cortisol",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "igf1",
+    "name": "IGF-1",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "sex_hormones_f",
+    "name": "Estradiol, FSH and LH",
+    "kind": "lab",
+    "system": "endocrine",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "testosterone",
+    "name": "Morning testosterone (with LH if indicated)",
+    "kind": "lab",
+    "system": "reproductive",
+    "provider": "endocrinology"
+  },
+  {
+    "id": "menstrual_history",
+    "name": "Menstrual history",
+    "kind": "history",
+    "system": "reproductive",
+    "provider": "primary"
+  },
+  {
+    "id": "fsh_estradiol",
+    "name": "FSH and estradiol",
+    "kind": "lab",
+    "system": "reproductive",
+    "provider": "gynecology"
+  },
+  {
+    "id": "semen",
+    "name": "Semen analysis",
+    "kind": "lab",
+    "system": "reproductive",
+    "provider": "reproductive"
+  },
+  {
+    "id": "sexual_history",
+    "name": "Sexual health history",
+    "kind": "history",
+    "system": "reproductive",
+    "provider": "primary"
+  },
+  {
+    "id": "obstetric",
+    "name": "High-risk obstetric care",
+    "kind": "referral",
+    "system": "reproductive",
+    "provider": "gynecology"
+  },
+  {
+    "id": "dxa",
+    "name": "Bone density scan (DXA)",
+    "kind": "imaging",
+    "system": "musculoskeletal",
+    "provider": "radiology",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "Bone health history and lifestyle advice, refer for DXA",
+        "basis": "placeholder"
+      },
+      {
+        "from": "D",
+        "name": "DXA of lumbar spine, total body less head and total hip, by age",
+        "basis": "ighg"
+      }
+    ]
+  },
+  {
+    "id": "egfr",
+    "name": "Kidney function (eGFR)",
+    "kind": "lab",
+    "system": "renal",
+    "provider": "primary",
+    "modalities": [
+      {
+        "from": "A",
+        "name": "eGFR from creatinine",
+        "basis": "ighg"
+      },
+      {
+        "from": "D",
+        "name": "eGFR from creatinine and cystatin C",
+        "basis": "ighg"
+      }
+    ]
+  },
+  {
+    "id": "urine_protein",
+    "name": "Early morning urine albumin or protein to creatinine ratio",
+    "kind": "lab",
+    "system": "renal",
+    "provider": "primary"
+  },
+  {
+    "id": "electrolytes",
+    "name": "Phosphate, magnesium, potassium and bicarbonate",
+    "kind": "lab",
+    "system": "renal",
+    "provider": "primary"
+  },
+  {
+    "id": "liver_enzymes",
+    "name": "ALT, AST, GGT and ALP",
+    "kind": "lab",
+    "system": "hepatic",
+    "provider": "primary"
+  },
+  {
+    "id": "ferritin",
+    "name": "Serum ferritin",
+    "kind": "lab",
+    "system": "hepatic",
+    "provider": "primary"
+  },
+  {
+    "id": "pft",
+    "name": "Pulmonary function tests",
+    "kind": "test",
+    "system": "pulmonary",
+    "provider": "pulmonology"
+  },
+  {
+    "id": "flu_vaccine",
+    "name": "Yearly influenza vaccine",
+    "kind": "vaccine",
+    "system": "pulmonary",
+    "provider": "primary"
+  },
+  {
+    "id": "cervical",
+    "name": "Cervical cancer screening",
+    "kind": "screening",
+    "system": "general",
+    "provider": "primary"
+  },
+  {
+    "id": "colorectal",
+    "name": "Colorectal cancer screening",
+    "kind": "screening",
+    "system": "general",
+    "provider": "primary"
+  }
+]

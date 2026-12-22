@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cardiovascular",
+    "name": "Cardiovascular",
+    "icon": "fa-heartbeat",
+    "tone": "red"
+  },
+  {
+    "id": "pulmonary",
+    "name": "Pulmonary",
+    "icon": "fa-lungs",
+    "tone": "blue"
+  },
+  {
+    "id": "cns",
+    "name": "Central nervous system",
+    "icon": "fa-brain",
+    "tone": "purple"
+  },
+  {
+    "id": "auditory",
+    "name": "Auditory",
+    "icon": "fa-assistive-listening-systems",
+    "tone": "yellow"
+  },
+  {
+    "id": "endocrine",
+    "name": "Endocrine and metabolic",
+    "icon": "fa-balance-scale",
+    "tone": "green"
+  },
+  {
+    "id": "reproductive",
+    "name": "Reproductive health",
+    "icon": "fa-venus-mars",
+    "tone": "purple"
+  },
+  {
+    "id": "musculoskeletal",
+    "name": "Musculoskeletal",
+    "icon": "fa-bone",
+    "tone": "orange"
+  },
+  {
+    "id": "renal",
+    "name": "Kidney and urinary",
+    "icon": "fa-tint",
+    "tone": "blue"
+  },
+  {
+    "id": "hepatic",
+    "name": "Liver and gastrointestinal",
+    "icon": "fa-procedures",
+    "tone": "orange"
+  },
+  {
+    "id": "cancers",
+    "name": "Subsequent cancers",
+    "icon": "fa-ribbon",
+    "tone": "red"
+  },
+  {
+    "id": "psychosocial",
+    "name": "Psychosocial",
+    "icon": "fa-comments",
+    "tone": "green"
+  },
+  {
+    "id": "general",
+    "name": "Any cancer experience",
+    "icon": "fa-user-check",
+    "tone": "grey"
+  }
+]

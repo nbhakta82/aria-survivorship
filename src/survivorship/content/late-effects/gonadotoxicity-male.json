@@ -1,0 +1,258 @@
+{
+  "id": "gonadotoxicity-male",
+  "name": "Gonadotoxicity in males",
+  "system": "reproductive",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2017,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      18,
+      20
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/male-gonadotoxicity/",
+    "citation": "Skinner R, et al. Lancet Oncol 2017;18:e75-e90"
+  },
+  "summary": "Some chemotherapy, and radiation near the testes, can lower sperm production. Higher radiation doses can also lower testosterone.",
+  "riskFactors": [
+    {
+      "text": "Cyclophosphamide, mechlorethamine or procarbazine",
+      "evidence": "Level C"
+    },
+    {
+      "text": "Ifosfamide, or busulfan or melphalan conditioning",
+      "evidence": "Expert opinion"
+    },
+    {
+      "text": "Radiation that may reach the testes; 12 Gy or more, or TBI, for low testosterone",
+      "evidence": "Expert opinion"
+    }
+  ],
+  "filters": [
+    "agent:cyclophosphamide",
+    "agent:mechlorethamine",
+    "agent:procarbazine",
+    "agent:ifosfamide",
+    "agent:busulfan",
+    "agent:melphalan",
+    "site:testes",
+    "site:pelvis",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "testosterone",
+      "label": "Risk of low testosterone and impaired fertility",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "sex": "male"
+          },
+          {
+            "any": [
+              {
+                "rt": "testis",
+                "gte": 12
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fertility",
+      "label": "Risk of impaired fertility",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "sex": "male"
+          },
+          {
+            "any": [
+              {
+                "agent": "cyclophosphamide"
+              },
+              {
+                "agent": "mechlorethamine"
+              },
+              {
+                "agent": "procarbazine"
+              },
+              {
+                "agent": "ifosfamide"
+              },
+              {
+                "agent": "busulfan"
+              },
+              {
+                "agent": "melphalan"
+              },
+              {
+                "rt": "testis"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sexual",
+      "label": "Risk of physical sexual dysfunction",
+      "level": "aware",
+      "when": {
+        "all": [
+          {
+            "sex": "male"
+          },
+          {
+            "any": [
+              {
+                "surgery": "pelvic_spinal_surgery"
+              },
+              {
+                "rt": "pelvis"
+              },
+              {
+                "condition": "hypogonadism"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "growth_puberty",
+      "text": "Height and pubertal stage, including testicular volume, until puberty is complete",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "testosterone"
+            ]
+          },
+          {
+            "growing": true
+          }
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "openNote": "IGHG does not give an interval; yearly is assumed."
+    },
+    {
+      "test": "testosterone",
+      "text": "Early morning testosterone at clinically appropriate intervals after puberty",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "testosterone"
+            ]
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "context": true
+      }
+    },
+    {
+      "test": "semen",
+      "text": "Semen analysis when the survivor asks about fertility",
+      "strength": "context",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "tier": [
+          "testosterone",
+          "fertility"
+        ]
+      },
+      "schedule": {
+        "onModifier": [
+          "fertility_question"
+        ],
+        "context": true
+      },
+      "label": "If the survivor asks about fertility"
+    },
+    {
+      "test": "sexual_history",
+      "text": "Take a sexual history",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "sex": "male"
+          },
+          {
+            "not": {
+              "growing": true
+            }
+          },
+          {
+            "any": [
+              {
+                "surgery": "pelvic_spinal_surgery"
+              },
+              {
+                "rt": "pelvis"
+              },
+              {
+                "rt": "testis"
+              },
+              {
+                "condition": "hypogonadism"
+              }
+            ]
+          }
+        ]
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer to pediatric endocrinology if there are no signs of puberty by age 14 or puberty does not progress.",
+    "Refer to male reproductive medicine when sperm count is 5 million per ml or lower, or after 6 months of trying to conceive.",
+    "Refer when results suggest low testosterone or there are symptoms of sexual dysfunction."
+  ],
+  "considerations": [
+    "Testicular volume, FSH and inhibin B may be used when semen analysis is not possible, but can mislead.",
+    "Measure LH with testosterone when there are signs of low testosterone or earlier borderline results."
+  ],
+  "ros": [
+    "sexual"
+  ],
+  "exam": [
+    "genitourinary"
+  ],
+  "openQuestions": []
+}

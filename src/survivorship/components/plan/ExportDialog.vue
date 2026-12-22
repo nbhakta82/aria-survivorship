@@ -1,0 +1,44 @@
+<script setup>
+import { computed, ref } from 'vue'
+import ModalDialog from '../ModalDialog.vue'
+import QrCode from './QrCode.vue'
+import { ageIn } from '../../engine/schedule.js'
+const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true }, link: { type: String, required: true } })
+const emit = defineEmits(['close'])
+const PARTS = [['cover', 'Cover page with treatment summary'], ['schedule', 'Surveillance schedule'], ['lateEffects', 'Late effects guidance tables'], ['visit', 'Annual visit note'], ['ros', 'Review of systems checklist']]
+const parts = ref(PARTS.map((p) => p[0]))
+const years = ref([props.year])
+const choices = computed(() => Array.from({ length: 6 }, (_, i) => props.year + i))
+const size = ref('a4')
+const state = ref('')
+const copied = ref(false)
+async function copy() { try { await navigator.clipboard.writeText(props.link); copied.value = true } catch { document.getElementById('plan-link').select() } }
+async function download() {
+  state.value = 'busy'
+  try {
+    const { buildCarePlanPdf } = await import('../../pdf/index.js')
+    const bytes = await buildCarePlanPdf({ plan: props.plan, url: props.link, years: [...years.value].sort(), parts: parts.value, pageSize: size.value })
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+    const a = Object.assign(document.createElement('a'), { href: url, download: `survivorship-care-plan-${props.year}.pdf` })
+    a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000); state.value = 'done'
+  } catch (e) { console.error(e); state.value = 'error' }
+}
+const print = (close) => { close(); setTimeout(() => window.print(), 150) }
+</script>
+<template>
+  <ModalDialog title="Export or print" @close="emit('close')">
+    <template #default="{ close }">
+      <h3>Fillable PDF</h3>
+      <p class="s-small s-muted">Names and dates of birth are typed into the PDF on your own computer. They are never sent to this website.</p>
+      <div class="cols"><fieldset><legend class="fs-6">Include</legend><div v-for="p in PARTS" :key="p[0]" class="form-check"><input :id="`x-${p[0]}`" v-model="parts" class="form-check-input" type="checkbox" :value="p[0]"><label class="form-check-label" :for="`x-${p[0]}`">{{ p[1] }}</label></div></fieldset>
+        <fieldset v-if="parts.includes('visit') || parts.includes('ros')"><legend class="fs-6">Visit years</legend><div v-for="y in choices" :key="y" class="form-check"><input :id="`y-${y}`" v-model="years" class="form-check-input" type="checkbox" :value="y"><label class="form-check-label" :for="`y-${y}`">{{ y }}<template v-if="ageIn(plan.history, y) !== null">, age {{ ageIn(plan.history, y) }}</template></label></div></fieldset></div>
+      <label class="form-label" for="size">Paper size</label><select id="size" v-model="size" class="form-select mb-3" style="max-width:12rem"><option value="a4">A4</option><option value="letter">US Letter</option></select>
+      <button type="button" class="btn btn-primary" :disabled="state === 'busy' || !parts.length" @click="download">{{ state === 'busy' ? 'Making the PDF' : 'Download PDF' }}</button> <button type="button" class="btn btn-outline-primary" @click="print(close)">Print this view</button>
+      <p role="status" class="s-small mt-2">{{ state === 'done' ? 'The PDF is in your downloads.' : state === 'error' ? 'The PDF could not be made. Try again, or print this view.' : '' }}</p>
+      <h3 class="mt-3">Link and QR code</h3>
+      <p>Anyone with this link can see the treatment history, birth year and plan. It holds no name. Keep it in the patient's record.</p>
+      <div class="linkrow"><div class="flex-grow-1"><label class="form-label" for="plan-link">Plan link</label><input id="plan-link" class="form-control" readonly :value="link" @focus="$event.target.select()"><button type="button" class="btn btn-outline-primary mt-2" @click="copy">{{ copied ? 'Copied' : 'Copy link' }}</button></div><div class="qr"><QrCode :text="link" /></div></div>
+    </template>
+  </ModalDialog>
+</template>
+<style scoped>.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; } .linkrow { display: flex; flex-wrap: wrap; gap: 1rem; } .qr { width: 12rem; }</style>

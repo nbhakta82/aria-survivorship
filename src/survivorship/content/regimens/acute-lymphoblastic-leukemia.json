@@ -1,0 +1,2823 @@
+{
+  "disease": "ALL",
+  "name": "Acute Lymphoblastic Leukemia",
+  "slug": "acute-lymphoblastic-leukemia",
+  "source": {
+    "title": "ARIA Guide Acute Lymphoblastic Leukemia Adapted Management Guideline",
+    "version": "1.4",
+    "date": "June 2026",
+    "url": "https://aria.stjude.org/library",
+    "pdf": "https://aria.stjude.org/library"
+  },
+  "reviewed": false,
+  "notes": [
+    "Version 1.4 (June 2026), 600 pages. IDs are invented (no ARIA app IDs exist for ALL). Totals are per non-infant, non-Down-syndrome patient, no dose modifications.",
+    "Five resource strata (A-E). A and B use the COG backbone only; C-E choose COG or BFM. Principal entries are COG (all strata) plus BFM risk groups in C-E and one Ph+ entry. D and E COG tables are effectively identical.",
+    "methotrexate_iv_hd includes 2 g/m2 intermediate dose; methotrexate_low is escalating IV plus oral; IT methotrexate is given as dose counts in basis.",
+    "HCT: no upfront HCT indication. Positive end-of-consolidation marrow/MRD (VHR): A/B palliative; C/D options without HSCT; E may use relapse chemotherapy + HSCT or CAR T (p128).",
+    "Testicular RT 24 Gy/12 fractions (10-12 Gy boost if TBI-based HSCT planned) (p111, p327). Craniospinal irradiation is not used (p105).",
+    "Cranial RT summary: A/B all B- and T-ALL aged >=2 y empiric 12-18 Gy; CNS3 aged >=2 y 18 Gy; T-ALL prophylactic 12 Gy (exceptions: COG D/E SR, BFM E with WBC <100k); no prophylactic cRT for B-ALL in C-E (optional empiric 12-18 Gy if IT delivery inadequate) (pp106-109).",
+    "Omitted variant - BFM SR B-ALL: no daunorubicin; doxorubicin 75. Strata D/E: cyclophosphamide 3000, cytarabine 1800; stratum C: cyclophosphamide 2000, cytarabine 1500; no cRT in table (pp184, 188, 194).",
+    "Omitted variant - BFM HR in stratum C: daunorubicin 120 induction, then COG stratum C HR B or T regimen from consolidation (p187).",
+    "Omitted variant - BFM HR B-ALL with blinatumomab (Db/Eb): blinatumomab replaces HR2 and HR3: daunorubicin 120, doxorubicin 180, cyclophosphamide 4500, no ifosfamide or etoposide, high-dose cytarabine 4000, HD methotrexate 5000, dexamethasone 535 (pp209, 216). BFM T-ALL unchanged.",
+    "Omitted variant - other blinatumomab arms (COG Cb/Db/Eb; BFM non-HR Cb/Db/Eb): 2 blinatumomab blocks added, each with dexamethasone 5 mg/m2 x1 and 1 IT methotrexate; other chemotherapy essentially unchanged; favourable-risk patients are excluded (pp152-164, 200-218).",
+    "Omitted variant - Ph+ strata A/B: no anthracycline, no cyclophosphamide (COG SR/HR-like backbone + imatinib; B adds DI and IM2), empiric cRT 12-18 Gy, pulses every 4 weeks, boys 3 years (pp235-238). Ph+ stratum C: daunorubicin 100, doxorubicin 75, cyclophosphamide 2000, cytarabine 1200 (p239).",
+    "Omitted variant - Down syndrome (pp112-116, 165-183, 219-234): no induction anthracycline; COG HR B uses 2 g/m2 instead of 5 g/m2 methotrexate; no nelarabine; no empiric/prophylactic cRT (CNS3 or special indications only); 2-year maintenance for both sexes; pulses every 12 weeks; BFM HR transfers to COG HR.",
+    "Omitted variant - infants (pp121-127): strata A/B palliative care unless KMT2A-germline (then COG HR); C-E HR (or IR) COG/BFM tables with mg/kg (BSA dose/30) dosing.",
+    "Substitutions (pp249-250, 257): doxorubicin for daunorubicin at 80% (daunorubicin for doxorubicin at 125%); mercaptopurine 60 mg/m2 replaces thioguanine 60 mg/m2; prednisone replaces dexamethasone at 6-10:1. Severe malnutrition: induction vincristine and daunorubicin at 2/3 dose. Record actual drugs given."
+  ],
+  "regimens": [
+    {
+      "id": "ALL-B-SR-A",
+      "idStatus": "prototype",
+      "name": "COG B-ALL SR, stratum A",
+      "stratum": "A",
+      "subtype": "B-cell",
+      "riskGroup": "SR",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 8.00, boys 12.33)",
+          "cycles": 8.0
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 51,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + maintenance pulses 1.5x24 = 51; 2 mg per-dose cap applies; maintenance 96 wk girls / 148 wk boys; boys total 70.5",
+          "pages": [
+            72,
+            131,
+            134
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + maintenance pulses 30x24 = 888; boys add 390",
+          "pages": [
+            72,
+            131,
+            134
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 52500,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x672 = 52500; boys add 27300",
+          "pages": [
+            72,
+            131,
+            134
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x88 = 2760; IV escalating plus oral (weeks with IT omitted); boys add 940; methotrexate it: 14 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x8; boys 19; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            131,
+            134
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 2500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 = 2500; pegaspargase IU/m2",
+          "pages": [
+            131,
+            134
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IT only: 1 age-based dose (20-70 mg) in induction; no systemic cytarabine",
+          "pages": [
+            131,
+            134
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen; no cyclophosphamide."
+      ]
+    },
+    {
+      "id": "ALL-B-HR-A",
+      "idStatus": "prototype",
+      "name": "COG B-ALL HR, stratum A",
+      "stratum": "A",
+      "subtype": "B-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 8.00, boys 12.33)",
+          "cycles": 8.0
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 51,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + maintenance pulses 1.5x24 = 51; 2 mg per-dose cap applies; maintenance 96 wk girls / 148 wk boys; boys total 70.5",
+          "pages": [
+            72,
+            132,
+            134
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + maintenance pulses 30x24 = 888; boys add 390",
+          "pages": [
+            72,
+            132,
+            134
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 52500,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x672 = 52500; boys add 27300",
+          "pages": [
+            72,
+            132,
+            134
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x88 = 2760; IV escalating plus oral (weeks with IT omitted); boys add 940; methotrexate it: 15 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x8; boys 20; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            132,
+            134
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 2500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 = 2500; pegaspargase IU/m2",
+          "pages": [
+            132
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IT only: 1 age-based dose (20-70 mg) in induction; no systemic cytarabine",
+          "pages": [
+            132,
+            134
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen; no cyclophosphamide.",
+        "Pegaspargase days 2 and 22 of IM1 is added only for CNS3 without cRT or aged <2 y (+5000 units/m2); not counted."
+      ]
+    },
+    {
+      "id": "ALL-T-A",
+      "idStatus": "prototype",
+      "name": "COG T-ALL, stratum A",
+      "stratum": "A",
+      "subtype": "T-cell",
+      "riskGroup": "all T-ALL",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 8.00, boys 12.33)",
+          "cycles": 8.0
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 51,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + maintenance pulses 1.5x24 = 51; 2 mg per-dose cap applies; maintenance 96 wk girls / 148 wk boys; boys total 70.5",
+          "pages": [
+            72,
+            133,
+            134
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + maintenance pulses 30x24 = 888; boys add 390",
+          "pages": [
+            72,
+            133,
+            134
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 52500,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x672 = 52500; boys add 27300",
+          "pages": [
+            72,
+            133,
+            134
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x88 = 2760; IV escalating plus oral (weeks with IT omitted); boys add 940; methotrexate it: 15 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x8; boys 20; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            133,
+            134
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 7500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + IM1 2500x2 = 7500; pegaspargase IU/m2",
+          "pages": [
+            133,
+            134
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IT only: 1 age-based dose (20-70 mg) in induction; no systemic cytarabine",
+          "pages": [
+            133,
+            134
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen.",
+        "IT methotrexate day 29 in the first 4 maintenance cycles applies only without cRT; not counted."
+      ]
+    },
+    {
+      "id": "ALL-B-SR-B",
+      "idStatus": "prototype",
+      "name": "COG B-ALL SR, stratum B",
+      "stratum": "B",
+      "subtype": "B-cell",
+      "riskGroup": "SR",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 7.00, boys 11.33)",
+          "cycles": 7.0
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 54,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + IM2 1.5x5 + maintenance pulses 1.5x21 = 54; 2 mg per-dose cap applies; maintenance 84 wk girls / 136 wk boys; boys total 73.5",
+          "pages": [
+            72,
+            135,
+            139
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + DI 6/day 6x5 + maintenance pulses 30x21 = 828; boys add 390",
+          "pages": [
+            72,
+            135,
+            139
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 48300,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + DI 75x28 + maintenance days 75x588 = 48300; boys add 27300",
+          "pages": [
+            72,
+            135,
+            139
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + IM2 200-400 300x5 + oral weekly 20x77 = 4040; IV escalating plus oral (weeks with IT omitted); boys add 940; methotrexate it: 15 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x7; boys 20; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            135,
+            139
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 2500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 = 2500; pegaspargase IU/m2",
+          "pages": [
+            135,
+            139
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IT only: 1 age-based dose (20-70 mg) in induction; no systemic cytarabine",
+          "pages": [
+            135,
+            139
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen; no cyclophosphamide."
+      ]
+    },
+    {
+      "id": "ALL-B-HR-B",
+      "idStatus": "prototype",
+      "name": "COG B-ALL HR, stratum B",
+      "stratum": "B",
+      "subtype": "B-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 6.67, boys 11.00)",
+          "cycles": 6.67
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 57,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + DI 1.5x3 + IM2 1.5x5 + maintenance pulses 1.5x20 = 57; 2 mg per-dose cap applies; maintenance 80 wk girls / 132 wk boys; boys total 76.5",
+          "pages": [
+            72,
+            136,
+            139
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + DI 10/day 10x14 + maintenance pulses 30x20 = 908; boys add 390",
+          "pages": [
+            72,
+            136,
+            139
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 46200,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + DI part 2 75x28 + maintenance days 75x560 = 46200; boys add 27300",
+          "pages": [
+            72,
+            136,
+            139
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + IM2 200-400 300x5 + oral weekly 20x73 = 3960; IV escalating plus oral (weeks with IT omitted); boys add 960; methotrexate it: 17 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x7; boys 21; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            136,
+            139
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 10000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + IM1 2500x2 + DI 2500x1 = 10000; pegaspargase IU/m2",
+          "pages": [
+            136,
+            139
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IT only: 1 age-based dose (20-70 mg) in induction; no systemic cytarabine",
+          "pages": [
+            136,
+            139
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen; no cyclophosphamide.",
+        "IT methotrexate day 29 in the first 2 maintenance cycles applies only without cRT; not counted."
+      ]
+    },
+    {
+      "id": "ALL-T-B",
+      "idStatus": "prototype",
+      "name": "COG T-ALL, stratum B",
+      "stratum": "B",
+      "subtype": "T-cell",
+      "riskGroup": "all T-ALL",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles (girls 7.67, boys 12.00)",
+          "cycles": 7.67
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 52.5,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + DI 1.5x2 + maintenance pulses 1.5x23 = 52.5; 2 mg per-dose cap applies; maintenance 92 wk girls / 144 wk boys; boys total 72",
+          "pages": [
+            72,
+            137,
+            139
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + maintenance pulses 30x23 = 858; boys add 390",
+          "pages": [
+            72,
+            137,
+            139
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 50400,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x644 = 50400; boys add 27300",
+          "pages": [
+            72,
+            137,
+            139
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x84 = 2680; IV escalating plus oral (weeks with IT omitted); boys add 960; methotrexate it: 17 doses (induction 2, consolidation 3, IM/DI, maintenance day 1 x8; boys 21; extra doses if CNS3 or (where stated) no cRT; CNS3 without cRT may get triple IT/IT cytarabine); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            72,
+            137,
+            139
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 10000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + IM1 2500x2 + DI 2500x1 = 10000; pegaspargase IU/m2",
+          "pages": [
+            137,
+            139
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1000,
+          "unit": "mg/m2",
+          "basis": "DI 1000x1 = 1000",
+          "pages": [
+            137
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            137
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "DI 75x4 = 300; plus 1 age-based IT cytarabine dose in induction",
+          "pages": [
+            137
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Empiric cRT 12-18 Gy, all CNS1/2/unknown aged >=2 y (end of consolidation, or start of maintenance if aged <2 y then)",
+          "pages": [
+            107,
+            108
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Empiric cranial RT dose is 12-18 Gy at provider discretion (age >=2 y, only if RT is available).",
+        "Boys continue maintenance to 3 years (girls 2 years) from start of IM#1; record sex.",
+        "No anthracycline in this regimen.",
+        "IT methotrexate day 29 in the first 4 maintenance cycles applies only without cRT; not counted."
+      ]
+    },
+    {
+      "id": "ALL-B-SR-C",
+      "idStatus": "prototype",
+      "name": "COG B-ALL SR, stratum C (no anthracycline)",
+      "stratum": "C",
+      "subtype": "B-cell",
+      "riskGroup": "SR (including SR-favourable)",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 6.67
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "vincristine",
+          "dose": 37.5,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + DI 1.5x3 + IM2 1.5x5 + maintenance q12wk 1.5x7 = 37.5; 2 mg per-dose cap applies",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + DI 10/day 10x14 + maintenance pulses 30x7 = 518; blinatumomab arm adds 5 mg/m2 before each of 2 blocks",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1000,
+          "unit": "mg/m2",
+          "basis": "DI 1000x1 = 1000",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "DI 75x8 = 600; plus 1 IT dose",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 44100,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x560 = 44100",
+          "pages": [
+            72,
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + IM2 200-400 300x5 + oral weekly 20x73 = 3960; methotrexate it: 17 doses (induction 2, consolidation 3, IM1 1, DI 2, IM2 2, maintenance 7); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            140,
+            143
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 5000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + DI 2500x1 = 5000; pegaspargase IU/m2",
+          "pages": [
+            140,
+            143
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Optional empiric 12-18 Gy (age >=2 y) if an adequate number of IT doses cannot be given",
+          "pages": [
+            108
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Same length of maintenance for both sexes (2 years from day 1 of IM1; about 80 weeks).",
+        "No anthracycline."
+      ]
+    },
+    {
+      "id": "ALL-B-SR-DE",
+      "idStatus": "prototype",
+      "name": "COG B-ALL SR, stratum D/E (with DI doxorubicin)",
+      "stratum": "D/E",
+      "subtype": "B-cell",
+      "riskGroup": "SR (including SR-favourable)",
+      "components": [
+        {
+          "label": "Induction (3-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 6.67
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 37.5,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x1 + IM1 1.5x5 + DI 1.5x3 + IM2 1.5x5 + maintenance q12wk 1.5x7 = 37.5; 2 mg per-dose cap applies",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "dexamethasone: induction 6/day 6x28 + DI 10/day 10x14 + maintenance pulses 30x7 = 518; blinatumomab arm adds 5 mg/m2 before each of 2 blocks",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 1000,
+          "unit": "mg/m2",
+          "basis": "DI 1000x1 = 1000",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "DI 75x8 = 600; plus 1 IT dose",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 44100,
+          "unit": "mg/m2",
+          "basis": "consolidation 75x28 + maintenance days 75x560 = 44100",
+          "pages": [
+            72,
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + IM2 200-400 300x5 + oral weekly 20x73 = 3960; methotrexate it: 17 doses (induction 2, consolidation 3, IM1 1, DI 2, IM2 2, maintenance 7); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 5000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + DI 2500x1 = 5000; pegaspargase IU/m2",
+          "pages": [
+            144,
+            147,
+            148
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Same length of maintenance for both sexes (2 years from day 1 of IM1; about 80 weeks).",
+        "Stratum D and E tables are the same for this group."
+      ]
+    },
+    {
+      "id": "ALL-B-HR-C",
+      "idStatus": "prototype",
+      "name": "COG B-ALL HR, stratum C",
+      "stratum": "C",
+      "subtype": "B-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "Induction (4-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 6.5
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "induction 25x4 = 100",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75; omitted for HR-favourable",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "consolidation 1000x1 + DI 1000x1 = 2000",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 + maintenance pulses 200x7 = 3080; dexamethasone: DI 10/day 10x14 = 140",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "consolidation 75x8 + DI 75x8 = 1200; plus 1 IT dose",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 43190,
+          "unit": "mg/m2",
+          "basis": "consolidation 60x14 + IM1 25x56 + maintenance days 75x546 = 43190",
+          "pages": [
+            72,
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 40.5,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x2 + IM1 1.5x4 + DI 1.5x5 + IM2 1.5x5 + maintenance q12wk 1.5x7 = 40.5; 2 mg per-dose cap applies",
+          "pages": [
+            141,
+            143
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 15000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + consolidation 2500x1 + DI 2500x2 + IM2 2500x2 = 15000; pegaspargase IU/m2",
+          "pages": [
+            141,
+            143
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": null,
+          "conditional": true,
+          "note": "Optional empiric 12-18 Gy if an adequate number of IT doses cannot be given",
+          "pages": [
+            108
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "HR-favourable patients: no DI doxorubicin and no IM2 (daunorubicin 100 mg/m2 only).",
+        "If HDMTX is replaced by escalating methotrexate, IV methotrexate totals differ."
+      ]
+    },
+    {
+      "id": "ALL-B-HR-DE",
+      "idStatus": "prototype",
+      "name": "COG B-ALL HR, strata D/E",
+      "stratum": "D/E",
+      "subtype": "B-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "Induction (4-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 6.5
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "induction 25x4 = 100",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "consolidation 1000x2 + DI 1000x1 = 3000",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day, age >=10 y 60x28 + maintenance pulses 200x7 = 3080; age <10 y: maintenance only = 1400; dexamethasone: DI 10/day 10x14 = 140; age >=10 y value; age <10 y adds induction 10x14 = 280 total",
+          "pages": [
+            58,
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "consolidation 75x16 + DI 75x8 = 1800; plus 1 IT dose",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 44030,
+          "unit": "mg/m2",
+          "basis": "consolidation 60x28 + IM1 25x56 + maintenance days 75x546 = 44030",
+          "pages": [
+            72,
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 43.5,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x4 + IM1 1.5x4 + DI 1.5x5 + IM2 1.5x5 + maintenance q12wk 1.5x7 = 43.5; 2 mg per-dose cap applies",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 17500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + consolidation 2500x2 + DI 2500x2 + IM2 2500x2 = 17500; pegaspargase IU/m2",
+          "pages": [
+            145,
+            147,
+            149
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Induction steroid depends on age: <10 y dexamethasone 10 mg/m2/day x14; >=10 y prednisone 60 mg/m2/day x28. Confirm age.",
+        "HR-favourable patients have no IM2 but, unlike stratum C, the D/E table does not omit DI doxorubicin."
+      ]
+    },
+    {
+      "id": "ALL-T-C",
+      "idStatus": "prototype",
+      "name": "COG T-ALL, stratum C",
+      "stratum": "C",
+      "subtype": "T-cell",
+      "riskGroup": "all T-ALL",
+      "components": [
+        {
+          "label": "Induction (4-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 7.25
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "induction 25x4 = 100",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 2000,
+          "unit": "mg/m2",
+          "basis": "consolidation 1000x1 + DI 1000x1 = 2000",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 + maintenance pulses q4wk 200x22 = 6080; dexamethasone: DI 10/day 10x14 = 140",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x79 = 2580; methotrexate it: 19 doses (induction 2, consolidation 4, IM1 2, DI 3, maintenance 8); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "consolidation 75x8 + DI 75x8 = 1200; plus 1 IT dose",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840; omitted for CNS3 patients receiving cRT",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 46515,
+          "unit": "mg/m2",
+          "basis": "consolidation 60x14 + maintenance days 75x609 = 46515",
+          "pages": [
+            72,
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 57,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x2 + IM1 1.5x5 + DI 1.5x5 + maintenance q4wk 1.5x22 = 57; 2 mg per-dose cap applies",
+          "pages": [
+            142,
+            143
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 15000,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + consolidation 2500x1 + IM1 2500x2 + DI 2500x2 = 15000; pegaspargase IU/m2",
+          "pages": [
+            142,
+            143
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 12,
+          "conditional": true,
+          "note": "Prophylactic: CNS1/2 aged >=2 y, consolidation weeks 3-4",
+          "pages": [
+            109,
+            142
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 aged >=2 y, from DI day 50 (consolidation if abandonment/IT concern)",
+          "pages": [
+            106,
+            142
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Same maintenance length for both sexes (2 years from start of IM)."
+      ]
+    },
+    {
+      "id": "ALL-T-DE",
+      "idStatus": "prototype",
+      "name": "COG T-ALL with nelarabine, strata D/E",
+      "stratum": "D/E",
+      "subtype": "T-cell",
+      "riskGroup": "all T-ALL",
+      "components": [
+        {
+          "label": "Induction (4-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 7.25
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "induction 25x4 = 100",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "consolidation 1000x2 + DI 1000x1 = 3000",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 + maintenance pulses 200x19 = 5480; without nelarabine 22 pulses: total 6080; dexamethasone: DI 10/day 10x14 = 140",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral cycles 1-3 20x30 + oral later cycles 20x46 = 2520; methotrexate it: 19 doses (induction 2, consolidation 4, IM1 2, DI 3, maintenance 8); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "consolidation 75x16 + DI 75x8 = 1800; plus 1 IT dose",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840; omitted for CNS3 patients receiving cRT",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 45780,
+          "unit": "mg/m2",
+          "basis": "consolidation 60x28 + maintenance cycles 1-3 75x231 + later maintenance 75x357 = 45780",
+          "pages": [
+            72,
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 54,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x4 + IM1 1.5x5 + DI 1.5x4 + maintenance 1.5x19 = 54; 2 mg per-dose cap applies",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 17500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + consolidation 2500x2 + IM1 2500x2 + DI 2500x2 = 17500; pegaspargase IU/m2",
+          "pages": [
+            146,
+            147,
+            150
+          ]
+        }
+      ],
+      "otherAgents": [
+        "nelarabine"
+      ],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 12,
+          "conditional": true,
+          "note": "Prophylactic: CNS1/2 aged >=2 y except T-ALL SR (age 1-<10, WBC <50k, CNS1, no testicular disease or steroid pretreatment, EOI MRD <0.1%)",
+          "pages": [
+            109,
+            146,
+            147
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 aged >=2 y, from DI day 50",
+          "pages": [
+            106,
+            146
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Nelarabine availability changes prednisone, vincristine, mercaptopurine, methotrexate and schedule; totals assume nelarabine given."
+      ]
+    },
+    {
+      "id": "ALL-BFM-B-IR",
+      "idStatus": "prototype",
+      "name": "BFM B-ALL intermediate risk, strata C-E",
+      "stratum": "C/D/E",
+      "subtype": "B-cell",
+      "riskGroup": "IR",
+      "components": [
+        {
+          "label": "IA induction",
+          "cycles": 1
+        },
+        {
+          "label": "IB consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Protocol M",
+          "cycles": 1
+        },
+        {
+          "label": "Re-intensification II",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance (to 104 weeks)",
+          "cycles": 1
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 120,
+          "unit": "mg/m2",
+          "basis": "induction 30x4 = 120",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "re-intensification 25x3 = 75",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "IB 1000x2 + II 1000x1 = 3000",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 = 1680; dexamethasone: II 10/day 10x14 = 140",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: protocol M 2000x4 = 8000; intermediate dose 2 g/m2; methotrexate low: oral weekly 20x75 = 1500; methotrexate it: 10 doses (induction 2, IB 2, M 4, re-intensification 2; CNS3 gets more; every 6 weeks x6 in maintenance if eligible for cRT but none given); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IB 75x16 + II 75x8 = 1800; plus 1 IT dose",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "II 60x14 = 840",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 29330,
+          "unit": "mg/m2",
+          "basis": "IB 60x28 + M 25x56 + maintenance days 50x525 = 29330",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 12,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + II 1.5x4 = 12; 2 mg per-dose cap applies",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 7500,
+          "unit": "units/m2",
+          "basis": "induction 2500x2 + II 2500x1 = 7500; pegaspargase IU/m2",
+          "pages": [
+            184,
+            188,
+            194
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance length assumed 75 weeks (104 weeks from diagnosis less 29 weeks of scheduled earlier phases); same for both sexes; no maintenance steroid/vincristine pulses unless adherence concerns.",
+        "Oral mercaptopurine/methotrexate titrated to counts.",
+        "Day 26 pegaspargase applies to strata D/E only, and only if pegaspargase (not another asparaginase) is used; stratum C total is 2500 units/m2 lower.",
+        "SR B-ALL variant has no daunorubicin (see notes)."
+      ]
+    },
+    {
+      "id": "ALL-BFM-T-NHR",
+      "idStatus": "prototype",
+      "name": "BFM T-ALL non-high risk, strata C-E",
+      "stratum": "C/D/E",
+      "subtype": "T-cell",
+      "riskGroup": "non-HR",
+      "components": [
+        {
+          "label": "IA induction",
+          "cycles": 1
+        },
+        {
+          "label": "IB consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Protocol M",
+          "cycles": 1
+        },
+        {
+          "label": "Re-intensification II",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance (to 104 weeks)",
+          "cycles": 1
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 120,
+          "unit": "mg/m2",
+          "basis": "induction 30x4 = 120",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "re-intensification 25x3 = 75",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "IB 1000x2 + II 1000x1 = 3000",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 = 1680; dexamethasone: II 10/day 10x14 = 140",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: protocol M 5000x4 = 20000; methotrexate low: oral weekly 20x75 = 1500; methotrexate it: 10 doses (induction 2, IB 2, M 4, re-intensification 2; CNS3 gets more; every 6 weeks x6 in maintenance if eligible for cRT but none given); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "IB 75x16 + II 75x8 = 1800; plus 1 IT dose",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "II 60x14 = 840",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 29330,
+          "unit": "mg/m2",
+          "basis": "IB 60x28 + M 25x56 + maintenance days 50x525 = 29330",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 12,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + II 1.5x4 = 12; 2 mg per-dose cap applies",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 7500,
+          "unit": "units/m2",
+          "basis": "induction 2500x2 + II 2500x1 = 7500; pegaspargase IU/m2",
+          "pages": [
+            185,
+            189,
+            195
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 12,
+          "conditional": true,
+          "note": "CNS1/2 aged >=2 y, maintenance days 8-22; stratum E only if presenting WBC >=100k",
+          "pages": [
+            109,
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 aged >=2 y, maintenance days 8-22",
+          "pages": [
+            106,
+            185,
+            189,
+            195
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance length assumed 75 weeks (104 weeks from diagnosis less 29 weeks of scheduled earlier phases); same for both sexes; no maintenance steroid/vincristine pulses unless adherence concerns.",
+        "Oral mercaptopurine/methotrexate titrated to counts.",
+        "Day 26 pegaspargase applies to strata D/E only, and only if pegaspargase (not another asparaginase) is used; stratum C total is 2500 units/m2 lower.",
+        "If HDMTX 5 g/m2 cannot be given, Capizzi methotrexate (100-300 mg/m2 x5) + 2 pegaspargase doses replace protocol M."
+      ]
+    },
+    {
+      "id": "ALL-BFM-B-HR-DE",
+      "idStatus": "prototype",
+      "name": "BFM B-ALL HR (HR blocks), strata D/E",
+      "stratum": "D/E",
+      "subtype": "B-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "IA induction",
+          "cycles": 1
+        },
+        {
+          "label": "IB consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "HR1",
+          "cycles": 1
+        },
+        {
+          "label": "HR2",
+          "cycles": 1
+        },
+        {
+          "label": "HR3",
+          "cycles": 1
+        },
+        {
+          "label": "Protocol III",
+          "cycles": 3
+        },
+        {
+          "label": "Interim maintenance",
+          "cycles": 2
+        },
+        {
+          "label": "Maintenance (to 104 weeks from diagnosis)",
+          "cycles": 1
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 150,
+          "unit": "mg/m2",
+          "basis": "induction 30x4 + HR2 30x1 = 150; dexrazoxane recommended",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 180,
+          "unit": "mg/m2",
+          "basis": "protocol III x3 30x6 = 180; dexrazoxane recommended",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "IB 1000x2 + HR1 200x5 + protocol III 500x3 = 4500",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 = 1680; dexamethasone: HR blocks 20/day 20x15 + protocol III 10/day 10x42 = 720",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: HR blocks 5000x2 = 10000; methotrexate it: 19 doses (induction 2, IB 2, blocks/blinatumomab, protocol III 6, maintenance 6); age-based 6-15 mg per dose, so mg/m2 not calculable; methotrexate low: 2 interim maintenance 20x4 = 160, plus 20 mg/m2 weekly in maintenance of unknown length",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "cytarabine hd: HR1 2000x2 + HR3 2000x4 = 12000; IB 75x16 + protocol III 75x24 = 3000; plus 1 IT dose",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 2520,
+          "unit": "mg/m2",
+          "basis": "protocol III 60x42 = 2520",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "IB 60x28 = 1680 + 2 interim maintenance 50x28 = 2800, plus 50 mg/m2/day maintenance to 104 weeks; HR block durations not fixed, so maintenance length unknown",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + HR blocks 1.5x4 + protocol III 1.5x6 = 21; 2 mg per-dose cap applies",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 20000,
+          "unit": "units/m2",
+          "basis": "induction 2500x2 + HR blocks 2500x3 + protocol III 2500x3 = 20000; pegaspargase IU/m2",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "HR2 800x5 = 4000",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 500,
+          "unit": "mg/m2",
+          "basis": "HR3 100x5 = 500",
+          "pages": [
+            191,
+            193,
+            197
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 aged >=2 y, interim maintenance cycle 1 days 8-22",
+          "pages": [
+            106,
+            191
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance duration (and so mercaptopurine/oral methotrexate totals) cannot be calculated.",
+        "Sites unable to give HR blocks move to the COG HR stratum D regimen; confirm which was given.",
+        "Stratum D table shows consolidation as 'COG HR stratum D treatment OR' IB; totals assume IB then HR blocks."
+      ]
+    },
+    {
+      "id": "ALL-BFM-T-HR-DE",
+      "idStatus": "prototype",
+      "name": "BFM T-ALL HR (HR blocks), strata D/E",
+      "stratum": "D/E",
+      "subtype": "T-cell",
+      "riskGroup": "HR",
+      "components": [
+        {
+          "label": "IA induction",
+          "cycles": 1
+        },
+        {
+          "label": "IB consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "HR1",
+          "cycles": 1
+        },
+        {
+          "label": "HR2",
+          "cycles": 1
+        },
+        {
+          "label": "HR3",
+          "cycles": 1
+        },
+        {
+          "label": "Protocol III",
+          "cycles": 3
+        },
+        {
+          "label": "Interim maintenance",
+          "cycles": 2
+        },
+        {
+          "label": "Maintenance (to 104 weeks from diagnosis)",
+          "cycles": 1
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 150,
+          "unit": "mg/m2",
+          "basis": "induction 30x4 + HR2 30x1 = 150; dexrazoxane recommended",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 180,
+          "unit": "mg/m2",
+          "basis": "protocol III x3 30x6 = 180; dexrazoxane recommended",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 4500,
+          "unit": "mg/m2",
+          "basis": "IB 1000x2 + HR1 200x5 + protocol III 500x3 = 4500",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day 60x28 = 1680; dexamethasone: HR blocks 20/day 20x15 + protocol III 10/day 10x42 = 720",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: HR blocks 5000x2 = 10000; methotrexate it: 13 doses (induction 2, IB 2, blocks/blinatumomab, protocol III 6, maintenance 6 only if no cRT (not counted)); age-based 6-15 mg per dose, so mg/m2 not calculable; methotrexate low: 2 interim maintenance 20x4 = 160, plus 20 mg/m2 weekly in maintenance of unknown length",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "cytarabine hd: HR1 2000x2 + HR3 2000x4 = 12000; IB 75x16 + protocol III 75x24 = 3000; plus 1 IT dose",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 2520,
+          "unit": "mg/m2",
+          "basis": "protocol III 60x42 = 2520",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": null,
+          "unit": "mg/m2",
+          "basis": "IB 60x28 = 1680 + 2 interim maintenance 50x28 = 2800, plus 50 mg/m2/day maintenance to 104 weeks; HR block durations not fixed, so maintenance length unknown",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 21,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + HR blocks 1.5x4 + protocol III 1.5x6 = 21; 2 mg per-dose cap applies",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 20000,
+          "unit": "units/m2",
+          "basis": "induction 2500x2 + HR blocks 2500x3 + protocol III 2500x3 = 20000; pegaspargase IU/m2",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "ifosfamide",
+          "dose": 4000,
+          "unit": "mg/m2",
+          "basis": "HR2 800x5 = 4000",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        },
+        {
+          "agent": "etoposide",
+          "dose": 500,
+          "unit": "mg/m2",
+          "basis": "HR3 100x5 = 500",
+          "pages": [
+            192,
+            193,
+            198
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 aged >=2 y, interim maintenance cycle 1 days 8-22",
+          "pages": [
+            106,
+            191
+          ]
+        },
+        {
+          "site": "cranial",
+          "doseGy": 12,
+          "conditional": true,
+          "note": "CNS1/2 aged >=2 y, interim maintenance cycle 1 days 8-22",
+          "pages": [
+            109,
+            192,
+            198
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance duration (and so mercaptopurine/oral methotrexate totals) cannot be calculated.",
+        "Sites unable to give HR blocks move to the COG HR stratum D regimen; confirm which was given.",
+        "Stratum D table shows consolidation as 'COG HR stratum D treatment OR' IB; totals assume IB then HR blocks."
+      ]
+    },
+    {
+      "id": "ALL-PH-DE",
+      "idStatus": "prototype",
+      "name": "Ph+/ABL-class ALL (COG HR + imatinib), strata D/E",
+      "stratum": "D/E",
+      "subtype": "Ph+ or ABL-class fusion",
+      "riskGroup": "Ph+ (all risk groups)",
+      "components": [
+        {
+          "label": "Induction (4-drug)",
+          "cycles": 1
+        },
+        {
+          "label": "Consolidation",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 1",
+          "cycles": 1
+        },
+        {
+          "label": "Delayed intensification",
+          "cycles": 1
+        },
+        {
+          "label": "Interim maintenance 2",
+          "cycles": 1
+        },
+        {
+          "label": "Maintenance 12-week cycles",
+          "cycles": 6.5
+        }
+      ],
+      "exposures": [
+        {
+          "agent": "daunorubicin",
+          "dose": 100,
+          "unit": "mg/m2",
+          "basis": "induction 25x4 = 100",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "doxorubicin",
+          "dose": 75,
+          "unit": "mg/m2",
+          "basis": "DI 25x3 = 75",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "cyclophosphamide",
+          "dose": 3000,
+          "unit": "mg/m2",
+          "basis": "consolidation 1000x2 + DI 1000x1 = 3000",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "corticosteroids",
+          "dose": null,
+          "basis": "prednisone: induction 60/day, age >=10 y 60x28 + maintenance pulses q4wk 200x20 = 5680; age <10 y: 4000; dexamethasone: DI 10/day 10x14 = 140; age <10 y adds induction 10x14 = 280 total",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "methotrexate",
+          "dose": null,
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "cytarabine",
+          "dose": null,
+          "basis": "consolidation 75x16 + DI 75x8 = 1800; plus 1 IT dose",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "thioguanine",
+          "dose": 840,
+          "unit": "mg/m2",
+          "basis": "DI 60x14 = 840",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "mercaptopurine",
+          "dose": 44030,
+          "unit": "mg/m2",
+          "basis": "consolidation 60x28 + IM1 25x56 + maintenance days 75x546 = 44030",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "vincristine",
+          "dose": 63,
+          "unit": "mg/m2",
+          "basis": "induction 1.5x4 + consolidation 1.5x4 + IM1 1.5x4 + DI 1.5x5 + IM2 1.5x5 + maintenance q4wk 1.5x20 = 63; 2 mg per-dose cap applies",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "asparaginase",
+          "dose": 17500,
+          "unit": "units/m2",
+          "basis": "induction 2500x1 + consolidation 2500x2 + DI 2500x2 + IM2 2500x2 = 17500; pegaspargase IU/m2",
+          "pages": [
+            241,
+            243
+          ]
+        },
+        {
+          "agent": "targeted",
+          "dose": null,
+          "basis": "imatinib: 340 mg/m2/day (max 800 mg/day) continuously from Ph+ result to end of therapy; duration not fixed",
+          "pages": [
+            120,
+            241,
+            243
+          ]
+        }
+      ],
+      "otherAgents": [],
+      "radiation": [
+        {
+          "site": "cranial",
+          "doseGy": 18,
+          "conditional": true,
+          "note": "CNS3 at diagnosis, age >=2 y and RT available",
+          "pages": [
+            106
+          ]
+        },
+        {
+          "site": "testes",
+          "doseGy": 24,
+          "conditional": true,
+          "note": "Males only: testicular disease persisting at end of induction (or inadequate systemic therapy); 24 Gy/12 fractions to both testes, given in consolidation. Orchiectomy is an alternative.",
+          "pages": [
+            111,
+            112,
+            326,
+            327
+          ]
+        }
+      ],
+      "surgery": [],
+      "hct": null,
+      "questions": [
+        "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
+        "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
+        "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
+        "Induction steroid depends on age (<10 y dexamethasone, >=10 y prednisone).",
+        "Dasatinib may replace imatinib; confirm which TKI.",
+        "No first-remission HCT indication is stated for Ph+ ALL; confirm."
+      ]
+    }
+  ]
+}

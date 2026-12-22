@@ -1,0 +1,53 @@
+{
+  "note": "IGHG points survivors to these sites. Links only; nothing is copied. Check local language and suitability before giving to families.",
+  "items": [
+    {
+      "name": "Health Links",
+      "org": "Children's Oncology Group",
+      "url": "https://www.survivorshipguidelines.org/",
+      "audience": "family"
+    },
+    {
+      "name": "PLAIN language summaries",
+      "org": "PanCare",
+      "url": "https://www.pancare.eu/",
+      "audience": "family"
+    },
+    {
+      "name": "Together",
+      "org": "St. Jude Children's Research Hospital",
+      "url": "https://together.stjude.org/",
+      "audience": "family"
+    },
+    {
+      "name": "Childhood Cancer International Europe",
+      "org": "CCI Europe",
+      "url": "https://ccieurope.eu/",
+      "audience": "family"
+    },
+    {
+      "name": "Children's Cancer and Leukaemia Group",
+      "org": "CCLG",
+      "url": "https://www.cclg.org.uk/",
+      "audience": "family"
+    },
+    {
+      "name": "IGHG guidelines, all topics",
+      "org": "IGHG",
+      "url": "https://www.ighg.org/guidelines/topics/",
+      "audience": "clinician"
+    },
+    {
+      "name": "IGHG recommendations, July 2026 (PDF)",
+      "org": "IGHG",
+      "url": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+      "audience": "clinician"
+    },
+    {
+      "name": "ARIA Guide Library",
+      "org": "ARIA Guide",
+      "url": "https://aria.stjude.org/library",
+      "audience": "clinician"
+    }
+  ]
+}

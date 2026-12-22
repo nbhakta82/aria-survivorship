@@ -1,0 +1,97 @@
+{
+  "id": "cns-neoplasms",
+  "name": "CNS neoplasms",
+  "system": "cancers",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2020,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      8,
+      10
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/central-nervous-system-malignancies/",
+    "citation": "Bowers DC, et al. Lancet Oncol 2021;22(5):e196-e206"
+  },
+  "summary": "Radiation to the brain raises the risk of a later brain tumor, most often a meningioma. Early detection by routine scanning has not been shown to help, so symptoms and examination matter most.",
+  "riskFactors": [
+    {
+      "text": "Cranial radiation",
+      "evidence": "High level"
+    }
+  ],
+  "filters": [
+    "site:cranial",
+    "site:craniospinal",
+    "site:eye_orbit",
+    "site:head_neck",
+    "site:tbi"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "rt": "brain"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "neuro_exam",
+      "text": "History and neurological examination at every follow-up visit",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Expert opinion, strong recommendation",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "everyVisit": true
+      }
+    },
+    {
+      "test": "brain_mri",
+      "text": "No recommendation for or against routine MRI. Decide with the survivor",
+      "strength": "shared",
+      "basis": "ighg",
+      "evidence": "Insufficient evidence",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "shared": true
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Investigate promptly when there are new or worsening headaches, vomiting, seizures, balance problems, or changes in thinking, movement, sensation or behavior."
+  ],
+  "considerations": [
+    "IGHG publishes a survivor brochure on meningioma screening to support the decision."
+  ],
+  "ros": [
+    "headache",
+    "seizures",
+    "balance",
+    "memory",
+    "weakness"
+  ],
+  "exam": [
+    "neurologic"
+  ],
+  "openQuestions": [
+    "IGHG does not state the action step after new symptoms beyond contacting a provider; confirm wording."
+  ]
+}

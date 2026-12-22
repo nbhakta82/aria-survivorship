@@ -1,0 +1,131 @@
+{
+  "source": {
+    "title": "Frobisher C, et al. Risk stratification of childhood cancer survivors necessary for evidence-based clinical long-term follow-up. Br J Cancer 2017;117:1723-1731, Figure 1",
+    "url": "https://doi.org/10.1038/bjc.2017.347",
+    "scheme": "UK National Cancer Survivorship Initiative (NCSI)"
+  },
+  "levels": {
+    "1": {
+      "name": "Level 1",
+      "short": "Lower",
+      "care": "Supported self-management with open access back to the clinic",
+      "tone": "green"
+    },
+    "2": {
+      "name": "Level 2",
+      "short": "Medium",
+      "care": "Shared care with planned review",
+      "tone": "yellow"
+    },
+    "3": {
+      "name": "Level 3",
+      "short": "Higher",
+      "care": "Complex care led by a specialist team",
+      "tone": "red"
+    }
+  },
+  "matrix": {
+    "HODG": {
+      "S": 1,
+      "R": 3,
+      "C": 2,
+      "SR": 3,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "NHL": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 2,
+      "SRC": 2
+    },
+    "CNS": {
+      "S": 2,
+      "R": 3,
+      "C": 2,
+      "SR": 3,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "NEURO": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "RETINO_HERITABLE": {
+      "S": 2,
+      "R": 3,
+      "C": 2,
+      "SR": 3,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "RETINO_NONHERITABLE": {
+      "S": 1,
+      "R": 2,
+      "C": 1,
+      "SR": 2,
+      "SC": 1,
+      "RC": 2,
+      "SRC": 2
+    },
+    "WILMS": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "BONE": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "STS": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 3,
+      "SRC": 3
+    },
+    "OTHER": {
+      "S": 1,
+      "R": 2,
+      "C": 2,
+      "SR": 2,
+      "SC": 2,
+      "RC": 2,
+      "SRC": 2
+    }
+  },
+  "allRule": [
+    "Level 1: no radiotherapy",
+    "Level 2: cranial irradiation under 24 Gy",
+    "Level 3: cranial irradiation over 24 Gy, treatment for relapse (including testicular), or bone marrow transplantation for initial treatment"
+  ],
+  "assumptions": [
+    "Exactly 24 Gy is not covered by the published wording; it is placed in Level 3.",
+    "Transplant outside ALL is not in the published table; it is placed in Level 3.",
+    "If heritability of retinoblastoma is not known, it is treated as heritable.",
+    "AML and other leukemias are not in the published table, so no level is suggested.",
+    "The level is a starting point. Health problems, needs and preferences can move a survivor to another level."
+  ]
+}

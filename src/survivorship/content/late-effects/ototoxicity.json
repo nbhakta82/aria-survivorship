@@ -1,0 +1,137 @@
+{
+  "id": "ototoxicity",
+  "name": "Hearing loss",
+  "system": "auditory",
+  "status": "ighg-published",
+  "ariaStatus": "Not yet adapted by an ARIA panel",
+  "reviewed": false,
+  "source": {
+    "org": "IGHG",
+    "year": 2019,
+    "document": "Published recommendations, July 2026",
+    "pages": [
+      21,
+      21
+    ],
+    "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
+    "url": "https://www.ighg.org/guidelines/topics/ototoxicity/",
+    "citation": "Clemens E, et al. Lancet Oncol 2019;20:e29-e41"
+  },
+  "summary": "Cisplatin and high-dose radiation to the head can cause permanent hearing loss and tinnitus. Early detection protects speech and schooling.",
+  "riskFactors": [
+    {
+      "text": "Cisplatin, with or without carboplatin over 1500 mg/m2",
+      "evidence": "Level A and B"
+    },
+    {
+      "text": "Head or brain radiation, 30 Gy or more",
+      "evidence": "Expert opinion"
+    },
+    {
+      "text": "CSF shunt",
+      "evidence": "Level B"
+    }
+  ],
+  "filters": [
+    "agent:cisplatin",
+    "agent:carboplatin",
+    "site:cranial",
+    "site:craniospinal",
+    "site:head_neck",
+    "site:eye_orbit",
+    "surgery:csf_shunt"
+  ],
+  "risk": [
+    {
+      "id": "risk",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "agent": "cisplatin"
+          },
+          {
+            "rt": "head",
+            "gte": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "shunt",
+      "label": "Possible risk after a CSF shunt",
+      "level": "reasonable",
+      "when": {
+        "surgery": "csf_shunt"
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "audiometry",
+      "text": "Hearing test every year under age 6, every 2 years from 6 to 12, then every 5 years",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Level C evidence and expert opinion",
+      "when": {
+        "tier": [
+          "risk"
+        ]
+      },
+      "schedule": {
+        "bands": [
+          {
+            "toAge": 6,
+            "everyYears": 1
+          },
+          {
+            "toAge": 13,
+            "everyYears": 2
+          },
+          {
+            "everyYears": 5
+          }
+        ]
+      },
+      "start": {
+        "yearsAfterEot": 0
+      }
+    },
+    {
+      "test": "audiometry",
+      "text": "Hearing test every 5 years may be reasonable",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Level C evidence and expert opinion",
+      "when": {
+        "tier": [
+          "shunt"
+        ]
+      },
+      "schedule": {
+        "everyYears": 5
+      },
+      "start": {
+        "yearsAfterEot": 0
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Refer to audiology when there are symptoms, tinnitus, or a loss of more than 15 dB."
+  ],
+  "considerations": [
+    "Children under 6 need testing by an audiologist."
+  ],
+  "ros": [
+    "hearing"
+  ],
+  "exam": [
+    "heent"
+  ],
+  "openQuestions": [
+    "Carboplatin without cisplatin is not covered by the IGHG recommendation, but the ARIA retinoblastoma and low-grade glioma guidelines advise audiology after carboplatin. Which should apply?"
+  ]
+}
