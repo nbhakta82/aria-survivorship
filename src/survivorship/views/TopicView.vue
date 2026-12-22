@@ -8,6 +8,7 @@ import CommentLink from '../components/CommentLink.vue'
 import DoseTable from '../components/DoseTable.vue'
 import StratumDots from '../components/StratumDots.vue'
 import { useSurvivorship, STRENGTH } from '../context.js'
+import { planCode, planRoute, stay, useTopOfPage } from '../address.js'
 import { describe, modality } from '../engine/schedule.js'
 import { ORGANS } from '../engine/rules.js'
 
@@ -31,7 +32,9 @@ const TABS = [
   { id: 'resources', label: 'Resources', icon: 'fa-hand-holding-medical' }
 ]
 const section = computed(() => (TABS.some((t) => t.id === route.query.section) ? route.query.section : 'background'))
-const select = (tab) => router.replace({ query: { ...route.query, section: tab } })
+const select = (tab) => stay(router, { query: { ...route.query, section: tab }, hash: route.hash })
+const planOpen = computed(() => planCode(route) || String(route.query.plan || ''))
+useTopOfPage()
 
 function onKey(event, i) {
   const n = TABS.length
@@ -158,12 +161,12 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 <template>
   <div class="ag-surv container">
     <AppCrumbs :trail="[{ label: 'Late effects', to: { name: 'surv-late-effects' } }]" :current="name" />
-    <p v-if="route.query.plan" class="no-print">
-      <RouterLink :to="{ name: 'surv-plan', query: { p: route.query.plan, tab: 'risks' } }"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Back to the care plan</RouterLink>
+    <p v-if="planOpen" class="no-print">
+      <RouterLink :to="planRoute(planOpen, { tab: 'risks' })"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Back to the care plan</RouterLink>
     </p>
 
     <article v-if="topic" :key="topic.id">
-      <h1 class="s-topic">{{ topic.name }}</h1><span class="badge" style="background:#4b7a2b">IGHG {{ topic.source.year }}</span>
+      <h1 class="s-topic">{{ topic.name }}</h1><span class="badge" style="background:#4b7a2b">{{ topic.source.org }} {{ topic.source.year }}</span>
       <p class="s-muted mb-2">
         {{ topic.ariaStatus }}<template v-if="!topic.reviewed">. <strong>Not yet reviewed for ARIA</strong></template>.
       </p>
@@ -255,7 +258,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
         <template v-else>
           <ul class="s-list mb-3">
             <li>Citation: {{ topic.source.citation }}</li>
-            <li v-if="topic.source.url"><a :href="topic.source.url" target="_blank" rel="noopener">IGHG topic page</a></li>
+            <li v-if="topic.source.url"><a :href="topic.source.url" target="_blank" rel="noopener">{{ topic.source.org === 'IGHG' ? 'IGHG topic page' : 'ARIA Library' }}</a></li>
             <li v-if="topic.source.pdf"><a :href="pdfLink" target="_blank" rel="noopener">{{ topic.source.document }} (PDF<template v-if="pages">, {{ pages }}</template>)</a></li>
           </ul>
           <template v-if="topic.openQuestions?.length">

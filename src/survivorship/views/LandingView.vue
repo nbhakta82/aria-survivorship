@@ -16,7 +16,7 @@ const tools = [
   <div class="ag-surv container">
     <div class="s-hero">
       <h1>Survivorship care: beyond the cure</h1>
-      <p class="mb-0 fs-5">Navigating lifelong care for childhood cancer survivors</p>
+      <p class="mb-0">Navigating lifelong care for childhood cancer survivors</p>
     </div>
 
     <section aria-labelledby="surv-tools">

@@ -166,7 +166,7 @@ function diagnostics(doc, cursor, plan, v, id) {
     ])
   }
   if (v.notAdvised.length) note(`Not routinely recommended: ${v.notAdvised.map(({ row }) => row.test.name).join(', ')}.`)
-  note('Dots: resource stratum of the method, A (one dot) to D (four). Strata are placeholders.')
+  note('Dots: resource stratum of the method, A (one dot) to D (four). Contents of each stratum to be decided.')
 }
 
 function guidance(doc, cursor, plan, id) {

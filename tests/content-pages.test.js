@@ -100,7 +100,7 @@ describe('topic pages', () => {
     expect(router.currentRoute.value.query).toEqual({ section: 'actions', plan: 'abc' })
     expect(selected().text()).toBe('Recommended Actions')
     const back = wrapper.findAll('a').find((a) => a.text() === 'Back to the care plan')
-    expect(back.attributes('href')).toBe(`${base}/care-plan/view?p=abc&tab=risks`)
+    expect(back.attributes('href')).toBe(`${base}/care-plan/view?tab=risks#p=abc`)
   })
 })
 
@@ -119,7 +119,7 @@ describe('other pages', () => {
     const code = btoa(JSON.stringify({ v: 1, start: 2026 }))
     await submit(`https://example.org/#/care-book/survivorship/care-plan/view?p=${code}&tab=risks`)
     await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'))
-    expect(router.currentRoute.value.query).toEqual({ p: code })
+    expect(router.currentRoute.value.hash).toBe(`#p=${code}`)
   })
 
   test('learn pages and an unknown slug', async () => {

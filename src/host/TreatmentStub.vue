@@ -255,7 +255,7 @@ const chips = computed(() => {
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
-  font-size: 0.875rem;
+  font-size: .9rem;
   font-weight: 600;
 }
 .treatment__path li {
@@ -281,8 +281,8 @@ const chips = computed(() => {
   border-bottom: 1px solid #ced4da;
 }
 .treatment h2:not(.ag-sidebar__header) {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 600;
 }
 .treatment__cards {
   margin: 0;
@@ -306,7 +306,7 @@ const chips = computed(() => {
   left: 50%;
   color: #adb5bd;
   font-family: 'Font Awesome 5 Free';
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 900;
 }
 .treatment__icon {
@@ -339,8 +339,8 @@ const chips = computed(() => {
   min-width: 0;
 }
 .treatment__text h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
 }
 .treatment__text p {
   margin-bottom: 0.25rem;
@@ -365,14 +365,14 @@ const chips = computed(() => {
   max-width: 100%;
 }
 .treatment__cycle {
-  font-weight: 700;
+  font-weight: 600;
 }
 .treatment__chip {
   padding: 0.2rem 0.75rem;
   border-radius: 1rem;
   background: #456db2;
   color: #fff;
-  font-size: 0.875rem;
+  font-size: .9rem;
 }
 .treatment__survivorship {
   border: 2px solid #71ab45;
@@ -411,7 +411,7 @@ const chips = computed(() => {
   .treatment__icon {
     width: 48px;
     height: 48px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 }
 

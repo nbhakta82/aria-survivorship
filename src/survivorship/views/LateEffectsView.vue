@@ -3,6 +3,7 @@ import { computed, ref, useId } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppCrumbs from '../components/AppCrumbs.vue'
 import { useSurvivorship } from '../context.js'
+import { stay } from '../address.js'
 
 const { content } = useSurvivorship()
 const route = useRoute()
@@ -23,7 +24,7 @@ const known = new Set(groups.flatMap((g) => g.options.map((o) => o.token)))
 const ticked = computed(() => [...new Set([route.query.f ?? ''].flat().join(',').split(','))].filter((t) => known.has(t)))
 
 function setFilter(list) {
-  router.replace({ query: { ...route.query, f: list.length ? list.join(',') : undefined } })
+  stay(router, { query: { ...route.query, f: list.length ? list.join(',') : undefined } })
 }
 const toggle = (token, on) => setFilter(on ? [...ticked.value, token] : ticked.value.filter((t) => t !== token))
 
@@ -159,7 +160,7 @@ function clearAll() {
 }
 .systems { columns: 2 17rem; column-gap: 1.5rem; } .systems section { break-inside: avoid; }
 .disclaimer { font-size: .9rem; border-top: 1px solid #dee2e6; margin: 1.5rem 0 0; padding-top: .75rem; font-style: italic; } .disclaimer span { border-left: 1px solid #ced4da; margin-left: 10px; padding-left: 10px; }
-.info { font-size: 1.25rem; min-width: 2rem; text-align: center; }
+.info { font-size: 1.2rem; min-width: 2rem; text-align: center; }
 .group { border: 1px solid var(--s-line); border-radius: .25rem; padding: 0 .75rem; margin-bottom: .5rem; }
 .group summary { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }
 .group summary > span:first-child { margin-right: auto; }

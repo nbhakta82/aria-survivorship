@@ -76,7 +76,7 @@ const choices = [
 }
 .home-choices h2 {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .home-choices a {
   color: #491367;

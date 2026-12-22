@@ -31,6 +31,13 @@
     "aria": true
   },
   {
+    "id": "MED",
+    "name": "Medulloblastoma",
+    "ncsi": "CNS",
+    "slug": "medulloblastoma",
+    "aria": true
+  },
+  {
     "id": "CNS",
     "name": "Other brain or spinal tumor",
     "ncsi": "CNS"
@@ -38,7 +45,9 @@
   {
     "id": "NBL",
     "name": "Neuroblastoma",
-    "ncsi": "NEURO"
+    "ncsi": "NEURO",
+    "slug": "neuroblastoma",
+    "aria": true
   },
   {
     "id": "RBU",

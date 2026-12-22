@@ -5,7 +5,7 @@ import { missingEssentials } from '../engine/history.js'
 import { number } from './text.js'
 
 const YEARS_AHEAD = 60
-export const BASIS_NOTE = { 'aria-draft': 'ARIA draft, not IGHG', wireframe: 'Not from IGHG', placeholder: 'Placeholder' }
+export const BASIS_NOTE = { 'aria-amg': 'ARIA guideline', cog: 'COG value, not IGHG', placeholder: 'Placeholder' }
 export const STRENGTH_NOTE = { strong: 'Strong recommendation', moderate: 'Moderate recommendation', shared: 'Shared decision', notRecommended: 'Not recommended', context: 'As clinically indicated' }
 
 export const unique = (list) => [...new Set(list)]

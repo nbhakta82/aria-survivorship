@@ -82,7 +82,7 @@ watch(
   padding: 0.5rem 1rem;
   border-radius: 0.25rem;
   background: #fff;
-  font-weight: 700;
+  font-weight: 600;
 }
 .skip-link:focus {
   top: 0.5rem;

@@ -3,9 +3,11 @@ import { describe, expect, test } from 'vitest'
 import { bundledContent as c } from '../src/survivorship/content/index.js'
 import { emptyHistory, applyRegimen, yearProblems } from '../src/survivorship/engine/history.js'
 import { buildPlan } from '../src/survivorship/engine/plan.js'
-import { assessTopic, doxorubicinEquivalent } from '../src/survivorship/engine/rules.js'
+import { assessTopic, doseToOrgan, doxorubicinEquivalent } from '../src/survivorship/engine/rules.js'
 import { followUpLevel } from '../src/survivorship/engine/ncsi.js'
 import { encodePlan, decodePlan } from '../src/survivorship/engine/codec.js'
+import { readSite } from '../src/survivorship/engine/site.js'
+import { ariaSite } from '../src/survivorship/aria/site.js'
 import { likelyExposures } from '../src/survivorship/engine/estimate.js'
 
 const none = { status: 'no', items: [] }
@@ -80,7 +82,7 @@ describe('other recommendations', () => {
   })
   test('hearing tests follow age', () => {
     expect(due(history({ yob: 2022, yod: 2024, eot: 2025, chemo: chemo({ cisplatin: 400 }) }), 'audiometry', 2026, 2045)).toEqual([2026, 2027, 2028, 2030, 2032, 2034, 2036, 2041])
-    expect(topic('ototoxicity', history({ chemo: chemo({ carboplatin: 3000 }) })).status).toBe('none')
+    expect(topic('ototoxicity', history({ chemo: chemo({ carboplatin: 3000 }) })).tier.id).toBe('carboplatin')
   })
   test('DXA on entry and at age 25', () => {
     expect(due(history({ rt: rt({ cranial: 24 }) }), 'dxa', 2026, 2060)).toEqual([2026, 2035])
@@ -263,4 +265,54 @@ describe('findings of the independent review against IGHG (22 December 2026)', (
   test('unknown relapse history does not settle the ALL level', () => {
     expect(followUpLevel(history({ diagnosis: 'ALL', chemo: chemo({ vincristine: 10 }), conditions: { status: 'unknown', items: [] } }), c)).toMatchObject({ level: 3, possible: [1, 3] })
   })
+})
+
+describe('the stratum of the hospital', () => {
+  const stores = (codes, extra = {}) => ({
+    resources: { siteGlobalId: '1-23', resourcesProfile: Object.entries(codes).map(([resourceId, selectionTypeValueCode]) => ({ siteGlobalId: '1-23', resourceId: ` ${resourceId} `, selectionTypeValueCode })), strataResMap: [], GuestUserResources: [], ...extra },
+    siteInfo: { selectedSiteInfo: { siteGlobalId: '1-23', sitePreferredName: 'Hospital' } },
+    globalSearch: { availableStrataForRes: [{ diseaseCode: 'HOD', strataCode: 'C' }] }
+  })
+  const read = (s) => readSite(ariaSite(s), c)
+
+  test('is the highest one whose resources are all available, from ARIA store fields', () => {
+    expect(read(stores({ ultrasound: 'A', xray: 'M' })).stratum).toBe('B')
+    expect(read(stores({ ultrasound: 'A', xray: 'N', echo: 'Y', audiometry: 'Y', mammography: 'Y' })).stratum).toBe('A')
+    expect(read(stores({ ultrasound: 'A', xray: 'A', echo: 'Y', audiometry: 'A', mammography: 'M' })).stratum).toBe('C')
+    expect(read(stores({})).known).toBe(false)
+    expect(read(stores({})).stratum).toBe('A')
+    expect(read(stores({})).treatmentStratum('HOD')).toBe('C')
+  })
+  test('ignores the resources of another hospital, and reads a guest profile from its own place', () => {
+    const s = stores({ ultrasound: 'A', xray: 'A' }); s.resources.siteGlobalId = '9-99'
+    expect(read(s).known).toBe(false)
+    s.resources.siteGlobalId = '0-001'
+    s.resources.GuestUserResources = { siteGlobalId: '0-001', resources: [{ resourceId: 'ultrasound', selectionTypeValueCode: 'A' }, { resourceId: 'xray', selectionTypeValueCode: 'A' }] }
+    expect(read(s).stratum).toBe('B')
+  })
+  test('uses the resource map of ARIA when it has a row for survivorship', () => {
+    const s = stores({ R12: 'A' }, { strataResMap: [{ diseaseCode: 'SURV', stratumTable: [{ strataCode: 'C', resourceList: 'R12, R99' }, { strataCode: 'B', resourceList: 'R12' }, { strataCode: 'A', resourceList: '' }] }] })
+    expect(read(s).stratum).toBe('B')
+  })
+})
+
+describe('follow-up from the ARIA guidelines', () => {
+  test('carboplatin alone: yearly hearing tests for 5 years, then as indicated; cisplatin follows IGHG', () => {
+    const cell = (h, y) => buildPlan(h, c).rows.find((r) => r.test.id === 'audiometry')?.cell(y)
+    const h = history({ chemo: chemo({ carboplatin: 4000 }), eot: 2024 })
+    expect([2026, 2027, 2028, 2029].map((y) => cell(h, y).status)).toEqual(['due', 'due', 'due', 'due'])
+    expect(cell(h, 2030).status).toBe('context')
+    expect(cell(history({ chemo: chemo({ cisplatin: 400 }), eot: 2024 }), 2035).status).not.toBe('context')
+  })
+  test('neck radiation: yearly TSH and T4', () => {
+    expect(due(history({ rt: rt({ neck: 21 }) }), 'ft4_tsh', 2026, 2029)).toEqual([2026, 2027, 2028, 2029])
+  })
+})
+
+test('craniospinal radiation with a boost counts the highest dose to an organ, not the sum', () => {
+  const { set, regimen } = c.findRegimen('MED-B-AR-A9961A')
+  const h = applyRegimen(history({ yob: 2018 }), set, regimen).history
+  expect(doseToOrgan('brain', { history: h, content: c }).map((s) => s.total)).toEqual([23.4, 54])
+  expect(topic('ototoxicity', h).tier.id).toBe('risk')
+  expect(followUpLevel(h, c).level).toBe(3)
 })

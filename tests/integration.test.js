@@ -1,0 +1,108 @@
+// Runs the module inside a small copy of ARIA 6.3.0: its routes, sign-in guard, scrolling and store fields, read from the live site.
+import { createApp, h, nextTick, reactive } from 'vue'
+import { createPinia } from 'pinia'
+import { createRouter, createWebHistory, RouterView } from 'vue-router'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { createSurvivorship, ariaSite, diseaseLink, encodePlan, emptyHistory, survivorshipLink, syncDisease } from '../src/survivorship/index.js'
+
+const Page = { render: () => h('p', 'ARIA page') }
+const ARIA_ROUTES = [
+  ['/', 'home'], ['/login', 'login'], ['/auth', 'auth'], ['/register', 'registration'], ['/account-settings', 'account-settings'], ['/site-settings', 'site-settings'],
+  ['/:cancer?/overview', 'overview'], ['/faq', 'FAQ'], ['/about', 'About'], ['/user-guides', 'user-guide'], ['/contact', 'contact-and-support'], ['/release-notes', 'ReleaseNotes'],
+  ['/terms-of-use', 'terms-of-use'], ['/care-book', 'care-book'], ['/care-book/supportive-care', 'supportive-care-preview'], ['/care-book/palliative-care', 'palliative-care-preview'],
+  ['/care-tools', 'headerCalculator'], ['/care-tools/:calculator', 'calculators'], ['/library', 'library'], ['/:diseaseType?/surgery-details', 'surgery-details'],
+  ['/:diseaseType?/radiotherapy-details', 'radiotherapy-details'], ['/:cancer?/pre-evaluations/:id?', 'pre-evaluations'], ['/:cancer?/staging-risk', 'staging-risk'], ['/:cancer?/treatment-plan/:id?', 'treatment-plan']
+].map(([path, name]) => ({ path, name, component: Page }))
+
+let aria
+async function start(at) {
+  document.body.innerHTML = '<div id="app"></div>'
+  const user = { isLoggedIn: true }
+  const globalSearch = reactive({ diagnosis: '', diagnosisName: '', diagnosisUrl: '', availableStrataForRes: [{ diseaseCode: 'HOD', strataCode: 'C' }], setDiagnosis(v) { this.diagnosis = v }, setDiagnosisName(v) { this.diagnosisName = v }, setDiagnosisURL(v) { this.diagnosisUrl = v } })
+  const stores = { globalSearch, siteInfo: reactive({ selectedSiteInfo: { sitePreferredName: 'Test Hospital', siteGlobalId: '1-1' } }), resources: reactive({ siteGlobalId: '1-1', strataResMap: [], GuestUserResources: [], resourcesProfile: ['ultrasound', 'xray'].map((resourceId) => ({ siteGlobalId: '1-1', resourceId, selectionTypeValueCode: 'A' })) }) }
+  const track = vi.fn()
+  const module = createSurvivorship({ site: () => ariaSite(stores), onDisease: syncDisease(globalSearch), track })
+  const router = createRouter({ history: createWebHistory(), routes: [...ARIA_ROUTES, ...module.routes], scrollBehavior: (to) => (to.hash ? { el: to.hash } : { left: 0, top: 0 }) })
+  router.beforeEach((to, _from, next) => (to.matched.some((r) => r.meta.requiresAuth) && !user.isLoggedIn ? next({ name: 'login' }) : next()))
+  const app = createApp({ render: () => h(RouterView) }).use(createPinia()).use(router).use(module)
+  await router.push(at)
+  app.mount('#app')
+  await vi.waitFor(() => expect(document.querySelector('h1, h2')).toBeTruthy())
+  aria = { app, router, module, stores, user, track }
+  return aria
+}
+const settle = async () => { await nextTick(); await new Promise((r) => setTimeout(r, 60)) }
+
+beforeEach(() => {
+  aria?.app.unmount()
+  window.scrollTo = vi.fn((to) => { window.scrollY = to.top })
+  window.scrollY = 0
+})
+
+describe('inside ARIA', () => {
+  test('no address or name collides, and every page asks for sign-in', async () => {
+    const { module, router, user } = await start('/care-book/survivorship')
+    const names = ARIA_ROUTES.map((r) => r.name)
+    expect(module.routes.filter((r) => names.includes(r.name) || !r.meta.requiresAuth)).toEqual([])
+    for (const r of ARIA_ROUTES) expect(router.resolve({ name: r.name, params: { calculator: 'bsa' } }).name).toBe(r.name)
+    for (const r of ARIA_ROUTES) expect(router.resolve(r.path.replace(':cancer?', 'hodgkin-lymphoma').replace(':diseaseType?', 'hodgkin-lymphoma').replace(':calculator', 'bsa').replace('/:id?', '')).name).toBe(r.name)
+    user.isLoggedIn = false
+    await router.push('/care-book/survivorship/care-plan/new')
+    expect(router.currentRoute.value.name).toBe('login')
+  })
+
+  test('the disease page starts at the stratum of the hospital and tells ARIA which disease is open', async () => {
+    const { router, stores } = await start('/hodgkin-lymphoma/survivorship')
+    expect(document.querySelector('#d-s').value).toBe('C')
+    expect(stores.globalSearch.diagnosis).toBe('HOD')
+    expect(router.resolve(diseaseLink(stores.globalSearch, 'HOD-C-3')).path).toBe('/hodgkin-lymphoma/survivorship/HOD-C-3')
+  })
+
+  test('a plan ID that ARIA uses for several treatments opens, and the treatment can be chosen', async () => {
+    await start('/medulloblastoma/survivorship/MED-B-1')
+    expect(document.querySelector('#d-p').value).toBe('MED-B-1')
+    const given = document.querySelector('#d-g'); given.value = 'MED-B-AR-A9961A'; given.dispatchEvent(new Event('change'))
+    await settle()
+    expect(document.querySelector('aside').textContent).toMatch(/Lomustine \(CCNU\)600/)
+    expect(document.querySelector('#d-p').value).toBe('MED-B-1')
+  })
+
+  test('a choice does not throw the user to the top of the page', async () => {
+    await start('/hodgkin-lymphoma/survivorship')
+    window.scrollY = 600
+    const select = document.querySelector('#d-s'); select.value = 'A'; select.dispatchEvent(new Event('change'))
+    await settle()
+    expect(window.location.pathname).toMatch(/HOD-A/)
+    expect(window.scrollY).toBe(600)
+  })
+
+  test('the hospital decides the stratum of a new plan; a change stays with the patient and is counted', async () => {
+    const { stores, track } = await start('/care-book/survivorship/care-plan/new')
+    expect(document.querySelector('#stratum').value).toBe('B')
+    const select = document.querySelector('#stratum'); select.value = 'D'; select.dispatchEvent(new Event('change'))
+    await settle()
+    expect(document.body.textContent).toContain('Changed for this patient')
+    expect(stores.resources.resourcesProfile).toHaveLength(2)
+    expect(track).toHaveBeenCalledWith('Stratum', 'Stratum D')
+  })
+
+  test('the treatment history is never in the part of the address that a server receives, nor in browser storage', async () => {
+    const code = encodePlan({ ...emptyHistory(2026), sex: 'female', yob: 2010, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } } })
+    await start(`/care-book/survivorship/care-plan/view?p=${code}`)
+    await settle()
+    expect(window.location.search).not.toContain(code.slice(0, 20))
+    expect(window.location.hash).toContain(code)
+    document.querySelector('#tab-overview').click()
+    await settle()
+    expect(window.location.search).toContain('tab=overview')
+    expect(window.location.hash).toContain(code)
+    expect(JSON.stringify({ ...window.localStorage, ...window.sessionStorage })).not.toContain('doxorubicin')
+  })
+
+  test("the entries of ARIA's Survivorship menu find their topic", async () => {
+    const { module } = await start('/care-book/survivorship')
+    expect(survivorshipLink('Cardiomyopathy', module.content).params.topic).toBe('cardiomyopathy')
+    expect(survivorshipLink('Low bone mineral density', module.content).params.topic).toBe('bone-mineral-density')
+    expect(survivorshipLink('Something new', module.content).name).toBe('surv-landing')
+  })
+})

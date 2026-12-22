@@ -106,7 +106,7 @@ function print() {
       </nav>
 
       <div class="ag-top__icons">
-        <RouterLink class="ag-icon d-none d-sm-flex" to="/account" aria-label="Account" title="Account">
+        <RouterLink class="ag-icon d-none d-sm-flex" to="/site-settings" aria-label="Account" title="Account">
           <i class="fas fa-user-circle" aria-hidden="true"></i>
         </RouterLink>
         <RouterLink
@@ -136,7 +136,7 @@ function print() {
                 <li class="d-sm-none">
                   <button type="button" class="dropdown-item" @click="print">Print or save as PDF</button>
                 </li>
-                <li class="d-sm-none"><RouterLink class="dropdown-item" to="/account">Account</RouterLink></li>
+                <li class="d-sm-none"><RouterLink class="dropdown-item" to="/site-settings">Account</RouterLink></li>
                 <li class="d-sm-none">
                   <RouterLink class="dropdown-item" to="/notifications">Notifications</RouterLink>
                 </li>
@@ -211,8 +211,8 @@ function print() {
   border-radius: 1rem;
   background: #712d91;
   color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: .8rem;
+  font-weight: 600;
 }
 .ag-top {
   position: relative;
@@ -235,7 +235,7 @@ function print() {
   border-radius: 1rem;
   background: #e3d5e9;
   color: #491367;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 .ag-top__nav ul {
@@ -274,7 +274,7 @@ function print() {
   border-radius: 50%;
   background: transparent;
   color: #495057;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   text-decoration: none;
 }
 .ag-top__icons :deep(.ag-icon.d-none) {
@@ -305,7 +305,7 @@ function print() {
 .ag-home-icon {
   flex: none;
   color: #fff;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
 }
 .ag-bar :deep(.ag-export) {
   padding: 0.15rem 0.9rem;
@@ -326,7 +326,7 @@ function print() {
   }
   .ag-top__nav a {
     padding: 0 0.4rem;
-    font-size: 0.875rem;
+    font-size: .9rem;
   }
 }
 @media (max-width: 575.98px) {
@@ -352,7 +352,7 @@ function print() {
   }
   .ag-bar nav {
     gap: 1rem;
-    font-size: 0.875rem;
+    font-size: .9rem;
   }
   .ag-bar .ag-plan-nav {
     column-gap: 1rem;
@@ -364,7 +364,7 @@ function print() {
   }
   .ag-top :deep(.ag-disease-toggle) {
     padding: 0.3rem 0.5rem;
-    font-size: 0.75rem;
+    font-size: .8rem;
   }
 }
 </style>

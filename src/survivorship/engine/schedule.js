@@ -105,6 +105,7 @@ function ended(item, history, year) {
   const t = timeline(history)
   if (item.end.afterAge !== undefined) return (ageIn(history, year) ?? 0) > item.end.afterAge
   if (item.end.yearsAfterDx !== undefined) return t.yod !== null && year > t.yod + item.end.yearsAfterDx
+  if (item.end.yearsAfterEot !== undefined) return t.eot !== null && year > t.eot + item.end.yearsAfterEot
   return false
 }
 
@@ -159,6 +160,7 @@ export function buildRow(test, entries, history, content) {
         if (chosen) return onChoice(e, year)
         return { e, rank: 3, status: 'shared', label: 'Shared decision' }
       }
+      if (item.end?.then === 'context' && ended(item, history, year)) return { e, rank: 4, status: 'context', label: 'As clinically indicated' }
       if (ended(item, history, year)) return chosen ? onChoice(e, year) : { e, rank: 3, status: 'shared', label: 'Shared decision', continuation: true }
       const { ruleYear } = startYear(item, timeline(history), { history, content })
       if (ruleYear && year < ruleYear && item.beforeStart) return { e, rank: 4, status: 'context', label: item.beforeStart }

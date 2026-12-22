@@ -69,11 +69,11 @@ const others = computed(() => pages.filter((p) => p !== page.value))
 </template>
 
 <style scoped>
-.draft { display: inline-block; font-size: .875rem; }
+.draft { display: inline-block; font-size: .9rem; }
 .steps { display: flex; flex-direction: column; gap: .75rem; list-style: none; padding: 0; margin: 0; }
 .steps li { display: flex; gap: .75rem; align-items: flex-start; position: relative; }
 .steps li:not(:last-child)::after { content: ''; position: absolute; background: var(--s-lilac); left: calc(1.125rem - 1px); top: 2.25rem; bottom: -.75rem; width: 2px; }
-.num { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--s-primary); color: #fff; font-weight: 700; }
+.num { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--s-primary); color: #fff; font-weight: 600; }
 @media (min-width: 768px) {
   .steps { flex-direction: row; }
   .steps li { flex: 1 1 0; flex-direction: column; align-items: center; text-align: center; min-width: 0; }

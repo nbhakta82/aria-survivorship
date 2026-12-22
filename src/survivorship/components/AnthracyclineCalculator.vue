@@ -10,7 +10,7 @@ import { useHistoryStore } from '../store.js'
 
 defineProps({ heading: { type: String, default: 'h2' } })
 
-const { content, defaultStratum } = useSurvivorship()
+const { content, site } = useSurvivorship()
 const router = useRouter()
 const store = useHistoryStore()
 const uid = useId()
@@ -44,7 +44,7 @@ function reset() {
 }
 
 function useInPlan() {
-  if (!store.history.regimen && !store.history.chemo.status) store.history.stratum = defaultStratum()
+  if (!store.history.regimen && !store.history.chemo.status) store.history.stratum = site().stratum
   const others = Object.fromEntries(Object.entries(store.history.chemo?.agents || {}).filter(([id]) => !(id in factors)))
   store.history.chemo = { status: 'yes', agents: { ...others, ...agents.value } }
   router.push({ name: 'surv-generator' })
@@ -93,13 +93,13 @@ function useInPlan() {
 </template>
 
 <style scoped>
-.title { font-size: 1.125rem; font-weight: 700; }
+.title { font-size: 1.2rem; font-weight: 600; }
 /* Keeps the screen-reader text in table cells inside the scrolling box */
 .s-scroll { position: relative; }
 .dose { min-width: 4.5rem; max-width: 9rem; min-height: 40px; }
 @media (max-width: 575px) {
-  .s-table { font-size: .875rem; }
+  .s-table { font-size: .9rem; }
   .s-table th, .s-table td { padding: .4rem .3rem; }
-  .s-table thead th { font-size: .75rem; }
+  .s-table thead th { font-size: .8rem; }
 }
 </style>

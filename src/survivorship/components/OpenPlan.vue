@@ -4,6 +4,7 @@ import { ref, useId } from 'vue'
 import { useRouter } from 'vue-router'
 import { useSurvivorship } from '../context.js'
 import { decodePlan } from '../engine/codec.js'
+import { planRoute } from '../address.js'
 const { content } = useSurvivorship()
 const router = useRouter()
 const uid = useId()
@@ -16,7 +17,7 @@ function open() {
   if (!code) { error.value = text ? 'This does not look like a plan link or code. Copy the whole link and try again.' : 'Paste a plan link or code first.'; return }
   try { decodePlan(code, content) } catch (e) { error.value = e.message; return }
   error.value = ''
-  router.push({ name: 'surv-plan', query: { p: code } })
+  router.push(planRoute(code))
 }
 </script>
 <template>

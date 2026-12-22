@@ -11,7 +11,7 @@ export const COLOR = {
   head: hex('#3f3f3f'), black: rgb(0, 0, 0), white: rgb(1, 1, 1)
 }
 const SIZES = { a4: [595.28, 841.89], letter: [612, 792] }
-export const DISCLAIMER = 'Prototype for testing. Not for clinical use. Based on IGHG recommendations, July 2026; not yet reviewed by ARIA panels.'
+export const DISCLAIMER = 'Prototype for testing. Not for clinical use. Based on IGHG recommendations, July 2026, and ARIA guidelines; not yet reviewed by ARIA panels.'
 const MARGIN = 36
 const BOTTOM = 52
 const PAD = 3

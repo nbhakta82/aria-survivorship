@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useSurvivorship } from '../../context.js'
 import ModalDialog from '../ModalDialog.vue'
+import SiteStratum from '../SiteStratum.vue'
 import PatientFactors from './PatientFactors.vue'
 const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true } })
 const emit = defineEmits(['update', 'close'])
@@ -13,8 +14,7 @@ const tests = computed(() => props.plan.rows.filter((r) => ['lab', 'imaging', 't
 <template>
   <ModalDialog title="Adjust care plan" @close="emit('close')">
     <h3>Resources</h3>
-    <label class="form-label" for="adj-s">Resource stratum for the whole plan</label>
-    <select id="adj-s" class="form-select mb-2" :value="h.stratum" @change="emit('update', (x) => { x.stratum = $event.target.value })"><option v-for="l in content.strata.levels" :key="l.id" :value="l.id">{{ l.name }}: {{ l.description }}</option></select>
+    <SiteStratum id="adj-s" class="mb-2" light :model-value="h.stratum" @update:model-value="(id) => emit('update', (x) => { x.stratum = id })" />
     <p v-if="changed.length" class="s-small">Changed for single tests: {{ changed.join(', ') }}. <button type="button" class="btn btn-link s-small" @click="emit('update', (x) => { x.strataByTest = {} })">Undo all</button></p>
     <h3 class="mt-4">Patient factors in {{ year }}</h3><PatientFactors :history="h" :year="year" @update="(f) => emit('update', f)" />
     <h3 class="mt-4">Tests already done</h3><p class="s-small s-muted">Give the year of the latest test. The next one is counted from there.</p>

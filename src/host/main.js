@@ -12,9 +12,10 @@ import HomeView from './HomeView.vue'
 import NotInPrototype from './NotInPrototype.vue'
 import TreatmentStub from './TreatmentStub.vue'
 import { DISEASES, findPlan, plansFor } from './diseases'
+import { currentSite } from './site'
 
 const repo = { owner: 'nbhakta82', name: 'aria-survivorship' }
-const survivorship = createSurvivorship({ hostName: 'prototype', repo, diseaseFrame: DiseaseFrame })
+const survivorship = createSurvivorship({ repo, site: currentSite })
 const slugs = DISEASES.map((d) => d.slug).join('|')
 
 const router = createRouter({
@@ -34,6 +35,7 @@ const router = createRouter({
       })
     },
     ...survivorship.routes,
+    { path: '/site-settings', name: 'host-site', component: () => import('./SiteView.vue'), meta: { title: 'Site resources' } },
     { path: '/team', name: 'host-team', component: () => import('./TeamView.vue'), meta: { title: 'Who is working' } },
     {
       path: '/review',

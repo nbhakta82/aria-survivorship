@@ -65,7 +65,7 @@ const feedbackUrl = computed(() => {
   padding: 1.5rem 0 0;
   background: #fff;
   color: #495057;
-  font-size: 0.85rem;
+  font-size: .9rem;
   text-align: center;
 }
 .ag-footer ul {
@@ -80,14 +80,14 @@ const feedbackUrl = computed(() => {
   gap: 0.5rem 2.5rem;
   color: #491367;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ag-footer__links {
   gap: 0.25rem 1.5rem;
 }
 .ag-footer__links a {
   color: #712d91;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ag-footer__disclaimer {
   max-width: 60rem;
@@ -107,7 +107,7 @@ const feedbackUrl = computed(() => {
   background: #491367;
   box-shadow: 0 0.2rem 0.6rem #00000040;
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 @media (max-width: 575.98px) {

@@ -18,7 +18,8 @@
     "Dexrazoxane 10:1 may be considered for doxorubicin (p130).",
     "Radiotherapy is for unresectable or incompletely resected disease (also refusal of surgery, or palliation) (p29, p98); it can therefore occur in any group.",
     "Severe malnutrition may lead to reduced initial doxorubicin doses (p31).",
-    "Ifosfamide cumulative dose above 45-80 g/m2 is flagged as a kidney toxicity risk factor (p124)."
+    "Ifosfamide cumulative dose above 45-80 g/m2 is flagged as a kidney toxicity risk factor (p124).",
+    "Cisplatin in stratum A: 100 mg/m2 per cycle, 600 in total. The regimen tables (p112-113) and the trial they cite (Souhami 1997, Lancet 350:911, PMID 9314869) agree. The 90 mg/m2 on p69 belongs to an evidence table (Morsy 2020) and should be corrected in the guideline."
   ],
   "regimens": [
     {
@@ -75,9 +76,11 @@
       "hct": null,
       "questions": [
         "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
-        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
         "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
         "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ],
+      "sourceNotes": [
+        "Cisplatin is 100 mg/m2 per cycle: the regimen tables (p112-113) and the trial they cite (Souhami 1997, Lancet 350:911, PMID 9314869) agree. The 90 mg/m2 on p69 belongs to an evidence table (Morsy 2020) and should be corrected in the guideline."
       ]
     },
     {
@@ -140,9 +143,11 @@
       "hct": null,
       "questions": [
         "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
-        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
         "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
         "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ],
+      "sourceNotes": [
+        "Cisplatin is 100 mg/m2 per cycle: the regimen tables (p112-113) and the trial they cite (Souhami 1997, Lancet 350:911, PMID 9314869) agree. The 90 mg/m2 on p69 belongs to an evidence table (Morsy 2020) and should be corrected in the guideline."
       ]
     },
     {
@@ -211,10 +216,12 @@
       "hct": null,
       "questions": [
         "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
-        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
         "Stratum A states radiotherapy is not commonly available (p17).",
         "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
         "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ],
+      "sourceNotes": [
+        "Cisplatin is 100 mg/m2 per cycle: the regimen tables (p112-113) and the trial they cite (Souhami 1997, Lancet 350:911, PMID 9314869) agree. The 90 mg/m2 on p69 belongs to an evidence table (Morsy 2020) and should be corrected in the guideline."
       ]
     },
     {
@@ -299,10 +306,12 @@
       "hct": null,
       "questions": [
         "Without G-CSF the guideline requires a 25% dose reduction: doxorubicin 337.5 and cisplatin 450 mg/m2 (see OST-A-noGCSF). Confirm whether the patient had G-CSF.",
-        "Evidence table (p69) says cisplatin 90 mg/m2/cycle for OST-A-1 to A-4 (would give 540 mg/m2), but the regimen tables (p112-113) say 100 mg/m2. 600 used here; confirm with the guideline team.",
         "Stratum A states radiotherapy is not commonly available (p17).",
         "Dexrazoxane (10:1 ratio to doxorubicin) is 'consider if available', at physician discretion (p130); record actual use.",
         "Totals are planned full doses; toxicity modifications (hearing, kidney, heart) may lower them, and cisplatin may be replaced by carboplatin for hearing loss (p121-123)."
+      ],
+      "sourceNotes": [
+        "Cisplatin is 100 mg/m2 per cycle: the regimen tables (p112-113) and the trial they cite (Souhami 1997, Lancet 350:911, PMID 9314869) agree. The 90 mg/m2 on p69 belongs to an evidence table (Morsy 2020) and should be corrected in the guideline."
       ]
     },
     {

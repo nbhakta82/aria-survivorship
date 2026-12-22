@@ -16,8 +16,8 @@ export function commentUrl(repo, id, kind = 'content') {
 
 export const BASIS = {
   ighg: { label: 'IGHG', title: 'From the IGHG published recommendations, July 2026' },
-  'aria-draft': { label: 'ARIA draft', title: 'From the draft ARIA content in the MURAL; not in IGHG' },
-  wireframe: { label: 'Wireframe', title: 'Shown in the MURAL wireframe; no guideline source yet' },
+  'aria-amg': { label: 'ARIA AMG', title: 'From an ARIA adapted management guideline' },
+  cog: { label: 'COG', title: "Children's Oncology Group value; neither IGHG nor an ARIA guideline gives one" },
   placeholder: { label: 'Placeholder', title: 'Not a recommendation. Stands in until the ARIA panel decides' }
 }
 export const STATUS = {

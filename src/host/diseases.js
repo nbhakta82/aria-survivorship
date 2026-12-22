@@ -1,4 +1,4 @@
-// The five ARIA diseases that have survivorship content, and their treatment plans.
+// The ARIA diseases that have survivorship content, and their treatment plans.
 const files = import.meta.glob('../survivorship/content/regimens/*.json', { eager: true, import: 'default' })
 
 export const DISEASES = [
@@ -6,6 +6,8 @@ export const DISEASES = [
   { slug: 'acute-lymphoblastic-leukemia', name: 'Acute Lymphoblastic Leukemia' },
   { slug: 'osteosarcoma', name: 'Osteosarcoma' },
   { slug: 'low-grade-glioma', name: 'Low-Grade Glioma' },
+  { slug: 'medulloblastoma', name: 'Medulloblastoma' },
+  { slug: 'neuroblastoma', name: 'Neuroblastoma' },
   { slug: 'retinoblastoma-unilateral', name: 'Retinoblastoma Unilateral' }
 ]
 

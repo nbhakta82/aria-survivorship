@@ -79,7 +79,7 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 }
 .disease-frame__badge {
   background: var(--bs-success);
-  font-size: 0.95rem;
+  font-size: .9rem;
   white-space: normal;
 }
 .disease-steps ol {

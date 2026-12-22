@@ -2,6 +2,7 @@
 /* Quick reference for one late effect: who, what, how often, what next. Used on the regimen page and in the care plan. */
 import { computed } from 'vue'
 import { useSurvivorship, STRENGTH } from '../context.js'
+import { planHash } from '../address.js'
 import { modality } from '../engine/schedule.js'
 import { evaluate, NO } from '../engine/rules.js'
 import { isGrowing, isPubertyComplete } from '../engine/schedule.js'
@@ -15,7 +16,7 @@ const via = (test) => modality(content.testById[test], props.history, props.year
 </script>
 <template>
   <article class="s-card" aria-live="polite">
-    <div class="d-flex justify-content-between gap-2 flex-wrap"><h2>{{ assessment.topic.name }}</h2><span class="s-small s-muted">IGHG {{ assessment.topic.source.year }}</span></div>
+    <div class="d-flex justify-content-between gap-2 flex-wrap"><h2>{{ assessment.topic.name }}</h2><span class="s-small s-muted">{{ assessment.topic.source.org }} {{ assessment.topic.source.year }}</span></div>
     <p>{{ assessment.topic.summary }}</p>
     <template v-if="assessment.because.length"><h3>Why it is listed</h3><ul class="s-list mb-3"><li v-for="b in assessment.because" :key="b">{{ b }}</li></ul></template>
     <div v-if="assessment.missing.length" class="s-note warn"><strong>Cannot be settled without:</strong><ul class="s-list"><li v-for="m in assessment.missing" :key="m">{{ m }}</li></ul></div>
@@ -29,6 +30,6 @@ const via = (test) => modality(content.testById[test], props.history, props.year
     <template v-for="p in assessment.topic.specialPopulations" :key="p.name"><h3>{{ p.name }}</h3><p>{{ p.text }}</p></template>
     <h3>When something is abnormal</h3><ul class="s-list mb-3"><li v-for="a in assessment.topic.actions" :key="a">{{ a }}</li></ul>
     <template v-if="assessment.topic.considerations.length"><h3>Also consider</h3><ul class="s-list mb-3"><li v-for="a in assessment.topic.considerations" :key="a">{{ a }}</li></ul></template>
-    <div class="d-flex flex-wrap gap-3 align-items-center"><RouterLink class="btn btn-primary" :to="{ name: 'surv-topic', params: { topic: assessment.topic.id }, query: backToPlan ? { plan: backToPlan } : {} }">View full guideline</RouterLink><CommentLink :id="`late-effects/${assessment.topic.id}`" /></div>
+    <div class="d-flex flex-wrap gap-3 align-items-center"><RouterLink class="btn btn-primary" :to="{ name: 'surv-topic', params: { topic: assessment.topic.id }, hash: planHash(backToPlan) }">View full guideline</RouterLink><CommentLink :id="`late-effects/${assessment.topic.id}`" /></div>
   </article>
 </template>

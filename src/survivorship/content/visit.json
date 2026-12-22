@@ -2,60 +2,16 @@
   "baseline": [
     {
       "test": "history_physical",
-      "text": "History and physical examination every year",
+      "text": "History and physical examination every year. In the first two years after treatment the ARIA guidelines ask for more frequent visits, to look for relapse",
       "strength": "context",
-      "basis": "wireframe",
-      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG Hodgkin lymphoma v1.4, pages 76-77 (annually from the third year); retinoblastoma p 70 and low-grade glioma pages 79-80 say the same",
       "when": {
         "always": true
       },
       "schedule": {
         "everyYears": 1
       }
-    },
-    {
-      "test": "dental",
-      "text": "Dental examination and cleaning every 6 months",
-      "strength": "context",
-      "basis": "wireframe",
-      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
-      "when": {
-        "always": true
-      },
-      "schedule": {
-        "everyMonths": 6
-      }
-    },
-    {
-      "test": "cervical",
-      "text": "Follow the national program",
-      "strength": "context",
-      "basis": "wireframe",
-      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
-      "when": {
-        "sex": "female"
-      },
-      "schedule": {
-        "context": true
-      },
-      "start": {
-        "minAge": 21
-      },
-      "label": "National program"
-    },
-    {
-      "test": "colorectal",
-      "text": "Follow the national program for the general population",
-      "strength": "context",
-      "basis": "wireframe",
-      "evidence": "Shown in the MURAL wireframe. No IGHG source.",
-      "when": {
-        "always": true
-      },
-      "schedule": {
-        "context": true
-      },
-      "label": "National program"
     }
   ],
   "reviewOfSystems": [

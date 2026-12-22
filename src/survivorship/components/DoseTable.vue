@@ -8,7 +8,7 @@ const WORDS = { strong: 'Strong', moderate: 'Moderate' }
   <figure class="mb-4">
     <div class="s-scroll s-swipe" tabindex="0" role="region" :aria-label="table.title">
       <table class="s-table">
-        <caption class="caption-top fw-bold text-body">{{ table.title }}</caption>
+        <caption class="caption-top fw-semibold text-body">{{ table.title }}</caption>
         <thead>
           <tr>
             <th scope="col" rowspan="2">{{ table.rowHead }}</th>

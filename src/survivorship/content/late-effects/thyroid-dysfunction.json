@@ -1,0 +1,127 @@
+{
+  "id": "thyroid-dysfunction",
+  "name": "Thyroid dysfunction",
+  "system": "endocrine",
+  "status": "aria-amg",
+  "ariaStatus": "From an ARIA adapted management guideline",
+  "reviewed": false,
+  "source": {
+    "org": "ARIA AMG",
+    "year": 2026,
+    "document": "ARIA Guide Hodgkin Lymphoma Adapted Management Guideline, version 1.4",
+    "pages": [
+      77
+    ],
+    "pdf": "https://aria.stjude.org/library",
+    "url": "https://aria.stjude.org/library",
+    "citation": "ARIA Guide AMGs, version 1.4: Hodgkin Lymphoma (Table 31, p 77) and Neuroblastoma (Table 35, p 89)"
+  },
+  "summary": "Radiation to the neck, and intensive treatment for neuroblastoma, can damage the thyroid gland, sometimes years later. An underactive thyroid is common, easy to find with a blood test and easy to treat.",
+  "riskFactors": [
+    {
+      "text": "Radiation to the neck (cervical or mantle field)",
+      "evidence": "ARIA AMG Hodgkin lymphoma p 77. IGHG recommendations are in development"
+    },
+    {
+      "text": "High-risk neuroblastoma treatment",
+      "evidence": "ARIA AMG neuroblastoma p 89, Table 35 (Steering Committee draft)"
+    }
+  ],
+  "filters": [
+    "site:neck"
+  ],
+  "risk": [
+    {
+      "id": "neck",
+      "label": "At risk",
+      "level": "recommended",
+      "when": {
+        "site": "neck"
+      }
+    },
+    {
+      "id": "neuroblastoma",
+      "label": "High-risk neuroblastoma treatment",
+      "level": "recommended",
+      "when": {
+        "all": [
+          {
+            "diagnosis": [
+              "NBL"
+            ]
+          },
+          {
+            "any": [
+              {
+                "agent": "cisplatin"
+              },
+              {
+                "hct": "any"
+              },
+              {
+                "agent": "mibg"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "surveillance": [
+    {
+      "test": "ft4_tsh",
+      "text": "TSH and serum T4 at the end of treatment, at 6 months, then every year",
+      "strength": "context",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG Hodgkin lymphoma v1.4, p 77, Table 31",
+      "when": {
+        "tier": [
+          "neck"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterEot": 0
+      }
+    },
+    {
+      "test": "ft4_tsh",
+      "text": "TSH every year until 5 years after treatment (every 6 months in the first 2 years); free T4 if TSH is abnormal",
+      "strength": "context",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",
+      "when": {
+        "tier": [
+          "neuroblastoma"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterEot": 0
+      },
+      "end": {
+        "yearsAfterEot": 5,
+        "then": "context"
+      }
+    }
+  ],
+  "specialPopulations": [],
+  "tables": [],
+  "actions": [
+    "Abnormal result: refer to endocrinology or a doctor who treats thyroid disease. The ARIA guideline does not state this step."
+  ],
+  "considerations": [
+    "Radiation near the pituitary can also lower thyroid hormone: see Hypothalamic-pituitary dysfunction."
+  ],
+  "ros": [],
+  "exam": [],
+  "openQuestions": [
+    "The ARIA guideline names neck fields only. Should chest, head and neck, craniospinal and total body fields count as well?",
+    "Which referral step should follow an abnormal result?",
+    "The neuroblastoma guideline asks for TSH after \"high-risk\" treatment. The tool reads that as cisplatin, a transplant or MIBG. Is this right?"
+  ]
+}

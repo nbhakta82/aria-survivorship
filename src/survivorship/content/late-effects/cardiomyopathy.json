@@ -295,8 +295,9 @@
     "cardiovascular"
   ],
   "openQuestions": [
-    "Which factors should ARIA use for epirubicin and idarubicin?",
+    "Idarubicin: neither IGHG nor an ARIA guideline gives a conversion factor. Is the COG value of 5 acceptable?",
     "Should spinal and craniospinal fields count as radiation to the heart?",
-    "What should strata A and B do without echocardiography?"
+    "What should strata A and B do without echocardiography?",
+    "The ARIA Hodgkin guideline (p 77) asks for a yearly echocardiogram in the first 3 years, and the neuroblastoma guideline (p 89) one every 2 to 5 years after high-risk treatment, whatever the dose. IGHG decides by dose and starts 2 years after treatment. IGHG is followed."
   ]
 }

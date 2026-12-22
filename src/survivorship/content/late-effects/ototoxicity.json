@@ -30,6 +30,10 @@
     {
       "text": "CSF shunt",
       "evidence": "Level B"
+    },
+    {
+      "text": "Carboplatin without cisplatin",
+      "evidence": "ARIA AMG retinoblastoma p 70, low-grade glioma pages 38 and 80; not an IGHG risk factor on its own"
     }
   ],
   "filters": [
@@ -64,6 +68,14 @@
       "level": "reasonable",
       "when": {
         "surgery": "csf_shunt"
+      }
+    },
+    {
+      "id": "carboplatin",
+      "label": "Carboplatin: hearing tests per ARIA guideline",
+      "level": "reasonable",
+      "when": {
+        "agent": "carboplatin"
       }
     }
   ],
@@ -115,6 +127,28 @@
       "start": {
         "yearsAfterEot": 0
       }
+    },
+    {
+      "test": "audiometry",
+      "text": "After carboplatin: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "strength": "context",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5, every 4 to 6 months before that); retinoblastoma v1.4, p 70",
+      "when": {
+        "tier": [
+          "carboplatin"
+        ]
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterEot": 0
+      },
+      "end": {
+        "yearsAfterEot": 5,
+        "then": "context"
+      }
     }
   ],
   "specialPopulations": [],
@@ -132,6 +166,7 @@
     "heent"
   ],
   "openQuestions": [
-    "Carboplatin without cisplatin is not covered by the IGHG recommendation, but the ARIA retinoblastoma and low-grade glioma guidelines advise audiology after carboplatin. Which should apply?"
+    "After carboplatin without cisplatin the ARIA guidelines ask for hearing tests but give no schedule beyond 5 years. \"As clinically indicated\" is shown after that. Is this right?",
+    "After cisplatin the ARIA medulloblastoma (p 62) and neuroblastoma (p 89) guidelines ask for a yearly hearing test for 5 years; IGHG gives an interval by age (every 2 years from age 6, every 5 years from 13). IGHG is followed. Should the ARIA interval apply in the first 5 years?"
   ]
 }

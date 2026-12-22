@@ -22,7 +22,7 @@ Content is data, not code: the engine has no clinical thresholds of its own. Thi
 
 ## Routes
 
-| Path | Screen | MURAL section |
+| Path | Screen | Idea from the MURAL |
 |---|---|---|
 | `/care-book/survivorship` | Landing page | 1 |
 | `/care-book/survivorship/learn/:slug` | What, why, who | 3 |

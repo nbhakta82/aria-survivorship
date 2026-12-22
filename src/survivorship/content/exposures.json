@@ -258,11 +258,11 @@
       "doxorubicin": "ighg",
       "daunorubicin": "ighg",
       "epirubicin": "ighg",
-      "idarubicin": "aria-draft",
+      "idarubicin": "cog",
       "mitoxantrone": "ighg"
     },
     "source": "IGHG 2025 equivalence ratios (JACC CardioOncol 2025), IGHG recommendations July 2026, p 59",
-    "openQuestion": "The ARIA cardiomyopathy draft in the MURAL uses 0.8 for epirubicin. IGHG 2025 makes no recommendation for a ratio other than 1, so 1 is used here (the more cautious value). IGHG makes no recommendation for idarubicin; 5 comes from the ARIA draft, which cites the COG guideline."
+    "openQuestion": "Idarubicin: neither IGHG nor an ARIA guideline gives a factor. 5 is the Children's Oncology Group value and is used until the panel decides."
   },
   "radiationSites": [
     {

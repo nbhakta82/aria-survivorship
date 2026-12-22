@@ -28,13 +28,6 @@
     "provider": "social"
   },
   {
-    "id": "dental",
-    "name": "Dental examination and cleaning",
-    "kind": "exam",
-    "system": "general",
-    "provider": "dentist"
-  },
-  {
     "id": "echo",
     "name": "Echocardiogram",
     "kind": "imaging",
@@ -131,7 +124,7 @@
         "from": "B",
         "name": "Breast ultrasound with clinical breast examination",
         "basis": "placeholder",
-        "note": "Taken from the MURAL example. IGHG does not list ultrasound as a surveillance test."
+        "note": "No source yet. IGHG does not list ultrasound as a surveillance test."
       },
       {
         "from": "C",
@@ -394,20 +387,6 @@
     "name": "Yearly influenza vaccine",
     "kind": "vaccine",
     "system": "pulmonary",
-    "provider": "primary"
-  },
-  {
-    "id": "cervical",
-    "name": "Cervical cancer screening",
-    "kind": "screening",
-    "system": "general",
-    "provider": "primary"
-  },
-  {
-    "id": "colorectal",
-    "name": "Colorectal cancer screening",
-    "kind": "screening",
-    "system": "general",
     "provider": "primary"
   }
 ]

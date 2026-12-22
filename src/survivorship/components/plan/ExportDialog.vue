@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import ModalDialog from '../ModalDialog.vue'
 import QrCode from './QrCode.vue'
 import { ageIn } from '../../engine/schedule.js'
+import { useSurvivorship } from '../../context.js'
+const { track } = useSurvivorship()
 const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true }, link: { type: String, required: true } })
 const emit = defineEmits(['close'])
 const PARTS = [['cover', 'Cover page with treatment summary'], ['schedule', 'Surveillance schedule'], ['lateEffects', 'Late effects guidance tables'], ['visit', 'Annual visit note'], ['ros', 'Review of systems checklist']]
@@ -14,6 +16,7 @@ const state = ref('')
 const copied = ref(false)
 async function copy() { try { await navigator.clipboard.writeText(props.link); copied.value = true } catch { document.getElementById('plan-link').select() } }
 async function download() {
+  track('Survivorship care plan', 'exported')
   state.value = 'busy'
   try {
     const { buildCarePlanPdf } = await import('../../pdf/index.js')

@@ -8,7 +8,7 @@ const ids = (list) => new Set(list.map((x) => x.id))
 const ex = read('exposures.json'); const tests = ids(read('tests.json')); const systems = ids(read('organ-systems.json')); const providers = ids(read('providers.json'))
 const agents = ids(ex.agents); const sites = ids(ex.radiationSites); const surgeries = ids(ex.surgeries); const conditions = ids(ex.conditions); const classes = new Set(ex.agents.flatMap((a) => a.classes))
 const organs = new Set(ex.radiationSites.flatMap((s) => Object.keys(s.reaches))); const diagnoses = ids(read('diagnoses.json')); const strata = ids(read('strata.json').levels)
-const BASIS = ['ighg', 'aria-draft', 'wireframe', 'placeholder']; const STRENGTH = ['strong', 'moderate', 'shared', 'notRecommended', 'context']
+const BASIS = ['ighg', 'aria-amg', 'cog', 'placeholder']; const STRENGTH = ['strong', 'moderate', 'shared', 'notRecommended', 'context']
 const SCHEDULE = ['everyYears', 'everyMonths', 'everyVisit', 'once', 'onceThenAges', 'bands', 'range', 'alsoYearsAfterDx', 'chosenEvery', 'shared', 'none', 'context', 'onModifier']
 
 function rule(file, c, tiers = new Set()) {
@@ -47,6 +47,7 @@ const seen = new Set()
 for (const f of readdirSync(new URL('regimens/', dir)).filter((x) => x.endsWith('.json'))) {
   const s = read(`regimens/${f}`)
   if (!diagnoses.has(s.disease) || `${s.slug}.json` !== f) say(f, 'disease or file name not understood')
+  const planIds = new Set(s.regimens.flatMap((r) => r.ariaPlanIds || [r.id])); if (s.planGroups) for (const id of [...planIds, ...Object.keys(s.planGroups)]) if (!planIds.has(id) || !s.planGroups[id]) say(f, `${id}: planGroups and regimens do not match`)
   for (const r of s.regimens) {
     if (seen.has(r.id)) say(f, `${r.id} appears twice`); seen.add(r.id)
     for (const e of r.exposures) { if (!agents.has(e.agent)) say(f, `${r.id}: unknown drug "${e.agent}"`); if (e.dose !== null && !(e.dose >= 0)) say(f, `${r.id}: ${e.agent} dose is not a number`); if (e.dose !== null && (!e.basis || !e.pages.length)) say(f, `${r.id}: ${e.agent} has a dose without a calculation or page`) }

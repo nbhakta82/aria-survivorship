@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useSurvivorship } from '../context.js'
+import { planCode, planRoute, planHash, stay, useTopOfPage } from '../address.js'
 import { decodePlan, encodePlan } from '../engine/codec.js'
 import { buildPlan } from '../engine/plan.js'
 import { followUpYear, ageIn } from '../engine/schedule.js'
@@ -18,7 +19,9 @@ import ModalityDialog from '../components/plan/ModalityDialog.vue'
 const { content, planUrl } = useSurvivorship()
 const route = useRoute()
 const router = useRouter()
-const code = computed(() => String(route.query.p || ''))
+const code = computed(() => planCode(route))
+useTopOfPage()
+if (route.query.p) router.replace(planRoute(code.value, { ...route.query, p: undefined }))
 const loaded = computed(() => { try { return { history: decodePlan(code.value, content) } } catch (e) { return { error: e.message } } })
 const plan = computed(() => (loaded.value.history ? buildPlan(loaded.value.history, content) : null))
 const history = computed(() => loaded.value.history)
@@ -26,10 +29,10 @@ const thisYear = new Date().getFullYear()
 const year = computed(() => { const y = Number(route.query.year); return Number.isInteger(y) && y >= history.value.start && y < history.value.start + 90 ? y : Math.max(thisYear, history.value.start) })
 const TABS = ['visit', 'overview', 'risks']
 const tab = computed(() => (TABS.includes(route.query.tab) ? route.query.tab : 'visit'))
-const go = (change) => router.replace({ name: 'surv-plan', query: { ...route.query, ...change } })
+const go = (change, next = code.value) => stay(router, { name: 'surv-plan', query: { ...route.query, p: undefined, ...change }, hash: planHash(next) })
 /** Every change rewrites the link, so the address bar always holds the current plan. */
-function update(change) { const next = JSON.parse(JSON.stringify(history.value)); change(next); go({ p: encodePlan(next) }) }
-const link = computed(() => (planUrl ? planUrl(code.value) : new URL(router.resolve({ name: 'surv-plan', query: { p: code.value } }).href, window.location.href).href))
+function update(change) { const next = JSON.parse(JSON.stringify(history.value)); change(next); go({}, encodePlan(next)) }
+const link = computed(() => (planUrl ? planUrl(code.value) : new URL(router.resolve(planRoute(code.value)).href, window.location.href).href))
 const dialog = ref('')
 const modalityRow = ref(null)
 const labels = computed(() => {

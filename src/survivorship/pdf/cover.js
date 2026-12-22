@@ -194,5 +194,5 @@ function surveillance(doc, cursor, plan, parts) {
     pad: 2.5
   })
   cursor.y -= 4
-  doc.flow(cursor, doc.para(`Methods shown are for resource stratum ${plan.history.stratum || 'D'}. Resource strata are placeholders that ARIA has not yet decided.${missing.length ? ` Not recorded in this history: ${missing.join(', ').toLowerCase()}.` : ''}`, cursor.w, { size: 7, color: COLOR.grey }))
+  doc.flow(cursor, doc.para(`Methods shown are for resource stratum ${plan.history.stratum || 'D'}. Which tests belong to each stratum is still to be decided by ARIA.${missing.length ? ` Not recorded in this history: ${missing.join(', ').toLowerCase()}.` : ''}`, cursor.w, { size: 7, color: COLOR.grey }))
 }

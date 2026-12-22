@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { planRoute } from '../address.js'
 import { useSurvivorship } from '../context.js'
 import { applyRegimen, emptyHistory } from '../engine/history.js'
 import { encodePlan } from '../engine/codec.js'
@@ -42,7 +43,7 @@ async function template() {
       <div>
         <div class="s-card"><h2 class="s-band">Create a plan</h2><p>Enter the treatment, or choose the ARIA treatment plan and the doses are filled in.</p><RouterLink class="btn btn-primary btn-lg" :to="{ name: 'surv-generator' }">Create a plan</RouterLink></div>
         <div class="s-card"><h2 class="s-band">Update an existing plan</h2><p>Open the link or scan the QR code of the plan. You can also paste the link here.</p><OpenPlan /></div>
-        <div class="s-card"><h2 class="s-band">Example care plan</h2><p>An invented patient treated for Hodgkin lymphoma on ARIA plan HOD-C-3 with radiation to the neck and chest.</p><RouterLink class="btn btn-outline-primary" :to="{ name: 'surv-plan', query: { p: example } }">Open the example</RouterLink></div>
+        <div class="s-card"><h2 class="s-band">Example care plan</h2><p>An invented patient treated for Hodgkin lymphoma on ARIA plan HOD-C-3 with radiation to the neck and chest.</p><RouterLink class="btn btn-outline-primary" :to="planRoute(example)">Open the example</RouterLink></div>
         <CommentLink id="care-plan-intro" kind="design" label="Comment on this page" />
       </div>
     </div>

@@ -29,7 +29,7 @@ npm run dev
 ## Sources
 
 - International Late Effects of Childhood Cancer Guideline Harmonization Group (IGHG), published recommendations, July 2026. Used with permission.
-- ARIA Guide adapted management guidelines: Hodgkin lymphoma, acute lymphoblastic leukemia, osteosarcoma, low-grade glioma, unilateral retinoblastoma.
+- ARIA Guide adapted management guidelines: Hodgkin lymphoma, acute lymphoblastic leukemia, osteosarcoma, low-grade glioma, unilateral retinoblastoma; and drafts for the Steering Committee (November 2026): neuroblastoma, medulloblastoma.
 - Co-design workshops by the Health Design and Impact Lab, Washington University in St. Louis (wireframes and report, 2026).
 - UK follow-up levels: Frobisher C, et al. Br J Cancer 2017;117:1723-1731.
 

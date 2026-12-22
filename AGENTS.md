@@ -30,18 +30,26 @@ Clinicians and designers in several cities improve this prototype, each with the
 
 ## Design rules
 
-- The live ARIA Guide (https://aria.stjude.org) is the reference for the look and the words. The MURAL wireframes show what a screen should do, in a simplified form; they do not decide how it looks.
+- The live ARIA Guide (https://aria.stjude.org) is the reference for the look and the words. The MURAL wireframes are suggestions.
 - Reuse the classes in `src/survivorship/styles/survivorship.css`. The comment at its top says which ARIA component each one copies. Do not add colours or a second style for something ARIA already has.
+- Text sizes and weights are ARIA's, listed at the top of that file. `tests/design.test.js` fails on any other.
 - Screens respond at once. When a person changes a dropdown, a tick box, a dose or a tab, the results and the address change without a page reload or an extra button.
 
-## Where facts come from
+## Ground truth
 
-- Treatment doses: the ARIA adapted management guidelines (AMGs) in the ARIA Library, with the page number and the calculation.
-- Late effects rules: the published IGHG recommendations. Anything from another source carries its own basis tag.
+Decided by the director of ARIA, 22 December 2026. When sources disagree, the first one that covers the point wins:
+
+1. **Treatment doses:** the ARIA adapted management guidelines (AMGs), with page number and calculation. If an AMG contradicts itself, the regimen table and the publication it cites decide.
+2. **Late effects, who is at risk, which test, how often:** the published IGHG recommendations (basis `ighg`).
+3. **Where IGHG is silent:** the end-of-therapy follow-up tables of the AMGs (basis `aria-amg`).
+4. **Look, words and behavior of controls:** the live ARIA Guide.
+
+The MURAL and the workshop report are ideas, not sources. Something that appears only there is not shown as a recommendation. `placeholder` marks a gap that the content panel must fill; `cog` marks a Children's Oncology Group value used because neither IGHG nor an AMG gives one.
 
 ## Code rules
 
 - `src/survivorship/` must not import from `src/host/`.
+- `src/survivorship/aria/` is the only place that knows the names of ARIA's stores.
 - Keep library versions as pinned.
 
 ## Before asking for approval

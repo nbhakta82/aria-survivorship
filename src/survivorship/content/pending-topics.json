@@ -85,16 +85,6 @@
       "note": "IGHG recommendations are in development."
     },
     {
-      "id": "thyroid-dysfunction",
-      "name": "Thyroid dysfunction",
-      "system": "endocrine",
-      "when": {
-        "rt": "thyroid"
-      },
-      "why": "Radiation that includes the thyroid",
-      "note": "IGHG recommendations are in development. The MURAL shows yearly TSH and free T4 after neck radiation; this needs a source before it can be scheduled."
-    },
-    {
       "id": "dyslipidemia",
       "name": "Dyslipidemia",
       "system": "endocrine",

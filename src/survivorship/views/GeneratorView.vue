@@ -7,20 +7,25 @@ import { useHistoryStore } from '../store.js'
 import { applyRegimen, missingEssentials, yearProblems } from '../engine/history.js'
 import { likelyExposures } from '../engine/estimate.js'
 import { encodePlan, decodePlan } from '../engine/codec.js'
+import { planCode, planRoute, useTopOfPage } from '../address.js'
 import AppCrumbs from '../components/AppCrumbs.vue'
 import ModalDialog from '../components/ModalDialog.vue'
 import ExposureList from '../components/generator/ExposureList.vue'
 import LiveOutlook from '../components/generator/LiveOutlook.vue'
 import CommentLink from '../components/CommentLink.vue'
+import SiteStratum from '../components/SiteStratum.vue'
 
-const { content, defaultStratum } = useSurvivorship()
+const { content, site: readSite, track } = useSurvivorship()
+const site = computed(readSite)
 const route = useRoute()
 const router = useRouter()
 const store = useHistoryStore()
-const { history: h, ask } = storeToRefs(store)
+const { history: h, ask, stratumChanged } = storeToRefs(store)
 const ex = content.exposures
-const editing = Boolean(route.query.p)
-if (editing) { try { store.set(decodePlan(String(route.query.p), content)) } catch { store.reset(defaultStratum()) } } else if (!h.value.regimen && !h.value.chemo.status) h.value.stratum = defaultStratum()
+const editing = Boolean(planCode(route))
+useTopOfPage()
+if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
+function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 
 const dialog = ref('')
 const problems = ref([])
@@ -34,14 +39,19 @@ const countries = (() => {
   return codes.sort((x, y) => x.n.localeCompare(y.n))
 })()
 
-const planGroups = computed(() => content.regimenSets.filter((s) => !content.regimenSetByDisease[h.value.diagnosis] || s.disease === h.value.diagnosis).map((s) => ({ name: s.name, items: s.regimens.map((r) => ({ id: r.id, label: `${r.ariaPlanIds?.join(', ') || r.id}: ${r.name}` })) })))
+const planGroups = computed(() => {
+  const one = content.regimenSetByDisease[h.value.diagnosis]
+  const label = (r) => (one?.planGroups ? r.name : `${r.ariaPlanIds?.join(', ') || r.id}: ${r.name}`)
+  const items = (list) => list.map((r) => ({ id: r.id, label: label(r) }))
+  if (one?.planGroups) return Object.entries(one.planGroups).map(([id, about]) => ({ name: `${id}: ${about}`, items: items(one.regimens.filter((r) => (r.ariaPlanIds?.[0] || r.id) === id)) })).filter((g) => g.items.length)
+  return (one ? [one] : content.regimenSets).map((s) => ({ name: s.name, items: items(s.regimens) }))
+})
 const before = ref(null)
 function fillFromPlan() {
   const found = content.findRegimen(planId.value)
   if (!found) return
   before.value = JSON.stringify({ history: h.value, ask: ask.value })
   const r = applyRegimen(h.value, found.set, found.regimen)
-  if (['A', 'B', 'C', 'D'].includes(found.regimen.stratum)) r.history.stratum = found.regimen.stratum
   store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm, addOns: r.addOns })
   notKnown.value.diagnosis = false
 }
@@ -86,9 +96,10 @@ async function submit() {
   for (const a of pendingAddOns.value) gaps.push(`Say whether the patient received ${a.label}.`)
   problems.value = [...gaps, ...yearProblems(h.value)]
   if (problems.value.length) { await nextTick(); errorBox.value.focus(); return }
-  router.push({ name: 'surv-plan', query: { p: encodePlan(h.value) } })
+  track('Survivorship care plan', editing ? 'changed' : 'created')
+  router.push(planRoute(encodePlan(h.value)))
 }
-function startAgain() { store.reset(defaultStratum()); planId.value = ''; before.value = null; problems.value = []; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; problems.value = []; notKnown.value = { diagnosis: false, yod: false, eot: false } }
 </script>
 <template>
   <div class="ag-surv container">
@@ -107,8 +118,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
           <select id="plan-id" v-model="planId" class="form-select" @change="fillFromPlan"><option value="">Select</option><optgroup v-for="g in planGroups" :key="g.name" :label="g.name"><option v-for="r in g.items" :key="r.id" :value="r.id">{{ r.label }}</option></optgroup></select>
           <p v-if="h.regimen" class="s-small mt-2 mb-0" role="status"><i class="fas fa-check me-1" aria-hidden="true"></i>Filled in from {{ h.regimen }}. <button v-if="before" type="button" class="btn btn-link s-small" @click="undoFill">Undo</button></p>
         </div>
-        <label for="stratum" class="mt-3">Resource stratum</label>
-        <select id="stratum" v-model="h.stratum" class="form-select" aria-describedby="stratum-note"><option v-for="l in content.strata.levels" :key="l.id" :value="l.id">{{ l.name }}</option></select><p id="stratum-note" class="s-small mt-1 mb-0">{{ content.strata.levels.find((l) => l.id === h.stratum).description }}. Definitions are placeholders.</p>
+        <SiteStratum class="mt-3" :model-value="h.stratum" @update:model-value="setStratum" />
         <div class="s-or" aria-hidden="true"></div>
         <LiveOutlook :history="h" />
         <p class="mt-3 mb-0"><button type="button" class="btn btn-link" @click="startAgain">Clear the form</button></p>
@@ -161,7 +171,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
     </div>
 
     <ModalDialog v-if="dialog === 'need'" title="What information do I need?" @close="dialog = ''"><ul class="s-list"><li>Sex assigned at birth and year of birth</li><li>Diagnosis, year of diagnosis and year treatment ended</li><li>Each drug with its total dose, if known</li><li>Radiation fields and doses</li><li>Operations, and any stem cell transplant</li></ul><p class="mt-3 mb-0">A treatment summary or discharge letter usually has these. If something is missing, tick "I don't know" and carry on.</p></ModalDialog>
-    <ModalDialog v-if="dialog === 'how'" title="How are recommendations generated?" @close="dialog = ''"><p>The plan compares the treatment you enter with the published IGHG recommendations (July 2026). Each recommendation shows where it comes from.</p><ul class="s-list"><li><strong>Risk:</strong> drugs, doses, radiation fields, surgery and sex are checked against the thresholds in each guideline.</li><li><strong>Missing information:</strong> shown as "Check history". It is never taken to mean no risk.</li><li><strong>Timing:</strong> ages are worked out from the year of birth, so they can be one year out.</li><li><strong>Follow-up level:</strong> from the published UK NCSI table.</li><li><strong>Resource strata:</strong> test alternatives marked "Placeholder" are not recommendations.</li></ul><p class="mt-3 mb-0">No artificial intelligence is used to make the plan. The content has not yet been reviewed by ARIA panels. Clinical judgement comes first.</p></ModalDialog>
+    <ModalDialog v-if="dialog === 'how'" title="How are recommendations generated?" @close="dialog = ''"><p>The plan compares the treatment you enter with the published IGHG recommendations (July 2026) and, where IGHG has none, with the follow-up tables of the ARIA guidelines. Each recommendation shows where it comes from.</p><ul class="s-list"><li><strong>Risk:</strong> drugs, doses, radiation fields, surgery and sex are checked against the thresholds in each guideline.</li><li><strong>Missing information:</strong> shown as "Check history". It is never taken to mean no risk.</li><li><strong>Timing:</strong> ages are worked out from the year of birth, so they can be one year out.</li><li><strong>Follow-up level:</strong> from the published UK NCSI table.</li><li><strong>Resources:</strong> the tests shown fit your hospital's resource stratum, which ARIA works out from its resource profile. Alternatives marked "Placeholder" are not recommendations.</li></ul><p class="mt-3 mb-0">No artificial intelligence is used to make the plan. The content has not yet been reviewed by ARIA panels. Clinical judgement comes first.</p></ModalDialog>
   </div>
 </template>
 <style scoped>

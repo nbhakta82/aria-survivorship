@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useSurvivorship } from '../../context.js'
+import { planRoute } from '../../address.js'
 import { followUpYear } from '../../engine/schedule.js'
 const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true }, code: { type: String, required: true } })
 const { content } = useSurvivorship()
@@ -12,7 +13,7 @@ const info = computed(() => (level.value.level ? content.riskLevels.levels[level
 </script>
 <template>
   <section class="s-card summary" aria-labelledby="sum">
-    <div class="d-flex justify-content-between gap-2 flex-wrap"><h2 id="sum">Treatment summary</h2><RouterLink class="no-print" :to="{ name: 'surv-generator', query: { p: code } }"><i class="fas fa-pen me-1" aria-hidden="true"></i>Edit inputs</RouterLink></div>
+    <div class="d-flex justify-content-between gap-2 flex-wrap"><h2 id="sum">Treatment summary</h2><RouterLink class="no-print" :to="planRoute(code, {}, 'surv-generator')"><i class="fas fa-pen me-1" aria-hidden="true"></i>Edit inputs</RouterLink></div>
     <dl>
       <div><dt>Diagnosis</dt><dd>{{ [h.diagnosis, ...h.otherDiagnoses].filter(Boolean).map((d) => content.diagnosisById[d].name).join('; ') || 'Not known' }}<span v-if="h.regimen" class="s-small s-muted d-block">ARIA plan {{ h.regimen }}</span></dd></div>
       <div><dt>Sex</dt><dd>{{ h.sex === 'female' ? 'Female' : 'Male' }}</dd></div>
@@ -31,6 +32,6 @@ const info = computed(() => (level.value.level ? content.riskLevels.levels[level
   </section>
 </template>
 <style scoped>
-.summary { border-top: 4px solid var(--s-primary); } dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .85rem 1.25rem; margin: 0; } .wide { grid-column: 1 / -1; } dt { font-size: .8125rem; color: var(--s-muted); font-weight: 600; } dd { margin: 0; font-weight: 600; } dd .s-small, .wide dd { font-weight: 400; }
+.summary { border-top: 4px solid var(--s-primary); } dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .85rem 1.25rem; margin: 0; } .wide { grid-column: 1 / -1; } dt { font-size: .8rem; color: var(--s-muted); font-weight: 600; } dd { margin: 0; font-weight: 600; } dd .s-small, .wide dd { font-weight: 400; }
 .chip { display: inline-block; background: #f1f3f5; border: 1px solid var(--s-line); border-radius: .35rem; padding: .15rem .55rem; margin: 0 .4rem .4rem 0; } .chip.warn { background: var(--s-yellow-soft); border-color: #d6a50f; }
 </style>

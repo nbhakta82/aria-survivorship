@@ -1,30 +1,73 @@
 {
   "status": "placeholder",
-  "note": "ARIA has not yet adapted survivorship recommendations to resource strata. The definitions and the lower-stratum alternatives marked 'placeholder' exist so that the design can be tested. The content panel must decide them.",
+  "about": "Resource strata describe which resources a hospital has. ARIA works out the stratum from the hospital's resource profile, and it can be changed for one patient or one test.",
+  "note": "The rule that assigns a stratum is the one ARIA uses for treatment. Which resources define each survivorship stratum, and the alternatives marked 'Placeholder', are still to be decided by the content panel.",
+  "resources": [
+    {
+      "id": "ultrasound",
+      "name": "Ultrasound"
+    },
+    {
+      "id": "xray",
+      "name": "X-ray"
+    },
+    {
+      "id": "echo",
+      "name": "Echocardiography"
+    },
+    {
+      "id": "audiometry",
+      "name": "Pure tone audiometry"
+    },
+    {
+      "id": "mammography",
+      "name": "Mammography"
+    },
+    {
+      "id": "mri",
+      "name": "MRI"
+    },
+    {
+      "id": "dxa",
+      "name": "Bone density scan (DXA)"
+    },
+    {
+      "id": "hf_audiometry",
+      "name": "High-frequency audiometry (above 8000 Hz)"
+    },
+    {
+      "id": "cystatin_c",
+      "name": "Cystatin C"
+    }
+  ],
   "levels": [
     {
       "id": "A",
       "dots": 1,
       "name": "Stratum A",
-      "description": "History, examination and basic laboratory tests"
+      "description": "History, examination and basic laboratory tests",
+      "resourceList": ""
     },
     {
       "id": "B",
       "dots": 2,
       "name": "Stratum B",
-      "description": "Adds ultrasound, X-ray and wider laboratory tests"
+      "description": "Adds ultrasound and X-ray",
+      "resourceList": "ultrasound,xray"
     },
     {
       "id": "C",
       "dots": 3,
       "name": "Stratum C",
-      "description": "Adds echocardiography, audiometry and mammography"
+      "description": "Adds echocardiography, audiometry and mammography",
+      "resourceList": "ultrasound,xray,echo,audiometry,mammography"
     },
     {
       "id": "D",
       "dots": 4,
       "name": "Stratum D",
-      "description": "Adds MRI, DXA and specialist laboratory tests"
+      "description": "Adds MRI, bone density scans, high-frequency audiometry and cystatin C",
+      "resourceList": "ultrasound,xray,echo,audiometry,mammography,mri,dxa,hf_audiometry,cystatin_c"
     }
   ]
 }

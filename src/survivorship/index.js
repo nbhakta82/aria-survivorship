@@ -1,6 +1,7 @@
 import './styles/survivorship.css'
 import { bundledContent, buildContent } from './content/index.js'
 import { SURVIVORSHIP } from './context.js'
+import { readSite } from './engine/site.js'
 
 const page = (name, path, load, meta = {}) => ({ name, path, component: load, meta: { survivorship: true, requiresAuth: true, ...meta } })
 
@@ -16,9 +17,11 @@ export function createSurvivorship(options = {}) {
     content,
     repo: options.repo || null,
     review: options.review ?? Boolean(options.repo),
-    defaultStratum: options.defaultStratum || (() => 'D'),
+    site: () => readSite(options.site?.() || null, content),
     estimateExposures: options.estimateExposures || null,
-    planUrl: options.planUrl || null
+    planUrl: options.planUrl || null,
+    onDisease: options.onDisease || (() => {}),
+    track: options.track || (() => {})
   }
   const base = options.basePath || '/care-book/survivorship'
   const routes = [
@@ -39,3 +42,6 @@ export { bundledContent, buildContent }
 export { buildPlan } from './engine/plan.js'
 export { emptyHistory, applyRegimen } from './engine/history.js'
 export { encodePlan, decodePlan } from './engine/codec.js'
+export { assignStratum } from './engine/site.js'
+export { ariaSite } from './aria/site.js'
+export { survivorshipLink, diseaseLink, syncDisease } from './aria/links.js'
