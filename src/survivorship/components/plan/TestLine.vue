@@ -36,5 +36,5 @@ const canChoose = computed(() => props.entry.cell.status === 'shared' || Boolean
   </li>
 </template>
 <style scoped>
-.line { display: flex; flex-wrap: wrap; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--s-line); } .body { flex: 1 1 20rem; min-width: 0; } .who { flex: 0 1 13rem; } .via { margin: .2rem 0; } .via .btn { min-height: 28px; }
+.line { display: flex; flex-wrap: wrap; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--s-line); } .body { flex: 1 1 20rem; min-width: 0; } .who { flex: 0 1 16rem; } .via { margin: .2rem 0; } .via .btn { min-height: 28px; }
 </style>

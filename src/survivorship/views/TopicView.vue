@@ -212,7 +212,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
           <template v-if="byStratum.length">
             <h3>By resource stratum</h3>
             <p class="s-note warn">{{ content.strata.note }}</p>
-            <div class="s-scroll mb-2" tabindex="0" role="region" aria-label="Tests by resource stratum">
+            <div class="s-scroll s-swipe mb-2" tabindex="0" role="region" aria-label="Tests by resource stratum">
               <table class="s-table strata">
                 <thead>
                   <tr>

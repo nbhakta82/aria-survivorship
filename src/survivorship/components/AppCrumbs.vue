@@ -10,3 +10,4 @@ defineProps({ trail: { type: Array, default: () => [] }, current: { type: String
     </ol>
   </nav>
 </template>
+<style scoped>.s-crumbs a { text-decoration: none !important; font-weight: 400 !important; } .s-crumbs a:hover { text-decoration: underline !important; }</style>

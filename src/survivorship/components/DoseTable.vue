@@ -6,7 +6,7 @@ const WORDS = { strong: 'Strong', moderate: 'Moderate' }
 
 <template>
   <figure class="mb-4">
-    <div class="s-scroll" tabindex="0" role="region" :aria-label="table.title">
+    <div class="s-scroll s-swipe" tabindex="0" role="region" :aria-label="table.title">
       <table class="s-table">
         <caption class="caption-top fw-bold text-body">{{ table.title }}</caption>
         <thead>
@@ -28,7 +28,7 @@ const WORDS = { strong: 'Strong', moderate: 'Moderate' }
     </div>
     <figcaption class="s-small mt-2">
       <ul class="legend">
-        <li><span class="key cell-strong" aria-hidden="true"></span>Strong: strong recommendation (dark green)</li>
+        <li><span class="key cell-strong" aria-hidden="true"></span>Strong: strong recommendation (green)</li>
         <li><span class="key cell-moderate" aria-hidden="true"></span>Moderate: moderate recommendation (yellow)</li>
         <li><span class="key cell-none" aria-hidden="true"></span>Not recommended (grey)</li>
       </ul>
