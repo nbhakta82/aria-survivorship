@@ -116,3 +116,13 @@ describe('care plan PDF', () => {
     expect(clean('≥ 250 mg/m² → CO₂ − “x”')).toBe('>= 250 mg/m² -> CO2 - "x"')
   })
 })
+
+test('the treatment summary template fits one page and is empty', async () => {
+  const { buildSummaryTemplate } = await import('../src/survivorship/pdf/template.js')
+  const { PDFDocument, PDFTextField } = await import('pdf-lib')
+  for (const pageSize of ['a4', 'letter']) {
+    const doc = await PDFDocument.load(await buildSummaryTemplate({ pageSize }))
+    expect(doc.getPageCount()).toBe(1)
+    expect(doc.getForm().getFields().filter((f) => f instanceof PDFTextField).every((f) => !f.getText())).toBe(true)
+  }
+})

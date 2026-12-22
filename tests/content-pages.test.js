@@ -108,7 +108,7 @@ describe('other pages', () => {
   test('landing page opens a pasted plan link and explains a bad one', async () => {
     const { wrapper, router } = await open(base)
     const submit = async (value) => {
-      await wrapper.find('#surv-plan-link').setValue(value)
+      await wrapper.find('.s-card form input').setValue(value)
       await wrapper.find('form').trigger('submit')
       await flushPromises()
     }

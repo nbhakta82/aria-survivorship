@@ -27,6 +27,7 @@ export function createSurvivorship(options = {}) {
     page('surv-late-effects', `${base}/late-effects`, () => import('./views/LateEffectsView.vue')),
     page('surv-topic', `${base}/late-effects/:topic`, () => import('./views/TopicView.vue')),
     page('surv-regimens', `${base}/regimens`, () => import('./views/RegimensView.vue')),
+    page('surv-plan-intro', `${base}/care-plan`, () => import('./views/PlanIntroView.vue')),
     page('surv-generator', `${base}/care-plan/new`, () => import('./views/GeneratorView.vue')),
     page('surv-plan', `${base}/care-plan/view`, () => import('./views/CarePlanView.vue')),
     page('surv-resources', `${base}/resources`, () => import('./views/ResourcesView.vue')),

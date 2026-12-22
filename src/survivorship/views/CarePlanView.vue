@@ -40,14 +40,14 @@ function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!st
 </script>
 <template>
   <div class="ag-surv container">
-    <AppCrumbs :trail="[{ label: 'Generate a care plan', to: { name: 'surv-generator' } }]" current="Care plan" />
+    <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />
     <div v-if="!plan" class="s-note error" role="alert"><strong>{{ code ? loaded.error : 'No care plan is open.' }}</strong><p><RouterLink :to="{ name: 'surv-generator' }">Make a care plan</RouterLink></p></div>
     <template v-else>
       <h1>Survivorship care plan</h1>
       <PlanSummary :plan="plan" :year="year" :code="code" />
       <div class="top no-print">
         <details class="s-card how"><summary><i class="fas fa-info-circle me-1" aria-hidden="true"></i>How to use this plan</summary><ul class="s-list mt-2"><li><strong>Visit</strong> shows what to do this year. <strong>Surveillance overview</strong> shows the years ahead. <strong>Late effects risks</strong> explains why.</li><li>Change a test to fit local resources, choose who does it, or record when it was last done.</li><li>The plan is saved in its link. Bookmark it, copy it to the patient's record or print the QR code. When you change the plan, save the new link.</li><li>The link holds the treatment history and birth year, but no name. Share it as you would share a treatment summary.</li></ul></details>
-        <div class="actions"><button type="button" class="btn btn-primary" @click="dialog = 'export'"><i class="fas fa-print me-1" aria-hidden="true"></i>Export or print</button><button type="button" class="btn btn-outline-primary" @click="dialog = 'adjust'"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>Adjust care plan</button></div>
+        <div class="actions"><button type="button" class="btn btn-primary" @click="dialog = 'export'"><i class="fas fa-print me-1" aria-hidden="true"></i>Export or print</button><button type="button" class="btn btn-outline-primary" @click="dialog = 'adjust'"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>Adjust care plan</button><RouterLink class="btn btn-outline-primary" :to="{ name: 'surv-resources' }"><i class="fas fa-book-open me-1" aria-hidden="true"></i>Patient education materials</RouterLink></div>
       </div>
       <div class="s-tabs no-print" role="tablist" aria-label="Views of the care plan" @keydown="keys"><button v-for="t in TABS" :id="`tab-${t}`" :key="t" type="button" role="tab" class="s-tab" :aria-selected="tab === t" :tabindex="tab === t ? 0 : -1" aria-controls="plan-panel" @click="go({ tab: t })">{{ labels[t] }}</button></div>
       <div id="plan-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">

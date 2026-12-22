@@ -39,7 +39,7 @@
       "id": "generator",
       "name": "Care plan generator",
       "description": "The screens where a treatment history is entered",
-      "paths": ["src/survivorship/views/GeneratorView.vue", "src/survivorship/components/generator/**"]
+      "paths": ["src/survivorship/views/GeneratorView.vue", "src/survivorship/views/PlanIntroView.vue", "src/survivorship/components/generator/**"]
     },
     {
       "id": "care-plan",

@@ -30,7 +30,8 @@ Content is data, not code: the engine has no clinical thresholds of its own. Thi
 | `/care-book/survivorship/late-effects/:topic` | One guideline | 4.1 |
 | `/care-book/survivorship/regimens` | Choose a cancer | 5 |
 | `/:cancer/survivorship/:planId?` | Survivorship tab of a disease page | 5.1 |
-| `/care-book/survivorship/care-plan/new` | Care plan generator | 6 |
+| `/care-book/survivorship/care-plan` | What a care plan is, example, open a plan | 6.0 |
+| `/care-book/survivorship/care-plan/new` | Care plan generator | 6.1 |
 | `/care-book/survivorship/care-plan/view` | Care plan: visit, overview, risks | 7 |
 | `/care-book/survivorship/resources` | Tools and resources | 1 |
 

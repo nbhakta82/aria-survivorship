@@ -82,7 +82,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
 </script>
 <template>
   <div class="ag-surv container">
-    <AppCrumbs current="Generate a survivorship care plan" />
+    <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
     <div class="s-side">
