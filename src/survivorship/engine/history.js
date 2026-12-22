@@ -11,7 +11,7 @@ export function emptyHistory(year = new Date().getFullYear()) {
 
 /** Prefills a history from an ARIA treatment plan. Radiation that only some patients get is returned as a question. */
 export function applyRegimen(history, set, regimen, planId = regimen.id) {
-  const h = structuredClone(history)
+  const h = JSON.parse(JSON.stringify(history)) // also works for a Vue reactive object, which structuredClone does not
   h.diagnosis = set.disease
   h.regimen = planId
   const agents = {}

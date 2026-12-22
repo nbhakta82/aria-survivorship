@@ -1,3 +1,4 @@
+import { reactive } from 'vue'
 import { describe, expect, test } from 'vitest'
 import { bundledContent as c } from '../src/survivorship/content/index.js'
 import { emptyHistory, applyRegimen, yearProblems } from '../src/survivorship/engine/history.js'
@@ -151,6 +152,10 @@ describe('regimens and links', () => {
     expect(r.history.chemo.agents.doxorubicin.dose).toBe(160)
     expect(r.history.rt.status).toBeNull()
     expect(r.radiationToConfirm.length).toBeGreaterThan(0)
+  })
+  test('a plan can be applied to the live form', () => {
+    const { set, regimen } = c.findRegimen('OST-C-1')
+    expect(applyRegimen(reactive(emptyHistory(2026)), set, regimen).history.chemo.agents.cisplatin.dose).toBe(480)
   })
   test('every regimen produces a plan', () => {
     for (const set of c.regimenSets) for (const regimen of set.regimens) {
