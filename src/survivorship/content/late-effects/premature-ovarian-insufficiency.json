@@ -79,7 +79,7 @@
             ]
           },
           {
-            "growing": true
+            "postpubertal": false
           }
         ]
       },
@@ -101,9 +101,7 @@
             ]
           },
           {
-            "not": {
-              "growing": true
-            }
+            "postpubertal": true
           }
         ]
       },

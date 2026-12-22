@@ -65,14 +65,14 @@ const current = computed(() => steps.value.find((s) => s.id === props.activeStep
 
 <style scoped>
 .disease-frame {
-  padding-top: 1.5rem;
+  padding-top: 2rem;
 }
 .disease-frame__title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.75rem;
 }
 .disease-frame__title h1 {
   margin: 0;

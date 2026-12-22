@@ -10,11 +10,11 @@ import { likelyExposures } from '../src/survivorship/engine/estimate.js'
 
 const none = { status: 'no', items: [] }
 function history(over = {}) {
-  const h = { ...emptyHistory(2026), sex: 'female', yob: 2010, yod: 2018, eot: 2020, diagnosis: 'OTH', chemo: { status: 'no', agents: {} }, rt: { status: 'no', sites: [] }, surgery: none, hct: { status: 'no', type: null } }
+  const h = { ...emptyHistory(2026), sex: 'female', yob: 2010, yod: 2018, eot: 2020, diagnosis: 'OTH', chemo: { status: 'no', agents: {} }, rt: { status: 'no', sites: [], end: null }, surgery: none, conditions: none, hct: { status: 'no', type: null } }
   return { ...h, ...over }
 }
 const chemo = (agents, status = 'yes') => ({ status, agents: Object.fromEntries(Object.entries(agents).map(([k, dose]) => [k, { dose }])) })
-const rt = (sites, status = 'yes') => ({ status, sites: Object.entries(sites).map(([site, dose]) => ({ site, dose })) })
+const rt = (sites, status = 'yes') => ({ status, sites: Object.entries(sites).map(([site, dose]) => ({ site, dose })), end: null })
 const topic = (id, h) => assessTopic(c.topicById[id], h, c)
 const row = (h, id) => buildPlan(h, c).rows.find((r) => r.test.id === id)
 const due = (h, id, from, to) => { const r = row(h, id); const out = []; for (let y = from; y <= to; y++) if (r?.cell(y).status === 'due') out.push(y); return out }
@@ -167,12 +167,12 @@ describe('regimens and links', () => {
   })
   test('a link gives the same plan back', () => {
     const h = history({ diagnosis: 'HOD', chemo: chemo({ doxorubicin: 300 }), rt: rt({ chest: 21 }), mods: { 2027: { pregnant: true } }, strataByTest: { echo: { all: 'C', years: { 2028: 'A' } } }, providers: { echo: 'primary' }, lastDone: { echo: 2024 }, choices: { thyroid_check: true } })
-    expect(decodePlan(encodePlan(h), c)).toEqual({ ...h, conditions: { status: 'no', items: [] } })
+    expect(decodePlan(encodePlan(h), c)).toEqual(h)
   })
   test('a tampered link keeps only known values', () => {
     const bad = btoa(JSON.stringify({ v: 1, start: 2026, sex: '<img>', diagnosis: 'constructor', yob: '1990', chemo: { status: 'yes', agents: { __proto__x: { dose: 1 }, doxorubicin: { dose: -5 } } }, rt: { status: 'yes', sites: [{ site: 'toString' }, null] }, providers: { echo: '<b>' }, name: 'Jane' }))
     const h = decodePlan(bad, c)
-    expect(h).toMatchObject({ sex: null, diagnosis: null, yob: null, chemo: { agents: { doxorubicin: { dose: null } } }, rt: { sites: [] }, providers: { echo: null } })
+    expect(h).toMatchObject({ sex: null, diagnosis: null, yob: null, chemo: { agents: { doxorubicin: { dose: null } } }, rt: { sites: [] }, conditions: { status: null }, providers: { echo: null } })
     expect(h).not.toHaveProperty('name')
     expect(() => decodePlan('%%%', c)).toThrow(/damaged/)
   })
@@ -183,5 +183,76 @@ describe('regimens and links', () => {
     const e = likelyExposures(history({ diagnosis: 'HOD' }), c)
     expect(e.agents.find((a) => a.agent === 'doxorubicin')).toMatchObject({ min: 100, max: 300 })
     expect(likelyExposures(history({ diagnosis: 'WLM' }), c)).toBeNull()
+  })
+})
+
+describe('findings of the independent review against IGHG (22 December 2026)', () => {
+  const cell = (h, id, y = 2026) => row(h, id)?.cell(y)
+  test('an unknown chest dose never gives a firm "not recommended" or a firm 5-year schedule', () => {
+    const low = cell(history({ chemo: chemo({ doxorubicin: 50 }), rt: rt({ chest: null }) }), 'echo')
+    expect(low.status).toBe('unknown')
+    expect(low.check.join()).toMatch(/Radiation dose/)
+    const mid = cell(history({ chemo: chemo({ doxorubicin: 150 }), rt: rt({ chest: null }) }), 'echo')
+    expect(mid).toMatchObject({ status: 'due', unsettled: true })
+  })
+  test('pituitary checks start at diagnosis for tumor or surgery, 1 year after radiation otherwise', () => {
+    const base = { start: 2026, yod: 2026, eot: 2029 }
+    expect(cell(history({ ...base, conditions: { status: 'yes', items: ['cns_tumor_hp'] } }), 'cortisol').status).toBe('due')
+    const h = history({ ...base, rt: { ...rt({ cranial: 30 }), end: 2027 } })
+    expect(cell(h, 'cortisol', 2027).status).toBe('none')
+    expect(cell(h, 'cortisol', 2028).status).toBe('due')
+  })
+  test('the heart scan 5 years after diagnosis stays after an earlier scan is recorded', () => {
+    expect(due(history({ yod: 2022, eot: 2024, chemo: chemo({ doxorubicin: 150 }), lastDone: { echo: 2026 } }), 'echo', 2026, 2033)).toEqual([2027, 2032])
+  })
+  test('timing from radiation uses the year radiation ended, and says when it is not known', () => {
+    const h = history({ yob: 1995, yod: 2010, eot: 2022, rt: { ...rt({ chest: 21 }), end: 2012 } })
+    expect(cell(h, 'breast_imaging').status).toBe('due')
+    const unknown = cell(history({ yob: 1995, yod: null, eot: null, rt: rt({ chest: 21 }) }), 'breast_imaging')
+    expect(unknown).toMatchObject({ dateUnknown: true })
+    expect(unknown.check).toContain('Year radiation ended')
+  })
+  test('puberty is asked about, not guessed from age', () => {
+    const h = history({ yob: 2012, chemo: chemo({ cyclophosphamide: 4000 }) })
+    expect(cell(h, 'growth_puberty').status).toBe('due')
+    expect(cell(h, 'menstrual_history').status).toBe('unknown')
+    expect(cell({ ...h, mods: { 2026: { puberty_complete: true } } }, 'menstrual_history', 2027).status).toBe('due')
+  })
+  test('boys with pituitary radiation and alkylating agents get testosterone in puberty', () => {
+    expect(cell(history({ sex: 'male', yob: 2013, rt: rt({ cranial: 30 }), chemo: chemo({ cyclophosphamide: 4000 }) }), 'testosterone').status).toBe('context')
+  })
+  test('unknown chemotherapy does not cancel what known treatment already requires', () => {
+    expect(cell(history({ rt: rt({ abdomen_upper: 20 }), chemo: chemo({}, 'unknown') }), 'urine_protein').status).toBe('due')
+    expect(cell(history({ chemo: chemo({ cisplatin: 400 }, 'unknown') }), 'electrolytes').status).toBe('due')
+  })
+  test('breast imaging after upper abdominal radiation waits for the survivor to decide', () => {
+    const h = history({ yob: 1995, yod: 2005, eot: 2006, rt: rt({ abdomen_upper: 20 }) })
+    expect(cell(h, 'breast_imaging').status).toBe('shared')
+    expect(due({ ...h, choices: { breast_imaging: true } }, 'breast_imaging', 2026, 2028)).toEqual([2026, 2027, 2028])
+  })
+  test('the thyroid decision, and a chosen ultrasound, appear in the visit', () => {
+    const h = history({ rt: rt({ neck: 21 }) })
+    const has = (list) => list.some((x) => x.row.test.id === 'thyroid_check')
+    expect(has(buildPlan(h, c).visit(2026).selective)).toBe(true)
+    expect(has(buildPlan({ ...h, choices: { thyroid_check: true } }, c).visit(2026).due)).toBe(true)
+  })
+  test('a chosen test without a guideline interval needs one to be agreed', () => {
+    const h = history({ rt: rt({ cranial: 24 }), choices: { brain_mri: true } })
+    expect(cell(h, 'brain_mri')).toMatchObject({ status: 'shared', needsInterval: true })
+    expect(due({ ...h, choices: { brain_mri: 5 }, lastDone: { brain_mri: 2024 } }, 'brain_mri', 2026, 2035)).toEqual([2029, 2034])
+  })
+  test('surveillance can continue by choice after the guideline limit', () => {
+    const h = history({ yob: 1960, yod: 1975, eot: 1976, rt: rt({ chest: 30 }) })
+    expect(cell(h, 'breast_imaging').status).toBe('shared')
+    expect(cell({ ...h, choices: { breast_imaging: true } }, 'breast_imaging').status).toBe('due')
+  })
+  test('a missed bone scan at 25 is overdue, not dropped', () => {
+    expect(due(history({ yob: 2000, yod: 2008, eot: 2010, rt: rt({ cranial: 24 }), lastDone: { dxa: 2013 } }), 'dxa', 2026, 2030)).toEqual([2026])
+  })
+  test('brain surgery away from the pituitary gets one hormone check', () => {
+    expect(due(history({ surgery: { status: 'yes', items: ['tumor_resection_brain'] } }), 'cortisol', 2026, 2040)).toEqual([2026])
+  })
+  test('unknown relapse history does not settle the ALL level', () => {
+    expect(followUpLevel(history({ diagnosis: 'ALL', chemo: chemo({ vincristine: 10 }), conditions: { status: 'unknown', items: [] } }), c)).toMatchObject({ level: 3, possible: [1, 3] })
   })
 })

@@ -56,7 +56,7 @@ const sexNote = (sexes) => (sexes.length === 1 ? (sexes[0] === 'female' ? 'Femal
 const label = (r) => `${r.ariaPlanIds?.join(', ') || r.id}: ${r.name}`
 function makePlan() {
   const r = applyRegimen({ ...emptyHistory(), stratum: ['A', 'B', 'C', 'D'].includes(regimen.value.stratum) ? regimen.value.stratum : 'D' }, set.value, regimen.value)
-  if (added.value.length) { r.history.rt = { status: 'yes', sites: [...r.history.rt.sites, ...added.value] } }
+  if (added.value.length) r.history.rt = { status: 'yes', sites: [...r.history.rt.sites, ...added.value], end: null }
   store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm })
   router.push({ name: 'surv-generator' })
 }

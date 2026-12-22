@@ -13,8 +13,8 @@ const audiences = [
 
 <template>
   <div class="ag-surv container">
-    <AppCrumbs current="Tools and resources" />
     <h1>Tools and resources</h1>
+    <AppCrumbs current="Tools and resources" />
     <p class="s-lead">{{ content.resources.note }}</p>
 
     <div class="s-grid">

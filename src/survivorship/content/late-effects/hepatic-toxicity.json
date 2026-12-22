@@ -15,7 +15,7 @@
     ],
     "pdf": "https://www.ighg.org/wp-content/uploads/2026/06/IGHG-Recommendations-July-2026.pdf",
     "url": "https://www.ighg.org/guidelines/topics/hepatic-toxicity/",
-    "citation": "IGHG hepatic toxicity surveillance recommendations, 2021"
+    "citation": "Bardi E, et al. Cancer Treat Rev 2021;100:102296"
   },
   "summary": "Radiation to the liver, some chemotherapy, transplant and hepatitis can damage the liver. Transplant and repeated transfusions can overload it with iron.",
   "riskFactors": [
@@ -170,7 +170,11 @@
   "tables": [],
   "actions": [
     "Enzymes 1 to 2 times the upper limit: repeat within 1 year. 2 to 5 times: repeat in 3 to 6 months. Over 5 times: repeat within 2 weeks.",
-    "Persistent abnormality or signs of liver disease: discuss with or refer to hepatology or gastroenterology."
+    "Persistent abnormality or signs of liver disease: discuss with or refer to hepatology or gastroenterology.",
+    "Ferritin above 500 ng/ml: repeat within 6 months. It can reflect inflammation rather than iron overload.",
+    "Ferritin still above 500 ng/ml: T2* MRI to measure liver iron.",
+    "Raised liver iron confirmed: refer to hematology or another specialist to start treatment, such as phlebotomy or chelation.",
+    "Chronic hepatitis B or C: continue follow-up with a hepatitis specialist, and advise on avoiding transmission to household and sexual contacts."
   ],
   "considerations": [
     "Consider hepatitis A and B vaccination if not immune.",

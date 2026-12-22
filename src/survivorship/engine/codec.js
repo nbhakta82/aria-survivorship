@@ -35,16 +35,16 @@ export function decodePlan(text, content) {
     heritable: one(raw.heritable, STATUS) || 'unknown', stratum: one(raw.stratum, levels) || 'D', level: one(raw.level, [1, 2, 3])
   })
   if (raw.chemo) h.chemo = { status: one(raw.chemo.status, STATUS), agents: pick(raw.chemo.agents, (k) => has(content.agentById, k), (v) => ({ dose: dose(v?.dose), ...(v?.assumed === true ? { assumed: true } : {}) })) }
-  if (raw.rt) h.rt = { status: one(raw.rt.status, STATUS), sites: (Array.isArray(raw.rt.sites) ? raw.rt.sites : []).slice(0, 20).filter((s) => typeof s?.site === 'string' && has(content.siteById, s.site)).map((s) => ({ site: s.site, dose: dose(s.dose), ...(s.assumed === true ? { assumed: true } : {}) })) }
+  if (raw.rt) h.rt = { status: one(raw.rt.status, STATUS), sites: (Array.isArray(raw.rt.sites) ? raw.rt.sites : []).slice(0, 20).filter((s) => typeof s?.site === 'string' && has(content.siteById, s.site)).map((s) => ({ site: s.site, dose: dose(s.dose), ...(s.assumed === true ? { assumed: true } : {}) })), end: year(raw.rt.end) }
   if (raw.surgery) h.surgery = list(raw.surgery, content.surgeryById)
-  if (raw.conditions) h.conditions = { ...list(raw.conditions, content.conditionById), status: one(raw.conditions.status, STATUS) || 'no' }
+  if (raw.conditions) h.conditions = { ...list(raw.conditions, content.conditionById), status: one(raw.conditions.status, STATUS) }
   if (raw.hct) h.hct = { status: one(raw.hct.status, STATUS), type: one(raw.hct.type, ['autologous', 'allogeneic', 'unspecified']) }
   const isTest = (k) => has(content.testById, k)
   h.providers = pick(raw.providers, isTest, (v) => (typeof v === 'string' && has(content.providerById, v) ? v : null))
   h.lastDone = pick(raw.lastDone, isTest, year)
-  h.choices = pick(raw.choices, isTest, (v) => v === true)
+  h.choices = pick(raw.choices, isTest, (v) => (v === true || (Number.isInteger(v) && v >= 1 && v <= 10) ? v : null))
   h.strataByTest = pick(raw.strataByTest, isTest, (v) => ({ all: one(v?.all, levels), years: pick(v?.years, year2, (s) => one(s, levels)) }))
-  h.mods = pick(raw.mods, year2, (v) => pick(v, (k) => ['growing', 'pregnant', 'planning_pregnancy', 'fertility_question'].includes(k), Boolean))
+  h.mods = pick(raw.mods, year2, (v) => pick(v, (k) => ['growing', 'puberty_complete', 'pregnant', 'planning_pregnancy', 'fertility_question'].includes(k), Boolean))
   return h
 }
 const year2 = (k) => /^(19|20|21)\d\d$/.test(k)

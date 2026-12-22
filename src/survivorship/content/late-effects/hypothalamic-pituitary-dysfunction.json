@@ -34,6 +34,10 @@
     {
       "text": "Hydrocephalus or CSF shunt, or TBI (growth hormone deficiency)",
       "evidence": "Low or very low quality"
+    },
+    {
+      "text": "Brain surgery away from the pituitary area, without other risk factors: one check is enough",
+      "evidence": "Expert opinion"
     }
   ],
   "filters": [
@@ -43,7 +47,8 @@
     "site:head_neck",
     "site:tbi",
     "surgery:hp_surgery",
-    "surgery:csf_shunt"
+    "surgery:csf_shunt",
+    "surgery:tumor_resection_brain"
   ],
   "risk": [
     {
@@ -78,6 +83,33 @@
           }
         ]
       }
+    },
+    {
+      "id": "neurosurgery",
+      "label": "One check after brain surgery away from the pituitary",
+      "level": "reasonable",
+      "when": {
+        "all": [
+          {
+            "surgery": "tumor_resection_brain"
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "rt": "hp"
+                },
+                {
+                  "condition": "cns_tumor_hp"
+                },
+                {
+                  "surgery": "hp_surgery"
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   ],
   "surveillance": [
@@ -103,9 +135,37 @@
       "schedule": {
         "everyMonths": 6
       },
-      "start": {
-        "yearsAfterRt": 1
-      }
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ]
     },
     {
       "test": "hp_exam",
@@ -131,9 +191,37 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
@@ -153,9 +241,37 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
@@ -175,9 +291,37 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
@@ -206,9 +350,37 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
@@ -240,9 +412,37 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
@@ -274,13 +474,150 @@
       "schedule": {
         "everyYears": 1
       },
-      "start": {
-        "yearsAfterRt": 1
-      },
+      "start": [
+        {
+          "when": {
+            "any": [
+              {
+                "condition": "cns_tumor_hp"
+              },
+              {
+                "surgery": "hp_surgery"
+              },
+              {
+                "surgery": "csf_shunt"
+              }
+            ]
+          },
+          "yearsAfterDx": 0
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "rt": "hp"
+              },
+              {
+                "site": "tbi"
+              }
+            ]
+          },
+          "yearsAfterRt": 1
+        }
+      ],
       "end": {
         "yearsAfterDx": 15,
         "then": "shared"
       }
+    },
+    {
+      "test": "ft4_tsh",
+      "text": "TSH and free T4 once after brain surgery outside the pituitary area, if there is no other risk factor",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Table footnote, page 32",
+      "when": {
+        "all": [
+          {
+            "surgery": "tumor_resection_brain"
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "rt": "hp"
+                },
+                {
+                  "condition": "cns_tumor_hp"
+                },
+                {
+                  "surgery": "hp_surgery"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "yearsAfterDx": 0
+      }
+    },
+    {
+      "test": "cortisol",
+      "text": "Morning cortisol once after brain surgery outside the pituitary area, if there is no other risk factor",
+      "strength": "moderate",
+      "basis": "ighg",
+      "evidence": "Table footnote, page 32",
+      "when": {
+        "all": [
+          {
+            "surgery": "tumor_resection_brain"
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "rt": "hp"
+                },
+                {
+                  "condition": "cns_tumor_hp"
+                },
+                {
+                  "surgery": "hp_surgery"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "schedule": {
+        "once": true
+      },
+      "start": {
+        "yearsAfterDx": 0
+      }
+    },
+    {
+      "test": "testosterone",
+      "text": "Morning testosterone (before 10 am) during puberty in boys who also had alkylating agents or testicular radiation, because testicular size is then unreliable",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Table footnote, page 33",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "sex": "male"
+          },
+          {
+            "growing": true
+          },
+          {
+            "postpubertal": false
+          },
+          {
+            "any": [
+              {
+                "class": "alkylator"
+              },
+              {
+                "rt": "testis"
+              }
+            ]
+          }
+        ]
+      },
+      "schedule": {
+        "context": true
+      },
+      "label": "During puberty"
     }
   ],
   "specialPopulations": [],

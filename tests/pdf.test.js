@@ -62,7 +62,7 @@ describe('care plan PDF', () => {
     const { pdf, form, pages } = await build(planFor('ALL-BFM-B-HR-DE'), { pageSize: 'letter' })
     expectEmpty(form)
     expect(pdf.getPage(0).getSize()).toEqual({ width: 612, height: 792 })
-    expect(pages).toBeLessThanOrEqual(20)
+    expect(pages).toBeLessThanOrEqual(24)
   })
 
   test('a history with everything unknown still lists what may apply', async () => {

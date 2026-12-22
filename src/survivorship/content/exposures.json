@@ -505,6 +505,10 @@
       "name": "Known hypogonadism"
     },
     {
+      "id": "ghd",
+      "name": "Growth hormone deficiency"
+    },
+    {
       "id": "rb1",
       "name": "Heritable retinoblastoma (RB1)"
     },

@@ -139,7 +139,7 @@
     },
     {
       "test": "echo",
-      "text": "Routine echocardiogram is not recommended at this dose",
+      "text": "Routine echocardiogram is not recommended at this dose. For radiation under 15 Gy this applies to conventional fractionation only",
       "strength": "notRecommended",
       "basis": "ighg",
       "evidence": "Moderate-quality evidence",

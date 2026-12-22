@@ -3,8 +3,8 @@ export const SCHEMA_VERSION = 1
 export function emptyHistory(year = new Date().getFullYear()) {
   return {
     v: SCHEMA_VERSION, start: year, sex: null, yob: null, diagnosis: null, otherDiagnoses: [], yod: null, eot: null, country: '', regimen: null,
-    chemo: { status: null, agents: {} }, rt: { status: null, sites: [] }, surgery: { status: null, items: [] },
-    hct: { status: null, type: null }, conditions: { status: 'no', items: [] }, heritable: 'unknown',
+    chemo: { status: null, agents: {} }, rt: { status: null, sites: [], end: null }, surgery: { status: null, items: [] },
+    hct: { status: null, type: null }, conditions: { status: null, items: [] }, heritable: 'unknown',
     stratum: 'D', strataByTest: {}, providers: {}, mods: {}, lastDone: {}, choices: {}, level: null
   }
 }
@@ -19,7 +19,7 @@ export function applyRegimen(history, set, regimen, planId = regimen.id) {
   h.chemo = { status: Object.keys(agents).length ? 'yes' : 'no', agents }
   const fixed = regimen.radiation.filter((r) => !r.conditional && r.site !== 'involved_site')
   const asks = regimen.radiation.filter((r) => r.conditional || r.site === 'involved_site')
-  h.rt = { status: fixed.length ? 'yes' : asks.length ? null : 'no', sites: fixed.map((r) => ({ site: r.site, dose: r.doseGy ?? null })) }
+  h.rt = { status: fixed.length ? 'yes' : asks.length ? null : 'no', sites: fixed.map((r) => ({ site: r.site, dose: r.doseGy ?? null })), end: history.rt.end ?? null }
   const surgeries = [...new Set(regimen.surgery.filter((s) => s.relevant).map((s) => s.id))]
   const either = surgeries.includes('amputation') && surgeries.includes('limb_salvage')
   h.surgery = { status: surgeries.length ? 'yes' : 'no', items: either ? surgeries.filter((s) => s !== 'amputation') : surgeries }
@@ -32,7 +32,7 @@ export function missingEssentials(h) {
   const list = []
   if (!h.sex) list.push('Sex assigned at birth')
   if (!h.yob) list.push('Year of birth')
-  for (const [key, label] of [['chemo', 'Chemotherapy'], ['rt', 'Radiation therapy'], ['surgery', 'Surgery'], ['hct', 'Stem cell transplant']]) if (!h[key].status) list.push(label)
+  for (const [key, label] of [['chemo', 'Chemotherapy'], ['rt', 'Radiation therapy'], ['surgery', 'Surgery'], ['hct', 'Stem cell transplant'], ['conditions', 'Other history that changes the plan']]) if (!h[key].status) list.push(label)
   return list
 }
 
@@ -44,6 +44,8 @@ export function yearProblems(h, now = new Date().getFullYear()) {
   if (h.eot !== null && !(Number.isInteger(h.eot) && h.eot >= now - 110 && h.eot <= now + 1)) out.push('End of treatment is not a valid year.')
   if (h.yob && h.yod && h.yod < h.yob) out.push('Diagnosis is before the year of birth.')
   if (h.yod && h.eot && h.eot < h.yod) out.push('End of treatment is before the diagnosis.')
+  if (h.rt.end && !range(h.rt.end)) out.push('Year radiation ended is not a valid year.')
+  if (h.yob && h.rt.end && h.rt.end < h.yob) out.push('Radiation ended before the year of birth.')
   if (h.yob && h.eot && h.eot < h.yob) out.push('End of treatment is before the year of birth.')
   return out
 }

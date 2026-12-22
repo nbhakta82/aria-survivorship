@@ -9,7 +9,7 @@ const ex = read('exposures.json'); const tests = ids(read('tests.json')); const 
 const agents = ids(ex.agents); const sites = ids(ex.radiationSites); const surgeries = ids(ex.surgeries); const conditions = ids(ex.conditions); const classes = new Set(ex.agents.flatMap((a) => a.classes))
 const organs = new Set(ex.radiationSites.flatMap((s) => Object.keys(s.reaches))); const diagnoses = ids(read('diagnoses.json')); const strata = ids(read('strata.json').levels)
 const BASIS = ['ighg', 'aria-draft', 'wireframe', 'placeholder']; const STRENGTH = ['strong', 'moderate', 'shared', 'notRecommended', 'context']
-const SCHEDULE = ['everyYears', 'everyMonths', 'everyVisit', 'once', 'onceThenAges', 'bands', 'range', 'alsoYearsAfterDx', 'shared', 'none', 'context', 'onModifier']
+const SCHEDULE = ['everyYears', 'everyMonths', 'everyVisit', 'once', 'onceThenAges', 'bands', 'range', 'alsoYearsAfterDx', 'chosenEvery', 'shared', 'none', 'context', 'onModifier']
 
 function rule(file, c, tiers = new Set()) {
   if (!c || typeof c !== 'object') return say(file, 'a rule is empty')
@@ -20,7 +20,7 @@ function rule(file, c, tiers = new Set()) {
   known('hct', new Set(['any', 'autologous', 'allogeneic'])); known('sex', new Set(['female', 'male']))
   for (const t of c.tier || []) if (!tiers.has(t)) say(file, `unknown risk group "${t}"`)
   for (const d of c.diagnosis || []) if (!diagnoses.has(d)) say(file, `unknown diagnosis "${d}"`)
-  if (!['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing'].some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
+  if (!['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing', 'postpubertal'].some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
 }
 function item(file, i, tiers) {
   if (!tests.has(i.test)) say(file, `unknown test "${i.test}"`)

@@ -144,7 +144,7 @@
     },
     {
       "test": "breast_imaging",
-      "text": "Mammogram and breast MRI every year from age 25 or 8 years after radiation is reasonable. Decide with the survivor",
+      "text": "If the survivor chooses surveillance: mammogram and breast MRI every year from age 25 or 8 years after radiation, whichever is later",
       "strength": "moderate",
       "basis": "ighg",
       "evidence": "Moderate-quality evidence, moderate recommendation",
@@ -154,7 +154,8 @@
         ]
       },
       "schedule": {
-        "everyYears": 1
+        "shared": true,
+        "chosenEvery": 1
       },
       "start": {
         "minAge": 25,
@@ -186,7 +187,7 @@
     },
     {
       "test": "breast_mammogram",
-      "text": "No recommendation can be made. Discuss harms and benefits with the survivor",
+      "text": "No recommendation can be made. Discuss harms and benefits with the survivor. IGHG does not say from what age",
       "strength": "shared",
       "basis": "ighg",
       "evidence": "Inconclusive evidence",
@@ -197,10 +198,6 @@
       },
       "schedule": {
         "shared": true
-      },
-      "start": {
-        "minAge": 30,
-        "yearsAfterEot": 8
       }
     }
   ],

@@ -56,13 +56,13 @@ const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })
 const surgeryRows = listRows('surgery')
 const conditionRows = listRows('conditions')
 const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
-const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') h.value.rt.sites = []; else h.value[key].items = [] } }
+const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') { h.value.rt.sites = []; h.value.rt.end = null }; else h.value[key].items = [] } }
 const addAgent = (id, dose = null, assumed) => { h.value.chemo.agents[id] = { dose, ...(assumed ? { assumed } : {}) }; settle(h.value.chemo, 1) }
 const removeAgent = (id) => { delete h.value.chemo.agents[id]; settle(h.value.chemo, chemoRows.value.length) }
 const addSite = (site, dose = null, assumed) => { h.value.rt.sites = [...h.value.rt.sites.filter((s) => s.site !== site), { site, dose, ...(assumed ? { assumed } : {}) }]; settle(h.value.rt, 1) }
 const removeSite = (id) => { h.value.rt.sites = h.value.rt.sites.filter((s) => s.site !== id); settle(h.value.rt, rtRows.value.length) }
 const addItem = (key, id) => { h.value[key].items.push(id); settle(h.value[key], 1) }
-const removeItem = (key, id) => { h.value[key].items = h.value[key].items.filter((x) => x !== id); settle(h.value[key], h.value[key].items.length); if (key === 'conditions' && !h.value[key].items.length && h.value[key].status === null) h.value[key].status = 'no' }
+const removeItem = (key, id) => { h.value[key].items = h.value[key].items.filter((x) => x !== id); settle(h.value[key], h.value[key].items.length) }
 const doseUnknown = computed(() => h.value.chemo.status === 'unknown' || h.value.rt.status === 'unknown' || chemoRows.value.some((r) => r.dose == null && !['corticosteroids', 'methotrexate', 'targeted', 'cytarabine'].includes(r.id)))
 const likely = computed(() => (doseUnknown.value ? likelyExposures(h.value, content) : null))
 const range = (e, unit) => (e.min === null ? 'dose not stated' : e.min === e.max ? `${e.min} ${unit}` : `${e.min} to ${e.max} ${unit}`)
@@ -70,7 +70,7 @@ const isRetino = computed(() => [h.value.diagnosis, ...h.value.otherDiagnoses].s
 
 const year = (key, e) => { const v = Number(e.target.value); h.value[key] = e.target.value === '' ? null : v }
 async function submit() {
-  const gaps = missingEssentials(h.value).map((x) => `${x}: give an answer${['Chemotherapy', 'Radiation therapy', 'Surgery', 'Stem cell transplant'].includes(x) ? ' or tick "I don\'t know"' : ''}.`)
+  const gaps = missingEssentials(h.value).map((x) => `${x}: give an answer${['Chemotherapy', 'Radiation therapy', 'Surgery', 'Stem cell transplant', 'Other history that changes the plan'].includes(x) ? ' or tick "I don\'t know"' : ''}.`)
   if (!h.value.diagnosis && !notKnown.value.diagnosis) gaps.push('Diagnosis: choose one or tick "I don\'t know".')
   if (!h.value.yod && !notKnown.value.yod) gaps.push('Year of diagnosis: fill in or tick "I don\'t know".')
   if (!h.value.eot && !notKnown.value.eot) gaps.push('End of treatment: fill in or tick "I don\'t know".')
@@ -82,8 +82,8 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
 </script>
 <template>
   <div class="ag-surv container">
-    <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
+    <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
     <div class="s-side">
       <aside class="s-dark s-sticky" aria-label="Help, autofill and live plan">
@@ -128,6 +128,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
         <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
         <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => { const s = h.rt.sites.find((x) => x.site === id); s.dose = d; delete s.assumed }" />
 
+        <div v-if="h.rt.sites.length" class="mb-4" style="max-width:26rem"><label class="form-label" for="rt-end">Year radiation ended, if different from the end of treatment</label><input id="rt-end" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.rt.end ?? ''" @input="h.rt.end = $event.target.value === '' ? null : Number($event.target.value)"></div>
         <section v-if="likely" class="s-note" aria-label="Help with a missing history">
           <strong>What {{ likely.set.name }} plans in ARIA usually contain</strong>
           <p class="s-small">A list to jog the memory, taken from {{ likely.total }} ARIA treatment plans. It is not a prediction for this patient and does not use the year or country of treatment. What you add is marked "assumed" throughout the plan.</p>
@@ -142,7 +143,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
           <div class="s-yesno" role="group" aria-label="Transplant"><button v-for="o in [['no','No'],['yes','Yes'],['unknown','I don\'t know']]" :key="o[0]" type="button" :aria-pressed="h.hct.status === o[0]" @click="h.hct = { status: o[0], type: o[0] === 'yes' ? h.hct.type || 'unspecified' : null }">{{ o[1] }}</button></div>
           <div v-if="h.hct.status === 'yes'" class="mt-2"><label class="form-label" for="hct-type">Type</label><select id="hct-type" v-model="h.hct.type" class="form-select" style="max-width:26rem"><option v-for="t in ex.hct.filter((t) => t.id !== 'none')" :key="t.id" :value="t.id">{{ t.name }}</option></select></div>
         </fieldset>
-        <ExposureList id="conditions" title="Other history that changes the plan" none-label="None of these" add-label="Add a condition" :options="ex.conditions.filter((c) => c.id !== 'rb1')" :rows="conditionRows" :status="h.conditions.status" @status="(v) => setStatus('conditions', v ?? 'no')" @add="(id) => addItem('conditions', id)" @remove="(id) => removeItem('conditions', id)" />
+        <ExposureList id="conditions" title="Other history that changes the plan" none-label="None of these" add-label="Add a condition" :options="ex.conditions.filter((c) => c.id !== 'rb1')" :rows="conditionRows" :status="h.conditions.status" @status="(v) => setStatus('conditions', v)" @add="(id) => addItem('conditions', id)" @remove="(id) => removeItem('conditions', id)" />
 
         <div class="d-flex flex-wrap gap-3 align-items-center"><button type="submit" class="btn btn-primary btn-lg">See your plan</button><CommentLink id="generator" kind="design" label="Comment on this page" /></div>
       </form>

@@ -141,4 +141,9 @@ const feedbackUrl = computed(() => {
 .ag-footer__bottom a {
   color: #fff;
 }
+.ag-footer__links a {
+  font-size: 1rem;
+  font-weight: 400;
+  text-decoration: underline;
+}
 </style>

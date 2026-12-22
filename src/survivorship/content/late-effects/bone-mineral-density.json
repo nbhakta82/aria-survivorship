@@ -73,6 +73,21 @@
       "when": {
         "agent": "corticosteroids"
       }
+    },
+    {
+      "id": "endocrine",
+      "label": "Hormone deficiency that affects bone",
+      "level": "recommended",
+      "when": {
+        "any": [
+          {
+            "condition": "hypogonadism"
+          },
+          {
+            "condition": "ghd"
+          }
+        ]
+      }
     }
   ],
   "surveillance": [
@@ -133,6 +148,27 @@
       "start": {
         "ltfuEntry": true
       }
+    },
+    {
+      "test": "dxa",
+      "text": "With hypogonadism or growth hormone deficiency: bone density assessment as part of endocrine care, best done by a bone health specialist",
+      "strength": "strong",
+      "basis": "ighg",
+      "evidence": "Moderate-quality evidence for the risk",
+      "when": {
+        "any": [
+          {
+            "condition": "hypogonadism"
+          },
+          {
+            "condition": "ghd"
+          }
+        ]
+      },
+      "schedule": {
+        "context": true
+      },
+      "label": "As part of endocrine care"
     }
   ],
   "specialPopulations": [],
@@ -143,7 +179,9 @@
     "Refer survivors with low-trauma fractures."
   ],
   "considerations": [
-    "Advise weight-bearing activity, no smoking, little or no alcohol, and enough vitamin D and calcium."
+    "Advise regular weight-bearing activity, no smoking, and little or no alcohol.",
+    "Diet: at least 400 IU of vitamin D and 500 mg of calcium a day. Supplement vitamin D when 25-OH vitamin D is below 20 ng/ml, and calcium when the diet does not supply enough.",
+    "Advise nutritional supplements when weight is low."
   ],
   "ros": [
     "bone_pain"

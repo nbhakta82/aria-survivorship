@@ -39,15 +39,16 @@ function buildVisit(year, { history, content, atRisk, possible, rows }) {
   const cells = rows.map((row) => ({ row, cell: row.cell(year), modality: modality(row.test, history, year, content) }))
   const kinds = (list) => ({ row }) => list.includes(row.test.kind)
   const orders = cells.filter(kinds(['lab', 'imaging', 'test', 'vaccine', 'screening', 'referral']))
+  const bedside = cells.filter(kinds(['exam', 'history']))
   const triggers = (field, id) => atRisk.filter((a) => a.topic[field].includes(id)).map((a) => a.topic)
   const palpationOnly = cells.some((c) => c.row.test.id === 'thyroid_check' && !(c.row.chosen && c.modality?.from !== 'A'))
   return {
     year, age: ageIn(history, year), followUp: followUpYear(history, year), growing: isGrowing(history, year),
     due: orders.filter((c) => c.cell.status === 'due'),
-    selective: orders.filter((c) => ['context', 'shared'].includes(c.cell.status)),
-    unknown: orders.filter((c) => c.cell.status === 'unknown'),
+    selective: [...orders, ...bedside].filter((c) => ['context', 'shared'].includes(c.cell.status)),
+    unknown: [...orders, ...bedside].filter((c) => c.cell.status === 'unknown'),
     notAdvised: orders.filter((c) => c.cell.status === 'not'),
-    clinical: cells.filter(kinds(['exam', 'history'])).filter((c) => c.cell.status === 'due'),
+    clinical: bedside.filter((c) => c.cell.status === 'due'),
     upcoming: upcoming(year, cells),
     systems: content.visit.reviewOfSystems.map((s) => ({ ...s, items: s.items.map((i) => ({ ...i, topics: triggers('ros', i.id) })) })),
     exam: content.visit.exam.map((e) => ({ ...e, topics: triggers('exam', e.id), noTest: e.id === 'neck' && triggers('exam', 'neck').length > 0 && palpationOnly })),

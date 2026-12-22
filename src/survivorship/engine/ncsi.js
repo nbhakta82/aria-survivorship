@@ -18,16 +18,18 @@ function levelFor(history, content) {
   const rt = given(history.rt, (history.rt?.sites || []).length)
   const surgery = given(history.surgery, (history.surgery?.items || []).some((s) => s !== 'other'))
   const hct = history.hct?.status === 'yes' ? true : history.hct?.status === 'no' ? false : null
-  const relapse = (history.conditions?.items || []).includes('relapse')
+  const relapse = (history.conditions?.items || []).includes('relapse') ? true : ['yes', 'no'].includes(history.conditions?.status) ? false : null
   const notes = []
   const levels = new Set()
 
   for (const t of spread(hct)) for (const r of spread(rt)) {
     if (t) { levels.add(3); continue }
     if (key === 'ALL') {
-      if (relapse) levels.add(3)
-      else if (!r) levels.add(1)
-      else for (const l of allRadiation(history, notes)) levels.add(l)
+      for (const again of spread(relapse)) {
+        if (again) levels.add(3)
+        else if (!r) levels.add(1)
+        else for (const l of allRadiation(history, notes)) levels.add(l)
+      }
       continue
     }
     for (const c of spread(chemo)) for (const s of spread(surgery)) {

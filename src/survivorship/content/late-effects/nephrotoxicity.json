@@ -154,16 +154,7 @@
       "basis": "ighg",
       "evidence": "Very low to moderate-quality evidence, moderate recommendation",
       "when": {
-        "all": [
-          {
-            "not": {
-              "agent": "ifosfamide"
-            }
-          },
-          {
-            "rt": "kidney"
-          }
-        ]
+        "rt": "kidney"
       },
       "schedule": {
         "everyYears": 5,
@@ -218,16 +209,7 @@
       "basis": "ighg",
       "evidence": "Moderate-quality evidence, moderate recommendation",
       "when": {
-        "all": [
-          {
-            "not": {
-              "agent": "ifosfamide"
-            }
-          },
-          {
-            "agent": "cisplatin"
-          }
-        ]
+        "agent": "cisplatin"
       },
       "schedule": {
         "once": true
@@ -241,6 +223,7 @@
   "tables": [],
   "actions": [
     "GFR below 90: confirm after 3 months or more, well hydrated.",
+    "Albumin to creatinine ratio of 3 mg/mmol (30 mg/g) or higher: confirm with an early morning urine sample.",
     "GFR below 60, or albumin to creatinine ratio above 30 mg/mmol: refer to nephrology.",
     "Under age 40 with GFR below 75, or ratio above 3 mg/mmol: referral is reasonable.",
     "Correct abnormal salts and consider nephrology advice."

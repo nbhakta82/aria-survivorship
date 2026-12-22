@@ -145,7 +145,7 @@
             ]
           },
           {
-            "growing": true
+            "postpubertal": false
           }
         ]
       },
@@ -168,9 +168,7 @@
             ]
           },
           {
-            "not": {
-              "growing": true
-            }
+            "postpubertal": true
           }
         ]
       },
@@ -210,9 +208,7 @@
             "sex": "male"
           },
           {
-            "not": {
-              "growing": true
-            }
+            "postpubertal": true
           },
           {
             "any": [
@@ -241,7 +237,7 @@
   "tables": [],
   "actions": [
     "Refer to pediatric endocrinology if there are no signs of puberty by age 14 or puberty does not progress.",
-    "Refer to male reproductive medicine when sperm count is 5 million per ml or lower, or after 6 months of trying to conceive.",
+    "Refer to male reproductive medicine when sperm count is 5 million per ml or lower, when the survivor is seeking to become a father, or after 6 months of trying to conceive.",
     "Refer when results suggest low testosterone or there are symptoms of sexual dysfunction."
   ],
   "considerations": [

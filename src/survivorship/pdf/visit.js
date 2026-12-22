@@ -127,7 +127,8 @@ function testTable(doc, cursor, plan, v, id, group, cells) {
           [
             ...doc.para(row.test.name, width(0), { size: 7.5, font: 'bold' }),
             ...(m && m.label !== row.test.name ? doc.para(m.label, width(0), { size: 6.5, color: COLOR.grey }) : []),
-            ...(group === 'selective' && cell.label ? doc.para(cell.label, width(0), { size: 6.5, font: 'italic' }) : [])
+            ...(group === 'selective' && cell.label ? doc.para(cell.label, width(0), { size: 6.5, font: 'italic' }) : []),
+            ...(cell.check?.length ? doc.para(`Find out: ${cell.check.join('; ')}`, width(0), { size: 6.5, font: 'italic' }) : [])
           ],
           { items: [], fill: (page, x, yTop, w) => {
             if (!dots) return

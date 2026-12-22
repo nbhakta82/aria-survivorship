@@ -188,7 +188,7 @@
   {
     "id": "thyroid_check",
     "name": "Thyroid cancer check",
-    "kind": "exam",
+    "kind": "test",
     "system": "cancers",
     "provider": "primary",
     "modalities": [

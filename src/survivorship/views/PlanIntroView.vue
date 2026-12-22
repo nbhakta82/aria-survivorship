@@ -13,7 +13,8 @@ const example = computed(() => {
   const { set, regimen } = content.findRegimen('HOD-C-3')
   const now = new Date().getFullYear()
   const { history } = applyRegimen({ ...emptyHistory(now), sex: 'female', yob: now - 19, yod: now - 7, eot: now - 6 }, set, regimen)
-  history.rt = { status: 'yes', sites: [{ site: 'chest', dose: 21 }, { site: 'neck', dose: 21 }] }
+  history.rt = { status: 'yes', sites: [{ site: 'chest', dose: 21 }, { site: 'neck', dose: 21 }], end: null }
+  history.conditions = { status: 'no', items: [] }
   return encodePlan(history)
 })
 async function template() {
@@ -28,8 +29,8 @@ async function template() {
 </script>
 <template>
   <div class="ag-surv container">
-    <AppCrumbs current="Care plans" />
     <h1>Survivorship care plans</h1>
+    <AppCrumbs current="Care plans" />
     <div class="s-two">
       <div class="s-card">
         <h2>What is a survivorship care plan?</h2><p>A summary of the cancer treatment, the late effects it can cause, and the checks that are due each year. It is made for one patient.</p>

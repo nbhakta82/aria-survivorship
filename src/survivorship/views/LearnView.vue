@@ -15,10 +15,10 @@ const others = computed(() => pages.filter((p) => p !== page.value))
 
 <template>
   <div class="ag-surv container">
-    <AppCrumbs :current="page ? page.title : 'Page not found'" />
 
     <article v-if="page">
       <h1>{{ page.title }}</h1>
+    <AppCrumbs :current="page ? page.title : 'Page not found'" />
       <p class="s-lead">{{ page.lead }}</p>
       <p class="s-note warn draft">{{ content.learn.status }}.</p>
 

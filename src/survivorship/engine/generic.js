@@ -6,6 +6,7 @@ import { describe } from './schedule.js'
 export function regimenOutlook(set, regimen, radiation, content) {
   const start = new Date().getFullYear()
   const { history } = applyRegimen({ ...emptyHistory(start), eot: start, yod: start - 1, yob: start - 10 }, set, regimen)
+  history.conditions = { status: 'no', items: [] }
   const sites = [...history.rt.sites, ...radiation]
   history.rt = { status: sites.length ? 'yes' : 'no', sites }
   const bySex = ['female', 'male'].map((sex) => ({ sex, h: { ...history, sex } }))
@@ -27,7 +28,7 @@ export function regimenOutlook(set, regimen, radiation, content) {
   }
   content.visit.baseline.forEach((i) => add(i, null))
   for (const a of assessments) for (const item of a.topic.surveillance) {
-    const on = [true, false].some((growing) => evaluate(item.when, { history: a.history, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO)
+    const on = [true, false].some((growing) => evaluate(item.when, { pubertyComplete: !growing, history: a.history, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO)
     if (on) add(item, a)
   }
   const list = [...rows.values()].map((r) => ({ ...r, frequency: r.main.label || describe(r.main.schedule), sexes: [...new Set(r.entries.flatMap((e) => e.sexes))] }))

@@ -102,6 +102,7 @@ export function evaluate(cond, ctx) {
     const all = [ctx.history.diagnosis, ...(ctx.history.otherDiagnoses || [])]
     return all.some((d) => cond.diagnosis.includes(d)) ? YES : ctx.history.diagnosis ? NO : UNKNOWN
   }
+  if (cond.postpubertal !== undefined) return pubertyValue(cond.postpubertal, ctx.pubertyComplete)
   if (cond.growing !== undefined) return ctx.growing === cond.growing ? YES : NO
   if (cond.tier) {
     if (ctx.tier && cond.tier.includes(ctx.tier.id)) return YES
@@ -109,6 +110,9 @@ export function evaluate(cond, ctx) {
   }
   throw new Error(`Unknown rule: ${JSON.stringify(cond)}`)
 }
+
+/* Not known: keep checking growth and puberty, and ask before relying on puberty being complete. */
+const pubertyValue = (wanted, complete) => (wanted ? (complete === true ? YES : complete === false ? NO : UNKNOWN) : complete === true ? NO : YES)
 
 const mg = (dose, unit) => `${Number(dose.toFixed(1)).toLocaleString('en-US')} ${unit}`
 
@@ -150,7 +154,8 @@ export function explain(cond, ctx, out = { because: new Set(), missing: new Set(
   } else if (cond.hct) {
     if (value === YES) out.because.add('Stem cell transplant')
     else out.missing.add(h.hct?.status === 'yes' ? 'Type of transplant' : 'Whether a transplant was done')
-  } else if (cond.sex && value === UNKNOWN) out.missing.add('Sex assigned at birth')
+  } else if (cond.postpubertal && value === UNKNOWN) out.missing.add('Whether puberty is complete')
+  else if (cond.sex && value === UNKNOWN) out.missing.add('Sex assigned at birth')
   else if (cond.diagnosis) value === YES ? out.because.add([h.diagnosis, ...(h.otherDiagnoses || [])].filter((d) => cond.diagnosis.includes(d)).map((d) => c.diagnosisById[d].name).join(', ')) : out.missing.add('Diagnosis')
   else if (cond.always) out.because.add('All survivors')
   return out

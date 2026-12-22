@@ -42,6 +42,26 @@ function onKey(event, i) {
   event.currentTarget.parentElement.children[to].focus()
 }
 
+const current = computed(() => TABS.find((t) => t.id === section.value))
+/** The headings of the open section; choosing one scrolls to it. */
+const outline = computed(() => {
+  const t = topic.value
+  if (!t) return []
+  return {
+    background: ['Summary', 'Risk groups'],
+    risk: ['Who is at risk', ...(t.id === 'cardiomyopathy' ? ['Dose calculator'] : [])],
+    surveillance: [...items.value.map((i) => i.name + (items.value.filter((x) => x.name === i.name).length > 1 ? `: ${i.who.toLowerCase()}` : '')), ...(byStratum.value.length ? ['By resource stratum'] : []), ...t.tables.map((x) => x.title)],
+    actions: ['When something is abnormal'],
+    considerations: ['Other advice', ...t.specialPopulations.map((p) => p.name)],
+    resources: ['Sources', ...(t.openQuestions?.length ? ['Questions for the review panel'] : [])]
+  }[section.value]
+})
+function jump(n) {
+  const heads = [...document.querySelectorAll(`[data-panel="${section.value}"] h3`)]
+  const list = section.value === 'surveillance' ? heads : [document.querySelector(`[data-panel="${section.value}"]`), ...heads]
+  list[n]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 const tierIds = (when) => (when.tier ? when.tier : (when.all || when.any || []).flatMap(tierIds))
 
 /** The parts of a rule that are not a risk group, in words. */
@@ -143,15 +163,21 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
     </p>
 
     <article v-if="topic" :key="topic.id">
-      <h1>{{ topic.name }}</h1>
+      <h1 class="s-topic">{{ topic.name }}</h1><span class="badge" style="background:#4b7a2b">IGHG {{ topic.source.year }}</span>
       <p class="s-muted mb-2">
-        {{ topic.ariaStatus }}<template v-if="!topic.reviewed">. <strong>Not yet reviewed for ARIA</strong></template>. Source: {{ topic.source.org }} {{ topic.source.year }}.
+        {{ topic.ariaStatus }}<template v-if="!topic.reviewed">. <strong>Not yet reviewed for ARIA</strong></template>.
       </p>
 
       <div class="s-steps no-print" role="tablist" :aria-label="`${topic.name} sections`">
         <button v-for="(t, i) in TABS" :id="`${uid}-tab-${t.id}`" :key="t.id" type="button" role="tab" :aria-selected="section === t.id" :aria-controls="`${uid}-panel-${t.id}`" :tabindex="section === t.id ? 0 : -1" @click="select(t.id)" @keydown="onKey($event, i)"><i class="fas" :class="t.icon" aria-hidden="true"></i> {{ t.label }}</button>
       </div>
 
+      <div class="s-side">
+      <nav class="s-dark" :aria-label="`On this page: ${current.label}`">
+        <h2 class="s-dark-head">{{ current.label }}</h2>
+        <ul class="list-unstyled mb-0"><li v-for="(x, n) in outline" :key="x"><button type="button" class="btn btn-link jump" @click="jump(n)">{{ x }}</button></li></ul>
+      </nav>
+      <div>
       <section v-for="t in TABS" :id="`${uid}-panel-${t.id}`" :key="t.id" role="tabpanel" tabindex="0" class="panel s-card" :class="{ off: section !== t.id }" :aria-labelledby="`${uid}-tab-${t.id}`" :data-panel="t.id">
         <h2>{{ t.label }}</h2>
 
@@ -239,6 +265,8 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
           <CommentLink :id="`late-effects/${topic.id}`" />
         </template>
       </section>
+      </div>
+      </div>
     </article>
 
     <article v-else-if="pending">
@@ -265,7 +293,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 </template>
 
 <style scoped>
-.panel.off { display: none; } .panel { padding: 1.5rem; } .rec { border-bottom: 1px solid #ced4da; padding: 0 0 1rem; margin-bottom: 1rem; }
+.panel.off { display: none; } .panel { padding: 1.5rem; } .jump { color: #fff; font-weight: 400; text-decoration: none; padding: .3rem 0; min-height: 32px; } .jump:hover { text-decoration: underline; } .rec { border-bottom: 1px solid #ced4da; padding: 0 0 1rem; margin-bottom: 1rem; }
 /* Keeps the screen-reader text in table cells inside the scrolling box */
 .s-scroll { position: relative; }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem 1rem; margin: 0; }
@@ -274,5 +302,5 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 .dots { color: inherit; display: block; }
 @media screen { .panel > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 575px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { margin-bottom: .4rem; } }
-@media print { .panel.off { display: block; } .strata { min-width: 0; font-size: .8rem; } }
+@media print { nav.s-dark { display: none; } .panel.off { display: block; } .strata { min-width: 0; font-size: .8rem; } }
 </style>

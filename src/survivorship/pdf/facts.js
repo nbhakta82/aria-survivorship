@@ -1,6 +1,6 @@
 /* Turns the plan object into the facts and wording shared by the pages. Nothing here adds clinical content. */
 import { evaluate, explain, doxorubicinEquivalent, NO, UNKNOWN } from '../engine/rules.js'
-import { describe, modality, isGrowing } from '../engine/schedule.js'
+import { describe, modality, isGrowing, isPubertyComplete } from '../engine/schedule.js'
 import { missingEssentials } from '../engine/history.js'
 import { number } from './text.js'
 
@@ -117,7 +117,7 @@ export function provider(plan, test) {
 }
 
 const context = (plan, assessment, year) => ({
-  history: plan.history, content: plan.content, growing: isGrowing(plan.history, year),
+  history: plan.history, content: plan.content, growing: isGrowing(plan.history, year), pubertyComplete: isPubertyComplete(plan.history, year),
   tier: assessment?.tier, possibleTiers: assessment?.possibleTiers
 })
 
@@ -138,7 +138,7 @@ export function rowSummary(plan, row) {
   const waiting = row.entries.filter((e) => evaluate(e.item.when, context(plan, e.assessment, start)) === UNKNOWN)
   const gaps = (entries, year) => unique(entries.flatMap((e) => missingFor(plan, [e.item], e.assessment, year).concat(e.assessment?.missing || [])))
   const unsure = cells.find((c) => c.status === 'unknown')
-  const missing = waiting.length || !unsure ? gaps(waiting, start) : gaps(unsure.entries, unsure.year)
+  const missing = unique([...(waiting.length || !unsure ? gaps(waiting, start) : gaps(unsure.entries, unsure.year)), ...(due?.check || [])])
   let kind = 'context'
   let label = first?.label || ''
   if (due) { kind = 'regular'; label = due.label } else if (first?.status === 'unknown') kind = 'unknown'
@@ -153,7 +153,7 @@ export function rowSummary(plan, row) {
   return {
     kind, label, missing,
     source: bases.includes('ighg') ? null : BASIS_NOTE[bases[0]] || null,
-    mayChange: waiting.length > 0 && kind !== 'unknown',
+    mayChange: (waiting.length > 0 || Boolean(due?.check?.length)) && kind !== 'unknown',
     nextDue: due?.year ?? null,
     because: topics.length ? topics.join(', ') : 'All survivors'
   }
@@ -193,7 +193,8 @@ export function topicAdvice(plan, assessment) {
     .map(({ item, value }) => {
       const test = plan.content.testById[item.test]
       const sch = item.schedule
-      const chosen = sch.shared && plan.history.choices?.[test.id] && methodOf(plan, test, year)?.everyYears
+      const choice = plan.history.choices?.[test.id]
+      const chosen = sch.shared && choice && (typeof choice === 'number' ? choice : sch.chosenEvery || methodOf(plan, test, year)?.everyYears)
       return {
         item, test,
         unsure: value === UNKNOWN,
