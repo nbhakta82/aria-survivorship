@@ -1,0 +1,84 @@
+name: pages
+
+# Live page at the root of gh-pages; a preview of each pull request under /pr/<number>/.
+# Pull requests from forks are never published.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+# One publish at a time per target (the live page, or one pull request). Two targets that push at the
+# same moment are sorted out by the retry in tools/deploy_pages.py.
+concurrency:
+  group: pages-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_BASE: ${{ github.event_name == 'push' && format('/{0}/', github.event.repository.name) || format('/{0}/pr/{1}/', github.event.repository.name, github.event.pull_request.number) }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+
+  # Separate from the build, so code from a pull request never runs with write access.
+  deploy:
+    needs: build
+    if: >-
+      !cancelled() && (needs.build.result == 'success' ||
+      (github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      NAME: ${{ github.event.repository.name }}
+      PR: ${{ github.event.pull_request.number }}
+      CLOSED: ${{ github.event.action == 'closed' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - if: needs.build.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: .worktrees/site
+      - name: Update gh-pages
+        run: |
+          if [ "$CLOSED" = "true" ]; then
+            python3 tools/deploy_pages.py --target "pr/$PR" --remove
+          else
+            python3 tools/deploy_pages.py --target "${PR:+pr/}${PR:-root}" --site .worktrees/site
+          fi
+      # Pushes made with the workflow token do not start a Pages build by themselves.
+      - name: Ask GitHub Pages to rebuild
+        run: gh api --method POST "repos/$REPO/pages/builds" || echo "::warning::Pages build not requested. In Settings > Pages, publish from the gh-pages branch."
+      - name: Comment the preview link once
+        if: needs.build.result == 'success' && github.event_name == 'pull_request'
+        run: |
+          if ! gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[].body' | grep -qF '<!-- aria-preview -->'; then
+            gh api "repos/$REPO/issues/$PR/comments" -f body="<!-- aria-preview -->
+          Preview of this change: https://$OWNER.github.io/$NAME/pr/$PR/ (ready in a minute or two; it updates when the change does)."
+          fi

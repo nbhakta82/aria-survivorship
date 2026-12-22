@@ -1,0 +1,22 @@
+name: stale
+
+# Reminds the holder of a check-out that has been quiet for more than 48 hours.
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ARIA_REPO: ${{ github.repository }}
+        run: python3 tools/stale.py
