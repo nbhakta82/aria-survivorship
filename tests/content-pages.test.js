@@ -19,7 +19,7 @@ async function open(path) {
   await flushPromises()
   return { wrapper, router, content: survivorship.content, store: useHistoryStore(pinia) }
 }
-const names = (wrapper, kind = 'topic') => wrapper.findAll(`[data-kind="${kind}"]`).map((li) => li.text())
+const names = (wrapper, kind = 'topic') => wrapper.findAll(`[data-kind="${kind}"]`).map((li) => li.text().replace(/^\*+/, ''))
 const lists = (wrapper, name, kind) => names(wrapper, kind).some((t) => t.startsWith(name))
 
 describe('late effects filter', () => {
@@ -98,7 +98,7 @@ describe('topic pages', () => {
     await selected().trigger('keydown', { key: 'ArrowRight' })
     await flushPromises()
     expect(router.currentRoute.value.query).toEqual({ section: 'actions', plan: 'abc' })
-    expect(selected().text()).toBe('Recommended actions')
+    expect(selected().text()).toBe('Recommended Actions')
     const back = wrapper.findAll('a').find((a) => a.text() === 'Back to the care plan')
     expect(back.attributes('href')).toBe(`${base}/care-plan/view?p=abc&tab=risks`)
   })

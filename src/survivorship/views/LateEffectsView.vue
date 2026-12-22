@@ -112,32 +112,29 @@ function clearAll() {
         </details>
       </aside>
 
-      <div class="list">
-        <h2>Late effects by organ system</h2>
-        <p class="s-muted" role="status" aria-live="polite">Showing {{ shown.length }} of {{ content.topics.length }} late effects with a guideline, and {{ pending.length }} pending.</p>
+      <div class="list s-menu">
+        <h2 class="s-band">Survivorship</h2>
+        <p class="s-small s-muted" role="status" aria-live="polite">Showing {{ shown.length }} of {{ content.topics.length }} late effects with a guideline, and {{ pending.length }} pending.</p>
         <p v-if="!systems.length" class="s-note">Nothing matches. Clear the search or the filter.</p>
-        <div class="s-grid systems">
-          <section v-for="s in systems" :key="s.id" class="s-system">
-            <div class="s-icon" :class="`tone-${s.tone}`"><i class="fas" :class="s.icon" aria-hidden="true"></i></div>
-            <div class="flex-grow-1" style="min-width: 0">
-              <h3>{{ s.name }}</h3>
-              <ul class="s-list">
-                <li v-for="t in s.topics" :key="t.id" data-kind="topic">
-                  <RouterLink :to="{ name: 'surv-topic', params: { topic: t.id } }">{{ t.name }}</RouterLink><template v-if="underReview(t)"><span aria-hidden="true">*</span><span class="visually-hidden"> (currently under content panel review)</span></template>
-                  <span v-if="t.filters.includes('any')" class="d-block s-small s-muted">applies to all survivors</span>
-                </li>
-                <li v-for="t in s.during" :key="t.id" data-kind="during">
-                  <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}<i class="fas fa-external-link-alt ms-1 s-small" aria-hidden="true"></i><span class="visually-hidden"> (IGHG website, opens in a new tab)</span></a>
-                  <span class="d-block s-small s-muted">{{ t.note }}</span>
-                </li>
-                <li v-for="t in s.pending" :key="t.id" class="s-muted" data-kind="pending">
-                  {{ t.name }}<span aria-hidden="true">**</span><span class="visually-hidden"> (pending finalized recommendations)</span>
-                </li>
-              </ul>
-            </div>
+        <div class="systems">
+          <section v-for="s in systems" :key="s.id">
+            <h3>{{ s.name }}</h3>
+            <ul>
+              <li v-for="t in s.topics" :key="t.id" data-kind="topic">
+                <RouterLink :to="{ name: 'surv-topic', params: { topic: t.id } }"><template v-if="underReview(t)"><span aria-hidden="true">*</span></template>{{ t.name }}</RouterLink><span v-if="underReview(t)" class="visually-hidden"> (currently under content panel review)</span>
+                <span v-if="t.filters.includes('any')" class="d-block s-small s-muted">Applies to all survivors</span>
+              </li>
+              <li v-for="t in s.during" :key="t.id" data-kind="during">
+                <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}<i class="fas fa-external-link-alt ms-1 s-small" aria-hidden="true"></i><span class="visually-hidden"> (IGHG website, opens in a new tab)</span></a>
+                <span class="d-block s-small s-muted">{{ t.note }}</span>
+              </li>
+              <li v-for="t in s.pending" :key="t.id" class="off" data-kind="pending">
+                <span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span>
+              </li>
+            </ul>
           </section>
         </div>
-        <p class="s-small s-muted mt-3">*Currently under content panel review<br />**Pending finalized recommendations</p>
+        <p class="disclaimer">*Currently under content panel review <span>**Pending finalized recommendations</span></p>
       </div>
 
       <aside class="begin s-card" :aria-labelledby="`${uid}-begin`">
@@ -160,9 +157,8 @@ function clearAll() {
   .filter { grid-column: 2; grid-row: 1; }
   .begin { grid-column: 2; grid-row: 2; }
 }
-.systems { align-items: stretch; }
-.systems .s-system { margin: 0; }
-.systems .s-icon { width: 2.5rem; height: 2.5rem; font-size: 1.1rem; }
+.systems { columns: 2 17rem; column-gap: 1.5rem; } .systems section { break-inside: avoid; }
+.disclaimer { font-size: .9rem; border-top: 1px solid #dee2e6; margin: 1.5rem 0 0; padding-top: .75rem; font-style: italic; } .disclaimer span { border-left: 1px solid #ced4da; margin-left: 10px; padding-left: 10px; }
 .info { font-size: 1.25rem; min-width: 2rem; text-align: center; }
 .group { border: 1px solid var(--s-line); border-radius: .25rem; padding: 0 .75rem; margin-bottom: .5rem; }
 .group summary { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }

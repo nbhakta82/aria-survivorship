@@ -23,12 +23,12 @@ const during = computed(() => content.pending.duringTreatment?.find((t) => t.id 
 const name = computed(() => (topic.value || pending.value || during.value)?.name || 'Topic not found')
 
 const TABS = [
-  { id: 'background', label: 'Background' },
-  { id: 'risk', label: 'Risk factors' },
-  { id: 'surveillance', label: 'Surveillance' },
-  { id: 'actions', label: 'Recommended actions' },
-  { id: 'considerations', label: 'Additional considerations' },
-  { id: 'resources', label: 'Resources' }
+  { id: 'background', label: 'Background', icon: 'fa-stethoscope' },
+  { id: 'risk', label: 'Risk Factors', icon: 'fa-exclamation-triangle' },
+  { id: 'surveillance', label: 'Surveillance', icon: 'fa-calendar-check' },
+  { id: 'actions', label: 'Recommended Actions', icon: 'fa-prescription-bottle-alt' },
+  { id: 'considerations', label: 'Additional Considerations', icon: 'fa-user-nurse' },
+  { id: 'resources', label: 'Resources', icon: 'fa-hand-holding-medical' }
 ]
 const section = computed(() => (TABS.some((t) => t.id === route.query.section) ? route.query.section : 'background'))
 const select = (tab) => router.replace({ query: { ...route.query, section: tab } })
@@ -148,11 +148,11 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
         {{ topic.ariaStatus }}<template v-if="!topic.reviewed">. <strong>Not yet reviewed for ARIA</strong></template>. Source: {{ topic.source.org }} {{ topic.source.year }}.
       </p>
 
-      <div class="s-tabs no-print" role="tablist" :aria-label="`${topic.name} sections`">
-        <button v-for="(t, i) in TABS" :id="`${uid}-tab-${t.id}`" :key="t.id" type="button" role="tab" class="s-tab" :aria-selected="section === t.id" :aria-controls="`${uid}-panel-${t.id}`" :tabindex="section === t.id ? 0 : -1" @click="select(t.id)" @keydown="onKey($event, i)">{{ t.label }}</button>
+      <div class="s-steps no-print" role="tablist" :aria-label="`${topic.name} sections`">
+        <button v-for="(t, i) in TABS" :id="`${uid}-tab-${t.id}`" :key="t.id" type="button" role="tab" :aria-selected="section === t.id" :aria-controls="`${uid}-panel-${t.id}`" :tabindex="section === t.id ? 0 : -1" @click="select(t.id)" @keydown="onKey($event, i)"><i class="fas" :class="t.icon" aria-hidden="true"></i> {{ t.label }}</button>
       </div>
 
-      <section v-for="t in TABS" :id="`${uid}-panel-${t.id}`" :key="t.id" role="tabpanel" tabindex="0" class="panel" :class="{ off: section !== t.id }" :aria-labelledby="`${uid}-tab-${t.id}`" :data-panel="t.id">
+      <section v-for="t in TABS" :id="`${uid}-panel-${t.id}`" :key="t.id" role="tabpanel" tabindex="0" class="panel s-card" :class="{ off: section !== t.id }" :aria-labelledby="`${uid}-tab-${t.id}`" :data-panel="t.id">
         <h2>{{ t.label }}</h2>
 
         <template v-if="t.id === 'background'">
@@ -169,7 +169,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
         </template>
 
         <template v-else-if="t.id === 'surveillance'">
-          <div v-for="(i, n) in items" :key="n" class="s-card">
+          <div v-for="(i, n) in items" :key="n" class="rec">
             <div class="d-flex flex-wrap justify-content-between gap-2"><h3>{{ i.name }}</h3><span><BasisTag :basis="i.basis" /></span></div>
             <p>{{ i.text }}</p>
             <dl class="facts">
@@ -265,7 +265,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 </template>
 
 <style scoped>
-.panel.off { display: none; }
+.panel.off { display: none; } .panel { padding: 1.5rem; } .rec { border-bottom: 1px solid #ced4da; padding: 0 0 1rem; margin-bottom: 1rem; }
 /* Keeps the screen-reader text in table cells inside the scrolling box */
 .s-scroll { position: relative; }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem 1rem; margin: 0; }

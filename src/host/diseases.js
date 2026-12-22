@@ -40,3 +40,12 @@ export function findPlan(slug, planId) {
     null
   )
 }
+
+// The live "Select a Disease" menu. Only diseases with survivorship content are links here.
+export const MENU = [
+  [{ title: 'Leukemia', icon: 'fa-tint', items: ['Acute Lymphoblastic Leukemia', 'Acute Myelocytic Leukemia', 'Acute Promyelocytic Leukemia'] },
+    { title: 'Lymphoma', icon: 'fa-disease', items: ['Anaplastic Large Cell Lymphoma', 'Acute Lymphoblastic Lymphoma', 'Burkitt Lymphoma', 'Diffuse Large B-Cell Lymphoma', 'Hodgkin Lymphoma'] }],
+  [{ title: 'Solid Tumor', icon: 'fa-bacterium', items: ['Ewing Sarcoma', 'Germ Cell Tumor', 'Hepatoblastoma', 'Neuroblastoma', 'Nasopharyngeal Carcinoma', 'Osteosarcoma', 'Retinoblastoma Bilateral', 'Retinoblastoma Unilateral', 'Rhabdomyosarcoma', 'Wilms Tumor'] }],
+  [{ title: 'CNS Tumor', icon: 'fa-brain', items: ['Diffuse Pontine Glioma', 'Ependymoma', 'Glioblastoma Multiforme', 'High-Grade Glioma', 'Low-Grade Glioma', 'Medulloblastoma', 'Primary CNS Germ Cell Tumor'] },
+    { title: 'Miscellaneous Tumor', icon: 'fa-virus', items: ['Langerhans Cell Histiocytosis'] }]
+].map((column) => column.map((g) => ({ ...g, items: g.items.map((name) => ({ name, slug: DISEASES.find((d) => d.name === name)?.slug || null })) })))

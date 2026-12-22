@@ -34,6 +34,8 @@ const feedbackUrl = computed(() => {
       <ul class="ag-footer__partners">
         <li v-for="partner in partners" :key="partner">{{ partner }}</li>
       </ul>
+    </div>
+    <div class="ag-footer__bottom"><div class="container">
       <p class="ag-footer__disclaimer">
         This is a prototype for testing, built as a stand-in for the ARIA Guide. It is not for clinical use. Content has
         not completed expert review and is not to replace or direct medical judgment. Users must independently verify all
@@ -47,7 +49,7 @@ const feedbackUrl = computed(() => {
       <p class="ag-footer__copyright">
         &copy; Copyright {{ year }}. St. Jude Children's Research Hospital, a not-for-profit, section 501(c)(3).
       </p>
-    </div>
+    </div></div>
     <a class="ag-feedback" :href="feedbackUrl" target="_blank" rel="noopener">
       <i class="far fa-question-circle" aria-hidden="true"></i> <span class="ag-feedback__text">Feedback</span>
       <span class="visually-hidden">(opens GitHub in a new tab)</span>
@@ -60,7 +62,7 @@ const feedbackUrl = computed(() => {
   clear: both;
   margin-top: 3rem;
   /* room for the floating Feedback button */
-  padding: 1.5rem 0 4.5rem;
+  padding: 1.5rem 0 0;
   background: #fff;
   color: #495057;
   font-size: 0.85rem;
@@ -126,6 +128,17 @@ const feedbackUrl = computed(() => {
 }
 .ag-feedback:hover {
   background: #712d91;
+  color: #fff;
+}
+.ag-footer__bottom {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #491367;
+  color: #fff;
+}
+.ag-footer__bottom .ag-footer__disclaimer,
+.ag-footer__bottom .ag-footer__copyright,
+.ag-footer__bottom a {
   color: #fff;
 }
 </style>

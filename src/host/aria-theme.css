@@ -39,8 +39,8 @@
   --bs-danger-rgb: 193, 32, 38;
 
   /* A shade darker than ARIA's #4871b7, which is 4.46:1 on the grey page */
-  --bs-link-color: #446cb0;
-  --bs-link-color-rgb: 68, 108, 176;
+  --bs-link-color: #4871b7;
+  --bs-link-color-rgb: 72, 113, 183;
   --bs-link-hover-color: #2f4e82;
   --bs-link-hover-color-rgb: 47, 78, 130;
 
@@ -192,7 +192,7 @@ h4.ag-menu__title,
   padding: 4px 15px;
   border-radius: 0.25rem;
   background-color: var(--ag-lilac);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 800;
 }
 

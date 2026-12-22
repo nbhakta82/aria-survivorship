@@ -32,6 +32,14 @@ const extra = ref([])
 watch(regimen, () => { extra.value = [] })
 const added = computed(() => options.value.filter((o) => extra.value.includes(o.key)).map(({ site, dose }) => ({ site, dose })).reduce((all, s) => { const same = all.find((x) => x.site === s.site); if (same) same.dose = Math.max(same.dose ?? 0, s.dose ?? 0) || null; else all.push({ ...s }); return all }, []))
 const outlook = computed(() => regimenOutlook(set.value, regimen.value, added.value, content))
+const plain = computed(() => regimenOutlook(set.value, regimen.value, [], content))
+const changed = computed(() => {
+  if (!added.value.length) return ''
+  const had = Object.fromEntries(plain.value.rows.map((r) => [r.test.id, r.frequency]))
+  const more = outlook.value.rows.filter((r) => !(r.test.id in had)).map((r) => r.test.name)
+  const faster = outlook.value.rows.filter((r) => r.test.id in had && had[r.test.id] !== r.frequency).map((r) => `${r.test.name} (${had[r.test.id].toLowerCase()} becomes ${r.frequency.toLowerCase()})`)
+  return [more.length && `Added: ${more.join(', ')}.`, faster.length && `Changed: ${faster.join(', ')}.`].filter(Boolean).join(' ') || 'No tests are added or changed.'
+})
 const tab = computed(() => (route.query.tab === 'risks' ? 'risks' : 'schedule'))
 const setTab = (t) => router.replace({ query: { ...route.query, tab: t } })
 const chosen = ref('')
@@ -58,7 +66,7 @@ function makePlan() {
     <p v-if="!set" class="s-note">There is no survivorship content for this cancer yet. <RouterLink :to="{ name: 'surv-generator' }">Enter the treatment by hand</RouterLink>.</p>
     <div v-else class="s-side">
       <aside class="s-dark" aria-label="Treatment plan">
-        <h2 class="h6 text-uppercase">Treatment plan</h2>
+        <h2 class="s-dark-head">Find survivorship care</h2>
         <label for="d-s">Stratum</label><select id="d-s" class="form-select mb-3" :value="regimen.stratum" @change="byStratum($event.target.value)"><option v-for="s in strata" :key="s" :value="s">{{ /^[A-E]$/.test(s) ? `Stratum ${s}` : s }}</option></select>
         <template v-if="subtypes.length > 1"><label for="d-t">Disease subtype</label><select id="d-t" class="form-select mb-3" :value="regimen.subtype" @change="bySubtype($event.target.value)"><option v-for="s in subtypes" :key="s" :value="s">{{ s.charAt(0).toUpperCase() + s.slice(1) }}</option></select></template>
         <label for="d-p">ARIA treatment plan</label><select id="d-p" class="form-select" :value="regimen.id" @change="open(set.regimens.find((r) => r.id === $event.target.value))"><option v-for="r in plans" :key="r.id" :value="r.id">{{ label(r) }}</option></select>
@@ -77,9 +85,10 @@ function makePlan() {
           <section class="s-card prep" aria-labelledby="prep"><h3 id="prep">Preparing your patient for long-term follow-up</h3><ul class="list-unstyled"><li v-for="t in ['Give the patient a treatment summary','Create a survivorship care plan','Discuss the plan with the patient and family']" :key="t"><i class="fas fa-check me-2" aria-hidden="true"></i>{{ t }}</li></ul><button type="button" class="btn btn-primary" @click="makePlan">Generate a survivorship care plan</button><p class="s-small s-muted mt-2 mb-2">The doses of this plan are carried over.</p><RouterLink :to="{ name: 'surv-resources' }">More survivorship resources</RouterLink></section>
         </div>
         <div class="s-tabs" role="tablist" aria-label="Survivorship views"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
+        <p v-show="changed" class="s-note" role="status"><strong>With this radiation.</strong> {{ changed }}</p>
         <template v-if="tab === 'schedule'">
           <div class="mb-3" style="max-width:16rem"><label class="form-label" for="d-sort">Sort by</label><select id="d-sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option></select></div>
-          <div class="s-scroll" tabindex="0" role="region" aria-label="Surveillance schedule"><table class="s-table s-stack"><thead><tr><th scope="col">Test</th><th scope="col">How often</th><th scope="col">Details and reason</th></tr></thead><tbody v-for="g in groups" :key="g.id"><tr class="s-group"><th colspan="3" scope="colgroup">{{ g.name }}</th></tr><tr v-for="r in g.rows" :key="r.test.id"><th scope="row">{{ r.test.name }} <BasisTag :basis="r.main.basis" /><span v-if="sexNote(r.sexes)" class="d-block s-small s-muted fw-normal">{{ sexNote(r.sexes) }}</span></th><td data-label="How often"><StatusPill v-if="kind(r.main.schedule)" :status="kind(r.main.schedule)" :label="r.frequency" /><template v-else>{{ r.frequency }}</template></td><td>{{ r.main.text }}<span class="d-block s-small s-muted">{{ [...new Set(r.entries.filter((e) => e.topic).map((e) => e.topic.name))].join(', ') }}</span></td></tr></tbody></table></div>
+          <div class="s-scroll" tabindex="0" role="region" aria-label="Surveillance schedule"><table class="s-table s-stack"><thead><tr><th scope="col">Test</th><th scope="col">How often</th><th scope="col">Details and reason</th></tr></thead><tbody v-for="g in groups" :key="g.id"><tr class="s-group"><th colspan="3" scope="colgroup">{{ g.name }}</th></tr><tr v-for="r in g.rows" :key="r.test.id" :class="{ fresh: !plain.rows.some((x) => x.test.id === r.test.id) }"><th scope="row">{{ r.test.name }} <BasisTag :basis="r.main.basis" /><span v-if="sexNote(r.sexes)" class="d-block s-small s-muted fw-normal">{{ sexNote(r.sexes) }}</span></th><td data-label="How often"><StatusPill v-if="kind(r.main.schedule)" :status="kind(r.main.schedule)" :label="r.frequency" /><template v-else>{{ r.frequency }}</template></td><td>{{ r.main.text }}<span class="d-block s-small s-muted">{{ [...new Set(r.entries.filter((e) => e.topic).map((e) => e.topic.name))].join(', ') }}</span></td></tr></tbody></table></div>
         </template>
         <div v-else class="s-two"><div><SystemRiskList :assessments="outlook.assessments" :selected="current.topic.id" @select="(id) => (chosen = id)" /></div><div class="s-sticky"><p v-if="sexNote(current.sexes)" class="s-note">{{ sexNote(current.sexes) }} only.</p><TopicSummary :assessment="current" :history="current.history" :year="outlook.history.start" /></div></div>
         <details class="s-card mt-3"><summary class="fw-bold">Where these doses come from, and what to check</summary><p class="mt-2">{{ set.source.title }}, version {{ set.source.version }}, {{ set.source.date }}. <a :href="set.source.pdf" target="_blank" rel="noopener">ARIA Library</a></p><div class="s-scroll"><table class="s-table"><thead><tr><th scope="col">Drug</th><th scope="col">Calculation</th><th scope="col">Page</th></tr></thead><tbody><tr v-for="e in regimen.exposures" :key="e.agent"><th scope="row">{{ content.agentById[e.agent].name }}</th><td>{{ e.basis }}</td><td>{{ e.pages.join(', ') }}</td></tr></tbody></table></div><p v-if="regimen.otherAgents.length" class="mt-2">Also given, without a late-effects rule here: {{ regimen.otherAgents.join(', ') }}.</p><template v-if="regimen.questions.length"><h3 class="mt-3">Questions for the disease experts</h3><ul class="s-list"><li v-for="q in regimen.questions" :key="q">{{ q }}</li></ul></template><p class="mt-3 mb-0"><CommentLink :id="`regimens/${set.slug}/${regimen.id}`" /></p></details>
@@ -87,4 +96,4 @@ function makePlan() {
     </div>
   </div>
 </template>
-<style scoped>.prep { background: var(--s-lilac-soft); margin-bottom: 0; } .prep i { color: var(--s-green); } summary { cursor: pointer; color: var(--s-link); }</style>
+<style scoped>.prep { background: var(--s-lilac-soft); margin-bottom: 0; } .prep i { color: var(--s-green); } .fresh > * { background: #71ab4526; } summary { cursor: pointer; color: var(--s-link); }</style>

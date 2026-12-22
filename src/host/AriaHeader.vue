@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import HostMenu from './HostMenu.vue'
-import { DISEASES, isDisease } from './diseases'
+import { MENU, diseaseName, isDisease } from './diseases'
 
 const route = useRoute()
 const base = import.meta.env.BASE_URL
@@ -37,7 +37,7 @@ const subLinks = computed(() => {
   const slug = disease.value
   if (slug) {
     return [
-      { label: 'Plan Overview', to: `/${slug}/treatment`, current: route.name === 'host-treatment' ? 'page' : null },
+      { label: 'Plan Overview', to: `/${slug}/treatment`, current: route.name === 'host-treatment' || route.name === 'surv-disease' ? 'page' : null },
       { label: 'Surgery', to: `/${slug}/surgery`, current: route.path === `/${slug}/surgery` ? 'page' : null },
       {
         label: 'Radiotherapy',
@@ -78,18 +78,21 @@ function print() {
       </RouterLink>
 
       <HostMenu class="ag-top__disease" button-class="ag-disease-toggle">
-        <template #button>Select a Disease <i class="fas fa-caret-down" aria-hidden="true"></i></template>
-        <ul>
-          <li v-for="d in DISEASES" :key="d.slug">
-            <RouterLink
-              class="dropdown-item"
-              :class="{ active: route.params.cancer === d.slug }"
-              :to="`/${d.slug}/survivorship`"
-            >
-              {{ d.name }}
-            </RouterLink>
-          </li>
-        </ul>
+        <template #button>{{ disease ? diseaseName(disease) : 'Select a Disease' }} <i class="fas fa-caret-down" aria-hidden="true"></i></template>
+        <div class="mega">
+          <div v-for="(column, n) in MENU" :key="n">
+            <template v-for="g in column" :key="g.title">
+              <h4 class="ag-menu__title">{{ g.title }} <i class="fas" :class="g.icon" aria-hidden="true"></i></h4>
+              <ul>
+                <li v-for="d in g.items" :key="d.name">
+                  <RouterLink v-if="d.slug" class="mega__link" :aria-current="disease === d.slug ? 'true' : undefined" :to="route.name === 'host-treatment' ? `/${d.slug}/treatment` : `/${d.slug}/survivorship`">{{ d.name }}</RouterLink>
+                  <span v-else class="mega__off">{{ d.name }}</span>
+                </li>
+              </ul>
+            </template>
+          </div>
+          <p class="mega__note">*Survivorship content is not available yet for the inactive diseases.</p>
+        </div>
       </HostMenu>
 
       <nav class="ag-top__nav d-none d-lg-block" aria-label="ARIA Guide">
@@ -181,6 +184,14 @@ function print() {
 </template>
 
 <style scoped>
+.mega { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 1.5rem; width: min(78rem, calc(100vw - 3rem)); padding: 0.75rem 1rem; }
+.mega ul { padding: 0.5rem 0 1rem 1rem; }
+.mega li { padding: 0.2rem 0; font-weight: 600; }
+.mega__link { display: inline-block; padding: 0.15rem 0; color: #4871b7; text-decoration: none; }
+.mega__link:hover { text-decoration: underline; }
+.mega__off { color: #6c757d; }
+.mega .ag-menu__title i { color: #712d91; font-size: 1.6rem; }
+.mega__note { grid-column: 1 / -1; margin: 0; padding-top: 0.75rem; border-top: 1px solid #ced4da; font-size: 0.9rem; font-style: italic; }
 .ag-header {
   background: #fff;
 }
