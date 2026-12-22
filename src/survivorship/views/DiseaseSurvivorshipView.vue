@@ -57,7 +57,7 @@ const label = (r) => `${r.ariaPlanIds?.join(', ') || r.id}: ${r.name}`
 function makePlan() {
   const r = applyRegimen({ ...emptyHistory(), stratum: ['A', 'B', 'C', 'D'].includes(regimen.value.stratum) ? regimen.value.stratum : 'D' }, set.value, regimen.value)
   if (added.value.length) r.history.rt = { status: 'yes', sites: [...r.history.rt.sites, ...added.value], end: null }
-  store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm })
+  store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm, addOns: r.addOns })
   router.push({ name: 'surv-generator' })
 }
 </script>
@@ -74,6 +74,7 @@ function makePlan() {
         <h3 class="mt-4">Key exposures</h3>
         <ul class="list-unstyled s-small mb-2"><li v-for="e in regimen.exposures" :key="e.agent" :title="e.basis">{{ content.agentById[e.agent].name }}<strong v-if="e.dose !== null" class="float-end">{{ e.dose.toLocaleString('en-US') }} {{ e.unit }}</strong></li><li v-if="!regimen.exposures.length">No chemotherapy</li><li v-for="r in regimen.radiation.filter((x) => !x.conditional && content.siteById[x.site])" :key="r.site">Radiation: {{ content.siteById[r.site].name }}<strong v-if="r.doseGy" class="float-end">{{ r.doseGy }} Gy</strong></li><li v-if="regimen.hct">Transplant: {{ regimen.hct }}</li></ul>
         <fieldset v-if="options.length" class="mb-0 mt-3"><legend class="fs-6 text-white">Radiation given to some patients</legend><p class="s-small">Tick to see what it changes.</p><div v-for="o in options" :key="o.key" class="form-check"><input :id="`o-${o.key}`" v-model="extra" class="form-check-input" type="checkbox" :value="o.key"><label class="form-check-label fw-normal" :for="`o-${o.key}`">{{ content.siteById[o.site].name }}{{ o.dose ? `, ${o.dose} Gy` : ', dose not stated' }}</label></div></fieldset>
+        <p v-for="a in regimen.addOns || []" :key="a.label" class="s-small mt-3">Some patients also receive {{ a.label }}. It is not counted here; the care plan form asks about it.</p>
         <p v-if="unspecified" class="s-small mt-3 mb-0">Radiation to the original disease site may be given. The field differs between patients, so it is not counted here.</p>
       </aside>
       <div>

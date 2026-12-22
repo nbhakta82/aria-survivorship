@@ -2606,8 +2606,9 @@
           "conditional": true,
           "note": "CNS3 aged >=2 y, interim maintenance cycle 1 days 8-22",
           "pages": [
-            106,
-            191
+            192,
+            198,
+            324
           ]
         },
         {
@@ -2639,7 +2640,8 @@
       "questions": [
         "Maintenance duration (and so mercaptopurine/oral methotrexate totals) cannot be calculated.",
         "Sites unable to give HR blocks move to the COG HR stratum D regimen; confirm which was given.",
-        "Stratum D table shows consolidation as 'COG HR stratum D treatment OR' IB; totals assume IB then HR blocks."
+        "Stratum D table shows consolidation as 'COG HR stratum D treatment OR' IB; totals assume IB then HR blocks.",
+        "Stratum E, CNS1 or CNS2 with a white cell count under 100,000: pages 109 and 198 differ on whether 12 Gy cranial radiation is given."
       ]
     },
     {

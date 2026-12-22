@@ -286,6 +286,64 @@
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
         "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ],
+      "addOns": [
+        {
+          "label": "2 cycles of OEPA after an incomplete response to CVP",
+          "exposures": [
+            {
+              "agent": "doxorubicin",
+              "dose": 160,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "etoposide",
+              "dose": 1250,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "corticosteroids",
+              "dose": null,
+              "basis": "If OEPA x2 was added. prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "vincristine",
+              "dose": 9,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            }
+          ],
+          "pages": [
+            67,
+            95
+          ]
+        }
       ]
     },
     {
@@ -401,10 +459,10 @@
     {
       "id": "HOD-A-6",
       "idStatus": "verified",
-      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4, with or without rituximab x6",
       "stratum": "A",
       "subtype": "Nodular lymphocyte predominant",
-      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "riskGroup": "NLPHL stages IIB, IIIB and IV; rituximab for selected indications (AMG page 68)",
       "components": [
         {
           "label": "OEPA",
@@ -512,6 +570,7 @@
       ],
       "hct": null,
       "questions": [
+        "Rituximab is given only for some indications (AMG page 68). Confirm whether this patient received it.",
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
         "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
@@ -911,6 +970,64 @@
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
         "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ],
+      "addOns": [
+        {
+          "label": "2 cycles of OEPA after an incomplete response to CVP",
+          "exposures": [
+            {
+              "agent": "doxorubicin",
+              "dose": 160,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "etoposide",
+              "dose": 1250,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "corticosteroids",
+              "dose": null,
+              "basis": "If OEPA x2 was added. prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "vincristine",
+              "dose": 9,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            }
+          ],
+          "pages": [
+            67,
+            95
+          ]
+        }
       ]
     },
     {
@@ -1026,10 +1143,10 @@
     {
       "id": "HOD-B-7",
       "idStatus": "verified",
-      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4, with or without rituximab x6",
       "stratum": "B",
       "subtype": "Nodular lymphocyte predominant",
-      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "riskGroup": "NLPHL stages IIB, IIIB and IV; rituximab for selected indications (AMG page 68)",
       "components": [
         {
           "label": "OEPA",
@@ -1137,6 +1254,7 @@
       ],
       "hct": null,
       "questions": [
+        "Rituximab is given only for some indications (AMG page 68). Confirm whether this patient received it.",
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
         "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
@@ -1668,6 +1786,64 @@
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
         "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ],
+      "addOns": [
+        {
+          "label": "2 cycles of OEPA after an incomplete response to CVP",
+          "exposures": [
+            {
+              "agent": "doxorubicin",
+              "dose": 160,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "etoposide",
+              "dose": 1250,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "corticosteroids",
+              "dose": null,
+              "basis": "If OEPA x2 was added. prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "vincristine",
+              "dose": 9,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            }
+          ],
+          "pages": [
+            67,
+            95
+          ]
+        }
       ]
     },
     {
@@ -1783,10 +1959,10 @@
     {
       "id": "HOD-C-7",
       "idStatus": "verified",
-      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4, with or without rituximab x6",
       "stratum": "C",
       "subtype": "Nodular lymphocyte predominant",
-      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "riskGroup": "NLPHL stages IIB, IIIB and IV; rituximab for selected indications (AMG page 68)",
       "components": [
         {
           "label": "OEPA",
@@ -1894,6 +2070,7 @@
       ],
       "hct": null,
       "questions": [
+        "Rituximab is given only for some indications (AMG page 68). Confirm whether this patient received it.",
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
         "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",
@@ -2425,6 +2602,64 @@
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
         "Cycle doses taken from the Appendix I regimens; app plan ID not matchable from the PDF."
+      ],
+      "addOns": [
+        {
+          "label": "2 cycles of OEPA after an incomplete response to CVP",
+          "exposures": [
+            {
+              "agent": "doxorubicin",
+              "dose": 160,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 40 x 2 (d1,15) = 80/cycle x 2 cycles = 160",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "etoposide",
+              "dose": 1250,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 125 x 5 (d1-5) = 625/cycle x 2 cycles = 1250",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "corticosteroids",
+              "dose": null,
+              "basis": "If OEPA x2 was added. prednisone: OEPA: 60 x 15 (d1-15) = 900/cycle x 2 cycles = 1800",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            },
+            {
+              "agent": "vincristine",
+              "dose": 9,
+              "unit": "mg/m2",
+              "basis": "If OEPA x2 was added. OEPA: 1.5 x 3 (d1,8,15) = 4.5/cycle x 2 cycles = 9",
+              "pages": [
+                30,
+                32,
+                67,
+                95
+              ]
+            }
+          ],
+          "pages": [
+            67,
+            95
+          ]
+        }
       ]
     },
     {
@@ -2540,10 +2775,10 @@
     {
       "id": "HOD-D-7",
       "idStatus": "verified",
-      "name": "NLPHL: OEPA x2 + COP-Dac x4 + rituximab x6",
+      "name": "NLPHL: OEPA x2 + COP-Dac x4, with or without rituximab x6",
       "stratum": "D",
       "subtype": "Nodular lymphocyte predominant",
-      "riskGroup": "IIB, IIIB, IV with extensive disease, stage IV or splenic involvement",
+      "riskGroup": "NLPHL stages IIB, IIIB and IV; rituximab for selected indications (AMG page 68)",
       "components": [
         {
           "label": "OEPA",
@@ -2651,6 +2886,7 @@
       ],
       "hct": null,
       "questions": [
+        "Rituximab is given only for some indications (AMG page 68). Confirm whether this patient received it.",
         "Doses are protocol-planned per m2; confirm delivered doses (25% reductions for delayed counts, organ-toxicity holds or omissions, drug shortages).",
         "BSA < 0.6 m2: the appendix gives fixed mg doses below the per-m2 dose; confirm delivered dose from the treatment record.",
         "OEPA/OPPA appendix: the BSA < 0.6 m2 doxorubicin mg table is identical to the 25 mg/m2 table although the stated dose is 40 mg/m2; small children may have received much less than calculated.",

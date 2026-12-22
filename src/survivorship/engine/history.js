@@ -24,7 +24,7 @@ export function applyRegimen(history, set, regimen, planId = regimen.id) {
   const either = surgeries.includes('amputation') && surgeries.includes('limb_salvage')
   h.surgery = { status: surgeries.length ? 'yes' : 'no', items: either ? surgeries.filter((s) => s !== 'amputation') : surgeries }
   h.hct = regimen.hct ? { status: 'yes', type: regimen.hct } : { status: 'no', type: null }
-  return { history: h, radiationToConfirm: asks, surgeryToConfirm: either }
+  return { history: h, radiationToConfirm: asks, surgeryToConfirm: either, addOns: regimen.addOns || [] }
 }
 
 /** Fields without which dates and risks cannot be worked out, in plain words. */

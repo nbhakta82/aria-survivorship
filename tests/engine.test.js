@@ -153,6 +153,14 @@ describe('regimens and links', () => {
     expect(r.history.rt.status).toBeNull()
     expect(r.radiationToConfirm.length).toBeGreaterThan(0)
   })
+  test('CVP plans ask about OEPA, which adds 160 mg/m2 of doxorubicin', () => {
+    for (const id of ['HOD-A-4', 'HOD-B-5', 'HOD-C-5', 'HOD-D-5']) {
+      const { set, regimen } = c.findRegimen(id)
+      const r = applyRegimen(emptyHistory(2026), set, regimen)
+      expect(r.history.chemo.agents.doxorubicin).toBeUndefined()
+      expect(r.addOns[0].exposures.find((e) => e.agent === 'doxorubicin').dose).toBe(160)
+    }
+  })
   test('a plan can be applied to the live form', () => {
     const { set, regimen } = c.findRegimen('OST-C-1')
     expect(applyRegimen(reactive(emptyHistory(2026)), set, regimen).history.chemo.agents.cisplatin.dose).toBe(480)

@@ -30,7 +30,7 @@ const notKnown = ref({ diagnosis: editing && !h.value.diagnosis, yod: editing &&
 const countries = (() => {
   const names = new Intl.DisplayNames(['en'], { type: 'region' })
   const codes = []
-  for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b); const n = names.of(c); if (n && n !== c && !/Unknown|Pseudo|Outlying|European Union|Eurozone|United Nations/.test(n)) codes.push({ c, n }) }
+  for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.fromCharCode(a, b); const n = names.of(c); if (n && n !== c && !codes.some((x) => x.n === n) && !/Unknown|Pseudo|Outlying|European Union|Eurozone|United Nations/.test(n)) codes.push({ c, n }) }
   return codes.sort((x, y) => x.n.localeCompare(y.n))
 })()
 
@@ -42,12 +42,21 @@ function fillFromPlan() {
   before.value = JSON.stringify({ history: h.value, ask: ask.value })
   const r = applyRegimen(h.value, found.set, found.regimen)
   if (['A', 'B', 'C', 'D'].includes(found.regimen.stratum)) r.history.stratum = found.regimen.stratum
-  store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm })
+  store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm, addOns: r.addOns })
   notKnown.value.diagnosis = false
 }
 function undoFill() { const b = JSON.parse(before.value); store.set(b.history, b.ask); planId.value = b.history.regimen || ''; before.value = null }
 watch(() => h.value.diagnosis, (d) => { if (planId.value && content.findRegimen(planId.value)?.set.disease !== d) planId.value = '' })
 const askSites = computed(() => ask.value.radiation.filter((r) => r.site !== 'involved_site').filter((r, i, all) => all.findIndex((x) => x.site === r.site && x.doseGy === r.doseGy) === i))
+const pendingAddOns = computed(() => (ask.value.addOns || []).filter((a) => !a.done))
+/** Adds the doses of an optional part of the plan to what is already there. */
+function addOn(a, given) {
+  if (given) for (const e of a.exposures) {
+    const now = h.value.chemo.agents[e.agent]
+    h.value.chemo.agents[e.agent] = { dose: e.dose === null || now?.dose === null ? null : (now?.dose || 0) + e.dose }
+  }
+  a.done = true
+}
 const siteName = (id) => content.siteById[id].name
 
 const chemoRows = computed(() => Object.entries(h.value.chemo.agents).map(([id, v]) => ({ id, ...v })))
@@ -56,7 +65,7 @@ const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })
 const surgeryRows = listRows('surgery')
 const conditionRows = listRows('conditions')
 const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
-const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') { h.value.rt.sites = []; h.value.rt.end = null }; else h.value[key].items = [] } }
+const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') { h.value.rt.sites = []; h.value.rt.end = null } else h.value[key].items = [] } }
 const addAgent = (id, dose = null, assumed) => { h.value.chemo.agents[id] = { dose, ...(assumed ? { assumed } : {}) }; settle(h.value.chemo, 1) }
 const removeAgent = (id) => { delete h.value.chemo.agents[id]; settle(h.value.chemo, chemoRows.value.length) }
 const addSite = (site, dose = null, assumed) => { h.value.rt.sites = [...h.value.rt.sites.filter((s) => s.site !== site), { site, dose, ...(assumed ? { assumed } : {}) }]; settle(h.value.rt, 1) }
@@ -74,6 +83,7 @@ async function submit() {
   if (!h.value.diagnosis && !notKnown.value.diagnosis) gaps.push('Diagnosis: choose one or tick "I don\'t know".')
   if (!h.value.yod && !notKnown.value.yod) gaps.push('Year of diagnosis: fill in or tick "I don\'t know".')
   if (!h.value.eot && !notKnown.value.eot) gaps.push('End of treatment: fill in or tick "I don\'t know".')
+  for (const a of pendingAddOns.value) gaps.push(`Say whether the patient received ${a.label}.`)
   problems.value = [...gaps, ...yearProblems(h.value)]
   if (problems.value.length) { await nextTick(); errorBox.value.focus(); return }
   router.push({ name: 'surv-plan', query: { p: encodePlan(h.value) } })
@@ -125,6 +135,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; before
         <p class="s-muted">Enter total (cumulative) doses. Leave a dose empty if it is not known.</p>
         <ExposureList id="chemo" title="Chemotherapy" none-label="No chemotherapy" add-label="Add a drug" :options="ex.agents" :rows="chemoRows" :status="h.chemo.status" :unit="(id) => content.agentById[id].unit" @status="(v) => setStatus('chemo', v)" @add="(id) => addAgent(id)" @remove="removeAgent" @dose="(id, d) => { h.chemo.agents[id] = { dose: d } }" />
 
+        <div v-for="a in pendingAddOns" :key="a.label" class="s-note warn"><strong>Did this patient also receive {{ a.label }}?</strong><p>The ARIA guideline allows it (page {{ a.pages[0] }}), and it changes the follow-up.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, true)">Yes, add the doses</button><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, false)">No</button></div></div>
         <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
         <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => { const s = h.rt.sites.find((x) => x.site === id); s.dose = d; delete s.assumed }" />
 
