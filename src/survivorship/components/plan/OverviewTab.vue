@@ -36,6 +36,7 @@ const last = (row) => h.value.lastDone[row.test.id] ?? ''
       <div class="legend" role="group" aria-label="Show only one kind"><span class="s-small s-muted">Key. Select one to filter:</span><button v-for="(s, id) in STATUS" :key="id" type="button" class="key" :aria-pressed="only === id" @click="only = only === id ? '' : id"><StatusPill :status="id" /></button></div>
     </div>
     <div class="s-card stepcard no-print"><YearStepper :history="h" :year="year" @change="(y) => emit('year', y)" /></div>
+    <p class="s-small s-muted no-print mb-1">Scroll the table sideways for older ages <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i></p>
     <div class="s-scroll" tabindex="0" role="region" aria-label="Surveillance table, scrolls sideways">
       <table class="s-table">
         <thead><tr><th scope="col" class="test">Test</th><th scope="col" class="no-print">Who coordinates</th><th v-for="y in years" :key="y" scope="col" class="yr" :class="{ now: y === year }"><template v-if="followUpYear(h, y) !== null">Year {{ followUpYear(h, y) }}<br></template>{{ y }}<template v-if="ageIn(h, y) !== null"><br>age {{ ageIn(h, y) }}</template></th><th v-for="b in bands" :key="b[0]" scope="col">Age {{ b[1] === null ? 'over 60' : b[0] === 0 ? 'under 20' : `${b[0]} to ${b[1]}` }}</th></tr></thead>
@@ -60,5 +61,8 @@ const last = (row) => h.value.lastDone[row.test.id] ?? ''
 </template>
 <style scoped>
 .bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; margin-bottom: 1rem; } .legend { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .key { background: none; border: 2px solid transparent; border-radius: 1.2rem; padding: .15rem; min-height: 36px; } .key[aria-pressed='true'] { border-color: var(--s-primary); }
-.stepcard { max-width: 26rem; padding: .75rem; } .test { min-width: 15rem; } td.who { min-width: 11.5rem; } .who input { width: 5.5rem; } .yr { text-align: center !important; min-width: 4.5rem; } td.now { background: var(--s-lilac-soft); border-left: 2px solid var(--s-dark); border-right: 2px solid var(--s-dark); } th.now { background: var(--s-dark) !important; } td { min-width: 6.5rem; }
+.stepcard { max-width: 26rem; padding: .75rem; } .test { min-width: 15rem; } td.who { min-width: 14rem; } .who input { width: 5.5rem; } .yr { text-align: center !important; min-width: 4.5rem; } td.now { background: var(--s-lilac-soft); border-left: 2px solid var(--s-dark); border-right: 2px solid var(--s-dark); } th.now { background: var(--s-dark) !important; } td { min-width: 6.5rem; }
+.test { position: sticky; left: 0; z-index: 1; } tbody .test { background: #fff; } .s-group th { position: static; }
+@media (max-width: 575.98px) { .test { min-width: 9.5rem; max-width: 9.5rem; } td.who { min-width: 12rem; } }
+@media print { .test { position: static; } }
 </style>

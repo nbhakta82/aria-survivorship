@@ -93,7 +93,7 @@ function startAgain() { store.reset(defaultStratum()); planId.value = ''; proble
           <p v-if="h.regimen" class="s-small mt-2 mb-0" role="status"><i class="fas fa-check me-1" aria-hidden="true"></i>Filled in from {{ h.regimen }}.</p>
         </div>
         <label for="stratum" class="mt-3">Resource stratum</label>
-        <select id="stratum" v-model="h.stratum" class="form-select"><option v-for="l in content.strata.levels" :key="l.id" :value="l.id">{{ l.name }}: {{ l.description }}</option></select>
+        <select id="stratum" v-model="h.stratum" class="form-select" aria-describedby="stratum-note"><option v-for="l in content.strata.levels" :key="l.id" :value="l.id">{{ l.name }}</option></select><p id="stratum-note" class="s-small mt-1 mb-0">{{ content.strata.levels.find((l) => l.id === h.stratum).description }}. Definitions are placeholders.</p>
         <p class="mt-3 mb-0"><button type="button" class="btn btn-link" @click="startAgain">Clear the form</button></p>
       </aside>
 

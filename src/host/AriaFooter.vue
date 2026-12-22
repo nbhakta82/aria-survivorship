@@ -49,7 +49,7 @@ const feedbackUrl = computed(() => {
       </p>
     </div>
     <a class="ag-feedback" :href="feedbackUrl" target="_blank" rel="noopener">
-      <i class="far fa-question-circle" aria-hidden="true"></i> Feedback
+      <i class="far fa-question-circle" aria-hidden="true"></i> <span class="ag-feedback__text">Feedback</span>
       <span class="visually-hidden">(opens GitHub in a new tab)</span>
     </a>
   </footer>
@@ -107,6 +107,22 @@ const feedbackUrl = computed(() => {
   color: #fff;
   font-weight: 700;
   text-decoration: none;
+}
+@media (max-width: 575.98px) {
+  .ag-feedback {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  .ag-feedback__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 .ag-feedback:hover {
   background: #712d91;
