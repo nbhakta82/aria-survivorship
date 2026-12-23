@@ -22,7 +22,7 @@ export function ariaSite({ resources, siteInfo, globalSearch }, { diseaseCode = 
     name: site.sitePreferredName || '',
     resources: rows.length ? has : null,
     // ARIA keeps the table of a disease with subtypes one level deeper
-    levels: map?.stratumTable || map?.diseaseSubCodes?.flatMap((s) => s.stratumTable || []) || null,
+    levels: (map?.diseaseSubCodes ? map.diseaseSubCodes.flatMap((s) => s?.stratumTable || []) : map?.stratumTable) || null,
     treatmentStrata: globalSearch.availableStrataForRes || [],
     profile
   }

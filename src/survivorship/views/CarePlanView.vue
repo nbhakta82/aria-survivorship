@@ -26,7 +26,7 @@ const loaded = computed(() => { try { return { history: decodePlan(code.value, c
 const plan = computed(() => (loaded.value.history ? buildPlan(loaded.value.history, content) : null))
 const history = computed(() => loaded.value.history)
 const thisYear = new Date().getFullYear()
-const year = computed(() => { const y = Number(route.query.year); return Number.isInteger(y) && y >= history.value.start && y < history.value.start + 90 ? y : Math.max(thisYear, history.value.start) })
+const year = computed(() => { const y = Number(route.query.year); return Number.isInteger(y) && y >= history.value.start && y <= history.value.start + 90 ? y : Math.max(thisYear, history.value.start) })
 const TABS = ['visit', 'overview', 'risks']
 const tab = computed(() => (TABS.includes(route.query.tab) ? route.query.tab : 'visit'))
 const go = (change, next = code.value) => stay(router, { name: 'surv-plan', query: { ...route.query, p: undefined, ...change }, hash: planHash(next) })
@@ -47,6 +47,7 @@ function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!st
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />
     <div v-if="!plan" class="s-note error" role="alert"><strong>{{ code ? loaded.error : 'No care plan is open.' }}</strong><p><RouterLink :to="{ name: 'surv-generator' }">Make a care plan</RouterLink></p></div>
     <template v-else>
+      <div v-if="history.start < thisYear" class="s-note warn no-print"><strong>This plan was made in {{ history.start }}.</strong><p class="mb-2">It assumes that the tests planned since then were done. Enter "Last done" for the tests you know of, or start again from this year: every test without a date is then due now.</p><button type="button" class="btn btn-outline-primary" @click="update((x) => { x.start = thisYear })">Start from {{ thisYear }}</button></div>
       <PlanSummary :plan="plan" :year="year" :code="code" />
       <div class="top no-print">
         <details class="s-card how"><summary><i class="fas fa-info-circle me-1" aria-hidden="true"></i>How to use this plan</summary><ul class="s-list mt-2"><li><strong>Visit</strong> shows what to do this year. <strong>Surveillance overview</strong> shows the years ahead. <strong>Late effects risks</strong> explains why.</li><li>Change a test to fit local resources, choose who does it, or record when it was last done.</li><li>The plan is saved in its link. Bookmark it, copy it to the patient's record or print the QR code. When you change the plan, save the new link.</li><li>The link holds the treatment history and birth year, but no name. Share it as you would share a treatment summary.</li></ul></details>

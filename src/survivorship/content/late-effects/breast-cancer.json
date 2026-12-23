@@ -173,8 +173,14 @@
       "basis": "ighg",
       "evidence": "Start: moderate-quality evidence and expert opinion, moderate recommendation. Mammogram, how often and until when: existing guidelines and expert opinion, strong recommendation",
       "when": {
-        "tier": [
-          "doxorubicin"
+        "all": [
+          {
+            "sex": "female"
+          },
+          {
+            "agent": "doxorubicin",
+            "gte": 200
+          }
         ]
       },
       "schedule": {
@@ -183,6 +189,11 @@
       "start": {
         "minAge": 30,
         "yearsAfterEot": 8
+      },
+      "unless": {
+        "tier": [
+          "chest"
+        ]
       }
     },
     {

@@ -112,6 +112,20 @@ export function method(plan, test, year) {
   return { ...m, label: `${m.name}${m.basis === 'placeholder' ? ' (placeholder)' : ''}` }
 }
 
+/** The recommended test, when the hospital's stratum offers only a stand-in. */
+export const referral = (m) => (m?.basis === 'placeholder' && m.higher?.length ? `Recommended: ${m.higher[m.higher.length - 1].name}. Refer if it is not available here.` : '')
+
+/** Methods over the years a test is due, when they change: "2026: palpation; from 2028: ultrasound". */
+export function methodsOverTime(plan, row, from, years = 15) {
+  const runs = []
+  for (let y = from; y < from + years; y++) {
+    if (row.cell(y).status !== 'due') continue
+    const label = method(plan, row.test, y)?.label
+    if (label && runs[runs.length - 1]?.label !== label) runs.push({ label, y })
+  }
+  return runs.length > 1 ? runs.map((r, i) => `${i === runs.length - 1 ? 'from ' : ''}${r.y}: ${r.label}`).join('; ') : runs[0]?.label || method(plan, row.test, from)?.label || ''
+}
+
 export function provider(plan, test) {
   const id = plan.history.providers?.[test.id] || test.provider
   return plan.content.providerById[id]?.name || ''
@@ -142,7 +156,12 @@ export function rowSummary(plan, row, from = plan.history.start) {
   const missing = unique([...(waiting.length || !unsure ? gaps(waiting, start) : gaps(unsure.entries, unsure.year)), ...(due?.check || [])])
   let kind = 'context'
   let label = first?.label || ''
-  if (due) { kind = 'regular'; label = due.label } else if (first?.status === 'unknown') kind = 'unknown'
+  if (due) {
+    kind = 'regular'
+    label = due.label
+    const changes = cells.find((c) => c.year > due.year && c.status === 'due' && c.label !== due.label)
+    if (changes && label !== 'Recommended this year') label += `, from ${changes.year} ${changes.label.toLowerCase()}`
+  } else if (first?.status === 'unknown') kind = 'unknown'
   else if (first?.status === 'not') kind = 'not'
   if (kind === 'regular') {
     const later = cells.find((c) => c.year > due.year && c.status === 'shared')

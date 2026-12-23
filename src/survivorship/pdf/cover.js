@@ -1,7 +1,8 @@
 import { COLOR, height } from './layout.js'
 import { header } from './header.js'
 import { summaryBox } from './summary.js'
-import { needsHistory, notRecorded, rowSummary, method, systemsInOrder, unique } from './facts.js'
+import { testName } from '../engine/schedule.js'
+import { referral, needsHistory, notRecorded, rowSummary, method, systemsInOrder, unique } from './facts.js'
 import { wrap } from './text.js'
 
 const CONTACTS = [
@@ -163,8 +164,9 @@ function surveillance(doc, cursor, plan, parts, from) {
   const name = (s) => {
     const m = method(plan, s.row.test, s.nextDue || from)
     return [
-      ...doc.para(s.row.test.name, 185, { size: 8, font: 'bold', box: true }),
-      ...(m ? doc.para(m.label, 185, { size: 7, color: COLOR.grey, indent: 9 }) : [])
+      ...doc.para(testName(s.row, s.row.cell(s.nextDue || from)), 185, { size: 8, font: 'bold', box: true }),
+      ...(m ? doc.para(m.label, 185, { size: 7, color: COLOR.grey, indent: 9 }) : []),
+      ...(referral(m) ? doc.para(referral(m), 185, { size: 7, font: 'bold', indent: 9 }) : [])
     ]
   }
   const rows = []

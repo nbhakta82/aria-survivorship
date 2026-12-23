@@ -1,6 +1,7 @@
 import { COLOR } from './layout.js'
 import { header } from './header.js'
-import { rowSummary, provider, method, systemsInOrder } from './facts.js'
+import { testName } from '../engine/schedule.js'
+import { methodsOverTime, referral, rowSummary, provider, method, systemsInOrder } from './facts.js'
 
 const SHOWN = 10
 
@@ -36,10 +37,11 @@ export function schedule(doc, plan, from = plan.history.start) {
   const toRow = (row) => {
     const s = summaries.get(row)
     const m = method(plan, row.test, s.nextDue || from)
-    const about = [m?.label, s.source].filter(Boolean).join('. ')
+    const about = [methodsOverTime(plan, row, from), s.source].filter(Boolean).join('. ')
     const name = [
-      ...doc.para(row.test.name, width(0), { size: 8, font: 'bold' }),
+      ...doc.para(testName(row, row.cell(s.nextDue || from)), width(0), { size: 8, font: 'bold' }),
       ...(about ? doc.para(about, width(0), { size: 6.5, color: COLOR.grey }) : []),
+      ...(referral(m) ? doc.para(referral(m), width(0), { size: 6.5, font: 'bold' }) : []),
       ...(s.missing.length && (s.mayChange || s.kind === 'unknown') ? doc.para(`${s.kind === 'unknown' ? 'Missing' : 'May change with'}: ${s.missing.join('; ')}`, width(0), { size: 6.5, font: 'italic' }) : [])
     ]
     const cells = years.map((y) => {

@@ -21,7 +21,8 @@ export function doxorubicinEquivalent(history, content) {
     else known += dose * factors[agent]
     parts.push({ agent, dose: dose ?? null, factor: factors[agent], equivalent: dose == null ? null : dose * factors[agent] })
   }
-  return { known, complete, parts }
+  // Sums of decimals drift in binary arithmetic, enough to miss a threshold that is met exactly
+  return { known: Math.round(known * 1e6) / 1e6, complete, parts }
 }
 
 function agentValue(cond, ctx) {
@@ -125,8 +126,8 @@ export function evaluate(cond, ctx) {
 /* Not known: keep checking growth and puberty, and ask before relying on puberty being complete. */
 const pubertyValue = (wanted, complete) => (wanted ? (complete === true ? YES : complete === false ? NO : UNKNOWN) : complete === true ? NO : YES)
 
-/* Three decimals: rounding must not move a dose to the other side of a threshold. */
-const mg = (dose, unit) => `${dose.toLocaleString('en-US', { maximumFractionDigits: 3 })} ${unit}`
+/* As entered: rounding must not move a dose to the other side of a threshold. */
+const mg = (dose, unit) => `${dose.toLocaleString('en-US', { maximumFractionDigits: 10 })} ${unit}`
 
 /** Plain-language reasons behind a rule: what in the history made it true, and what is missing. */
 export function explain(cond, ctx, out = { because: new Set(), missing: new Set() }) {

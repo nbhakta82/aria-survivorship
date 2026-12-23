@@ -28,7 +28,7 @@ function item(file, i, tiers) {
   if (!STRENGTH.includes(i.strength)) say(file, `${i.test}: unknown strength "${i.strength}"`)
   if (!i.text || !i.evidence) say(file, `${i.test}: text or evidence is missing`)
   const keys = Object.keys(i.schedule || {}); if (!keys.length || keys.some((k) => !SCHEDULE.includes(k))) say(file, `${i.test}: schedule not understood`)
-  rule(file, i.when, tiers)
+  rule(file, i.when, tiers); if (i.unless) rule(file, i.unless, tiers)
 }
 const visit = read('visit.json'); const ros = new Set(visit.reviewOfSystems.flatMap((s) => s.items.map((x) => x.id))); const exam = ids(visit.exam)
 visit.baseline.forEach((i) => item('visit.json', i, new Set()))

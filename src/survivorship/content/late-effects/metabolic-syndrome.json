@@ -140,8 +140,13 @@
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",
       "when": {
-        "tier": [
-          "cranial"
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "site": "craniospinal"
+          }
         ]
       },
       "schedule": {
@@ -159,8 +164,13 @@
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",
       "when": {
-        "tier": [
-          "cranial"
+        "any": [
+          {
+            "site": "cranial"
+          },
+          {
+            "site": "craniospinal"
+          }
         ]
       },
       "schedule": {

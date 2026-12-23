@@ -1,5 +1,5 @@
 import { applyRegimen, emptyHistory } from './history.js'
-import { assessTopic, evaluate, NO } from './rules.js'
+import { assessTopic, evaluate, NO, YES } from './rules.js'
 import { describe } from './schedule.js'
 
 /** Late effects and surveillance for a treatment plan, before anything is known about the patient. */
@@ -30,7 +30,7 @@ export function regimenOutlook(set, regimen, radiation, content) {
       if (seen) seen.sexes.push(sex)
       else topics.set(topic.id, { ...a, history: h, sexes: [sex] })
       for (const item of topic.surveillance) {
-        const on = [true, false].some((growing) => evaluate(item.when, { pubertyComplete: !growing, history: h, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO)
+        const on = [true, false].some((growing) => evaluate(item.when, { pubertyComplete: !growing, history: h, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO && !(item.unless && evaluate(item.unless, { history: h, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) === YES))
         if (on) add(item, topic, sex)
       }
     }

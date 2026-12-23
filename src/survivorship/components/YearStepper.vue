@@ -12,7 +12,7 @@ const label = (y) => (followUpYear(props.history, y) !== null ? `Year ${followUp
     <button v-for="y in around" :key="y" type="button" class="step" :class="{ on: y === year }" :aria-current="y === year ? 'true' : undefined" @click="emit('change', y)">
       <strong>{{ label(y) }}</strong><span>{{ y }}</span><span v-if="ageIn(history, y) !== null">age {{ ageIn(history, y) }}</span>
     </button>
-    <button type="button" class="arrow" aria-label="Next year" @click="emit('change', year + 1)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+    <button type="button" class="arrow" :disabled="year >= history.start + 90" aria-label="Next year" @click="emit('change', year + 1)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
   </nav>
 </template>
 <style scoped>

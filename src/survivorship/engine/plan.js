@@ -56,10 +56,10 @@ function buildVisit(year, { history, content, atRisk, possible, rows }) {
   }
 }
 
-/** What to arrange now: half-yearly checks, and everything that falls due within the next two years. Yearly tests go without saying. */
+/** What to arrange now: half-yearly checks, and everything that falls due within the next two years. Tests that are due every year anyway are left out. */
 function upcoming(year, cells) {
   const soon = cells.filter((c) => c.cell.soon).map((c) => ({ when: 'In 6 months', name: testName(c.row, c.cell) }))
-  const next = cells.filter((c) => c.cell.next && c.cell.next <= year + 2 && !(c.cell.status === 'due' && c.cell.every <= 1)).map((c) => ({ year: c.cell.next, when: `In ${c.cell.next}`, name: c.row.test.name }))
+  const next = cells.filter((c) => c.cell.next && c.cell.next <= year + 2 && !(c.cell.status === 'due' && c.cell.every <= 1)).map((c) => ({ year: c.cell.next, when: `In ${c.cell.next}`, name: testName(c.row, c.row.cell(c.cell.next)) }))
   return [...soon, ...next.sort((x, y) => x.year - y.year)]
 }
 

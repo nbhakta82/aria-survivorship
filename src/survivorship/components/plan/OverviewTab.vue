@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useSurvivorship, STATUS } from '../../context.js'
 import { AGE_BANDS, bandLabel } from '../../engine/plan.js'
-import { ageIn, followUpYear, modality } from '../../engine/schedule.js'
+import { ageIn, followUpYear, modality, testName } from '../../engine/schedule.js'
 import YearStepper from '../YearStepper.vue'
 import StatusPill from '../StatusPill.vue'
 import StratumDots from '../StratumDots.vue'
@@ -43,7 +43,7 @@ const last = (row) => h.value.lastDone[row.test.id] ?? ''
         <tbody v-for="g in groups" :key="g.id">
           <tr class="s-group"><th :colspan="2 + years.length + bands.length" scope="colgroup">{{ g.name }}</th></tr>
           <tr v-for="row in g.rows" :key="row.test.id">
-            <th scope="row" class="test">{{ row.test.name }}
+            <th scope="row" class="test">{{ testName(row, row.cell(year)) }}
               <button v-if="via(row)" type="button" class="btn btn-link s-small d-block" @click="emit('modality', row)"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></button>
               <span v-if="reason(row)" class="d-block fw-normal s-small s-muted">{{ reason(row) }}</span>
               <button v-for="a in plan.reasonsFor(row)" :key="a.topic.id" type="button" class="btn btn-link s-small me-2 no-print" @click="emit('open', a.topic.id)">{{ a.topic.name }}</button>

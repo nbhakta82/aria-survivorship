@@ -77,6 +77,14 @@
       "when": {
         "agent": "carboplatin"
       }
+    },
+    {
+      "id": "neuroblastoma",
+      "label": "High-risk neuroblastoma: hearing tests per ARIA guideline",
+      "level": "reasonable",
+      "when": {
+        "highRiskNeuroblastoma": true
+      }
     }
   ],
   "surveillance": [
@@ -140,11 +148,9 @@
             "agent": "carboplatin"
           },
           {
-            "not": {
-              "tier": [
-                "risk"
-              ]
-            }
+            "diagnosis": [
+              "LGG"
+            ]
           }
         ]
       },
@@ -162,6 +168,46 @@
         "everyMonths": 6,
         "years": 2,
         "label": "Every 4 to 6 months"
+      }
+    },
+    {
+      "test": "audiometry",
+      "text": "After carboplatin: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "strength": "context",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5); neuroblastoma p 89 and medulloblastoma p 62 (yearly for 5 years); retinoblastoma p 70 (at follow-up visits)",
+      "when": {
+        "agent": "carboplatin"
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterEot": 0
+      },
+      "end": {
+        "yearsAfterEot": 5,
+        "then": "context"
+      }
+    },
+    {
+      "test": "audiometry",
+      "text": "After high-risk neuroblastoma: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "strength": "context",
+      "basis": "aria-amg",
+      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",
+      "when": {
+        "highRiskNeuroblastoma": true
+      },
+      "schedule": {
+        "everyYears": 1
+      },
+      "start": {
+        "yearsAfterEot": 0
+      },
+      "end": {
+        "yearsAfterEot": 5,
+        "then": "context"
       }
     }
   ],
@@ -181,8 +227,8 @@
     "heent"
   ],
   "openQuestions": [
-    "After carboplatin without cisplatin the ARIA guidelines ask for hearing tests but give no schedule beyond 5 years. \"As clinically indicated\" is shown after that. Is this right?",
-    "After cisplatin the ARIA medulloblastoma (p 62) and neuroblastoma (p 89) guidelines ask for a yearly hearing test for 5 years, and the osteosarcoma guideline (p 49) for one every 6 months only if the result at the end of treatment is abnormal; IGHG gives an interval by age (every 2 years from age 6, every 5 years from 13). IGHG is followed. Should the ARIA interval apply in the first 5 years?",
-    "The retinoblastoma guideline (p 70) asks for hearing tests at follow-up visits but gives no interval. The low-grade glioma schedule is used for every cancer treated with carboplatin and no cisplatin. Is this right?"
+    "The retinoblastoma guideline (p 70) asks for hearing tests at follow-up visits but gives no interval. The low-grade glioma schedule is used for every cancer treated with carboplatin and no cisplatin. Is this right?",
+    "The yearly test for 5 years after carboplatin comes from the ARIA guidelines for low-grade glioma, neuroblastoma, medulloblastoma and retinoblastoma. It is used for every cancer, also together with cisplatin. Is this right?",
+    "After cisplatin without carboplatin IGHG gives an interval by age, and the ARIA medulloblastoma guideline (p 62) a yearly test for 5 years. IGHG is followed."
   ]
 }

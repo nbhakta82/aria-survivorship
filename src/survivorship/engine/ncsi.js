@@ -3,8 +3,8 @@ const all = (values) => [...new Set(values)].sort()
 /** Suggested follow-up level from the published NCSI table. Unknown treatments give every level still possible. */
 export function followUpLevel(history, content) {
   const diagnoses = [history.diagnosis, ...(history.otherDiagnoses || [])]
-  if (!history.diagnosis) return none('The diagnosis is not known.')
   const known = diagnoses.filter((d) => content.diagnosisById[d]?.ncsi)
+  if (!known.length && !history.diagnosis) return none('The diagnosis is not known.')
   if (!known.length) return none('This diagnosis is not in the published table. The clinician decides the level.')
 
   const notes = new Set()
@@ -15,6 +15,7 @@ export function followUpLevel(history, content) {
     if (each.length) levels.add(Math.max(...each))
   }
   if (!levels.size) return none('No treatment is recorded, and the published table starts from the treatment given.')
+  if (!history.diagnosis) notes.add('The first diagnosis is not known and could raise the level.')
   const keys = known.map((d) => content.diagnosisById[d].ncsi)
   if (keys.includes('RETINO') && history.heritable === 'unknown') notes.add('Heritability is not known, so it is treated as heritable.')
   if (history.hct?.status === 'yes' && keys.some((k) => k !== 'ALL')) notes.add('Transplant is outside the published table and is placed in Level 3.')

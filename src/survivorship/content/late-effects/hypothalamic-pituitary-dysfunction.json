@@ -288,7 +288,8 @@
         "yearsAfterDx": 15,
         "yearsAfterRt": 15,
         "then": "shared"
-      }
+      },
+      "panel": 2
     },
     {
       "test": "cortisol",
@@ -460,7 +461,8 @@
         "yearsAfterRt": 15,
         "then": "shared"
       },
-      "testName": "Morning testosterone and LH"
+      "testName": "Morning testosterone and LH",
+      "panel": 2
     },
     {
       "test": "sex_hormones_f",
@@ -532,32 +534,26 @@
       "basis": "ighg",
       "evidence": "Table footnote, page 32",
       "when": {
-        "all": [
-          {
-            "surgery": "tumor_resection_brain"
-          },
-          {
-            "not": {
-              "any": [
-                {
-                  "rt": "hp"
-                },
-                {
-                  "condition": "cns_tumor_hp"
-                },
-                {
-                  "surgery": "hp_surgery"
-                }
-              ]
-            }
-          }
-        ]
+        "surgery": "tumor_resection_brain"
       },
       "schedule": {
         "once": true
       },
       "start": {
         "yearsAfterDx": 0
+      },
+      "unless": {
+        "any": [
+          {
+            "rt": "hp"
+          },
+          {
+            "condition": "cns_tumor_hp"
+          },
+          {
+            "surgery": "hp_surgery"
+          }
+        ]
       }
     },
     {
@@ -567,32 +563,26 @@
       "basis": "ighg",
       "evidence": "Table footnote, page 32",
       "when": {
-        "all": [
-          {
-            "surgery": "tumor_resection_brain"
-          },
-          {
-            "not": {
-              "any": [
-                {
-                  "rt": "hp"
-                },
-                {
-                  "condition": "cns_tumor_hp"
-                },
-                {
-                  "surgery": "hp_surgery"
-                }
-              ]
-            }
-          }
-        ]
+        "surgery": "tumor_resection_brain"
       },
       "schedule": {
         "once": true
       },
       "start": {
         "yearsAfterDx": 0
+      },
+      "unless": {
+        "any": [
+          {
+            "rt": "hp"
+          },
+          {
+            "condition": "cns_tumor_hp"
+          },
+          {
+            "surgery": "hp_surgery"
+          }
+        ]
       }
     },
     {

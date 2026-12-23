@@ -2,7 +2,7 @@ import { COLOR, height } from './layout.js'
 import { header } from './header.js'
 import { summaryBox } from './summary.js'
 import { testName } from '../engine/schedule.js'
-import { needsHistory, diagnoses, method, unique, rowSummary } from './facts.js'
+import { referral, needsHistory, diagnoses, method, unique, rowSummary } from './facts.js'
 
 const about = (plan, v) => {
   const names = diagnoses(plan).join(' and ') || 'childhood cancer (diagnosis not known)'
@@ -128,7 +128,7 @@ function testTable(doc, cursor, plan, v, id, group, cells) {
           [
             ...doc.para(testName(row, cell), width(0), { size: 7.5, font: 'bold' }),
             ...(m && m.label !== row.test.name ? doc.para(m.label, width(0), { size: 6.5, color: COLOR.grey }) : []),
-            ...(m?.basis === 'placeholder' && m.higher?.length ? doc.para(`Recommended: ${m.higher[m.higher.length - 1].name}. Refer if it is not available here.`, width(0), { size: 6.5, font: 'bold' }) : []),
+            ...(referral(m) ? doc.para(referral(m), width(0), { size: 6.5, font: 'bold' }) : []),
             ...(group === 'selective' && cell.label ? doc.para(cell.label, width(0), { size: 6.5, font: 'italic' }) : []),
             ...(cell.check?.length ? doc.para(`Find out: ${cell.check.join('; ')}`, width(0), { size: 6.5, font: 'italic' }) : [])
           ],
@@ -184,7 +184,7 @@ function assessment(doc, cursor, plan, v, id) {
   cursor.y -= 80
 
   const leftW = cursor.w * 0.4
-  const soon = v.upcoming.length ? v.upcoming.map((u) => `${u.name}: ${u.when.toLowerCase()}`) : ['No test falls due in the next two years. See the surveillance schedule for later years.']
+  const soon = v.upcoming.length ? v.upcoming.map((u) => `${u.name}: ${u.when.toLowerCase()}`) : ['Apart from yearly checks, nothing falls due in the next two years.']
   const items = [...doc.para('Upcoming screening', leftW, { size: 9, font: 'bold' }), doc.space(2), ...soon.flatMap((t) => doc.para(t, leftW, { size: 8, bullet: true }))]
   const h = Math.max(height(items), 90)
   if (h <= cursor.fullRoom) {
