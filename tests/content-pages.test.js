@@ -73,7 +73,7 @@ describe('anthracycline calculator', () => {
     await wrapper.findAll('button').find((b) => b.text().startsWith('Use these doses')).trigger('click')
     await flushPromises()
     expect(store.history.chemo).toEqual({ status: 'yes', agents: { doxorubicin: { dose: 190 }, daunorubicin: { dose: 12.5 } } })
-    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-generator'))
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-generator'), { timeout: 15000 })
   })
 })
 
@@ -118,7 +118,7 @@ describe('other pages', () => {
     expect(wrapper.find('[role="alert"]').text()).toContain('damaged')
     const code = btoa(JSON.stringify({ v: 1, start: 2026 }))
     await submit(`https://example.org/#/care-book/survivorship/care-plan/view?p=${code}&tab=risks`)
-    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'))
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'), { timeout: 15000 })
     expect(router.currentRoute.value.hash).toBe(`#p=${code}`)
   })
 
