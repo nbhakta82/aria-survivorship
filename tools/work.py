@@ -374,7 +374,7 @@ class Work:
             self.out(f"{area['name']}: {area['description']}")
             for area_id in ids:
                 co = holder(items, area_id)
-                self.out(f"    {area_id:<28}" + (f"taken by {co['person']}" if co else "free"))
+                self.out(f"    {area_id:<46}" + (f"taken by {co['person']}" if co else "free"))
 
     def check_area(self, area):
         found = find_area(area, self.areas)
