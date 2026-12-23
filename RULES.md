@@ -66,10 +66,10 @@ If a change alters what the tool recommends for any of the reference patients, t
 Only the director of ARIA can. It is meant to be rare.
 
 1. The pull request shows which rule stops it and why.
-2. The director writes a **comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`. One line for each rule.
+2. The director writes a **new comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`. One line for each rule.
 3. The check runs again by itself and records who overrode what, and why. The comment stays as the record.
 
-An override counts for that pull request only, and only for the version the director saw: if the files change afterwards, it must be written again.
+An override counts for that pull request only, and only for the version the director saw: if the files change afterwards, it must be written again. An edited comment does not count, because everybody with write access can edit a comment of the director and it keeps his name.
 
 **AI agents never write an override by themselves,** also not the director's agent, although it may work through his account. They show the director the rule, the reason and the consequence, and write the comment only after he has said yes to that override in his own words. The comment then quotes those words.
 

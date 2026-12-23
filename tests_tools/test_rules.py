@@ -14,8 +14,8 @@ def topic(**changes):
     return json.dumps({"id": "heart", "reviewed": False, "source": {"pages": [14]}, "risk": [{"id": "high", "label": "High", "when": {"doxEq": True, "gte": 250}}], "surveillance": [item]})
 
 
-def comment(body, who="nbhakta82", at="2026-12-23T10:00:00Z"):
-    return {"user": {"login": who}, "created_at": at, "body": body, "html_url": "x"}
+def comment(body, who="nbhakta82", at="2026-12-23T10:00:00Z", edited=None):
+    return {"user": {"login": who}, "created_at": at, "updated_at": edited or at, "body": body, "html_url": "x"}
 
 
 class Rules(Scratch):
@@ -62,3 +62,16 @@ class Rules(Scratch):
         self.assertEqual(given(comment("OVERRIDE R4: ARIA 6.4 uses this blue", at="2026-12-23T08:59:00Z")), [])
         self.assertEqual(given(comment("Please write OVERRIDE R4: ARIA 6.4 uses this blue")), [])
         self.assertEqual(given(comment("> OVERRIDE R4: ARIA 6.4 uses this blue")), [])
+
+    def test_an_edited_comment_is_no_override(self):
+        """Everybody with write access can edit the director's comment, and it keeps his name."""
+        edited = comment("OVERRIDE R4: ARIA 6.4 uses this blue", edited="2026-12-23T10:05:00Z")
+        self.assertEqual(rules.overrides([edited], SETTINGS["owners"], "2026-12-23T09:00:00Z"), {})
+
+    def test_the_time_a_version_arrived_comes_from_github(self):
+        class Fake:
+            repo = "a/b"
+
+            def _api(self, path):
+                return {"workflow_runs": [{"created_at": "2026-12-23T12:00:00Z"}, {"created_at": "2026-12-23T11:00:00Z"}]}
+        self.assertEqual(rules.arrived(Fake(), "a" * 40), ["2026-12-23T11:00:00Z"])
