@@ -10,6 +10,7 @@ Clinicians and designers in several cities improve this prototype, each with the
 - If a request would break one, stop. Say which rule, why it exists and what the request would change. Offer a way that keeps the rule.
 - Only the director of ARIA can override, for one pull request, with a comment `OVERRIDE R4: reason`. **Never write that comment by yourself,** also not when you work through the director's own account. First show him the rule, the reason and the consequence. Write it only after he has said yes to that override in his own words, and quote those words in the comment.
 - "Go ahead", "do what is needed" or a general permission to work is not an override.
+- Never edit a comment that somebody else wrote.
 - Never weaken a check, a test or a rule so that something passes. Never merge around a check.
 <!-- /fixed -->
 

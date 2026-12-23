@@ -153,10 +153,14 @@ def evaluate(files, before, after, rules):
 
 
 def overrides(comments, owners, since):
-    """{rule: (who, reason, link)} from comments of an owner, written after the last change of the files."""
+    """{rule: (who, reason, link)} from comments of an owner, written after this version arrived and never edited.
+
+    Everybody with write access can edit somebody else's comment on GitHub, and it still carries the first author's
+    name. So an edited comment does not count: the owner writes a new one."""
     out = {}
     for c in comments:
-        if c["user"]["login"].lower() not in {o.lower() for o in owners} or c["created_at"] < since:
+        if c["user"]["login"].lower() not in {o.lower() for o in owners} or c["created_at"] < since \
+                or c["updated_at"] != c["created_at"]:
             continue
         for m in re.finditer(r"^OVERRIDE (R\d+):(.+)$", c["body"].replace("\r", ""), re.M):
             if len(m[2].split()) < 3:
@@ -175,7 +179,7 @@ def report(breaches, given):
         lines.append(f"**{rule}. {NAMES.get(rule, rule)}** ({who})")
         lines += [f"- {text}" for r, text in breaches if r == rule][:12] + [""]
     if open_rules:
-        lines += ["Undo the change, or ask the director. Only he can override, for this version of the change, with a comment here:", "",
+        lines += ["Undo the change, or ask the director. Only he can override, for this version of the change, with a new comment here (an edited one does not count):", "",
                   "```", *[f"OVERRIDE {r}: the reason in a few words" for r in open_rules], "```", "",
                   "Agents: never write this comment unless the director has just said yes to it in his own words. See RULES.md."]
     return "\n".join(lines)
@@ -242,7 +246,7 @@ def check_pull(args):
         merge_base = run(["git", "merge-base", base, head], cwd=args.root).stdout.strip()
         found = evaluate(changed(args.root, base, head), show(args.root, merge_base), show(args.root, head), rules)
         last = run(["git", "log", "-1", "--format=%cI", head], cwd=args.root).stdout.strip()
-        since = utc(last)
+        since = max([utc(last), *arrived(gh, head)])
         comments = gh.comments(args.pull)
         given = overrides(comments, rules["owners"], since)
         open_rules = [r for r in dict.fromkeys(r for r, _ in found) if r not in given]
@@ -263,6 +267,12 @@ def check_pull(args):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
             summary.write(report(found, given) + "\n")
     return 0
+
+
+def arrived(gh, sha):
+    """When GitHub first saw this version. The date inside a commit is set by the computer that made it."""
+    runs = gh._api(f"repos/{gh.repo}/actions/runs?head_sha={sha}&event=pull_request&per_page=100")["workflow_runs"]
+    return [min(r["created_at"] for r in runs)] if runs else []
 
 
 def utc(text):
