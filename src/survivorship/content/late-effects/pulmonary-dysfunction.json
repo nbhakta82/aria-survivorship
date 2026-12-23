@@ -65,7 +65,7 @@
   "surveillance": [
     {
       "test": "flu_vaccine",
-      "text": "Yearly influenza vaccine; consider others under national guidance",
+      "text": "Influenza vaccine every year, and other vaccines as national or local guidelines recommend. Consider vaccines against viruses that cause pneumonia",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",

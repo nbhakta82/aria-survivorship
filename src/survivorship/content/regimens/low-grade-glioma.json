@@ -83,14 +83,14 @@
           "id": "tumor_resection_brain",
           "label": "tumor resection brain",
           "relevant": true,
-          "note": "Gross total resection preferred; second-look surgery possible. Spinal cord tumours may also be resected"
+          "note": "Confirm the site: this entry is for the brain. For a spinal cord tumour choose surgery to the spinal cord instead. Gross total resection preferred; second-look surgery possible"
         }
       ],
       "hct": null,
       "questions": [
         "Neurological deficit depends on tumour site and extent of resection; record both.",
         "Hydrocephalus may need external drainage, endoscopic third ventriculostomy or a permanent shunt; shunts are to be avoided when possible.",
-        "Spinal cord resection is not brain surgery; the vocabulary has no separate spinal procedure."
+        "Spinal cord resection is not brain surgery: choose \"Surgery to pelvis, spinal cord or sympathetic nerves\" instead."
       ]
     },
     {
@@ -116,14 +116,14 @@
       "surgery": [
         {
           "id": "csf_shunt",
-          "label": "csf shunt",
+          "label": "CSF shunt or third ventriculostomy",
           "relevant": true,
-          "note": "Shunt or endoscopic third ventriculostomy (ETV); ETV avoids lifelong shunt dependence"
+          "note": "Confirm which was done: a shunt or an endoscopic third ventriculostomy (ETV). ETV avoids lifelong shunt dependence"
         }
       ],
       "hct": null,
       "questions": [
-        "Confirm whether a shunt or an ETV was done; only a shunt carries lifelong shunt-related follow-up."
+        "Confirm whether a shunt or an ETV was done. IGHG advises hearing tests after a shunt (p21), and growth hormone and puberty checks after hydrocephalus or a shunt (p30). After ETV alone the shunt entry would plan hearing tests that IGHG does not ask for."
       ],
       "ariaPlanIds": [
         "LGG-B-3"
@@ -147,7 +147,7 @@
           "agent": "carboplatin",
           "dose": 6600,
           "unit": "mg/m2",
-          "basis": "550 mg/m2 IV x 12 doses (12 months, one dose per month, minimum planned). Upper end 18 doses = 9900 mg/m2. Strict 28-day cycles would give about 13 to 19 doses (7150 to 10450)",
+          "basis": "550 mg/m2 IV x 12 doses. An estimate: the guideline gives 12-18 months, not the number of doses; enter 550 x the doses given. Upper end 18 doses = 9900 mg/m2. Strict 28-day cycles would give about 13 to 19 doses (7150 to 10450)",
           "pages": [
             46,
             59,

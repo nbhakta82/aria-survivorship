@@ -43,10 +43,10 @@
   "surveillance": [
     {
       "test": "cv_risk",
-      "text": "Check cardiovascular risk factors by age 40 at the latest, then at least every 5 years",
+      "text": "Check cardiovascular risk factors by age 40 at the latest, then at least every 5 years, following national or local guidelines",
       "strength": "strong",
       "basis": "ighg",
-      "evidence": "Existing guidelines and expert opinion, strong recommendation",
+      "evidence": "Very low to high level evidence, existing guidelines and expert opinion, strong recommendation",
       "when": {
         "tier": [
           "risk"

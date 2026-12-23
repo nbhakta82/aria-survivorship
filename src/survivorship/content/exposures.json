@@ -1,5 +1,5 @@
 {
-  "note": "Lists behind the generator and the filters. Which organs a radiation field reaches is a draft for expert review: 'yes' means the field is taken to include the organ, 'possible' means it depends on the field, so the plan asks for confirmation instead of assuming.",
+  "note": "Lists behind the generator and the filters. Which organs a radiation field reaches is a draft for expert review: 'yes' means the field is taken to include the organ, 'possible' means it depends on the field, so the plan asks for confirmation instead of assuming. Even for \"yes\", the dose entered is the dose to the field, not a measured dose to the organ: confirm the field and the organ dose from the radiation record when they decide the plan.",
   "agents": [
     {
       "id": "doxorubicin",
@@ -261,7 +261,7 @@
       "idarubicin": "cog",
       "mitoxantrone": "ighg"
     },
-    "source": "IGHG 2025 equivalence ratios (JACC CardioOncol 2025), IGHG recommendations July 2026, p 59",
+    "source": "IGHG 2025 equivalence ratios (JACC CardioOncol 2025), IGHG recommendations July 2026, p 59. Epirubicin: IGHG makes no recommendation for a ratio other than 1. Idarubicin: COG Long-Term Follow-Up Guidelines, version 6.0, October 2023, section 34 (PDF p 70)",
     "openQuestion": "Idarubicin: neither IGHG nor an ARIA guideline gives a factor. 5 is the Children's Oncology Group value and is used until the panel decides."
   },
   "radiationSites": [

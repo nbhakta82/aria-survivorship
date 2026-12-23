@@ -17,7 +17,7 @@
     "url": "https://www.ighg.org/guidelines/topics/obstetric-care/",
     "citation": "van der Kooi ALF, et al. Am J Obstet Gynecol 2020"
   },
-  "summary": "Radiation that reaches the uterus raises the risk of miscarriage, premature birth and low birth weight. Survivors do not have a higher risk of having a child with birth defects.",
+  "summary": "Radiation that reaches the uterus raises the risk of miscarriage, premature birth and low birth weight. There is no evidence that survivors have a higher risk of having a child with birth defects.",
   "riskFactors": [
     {
       "text": "Radiation that may reach the uterus",
@@ -76,9 +76,11 @@
   ],
   "considerations": [
     "Discuss pregnancy risks with all female survivors of reproductive age, based on their treatment.",
-    "After anthracyclines or chest radiation, see also the cardiomyopathy guidance on pregnancy."
+    "After anthracyclines or chest radiation, see also the cardiomyopathy guidance on pregnancy. If heart function is normal before pregnancy or in the first trimester, IGHG gives no interval for further heart tests."
   ],
   "ros": [],
   "exam": [],
-  "openQuestions": []
+  "openQuestions": [
+    "IGHG advises a talk about pregnancy risks with all female survivors of reproductive age (p 22). The tool shows this topic only after radiation that may have reached the uterus. Should it appear for all?"
+  ]
 }

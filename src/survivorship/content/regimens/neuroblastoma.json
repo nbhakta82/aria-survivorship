@@ -14,13 +14,13 @@
   "notes": [
     "Taken from the final draft for the Steering Committee (17 November 2026). Check every value again when the guideline is published.",
     "Plan IDs come from the ARIA app (read 22 December 2026); the guideline prints only strata labels (p43). The app shows stage, age and risk for each ID but not the drugs, so IDs were matched on patient group. Where one ARIA ID covers several treatments, each has its own made-up ID and lists the ARIA ID.",
-    "Where the app and the guideline differ, the guideline is used.",
+    "Where the app and the guideline differ, the guideline is used. In the app chart for stratum B SIOPEN, one box labelled NBL-B-SIOPEN-2 opens NBL-B-COG-2. These regimens are not interchangeable: confirm the protocol used.",
     "Names: ANBL0531 and POG 9341 are US trial regimens. CADO is cyclophosphamide, doxorubicin and vincristine. OPEC/OJEC and rapid COJEC combine vincristine, cisplatin or carboplatin, etoposide and cyclophosphamide.",
     "Risk groups: L1 local, L2 local with image-defined risk factors (IDRF), M metastatic, MS the special infant stage; mo months; LDH in units/L; DI DNA index; SCA and NCA segmental and numerical chromosome changes.",
     "Each stratum has two alternatives, COG or SIOPEN. They use different drugs: confirm which one the hospital follows.",
     "Strata: A no CT, MYCN, G-CSF, radiation or transplant; B adds CT, G-CSF and radiation; C adds MYCN testing and full supportive care; D adds MIBG, full biology, transplant and immunotherapy (p20-21, p43).",
     "Transplant conditioning drugs and doses are outside the guideline (p83). Busulfan and melphalan doses are therefore empty.",
-    "Children below 0.6 m2 get fixed band doses, lower per m2 than the planned dose (p117-120). Totals here are for 0.6 m2 and above.",
+    "Children below 0.6 m2 get fixed doses by size band (p117-120), and some infants with stage MS get doses by weight (p113-116). The band dose per m2 is usually, but not always, lower than the planned dose. Totals here are for 0.6 m2 and above.",
     "Cyclophosphamide is needed for ANBL0531, POG 9341, CADO and OPEC/OJEC but is missing from the drug lists for strata A and B (p20).",
     "Therapeutic MIBG and topotecan are not part of any recommended plan; they appear only in the evidence table (for example MIBG 18 mCi/kg, p158). Thiotepa is not mentioned. Record any of these if given.",
     "Emergency radiation at diagnosis (liver 3 x 1.5 Gy; other sites 2-3 fractions of 2.5-4 Gy; orbit 3 x 1.5 Gy) can be given in any group and is not counted (p69-70, p75).",
@@ -34,7 +34,7 @@
       "name": "Observation only",
       "stratum": "A",
       "subtype": "COG",
-      "riskGroup": "Low risk: L1, any age; MS <18 mo, LDH <1400, no symptoms",
+      "riskGroup": "Low risk: L1, any age; MS <18 mo, LDH <1400, no symptoms and no large liver",
       "components": [
         {
           "label": "Surveillance",
@@ -164,7 +164,7 @@
       "questions": [
         "The guideline says 'consider' 2 cycles; confirm they were given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -246,7 +246,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -332,7 +332,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -425,9 +425,10 @@
         "No row covers L2 >=18 months with LDH <1400, or M <12 months with LDH <1400 (p44). The ARIA app puts the second group in this plan.",
         "Weight-based infant doses require G-CSF (p113), but stratum A has none (p20). Confirm what was given.",
         "Infants up to 2 months with stage MS, large liver and symptoms are dosed by weight instead (p113-115): carboplatin 93.5 mg/kg (18.7 x 5), cyclophosphamide 166.5 mg/kg (33.3 x 5), etoposide 60 mg/kg (4 x 15), doxorubicin 4 mg/kg (1 x 4). Do not compare with mg/m2 thresholds.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
-        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
+        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
+        "For stage MS the ARIA app shows LDH below 1400 for this ID; the guideline says 1400 or more (p44). The guideline is followed."
       ]
     },
     {
@@ -502,7 +503,7 @@
         "Weight-based infant doses require G-CSF (p113), but stratum A has none (p20). Confirm what was given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "Radiation is not available in stratum A; ask about emergency liver radiation elsewhere (p70).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61)."
       ],
       "ariaPlanIds": [
@@ -516,7 +517,7 @@
       "name": "Observation only",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk: L1; MS <18 mo, LDH <1400, no symptoms",
+      "riskGroup": "Low risk: L1; MS <18 mo, LDH <1400, no symptoms (up to 3 mo: and no large liver)",
       "components": [
         {
           "label": "Surveillance",
@@ -581,7 +582,7 @@
       "name": "Carboplatin-etoposide x2",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2, LDH <1400, resected after 2 cycles; MS <=3 mo with symptoms, stopped early",
+      "riskGroup": "Low/intermediate risk, LDH <1400: L2, resected after 2 cycles; MS <=3 mo with symptoms or large liver, stopped early",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -617,7 +618,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -626,7 +627,7 @@
         "The table prints 'total 4-8 cycles' for some of these groups, but 2-cycle courses follow from its own footnotes. Record the cycles given.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -642,7 +643,7 @@
       "name": "Carboplatin-etoposide x4",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2, LDH <1400; M <12 mo, no symptoms; M <18 mo, LDH <1400; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, LDH <1400: L2; M <12 mo, no symptoms; M <18 mo; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -678,7 +679,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -688,7 +689,7 @@
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
         "M 12-18 months with LDH <1400 appears twice on p49: high risk (OPEC/OJEC x7) and intermediate risk (this plan). Exposures differ a lot: confirm the plan given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -704,7 +705,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x2",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2, LDH <1400; M <12 mo with symptoms; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, LDH <1400: L2; M <12 mo with symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -774,7 +775,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -784,7 +785,7 @@
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "M <12 months: chemotherapy continues without a stated limit if metastases persist or surgery is not possible (p49).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -800,7 +801,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x2",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Intermediate risk: MS <18 mo, LDH >=1400; also L2, LDH <1400 and MS <=3 mo with symptoms",
+      "riskGroup": "Intermediate risk: MS <18 mo, LDH >=1400. Also, with LDH <1400: L2; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -870,7 +871,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -879,7 +880,7 @@
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -895,7 +896,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x4",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2, LDH <1400; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, LDH <1400: L2; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -965,7 +966,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -975,7 +976,7 @@
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -991,7 +992,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x4",
       "stratum": "A",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 or M <18 mo, LDH <1400; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, LDH <1400: L2; M <18 mo; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -1061,7 +1062,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -1072,7 +1073,7 @@
         "Weight-based infant doses require G-CSF (p116), but stratum A has none (p20). Confirm what was given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "M 12-18 months with LDH <1400 appears twice on p49: high risk (OPEC/OJEC x7) and intermediate risk (this plan). Exposures differ a lot: confirm the plan given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1132,7 +1133,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Printed as '4 cycles, with or without CADO x4 (total 8)': without CADO the total is 4, not 8.",
         "The doctor may choose high-risk therapy instead (p49).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1226,7 +1227,7 @@
         "Printed as '4 cycles, with or without CADO x4 (total 8)': without CADO the total is 4, not 8.",
         "The doctor may choose high-risk therapy instead (p49).",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1323,7 +1324,7 @@
         "The regimen page gives radiation plus vincristine 1.5 and etoposide 400 mg/m2 when response is incomplete (p109-110), but stratum A has no radiation (p20). Ask about referral.",
         "After course 5 the text says OPEC then OJEC, the course list says OJEC then OPEC (p109-110). Totals are the same.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1338,7 +1339,7 @@
       "name": "Observation only",
       "stratum": "B",
       "subtype": "COG",
-      "riskGroup": "Low risk: L1, any age; MS <18 mo, LDH <1400, no symptoms",
+      "riskGroup": "Low risk: L1, any age; MS <18 mo, LDH <1400, no symptoms and no large liver",
       "components": [
         {
           "label": "Surveillance",
@@ -1468,7 +1469,7 @@
       "questions": [
         "The guideline says 'consider' 2 cycles; confirm they were given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1550,7 +1551,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1636,7 +1637,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1724,7 +1725,7 @@
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "The ARIA app also sends high-risk L2 >=18 months with LDH >=1400 here; the guideline gives them POG 9341 and radiation (p45). Check which was given.",
         "Infants up to 2 months with stage MS, large liver and symptoms are dosed by weight instead (p113-115): carboplatin 93.5 mg/kg (18.7 x 5), cyclophosphamide 166.5 mg/kg (33.3 x 5), etoposide 60 mg/kg (4 x 15), doxorubicin 4 mg/kg (1 x 4). Do not compare with mg/m2 thresholds.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -1898,7 +1899,7 @@
         "The extra 4 cycles are optional ('may be considered'). With them the totals become doxorubicin 120, cyclophosphamide 4000, ifosfamide 20000, cisplatin 600, carboplatin 2000, etoposide 3600, vincristine 9 mg/m2.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "L2 >=18 months with LDH >=1400 belongs here in the guideline (p45); the ARIA app sends it to NBL-B-COG-3.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -2059,7 +2060,7 @@
         "The tables use age under 3 months; the weight-based regimen is for age up to 2 months (p113). Confirm which dosing was used.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "Liver infiltration with breathing trouble may have had emergency radiation, 3 x 1.5 Gy (p70).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61)."
       ],
       "ariaPlanIds": [
@@ -2073,7 +2074,7 @@
       "name": "Observation only",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk: L1; MS <=18 mo, no symptoms",
+      "riskGroup": "Low risk: L1; MS <=18 mo, no symptoms (up to 3 mo: and no large liver)",
       "components": [
         {
           "label": "Surveillance",
@@ -2138,7 +2139,7 @@
       "name": "Carboplatin-etoposide x2",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400, resected after 2 cycles; MS <=3 mo with symptoms, stopped early",
+      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400, resected after 2 cycles; MS <=3 mo with symptoms or large liver, stopped early",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2174,7 +2175,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -2182,7 +2183,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The table prints 'total 4-8 cycles' for some of these groups, but 2-cycle courses follow from its own footnotes. Record the cycles given.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2198,7 +2199,7 @@
       "name": "Carboplatin-etoposide x4",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; M <12 mo, no symptoms; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; M <12 mo, LDH <1400, no symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2234,14 +2235,14 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2257,7 +2258,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x2",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 <=18 mo; M <12 mo with symptoms; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; M <12 mo, LDH <1400, with symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2327,7 +2328,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -2336,7 +2337,7 @@
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "M <12 months: chemotherapy continues without a stated limit if metastases persist or surgery is not possible (p50).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2352,7 +2353,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x2",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Intermediate risk: MS <=18 mo, LDH >=1400; also L2 <=18 mo, LDH <1400 and MS <=3 mo with symptoms",
+      "riskGroup": "Intermediate risk: MS <=18 mo, LDH >=1400; also L2 <=18 mo, LDH <1400; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2422,7 +2423,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -2430,7 +2431,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2446,7 +2447,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x4",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2516,7 +2517,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -2525,7 +2526,7 @@
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2541,7 +2542,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x4",
       "stratum": "B",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk: L2 <=18 mo, LDH <1400; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -2611,7 +2612,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -2620,7 +2621,7 @@
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -2783,7 +2784,7 @@
         "Table 19 gives radiation to all (p50); the regimen page gives it only when response is incomplete (p109).",
         "After course 5 the text says OPEC then OJEC, the course list says OJEC then OPEC (p109-110). Totals are the same.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -2980,7 +2981,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The footnote that allows this plan does not say whether radiation still follows (p50); page 67 gives it to all high-risk patients.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -3039,7 +3040,7 @@
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The ARIA app adds ferritin below 30 to this group; the guideline row has no ferritin limit (p50).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -3132,7 +3133,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
         "The ARIA app adds ferritin below 30 to this group; the guideline row has no ferritin limit (p50).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -3270,10 +3271,11 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "May be treated as high risk instead (p50).",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
-        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
+        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose.",
+        "The ARIA app also puts unknown ferritin here, and asks for high ferritin or undifferentiated histology; the guideline lists both together (p50). Table 19 (p50) says ferritin 30 or more, Table 32 (p69) more than 30. Confirm."
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-6"
@@ -3410,10 +3412,11 @@
         "May be treated as high risk instead (p50).",
         "The last 2 cycles are printed as 'carboplatin/etoposide + CADO'; counted here as 1 of each. If it meant 2 of each, doxorubicin would be 240 mg/m2, not 180.",
         "Cyclophosphamide is part of this plan but is not in the drug list for this stratum (p20). Confirm it was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
-        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
+        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose.",
+        "The ARIA app also puts unknown ferritin here, and asks for high ferritin or undifferentiated histology; the guideline lists both together (p50). Table 19 (p50) says ferritin 30 or more, Table 32 (p69) more than 30. Confirm."
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-6"
@@ -3426,7 +3429,7 @@
       "name": "Observation only",
       "stratum": "C",
       "subtype": "COG",
-      "riskGroup": "Low risk: L1, MYCN nonamplified; MS <18 mo, no symptoms",
+      "riskGroup": "Low risk: L1, MYCN nonamplified; MS <18 mo, no symptoms and no large liver",
       "components": [
         {
           "label": "Surveillance",
@@ -3561,7 +3564,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "For M <12 months the rule for going from 4 to 8 cycles (p46) reads the opposite way to the other rows (continue if partial response or better). Record the cycles given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -3647,7 +3650,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "For M <12 months the rule for going from 4 to 8 cycles (p46) reads the opposite way to the other rows. Record the cycles given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -3733,7 +3736,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "The ARIA app also sends high-risk M >=18 months, and MS with MYCN amplification, here; the guideline gives them POG 9341 and radiation (p46). Check which was given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -3809,7 +3812,7 @@
         "Infants up to 2 months with stage MS, large liver and symptoms are dosed by weight instead (p113-115): carboplatin 37.4 mg/kg (18.7 x 2), cyclophosphamide 33.3 mg/kg (33.3 x 1), etoposide 12 mg/kg (4 x 3), doxorubicin 1 mg/kg (1 x 1). Do not compare with mg/m2 thresholds.",
         "The tables use age under 3 months; the weight-based regimen is for age up to 2 months (p113). Confirm which dosing was used.",
         "Liver infiltration with breathing trouble may have had emergency radiation, 3 x 1.5 Gy (p70).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61)."
       ],
       "ariaPlanIds": [
@@ -3984,7 +3987,7 @@
       "questions": [
         "The extra 4 cycles are optional ('may be considered'). With them the totals become doxorubicin 120, cyclophosphamide 4000, ifosfamide 20000, cisplatin 600, carboplatin 2000, etoposide 3600, vincristine 9 mg/m2.",
         "M >=18 months, and MS with MYCN amplification, belong here in the guideline (p46); the ARIA app sends them to NBL-C-COG-3.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -4080,7 +4083,7 @@
       "name": "Observation only",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk: L1, MYCN nonamplified; MS <=18 mo, no symptoms",
+      "riskGroup": "Low risk: L1, MYCN nonamplified; MS <=18 mo, no symptoms (up to 3 mo: and no large liver)",
       "components": [
         {
           "label": "Surveillance",
@@ -4145,7 +4148,7 @@
       "name": "Carboplatin-etoposide x2",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo resected after 2 cycles; MS <=3 mo with symptoms, stopped early",
+      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo resected after 2 cycles; MS <=3 mo with symptoms or large liver, stopped early",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4181,7 +4184,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -4189,7 +4192,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The table prints 'total 4-8 cycles' for some of these groups, but 2-cycle courses follow from its own footnotes. Record the cycles given.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4205,7 +4208,7 @@
       "name": "Carboplatin-etoposide x4",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; M <12 mo, no symptoms; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; M <12 mo, no symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4241,14 +4244,14 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4264,7 +4267,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x2",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; M <12 mo with symptoms; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; M <12 mo with symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4334,7 +4337,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -4342,7 +4345,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
         "M <12 months: chemotherapy continues without a stated limit if metastases persist or surgery is not possible (p51).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4358,7 +4361,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x2",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms",
+      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4428,14 +4431,14 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4451,7 +4454,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x4",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4521,7 +4524,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -4529,7 +4532,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4545,7 +4548,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x4",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4615,7 +4618,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -4623,7 +4626,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -4639,7 +4642,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x2, in place of OPEC/OJEC",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Intermediate risk: M 12-18 mo, MYCN nonamplified, when OPEC/OJEC cannot be supported",
+      "riskGroup": "Intermediate risk: M 12 to <18 mo, MYCN nonamplified, when OPEC/OJEC cannot be supported",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -4721,9 +4724,10 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
-        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
+        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
+        "Exactly 18 months is not covered: this row ends before 18 months and the high-risk row starts after 18 months (p51). Confirm the risk group."
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-3"
@@ -4736,7 +4740,7 @@
       "name": "OPEC/OJEC (cisplatin-based) x7",
       "stratum": "C",
       "subtype": "SIOPEN",
-      "riskGroup": "Intermediate risk: M 12-18 mo, MYCN nonamplified",
+      "riskGroup": "Intermediate risk: M 12 to <18 mo, MYCN nonamplified",
       "components": [
         {
           "label": "OPEC",
@@ -4828,10 +4832,11 @@
       "questions": [
         "Radiation: the regimen page (p109) and the stratum table (p51) disagree. Confirm.",
         "After course 5 the text says OPEC then OJEC, the course list says OJEC then OPEC (p109-110). Totals are the same.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
-        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
+        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose.",
+        "Exactly 18 months is not covered: this row ends before 18 months and the high-risk row starts after 18 months (p51). Confirm the risk group."
       ],
       "addOns": [
         {
@@ -5018,7 +5023,7 @@
       "hct": null,
       "questions": [
         "No anthracycline in this plan.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -5114,6 +5119,25 @@
             69,
             75
           ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "Instead of 21.6 Gy, not in addition: total with a boost to residual tumor after incomplete resection (p68). Table 32 (p69) does not list it.",
+          "pages": [
+            68
+          ]
+        },
+        {
+          "site": "abdomen_upper",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "Same course as the 36 Gy primary-site entry, for an adrenal or upper abdominal primary.",
+          "pages": [
+            22,
+            68
+          ]
         }
       ],
       "surgery": [
@@ -5127,10 +5151,11 @@
       "hct": null,
       "questions": [
         "How the 6 cycles divide between carboplatin/etoposide and CADO is not stated (p51), so doses are left empty. Enter them from the record.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
-        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
+        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose.",
+        "Does the boost to a total of 36 Gy for residual tumor in intermediate-risk disease (p68) also apply to this L1 group? Table 32 (p69) lists only 21 or 21.6 Gy."
       ],
       "highRisk": false
     },
@@ -5182,7 +5207,7 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -5273,7 +5298,7 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -5409,7 +5434,7 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -5547,7 +5572,7 @@
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The last 2 cycles are printed as 'carboplatin/etoposide + CADO'; counted here as 1 of each. If it meant 2 of each, doxorubicin would be 240 mg/m2, not 180.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -5631,7 +5656,7 @@
       "name": "ANBL0531 chemotherapy x4",
       "stratum": "D",
       "subtype": "COG",
-      "riskGroup": "Intermediate risk stopping after 4 cycles: L2 groups listed for 4-8 cycles; M <12 mo and M 12-18 mo, MYCN nonamplified. Low risk: MS <18 mo, DI >1, SCA absent or unknown",
+      "riskGroup": "Intermediate risk, 4 cycles: L2 listed for 4-8 cycles; M <=18 mo, MYCN nonamplified. Low risk: MS <18 mo, MYCN amplified (as printed), DI >1, SCA absent/unknown",
       "components": [
         {
           "label": "ANBL0531",
@@ -5702,9 +5727,9 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "For M <12 months the rule for going from 4 to 8 cycles (p47) reads the opposite way to the other rows (continue if partial response or better). Record the cycles given.",
-        "Page 48 prints the low-risk MS row as MYCN amplified, but also lists MS MYCN amplified as high risk with transplant. The app has the same wording. It probably means nonamplified: guideline team to confirm.",
+        "Page 48 prints the low-risk MS row as MYCN amplified, but also lists MS MYCN amplified as high risk with transplant. The app has the same wording. It may be a misprint: guideline team to confirm. Until then, check MYCN and the plan given for each patient.",
         "Infants up to 2 months with stage MS, large liver and symptoms are dosed by weight instead (p113-115): carboplatin 56.1 mg/kg (18.7 x 3), cyclophosphamide 66.6 mg/kg (33.3 x 2), etoposide 36 mg/kg (4 x 9), doxorubicin 2 mg/kg (1 x 2). Do not compare with mg/m2 thresholds.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -5795,7 +5820,7 @@
       "questions": [
         "Between 4 and 8 cycles is possible. Carboplatin / cyclophosphamide / etoposide / doxorubicin after 5 cycles: 1680 / 3000 / 1440 / 60; 6: 2240 / 4000 / 1440 / 90; 7: 2800 / 4000 / 1800 / 90 mg/m2.",
         "L2 >=60 months undifferentiated 'may be considered as high risk' (p47): use the high-risk plan if so treated.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -5879,7 +5904,7 @@
         "Infants up to 2 months with stage MS, large liver and symptoms are dosed by weight instead (p113-115): carboplatin 37.4 mg/kg (18.7 x 2), cyclophosphamide 33.3 mg/kg (33.3 x 1), etoposide 12 mg/kg (4 x 3), doxorubicin 1 mg/kg (1 x 1). Do not compare with mg/m2 thresholds.",
         "The tables use age under 3 months; the weight-based regimen is for age up to 2 months (p113). Confirm which dosing was used.",
         "Liver infiltration with breathing trouble may have had emergency radiation, 3 x 1.5 Gy (p70).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61)."
       ],
       "ariaPlanIds": [
@@ -6077,7 +6102,7 @@
         "Isotretinoin: 80 mg/m2 twice daily x 14 days x 6 cycles = 13440 mg/m2 planned; dinutuximab 17.5 x 4 days x 5 cycles = 350 mg/m2; GM-CSF 250 mcg/m2 x 14 days x 5 cycles = 17500 mcg/m2 (p111). Confirm what was given.",
         "Table 17 says radiation is given (p47); its footnote says it 'should be considered' (p48).",
         "Table 17 has no row for MYCN amplified L2 or M at 18 months or older (p47-48); other pages treat these as high risk (p83).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -6269,7 +6294,7 @@
         "Isotretinoin: 80 mg/m2 twice daily x 14 days x 6 cycles = 13440 mg/m2 planned; dinutuximab 17.5 x 4 days x 5 cycles = 350 mg/m2; GM-CSF 250 mcg/m2 x 14 days x 5 cycles = 17500 mcg/m2 (p111). Confirm what was given.",
         "Table 17 says radiation is given (p47); its footnote says it 'should be considered' (p48).",
         "Table 17 has no row for MYCN amplified L2 or M at 18 months or older (p47-48); other pages treat these as high risk (p83).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -6285,7 +6310,7 @@
       "name": "Observation only",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk: L1, MYCN nonamplified; L2 <=18 mo, NCA, no symptoms; MS <=18 mo, NCA, no symptoms",
+      "riskGroup": "Low risk: L1, MYCN nonamplified; L2 <=18 mo, NCA, no symptoms; MS <=18 mo, NCA, no symptoms (up to 3 mo: and no large liver)",
       "components": [
         {
           "label": "Surveillance",
@@ -6350,7 +6375,7 @@
       "name": "Carboplatin-etoposide x2",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo (NCA, symptoms) resected after 2 cycles",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA, symptoms) resected after 2 cycles",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6388,14 +6413,14 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "The table prints 'total 4-8 cycles' for some of these groups, but 2-cycle courses follow from its own footnotes. Record the cycles given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -6410,7 +6435,7 @@
       "name": "Carboplatin-etoposide x4",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo (NCA with symptoms, or SCA); MS (<=3 mo with symptoms, or SCA)",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA with symptoms, or SCA); MS (NCA, <=3 mo with symptoms or large liver; or SCA, <=18 mo)",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6448,7 +6473,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -6456,9 +6481,10 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Printed as '4 cycles, with or without CADO x4 (total 8)': without CADO the total is 4, not 8. Confirm no CADO was given.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
-        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
+        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
+        "Segmental chromosome changes (SCA): the table prints 4 carboplatin/etoposide cycles with or without 4 CADO, the footnote says up to 4 of each (p52-53). Record the cycles given."
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
@@ -6472,7 +6498,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x2",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low/intermediate risk, MYCN nonamplified: L2 <=18 mo; MS <=3 mo with symptoms",
+      "riskGroup": "Low risk, MYCN nonamplified, NCA: L2 <=18 mo with symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6547,14 +6573,14 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -6570,7 +6596,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x2",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo; MS (<=3 mo with symptoms, or SCA)",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA with symptoms, or SCA); MS (NCA, <=3 mo with symptoms or large liver; or SCA, <=18 mo)",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6645,16 +6671,17 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
-        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
+        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
+        "Segmental chromosome changes (SCA): the table prints 4 carboplatin/etoposide cycles with or without 4 CADO, the footnote says up to 4 of each (p52-53). Record the cycles given."
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
@@ -6668,7 +6695,7 @@
       "name": "Carboplatin-etoposide x2, CADO (with doxorubicin) x4",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA, symptoms); MS <=3 mo with symptoms",
+      "riskGroup": "Low risk, MYCN nonamplified, NCA: L2 <=18 mo with symptoms; MS <=3 mo with symptoms or large liver",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6743,7 +6770,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -6751,7 +6778,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 40.2 mg/kg (6.7 x 3 days x 2), etoposide 30 mg/kg (5 x 3 days x 2). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -6767,7 +6794,7 @@
       "name": "Carboplatin-etoposide x4, CADO (with doxorubicin) x4",
       "stratum": "D",
       "subtype": "SIOPEN",
-      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA with symptoms, or SCA); MS (<=3 mo with symptoms, or SCA)",
+      "riskGroup": "Low risk, MYCN nonamplified: L2 <=18 mo (NCA with symptoms, or SCA); MS (NCA, <=3 mo with symptoms or large liver; or SCA, <=18 mo)",
       "components": [
         {
           "label": "Carboplatin/etoposide",
@@ -6842,7 +6869,7 @@
           "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
-          "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
+          "note": "Confirm from the record: removed, biopsy only, or no surgery. Advised for most groups if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
         }
       ],
       "hct": null,
@@ -6850,9 +6877,10 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Highest anthracycline total in the guideline (doxorubicin 240 mg/m2), yet the intermediate-risk follow-up table has no heart test (p89).",
         "Stage MS infants up to 3 months are dosed by weight for carboplatin/etoposide (p116): carboplatin 80.4 mg/kg (6.7 x 3 days x 4), etoposide 60 mg/kg (5 x 3 days x 4). No weight-based CADO doses are given.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
-        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
+        "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
+        "Segmental chromosome changes (SCA): the table prints 4 carboplatin/etoposide cycles with or without 4 CADO, the footnote says up to 4 of each (p52-53). Record the cycles given."
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
@@ -6909,7 +6937,7 @@
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Chemotherapy continues without a stated limit if metastases persist or surgery is not possible (p52).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -7001,7 +7029,7 @@
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "Chemotherapy continues without a stated limit if metastases persist or surgery is not possible (p52).",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -7179,7 +7207,7 @@
         "Tandem transplant is mentioned (p82-83) without drugs. Ask whether there was a second transplant and which drugs were used.",
         "Isotretinoin: 80 mg/m2 twice daily x 14 days x 6 cycles = 13440 mg/m2 planned; dinutuximab beta 10 x 10 days x 5 cycles = 500 mg/m2 if over 12 kg, or 0.33 mg/kg/day up to 12 kg (p112). Confirm what was given.",
         "No anthracycline in this plan.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -7350,7 +7378,7 @@
         "Tandem transplant is mentioned (p82-83) without drugs. Ask whether there was a second transplant and which drugs were used.",
         "Isotretinoin: 80 mg/m2 twice daily x 14 days x 6 cycles = 13440 mg/m2 planned; dinutuximab beta 10 x 10 days x 5 cycles = 500 mg/m2 if over 12 kg, or 0.33 mg/kg/day up to 12 kg (p112). Confirm what was given.",
         "No anthracycline in this plan.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -7444,7 +7472,7 @@
       "questions": [
         "No radiation, transplant or postconsolidation for this group (p52).",
         "No anthracycline in this plan.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -7541,6 +7569,25 @@
             69,
             75
           ]
+        },
+        {
+          "site": "involved_site",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "Instead of 21.6 Gy, not in addition: total with a boost to residual tumor after incomplete resection (p68). Table 32 (p69) does not list it.",
+          "pages": [
+            68
+          ]
+        },
+        {
+          "site": "abdomen_upper",
+          "doseGy": 36,
+          "conditional": true,
+          "note": "Same course as the 36 Gy primary-site entry, for an adrenal or upper abdominal primary.",
+          "pages": [
+            22,
+            68
+          ]
         }
       ],
       "surgery": [
@@ -7555,10 +7602,11 @@
       "questions": [
         "How the 6 cycles divide between carboplatin/etoposide and CADO is not stated (p52), so doses are left empty. Enter them from the record.",
         "Isotretinoin only, no antibody, no transplant (p52). Number of cycles not stated for this group.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
-        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
+        "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose.",
+        "Does the boost to a total of 36 Gy for residual tumor in intermediate-risk disease (p68) also apply to this L1 group? Table 32 (p69) lists only 21 or 21.6 Gy."
       ],
       "highRisk": false
     },
@@ -7610,7 +7658,7 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -7701,7 +7749,7 @@
       "hct": null,
       "questions": [
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
       ],
@@ -7841,7 +7889,7 @@
         "Each carboplatin/etoposide cycle adds carboplatin 600 and etoposide 450; each CADO cycle adds doxorubicin 60, cyclophosphamide 1500 and vincristine 3 mg/m2 (p105). Adjust if the mix differed.",
         "May be treated as high risk instead (p53).",
         "Isotretinoin only, no antibody (p52). The number of cycles is not stated for this group; the 6-cycle plan on p112 (13440 mg/m2) is written for after transplant.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
@@ -7983,7 +8031,7 @@
         "May be treated as high risk instead (p53).",
         "The last 2 cycles are printed as 'carboplatin/etoposide + CADO'; counted here as 1 of each. If it meant 2 of each, doxorubicin would be 240 mg/m2, not 180.",
         "Isotretinoin only, no antibody (p52). The number of cycles is not stated for this group; the 6-cycle plan on p112 (13440 mg/m2) is written for after transplant.",
-        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
+        "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band, usually lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."

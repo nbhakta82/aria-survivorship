@@ -94,7 +94,7 @@
     },
     {
       "id": "otherAnthracycline",
-      "label": "Evidence inconclusive for other anthracyclines",
+      "label": "Evidence inconclusive for other anthracyclines without chest radiation",
       "level": "shared",
       "when": {
         "all": [
@@ -168,10 +168,10 @@
     },
     {
       "test": "breast_mammogram",
-      "text": "If the survivor chooses surveillance: mammogram from age 30 or 8 years after treatment, whichever is later, as often as national guidelines advise for moderate risk",
+      "text": "If the survivor chooses surveillance: mammogram from age 30 or 8 years after doxorubicin, whichever is later. How often and until what age: as national or local guidelines advise for moderate risk. They may also allow breast MRI",
       "strength": "shared",
       "basis": "ighg",
-      "evidence": "Moderate-quality evidence and expert opinion",
+      "evidence": "Start: moderate-quality evidence and expert opinion, moderate recommendation. Mammogram, how often and until when: existing guidelines and expert opinion, strong recommendation",
       "when": {
         "tier": [
           "doxorubicin"
@@ -187,7 +187,7 @@
     },
     {
       "test": "breast_mammogram",
-      "text": "No recommendation can be made. Discuss harms and benefits with the survivor. IGHG does not say from what age",
+      "text": "No recommendation can be made after daunorubicin, epirubicin or idarubicin without chest radiation. Discuss harms and benefits with the survivor, and other factors that change the risk. IGHG does not say from what age",
       "strength": "shared",
       "basis": "ighg",
       "evidence": "Inconclusive evidence",
@@ -209,7 +209,8 @@
   "considerations": [
     "Clinical breast examination is reasonable where access to imaging is through clinical referral.",
     "Survivors with a genetic predisposition need country-specific guidance.",
-    "IGHG publishes a survivor information form to support the decision."
+    "IGHG publishes a survivor information form to support the decision.",
+    "Upper abdominal radiation counts only if it reached breast tissue at a young age. Check the field and the age at radiation."
   ],
   "ros": [
     "breast_change"
@@ -219,8 +220,9 @@
   ],
   "openQuestions": [
     "Does total body irradiation count as chest radiation of 10 Gy or more?",
-    "Is the age limit for 'young age' at upper abdominal radiation to be defined?",
+    "IGHG limits the abdominal group to radiation that reached breast tissue at a young age, and gives no age limit (p 3). The tool counts every upper or whole abdominal field at any age. Should the form ask, and what age counts as young?",
     "Are the lower-stratum alternatives acceptable?",
-    "IGHG does not state the referral step after an abnormal image; the wording here needs a source."
+    "IGHG does not state the referral step after an abnormal image; the wording here needs a source.",
+    "IGHG counts 8 years from doxorubicin. The tool counts from the end of all treatment, which can be later. Should the form ask for the date of the last doxorubicin dose?"
   ]
 }

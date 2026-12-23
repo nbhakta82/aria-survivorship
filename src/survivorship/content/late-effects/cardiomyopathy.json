@@ -102,7 +102,7 @@
   "surveillance": [
     {
       "test": "echo",
-      "text": "Echocardiogram every 2 years, starting no later than 2 years after treatment, for life",
+      "text": "Echocardiogram every 2 years, starting no later than 2 years after the last anthracycline or chest radiation. Lifelong follow-up is reasonable",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Moderate-quality evidence, strong recommendation; lifelong: expert opinion, moderate recommendation",
@@ -120,10 +120,10 @@
     },
     {
       "test": "echo",
-      "text": "Echocardiogram no later than 2 years after treatment, again 5 years after diagnosis, then every 5 years for life",
+      "text": "Echocardiogram no later than 2 years after the last anthracycline or chest radiation, again 5 years after diagnosis, then every 5 years. Lifelong follow-up is reasonable",
       "strength": "moderate",
       "basis": "ighg",
-      "evidence": "Low-quality evidence, moderate recommendation",
+      "evidence": "Low-quality evidence, moderate recommendation; lifelong: expert opinion, moderate recommendation",
       "when": {
         "tier": [
           "moderate"
@@ -157,7 +157,7 @@
       "text": "Check and treat blood pressure, diabetes, lipids, weight, smoking and alcohol use",
       "strength": "strong",
       "basis": "ighg",
-      "evidence": "Evidence-based guidelines, strong recommendation",
+      "evidence": "Evidence-based guidelines, strong recommendation. IGHG gives no interval: every visit is a local choice",
       "when": {
         "tier": [
           "high",
@@ -205,7 +205,7 @@
   "specialPopulations": [
     {
       "name": "Pregnancy",
-      "text": "Echocardiogram before pregnancy or in the first trimester for all women treated with anthracyclines or chest radiation. Continue during pregnancy if there was previous left ventricular dysfunction, even if it has resolved."
+      "text": "An echocardiogram before pregnancy or in the first trimester is reasonable for all women treated with anthracyclines or chest radiation. If left ventricular systolic dysfunction was present before and has resolved, it is reasonable to continue during pregnancy, even when the ejection fraction is normal in the first trimester. If systolic function is normal before pregnancy or in the first trimester, IGHG gives no interval for further tests (p 22)."
     }
   ],
   "tables": [
@@ -276,13 +276,15 @@
   "actions": [
     "Refer to or consult a cardiologist when left ventricular systolic or diastolic function is abnormal, even without symptoms.",
     "Heart failure medicines (for example ACE inhibitors, ARBs, beta-blockers) are recommended when ejection fraction is below 40%, following general population guidelines.",
-    "No recommendation can be made on heart failure medicines for borderline function."
+    "No recommendation can be made on heart failure medicines for borderline function without symptoms."
   ],
   "considerations": [
     "Cardiology advice on exercise limits is recommended for survivors with asymptomatic cardiomyopathy, and reasonable for high-risk survivors planning high-intensity exercise.",
     "Cardiac MRI may be reasonable when echocardiography is not feasible or optimal.",
     "Do not use blood biomarkers as the only surveillance test.",
-    "Previous dexrazoxane does not change surveillance."
+    "No recommendation can be made to change surveillance because dexrazoxane was given: the evidence is of low quality.",
+    "Blood biomarkers together with imaging may be reasonable when symptomatic cardiomyopathy is strongly suspected, or when heart function is borderline.",
+    "No recommendation can be made on surveillance for survivors with a genetic variant that changes the risk of cardiomyopathy."
   ],
   "ros": [
     "chest_pain",
@@ -298,6 +300,7 @@
     "Idarubicin: neither IGHG nor an ARIA guideline gives a conversion factor. Is the COG value of 5 acceptable?",
     "Should spinal and craniospinal fields count as radiation to the heart?",
     "What should strata A and B do without echocardiography?",
-    "The ARIA Hodgkin guideline (p 77) asks for a yearly echocardiogram in the first 3 years, and the neuroblastoma guideline (p 89) one every 2 to 5 years after high-risk treatment, whatever the dose. IGHG decides by dose and starts 2 years after treatment. IGHG is followed."
+    "The ARIA Hodgkin guideline (p 77) asks for a yearly echocardiogram in the first 3 years, and the neuroblastoma guideline (p 89) one every 2 to 5 years after high-risk treatment, whatever the dose. IGHG decides by dose and starts 2 years after treatment. IGHG is followed.",
+    "IGHG (p 15) counts the 2 years from the end of heart-toxic treatment. The tool counts from the end of all treatment, which can be later, for example after leukemia maintenance. Should the form ask for the date of the last anthracycline or chest radiation?"
   ]
 }

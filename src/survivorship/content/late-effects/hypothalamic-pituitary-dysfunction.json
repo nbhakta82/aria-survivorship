@@ -115,7 +115,7 @@
   "surveillance": [
     {
       "test": "growth_puberty",
-      "text": "Height and pubertal stage every 6 months until growth and puberty are complete",
+      "text": "Height on a growth chart, compared with the height of the parents, and pubertal stage every 6 months until growth and puberty are complete",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",
@@ -176,7 +176,7 @@
     },
     {
       "test": "hp_exam",
-      "text": "History and examination every year",
+      "text": "History (also of the family) and physical examination every year",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",
@@ -400,7 +400,7 @@
     },
     {
       "test": "testosterone",
-      "text": "Morning testosterone and LH every year in adult men",
+      "text": "Morning testosterone (before 10 am) and LH every year in adult men. Best measured by tandem mass spectrometry; if overweight, measure free testosterone",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Existing guidelines and expert opinion, strong recommendation",
@@ -638,14 +638,17 @@
   "specialPopulations": [],
   "tables": [],
   "actions": [
-    "Refer to endocrinology for falling height velocity, signs of early or delayed puberty, or any suggestive symptom or result.",
-    "Low morning cortisol needs urgent endocrine advice and an interim plan.",
+    "Refer to endocrinology for falling height velocity, no growth spurt when puberty starts, or height below the range expected from the parents, if there is no other cause. Refer also for early or delayed puberty, or any suggestive symptom or result.",
+    "Low morning cortisol: refer to endocrinology and explain the risks of untreated deficiency. Agree an interim plan with the endocrinologist until testing is complete.",
     "Check the adrenal axis before starting thyroid hormone."
   ],
   "considerations": [
     "Survivors with radiation over 30 Gy to this area, or tumor or surgery close to it, should be followed with an endocrinologist where possible.",
     "Surveillance is reasonable for at least 15 years; continuing after that is a shared decision.",
-    "Watch for early puberty until age 8 in girls and 9 in boys."
+    "Watch for early puberty until age 8 in girls and 9 in boys.",
+    "After radiation, a check of height and puberty at 6 months is desirable, because growth needs several measurements. Early puberty can start in the first year (p 32-33).",
+    "A TRH test or nocturnal TSH surge is not recommended to diagnose TSH deficiency.",
+    "Explain the signs of hormone deficiency to survivors and parents, and offer psychosocial support. If a deficiency is suspected, explain the benefits of hormone treatment and the risks of no treatment, and help to arrange an early referral."
   ],
   "ros": [
     "fatigue",
@@ -661,6 +664,9 @@
   "openQuestions": [
     "For TBI and shunts IGHG calls growth hormone surveillance reasonable; confirm that growth checks alone are the right plan.",
     "IGHG (p 31) asks for at least 15 years \"after cancer diagnosis or from treatment exposure\". The later of the two is used. Is this right?",
-    "After a CSF shunt IGHG starts from the shunt. The form does not ask when it was placed, so the year of diagnosis is used."
+    "After a CSF shunt IGHG starts from the shunt. The form does not ask when it was placed, so the year of diagnosis is used.",
+    "After brain surgery away from the pituitary IGHG asks for one check after surgery, if there is no other risk factor (p 32). The tool plans TSH, free T4 and cortisol only, counts from diagnosis, and also does so after total body irradiation or a shunt. Is this right?",
+    "Every brain field is taken to include the pituitary region, with the full dose entered. A focal field may miss it. Should the form ask for the dose to this region?",
+    "Hydrocephalus that was not treated is also a risk factor for growth hormone deficiency and early puberty (p 30). The form asks only about a shunt or treated hydrocephalus. Should it ask?"
   ]
 }

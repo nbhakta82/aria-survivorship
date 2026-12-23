@@ -175,13 +175,15 @@
   "tables": [],
   "actions": [
     "Z-score of -2 or lower: refer to a bone health specialist.",
-    "Z-score above -2 and up to -1: look for hormone problems and repeat DXA after 2 years.",
-    "Refer survivors with low-trauma fractures."
+    "Z-score above -2 and up to -1: look for hormone problems, consult a bone health specialist if clinically indicated, and repeat DXA after 2 years. After that, repeat according to the change in bone density and the risk.",
+    "Low-trauma fractures of the spine or other bones, from entry into long-term follow-up: referral to a bone health specialist is reasonable."
   ],
   "considerations": [
-    "Advise regular weight-bearing activity, no smoking, and little or no alcohol.",
-    "Diet: at least 400 IU of vitamin D and 500 mg of calcium a day. Supplement vitamin D when 25-OH vitamin D is below 20 ng/ml, and calcium when the diet does not supply enough.",
-    "Advise nutritional supplements when weight is low."
+    "Advise regular weight-bearing activity, exercises to prevent falls, no smoking, and little or no alcohol.",
+    "Diet: at least 400 IU of vitamin D and 500 mg of calcium a day. Supplement vitamin D when 25-OH vitamin D is below 20 ng/ml (the target is above 20), and calcium when the diet does not supply enough.",
+    "Advise nutritional supplements when weight is low.",
+    "Quantitative CT (QCT) is not recommended for surveillance of bone density.",
+    "Ask about back pain, low-trauma fractures and loss of height: they can be signs of weak bones."
   ],
   "ros": [
     "bone_pain"

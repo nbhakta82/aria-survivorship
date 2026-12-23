@@ -188,7 +188,7 @@
     },
     {
       "test": "electrolytes",
-      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry",
+      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry; repeat if abnormal, as clinically indicated",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "High-quality evidence, strong recommendation",
@@ -204,7 +204,7 @@
     },
     {
       "test": "electrolytes",
-      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry is reasonable",
+      "text": "Phosphate, magnesium, potassium and bicarbonate once on entry is reasonable; repeat if abnormal, as clinically indicated",
       "strength": "moderate",
       "basis": "ighg",
       "evidence": "Moderate-quality evidence, moderate recommendation",
@@ -222,15 +222,18 @@
   "specialPopulations": [],
   "tables": [],
   "actions": [
-    "GFR below 90: confirm after 3 months or more, well hydrated.",
+    "GFR below 90 ml/min/1.73 m2: confirm after 3 months or more, well hydrated.",
     "Albumin to creatinine ratio of 3 mg/mmol (30 mg/g) or higher: confirm with an early morning urine sample.",
-    "GFR below 60, or albumin to creatinine ratio above 30 mg/mmol: refer to nephrology.",
-    "Under age 40 with GFR below 75, or ratio above 3 mg/mmol: referral is reasonable.",
+    "Confirmed GFR below 60 ml/min/1.73 m2, or albumin to creatinine ratio above 30 mg/mmol (300 mg/g): refer to or consult nephrology.",
+    "Under age 40 with GFR below 75 ml/min/1.73 m2, or at any age a ratio above 3 mg/mmol (30 mg/g): referral is reasonable.",
     "Correct abnormal salts and consider nephrology advice."
   ],
   "considerations": [
     "A urine dipstick alone is not reliable.",
-    "Advise care with NSAIDs, good hydration, and prompt care for urinary infection."
+    "Advise care with NSAIDs, good hydration, caution with salt and protein intake, and prompt care for urinary infection.",
+    "If cystatin C is available, estimate GFR from creatinine and cystatin C together. This matters most when creatinine is less reliable (for example after above-knee amputation, with low muscle mass or malnutrition) and GFR affects a decision.",
+    "High blood pressure is also a risk factor for lower GFR and protein in the urine.",
+    "If phosphate, magnesium, potassium and bicarbonate are normal on entry, it is reasonable to stop testing them."
   ],
   "ros": [
     "urinary"
@@ -239,6 +242,7 @@
     "cardiovascular"
   ],
   "openQuestions": [
-    "IGHG gives a range of 2 to 5 years for eGFR. The plan uses 5 years as the longest interval; should strata or risk decide?"
+    "IGHG gives a range of 2 to 5 years for eGFR. The plan uses 5 years as the longest interval; should strata or risk decide?",
+    "An upper abdominal or flank field is taken to include the liver and the kidneys. It may reach only one side, or miss them. Should the form ask for the side and the organ dose?"
   ]
 }

@@ -14,20 +14,20 @@
   "notes": [
     "Draft for the Steering Committee (version 1.4, November 2026). The plan IDs of this set were made for this prototype. The ARIA IDs in ariaPlanIds were matched by stratum, age and risk group to the algorithms in the ARIA app; one ARIA ID covers several chemotherapy options.",
     "The ARIA app code holds no chemotherapy names for these IDs, so its regimen lists could not be compared with the guideline.",
-    "Differences between the app algorithms and this guideline: the stratum B group for MED-B-2 also includes residual tumour with a known added risk factor; ages are shown as <36 and >36 months, leaving out exactly 36; the metastatic rows in stratum C carry two IDs (MED-C-2 and MED-C-3). The guideline is followed here.",
+    "Differences between the app algorithms and this guideline: the stratum B group for MED-B-2 also includes residual tumour with a known added risk factor; ages are shown as <36 and >36 months, leaving out exactly 36; the metastatic rows in stratum C carry two IDs (MED-C-2 and MED-C-3); in stratum C the box for residual tumour without an added risk factor is labelled MED-C-1 but opens MED-B-1. A click in the app does not prove the stratum: confirm it. The guideline is followed here.",
     "Strata are resource levels (p20-21, p43): A = CT, no neurosurgery, no radiotherapy; B adds MRI, neurosurgery and radiotherapy; C adds immunohistochemistry (molecular group), high-dose chemotherapy and intensive care.",
     "ID parts: INF = under 36 months; AR = 23.4 Gy CSI; HR = localised, 36 Gy CSI; MET = metastatic, 36 Gy CSI. Groups follow the radiotherapy column of Tables 10 and 11, not the average-risk and high-risk Tables 5 and 6, which do not match them.",
     "Radiation: the craniospinal dose and the total dose at the boosted volume are separate entries and are never added together.",
-    "Mg/m2 totals apply from 0.6 m2 BSA. Below that, fixed mg bands (p92-94) give clearly less than the mg/m2 dose; high-dose methotrexate has no bands.",
+    "Mg/m2 totals apply from 0.6 m2 BSA. Below that, most drugs have fixed mg bands (p92-94), which usually give less than the mg/m2 dose. Lomustine has bands up to 2 m2 (p93): the dose per m2 can be a little higher or lower than 75 mg/m2 (for example 80 mg at 1 m2). High-dose methotrexate has no bands.",
     "Vincristine is capped at 2 mg per dose, so mg/m2 totals overstate exposure in larger patients.",
     "The Baroni and ACNS0334 regimens are dosed per kg. Doses are left empty and the mg/kg totals are in the calculation and questions.",
     "Methotrexate doses are the intravenous part. Intrathecal and intraventricular doses are fixed mg by age and are given in the calculation only.",
-    "Not entered as plans because no doses are given: palliative CSI or metronomic chemotherapy for metastatic classic or LC/A disease under 36 months (p44, p46, p53), CSI alone when chemotherapy is unavailable (36 Gy, p49, p139) and palliative radiotherapy (p143).",
+    "Not entered as plans. Without chemotherapy doses: palliative CSI or metronomic chemotherapy for metastatic classic or LC/A disease under 36 months (p44, p46, p53). Without chemotherapy: CSI alone (36 Gy) when chemotherapy is not available (p49, p139), and palliative radiotherapy for metastases, 20 Gy in 5, 25 Gy in 5 or 30 Gy in 10 fractions (p143).",
     "Trials of 18 or 15 Gy CSI for WNT tumours are discussed (p40), not recommended as a plan.",
     "Inconsistency: Table 5 classes localised LC/A at 36 months or older as average risk (p38), but the text calls LC/A high risk (p41) and Tables 10 and 11 give it 36 Gy (p45-47).",
     "Inconsistency: Table 5 accepts residual tumour of 1.5 cm2 or more as average risk (p38, also p140), while the text definition requires less than 1.5 cm2 (p39).",
     "Inconsistency: Table 6 lists only LC/A as high risk for metastatic disease from 36 months to under 16 years (p39); metastatic classic and DN are missing, although Tables 10 and 11 give 36 Gy.",
-    "Gaps: stratum B has no row for metastatic LC/A at 36 months or older (p45); stratum C has no row for metastatic classic under 16 years, and the row for classic over 16 years overlaps the next one (p47).",
+    "Gaps: stratum B has no row for metastatic LC/A at 36 months or older (p45); stratum C has no row for metastatic classic under 16 years, and pairs localised classic under 16 years only with WNT (p46-47); the row for classic over 16 years overlaps the next one (p47).",
     "Inconsistency: when CSI is delayed, chemotherapy before CSI plus clear imaging allows 23.4 Gy (p48-49), but the text also says such patients should receive high-dose CSI even after chemotherapy (p48). Without chemotherapy, Figure 7 gives 36 Gy (p49) but the table notes accept clear imaging (p45, p47).",
     "Inconsistency: chemotherapy before delayed CSI is one cycle (p54), 1-2 cycles (p40, p48-49) or at most 2 courses (p54).",
     "Inconsistency: average-risk boost is to the tumour bed (p54, p138) or posterior fossa or tumour bed (p140).",
@@ -116,7 +116,7 @@
       "questions": [
         "Stratum A has no neurosurgery or radiotherapy (p20), yet the regimen is described as starting 4 weeks after CSI (p73-75). Resection and radiotherapy are therefore not prefilled: add them if done at a referral centre.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ]
     },
@@ -206,7 +206,7 @@
       "questions": [
         "Stratum A has no neurosurgery or radiotherapy (p20), yet the regimen is described as starting 4 weeks after CSI (p73-75). Resection and radiotherapy are therefore not prefilled: add them if done at a referral centre.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ]
     },
@@ -289,7 +289,7 @@
         "This regimen may replace cisplatin part-way because of hearing or kidney toxicity (p75): add any cisplatin already given.",
         "Stratum A has no neurosurgery or radiotherapy (p20), yet the regimen is described as starting 4 weeks after CSI (p73-75). Resection and radiotherapy are therefore not prefilled: add them if done at a referral centre.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -509,7 +509,7 @@
         "Residual disease without progression after the plan: cycles 1, 2A and 2B may be repeated without intrathecal methotrexate (p87). The number of repeats is not stated; the add-on assumes one.",
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -666,7 +666,7 @@
         "If intraventricular dosing is not possible, one intrathecal dose by LP on day 1 only may replace it (p83-86); its dose is not given there. Confirm route and whether a reservoir was placed.",
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -813,7 +813,7 @@
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "Sodium thiosulfate is recommended with cisplatin for localised disease, if available (p54): record whether it was given.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ]
     },
@@ -924,7 +924,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -972,7 +972,7 @@
       "name": "ACNS0331, average risk (36 months or older)",
       "stratum": "B",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other known risk factor, not LC/A (p45)",
+      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, not LC/A: GTR; or <GTR without other known risk factor, only classic under 16 years (p45)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -1067,7 +1067,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1197,7 +1197,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1329,7 +1329,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1467,7 +1467,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1639,7 +1639,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1769,7 +1769,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -1913,7 +1913,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2054,7 +2054,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2190,7 +2190,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2388,7 +2388,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2544,7 +2544,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2711,7 +2711,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -2881,7 +2881,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -3044,7 +3044,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -3136,7 +3136,7 @@
       "name": "HIT 2000 with intraventricular methotrexate (under 36 months)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "Under 36 months. All stages, principal (p46)",
+      "riskGroup": "Under 36 months, all stages, principal. SHH: DN, MBEN or classic. Non-WNT/non-SHH: classic or LC/A (p46)",
       "components": [
         {
           "label": "Cycle 1 (cyclophosphamide, vincristine)",
@@ -3242,7 +3242,7 @@
         "If intraventricular dosing is not possible, one intrathecal dose by LP on day 1 only may replace it (p83-86); its dose is not given there. Confirm route and whether a reservoir was placed.",
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -3295,7 +3295,7 @@
       "name": "HIT 2000 with lumbar puncture methotrexate (under 36 months)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "Under 36 months. All stages, alternate (p46)",
+      "riskGroup": "Under 36 months, all stages, alternate. SHH: DN, MBEN or classic. Non-WNT/non-SHH: classic or LC/A (p46)",
       "components": [
         {
           "label": "Cycle 1 (cyclophosphamide, vincristine)",
@@ -3400,7 +3400,7 @@
         "Residual disease without progression after the plan: cycles 1, 2A and 2B may be repeated without intrathecal methotrexate (p87). The number of repeats is not stated; the add-on assumes one.",
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use lower fixed mg bands (p92-94), so these mg/m2 totals overstate exposure. Enter doses given.",
+        "Below 0.6 m2 BSA (common at this age), all drugs dosed per m2 except high-dose methotrexate use fixed mg bands (p92-94), usually lower, so these mg/m2 totals mostly overstate exposure. Enter doses given.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -3451,7 +3451,7 @@
       "name": "Baroni without high-dose methotrexate (under 36 months)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "Under 36 months. Localised with GTR, alternate (p46)",
+      "riskGroup": "Under 36 months. Localised, GTR or residual tumour of 1.5 cm2 or less, alternate (p46-47, p81)",
       "components": [
         {
           "label": "Induction",
@@ -3561,7 +3561,8 @@
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "Sodium thiosulfate is recommended with cisplatin for localised disease, if available (p54): record whether it was given.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "The two Baroni regimens differ in high-dose methotrexate, and their headings say \"and/or\" for metastasis and residual tumour (p78, p81). Confirm from the record whether high-dose methotrexate was given."
       ]
     },
     {
@@ -3573,7 +3574,7 @@
       "name": "Baroni with high-dose methotrexate (under 36 months)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "Under 36 months. Localised with <GTR, or metastatic, alternate (p46)",
+      "riskGroup": "Under 36 months. Metastatic, or residual tumour of more than 1.5 cm2, alternate (p46-47, p78)",
       "components": [
         {
           "label": "Induction",
@@ -3695,7 +3696,8 @@
         "Salvage radiotherapy has no stated dose or timing (p44-47): confirm whether it was given, dose and field.",
         "Sodium thiosulfate is recommended with cisplatin for localised disease, if available (p54): record whether it was given.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "The two Baroni regimens differ in high-dose methotrexate, and their headings say \"and/or\" for metastasis and residual tumour (p78, p81). Confirm from the record whether high-dose methotrexate was given."
       ]
     },
     {
@@ -3707,7 +3709,7 @@
       "name": "ACNS0334 with 3 autologous transplants (under 36 months)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "Under 36 months. Non-WNT/non-SHH, any stage, alternate if autologous transplant is available (p46)",
+      "riskGroup": "Under 36 months, all stages. Non-WNT/non-SHH, classic or LC/A; alternate if autologous transplant is available (p46)",
       "components": [
         {
           "label": "Induction (regimen B)",
@@ -3829,7 +3831,7 @@
       "name": "SIOP adapted regimen 2, average risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other risk factor, not LC/A (p46)",
+      "riskGroup": "36 months or older, standard-dose CSI. Localised, GTR or <GTR without other risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46)",
       "components": [
         {
           "label": "Vincristine, cisplatin, cyclophosphamide (cycles 1, 3, 5, 7)",
@@ -3927,7 +3929,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -3975,7 +3977,7 @@
       "name": "ACNS0331, average risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other risk factor, not LC/A (p46)",
+      "riskGroup": "36 months or older, standard-dose CSI. Localised, GTR: DN, classic over 16 years, classic WNT under 16. <GTR, no other risk factor: classic WNT under 16 (p46)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -4070,7 +4072,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -4118,7 +4120,7 @@
       "name": "A9961 with lomustine, average risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other risk factor, not LC/A (p46)",
+      "riskGroup": "36 months or older, standard-dose CSI. Localised, GTR or <GTR without other risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -4200,7 +4202,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -4248,7 +4250,7 @@
       "name": "A9961 with cyclophosphamide, average risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other risk factor, not LC/A (p46)",
+      "riskGroup": "36 months or older, standard-dose CSI. Localised, GTR or <GTR without other risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -4332,7 +4334,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -4380,7 +4382,7 @@
       "name": "SIOP adapted regimen 3, no cisplatin, average risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, average risk (standard-dose CSI). Localised, GTR or <GTR without other risk factor, not LC/A (p46)",
+      "riskGroup": "36 months or older, standard-dose CSI. Localised, GTR or <GTR without other risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46)",
       "components": [
         {
           "label": "Vincristine, carboplatin, etoposide (cycles 1, 3, 5)",
@@ -4470,7 +4472,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -4562,7 +4564,7 @@
       "name": "A9961 with lomustine, localised high risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A, or <GTR with at least 1 other risk factor (p46-47)",
+      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A; or <GTR with another risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46-47)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -4643,8 +4645,9 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "LC/A tumours are listed for SHH and non-WNT/non-SHH; WNT over 16 years is listed only after GTR (p46-47). Confirm molecular group and resection."
       ],
       "addOns": [
         {
@@ -4691,7 +4694,7 @@
       "name": "A9961 with cyclophosphamide, localised high risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A, or <GTR with at least 1 other risk factor (p46-47)",
+      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A; or <GTR with another risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46-47)",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -4774,8 +4777,9 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "LC/A tumours are listed for SHH and non-WNT/non-SHH; WNT over 16 years is listed only after GTR (p46-47). Confirm molecular group and resection."
       ],
       "addOns": [
         {
@@ -4822,7 +4826,7 @@
       "name": "ACNS0332, carboplatin during radiotherapy, localised high risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A (p46-47)",
+      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A: SHH or non-WNT/non-SHH; WNT over 16 years only after GTR (p46-47)",
       "components": [
         {
           "label": "Vincristine and daily carboplatin during CSI",
@@ -4912,7 +4916,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -4960,7 +4964,7 @@
       "name": "SIOP adapted regimen 2, localised high risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A, or <GTR with at least 1 other risk factor (p46-47)",
+      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A; or <GTR with another risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46-47)",
       "components": [
         {
           "label": "Vincristine, cisplatin, cyclophosphamide (cycles 1, 3, 5, 7)",
@@ -5057,8 +5061,9 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "LC/A tumours are listed for SHH and non-WNT/non-SHH; WNT over 16 years is listed only after GTR (p46-47). Confirm molecular group and resection."
       ],
       "addOns": [
         {
@@ -5199,7 +5204,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -5247,7 +5252,7 @@
       "name": "SIOP adapted regimen 3, no cisplatin, localised high risk (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A, or <GTR with at least 1 other risk factor (p46-47)",
+      "riskGroup": "36 months or older, high-dose CSI. Localised LC/A; or <GTR with another risk factor: classic WNT under 16 years, DN, or classic over 16 years (p46-47)",
       "components": [
         {
           "label": "Vincristine, carboplatin, etoposide (cycles 1, 3, 5)",
@@ -5336,8 +5341,9 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
-        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
+        "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100).",
+        "LC/A tumours are listed for SHH and non-WNT/non-SHH; WNT over 16 years is listed only after GTR (p46-47). Confirm molecular group and resection."
       ],
       "addOns": [
         {
@@ -5428,7 +5434,7 @@
       "name": "A9961 with lomustine, metastatic (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older. Metastatic, any histology (p47)",
+      "riskGroup": "36 months or older. Metastatic DN, LC/A, or classic over 16 years (p47). Classic under 16 years has no row in Table 11: confirm the plan",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -5536,7 +5542,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -5584,7 +5590,7 @@
       "name": "A9961 with cyclophosphamide, metastatic (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older. Metastatic, any histology (p47)",
+      "riskGroup": "36 months or older. Metastatic DN, LC/A, or classic over 16 years (p47). Classic under 16 years has no row in Table 11: confirm the plan",
       "components": [
         {
           "label": "Weekly vincristine during CSI (doses)",
@@ -5694,7 +5700,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -5742,7 +5748,7 @@
       "name": "ACNS0332, carboplatin during radiotherapy, metastatic (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older. Metastatic, any histology (p47)",
+      "riskGroup": "36 months or older. Metastatic DN, LC/A, or classic over 16 years (p47). Classic under 16 years has no row in Table 11: confirm the plan",
       "components": [
         {
           "label": "Vincristine and daily carboplatin during CSI",
@@ -5859,7 +5865,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -5907,7 +5913,7 @@
       "name": "SIOP adapted regimen 2, metastatic (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older. Metastatic, any histology (p47)",
+      "riskGroup": "36 months or older. Metastatic DN, LC/A, or classic over 16 years (p47). Classic under 16 years has no row in Table 11: confirm the plan",
       "components": [
         {
           "label": "Vincristine, cisplatin, cyclophosphamide (cycles 1, 3, 5, 7)",
@@ -6031,7 +6037,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -6079,7 +6085,7 @@
       "name": "SIOP adapted regimen 3, no cisplatin, metastatic (36 months or older)",
       "stratum": "C",
       "subtype": "",
-      "riskGroup": "36 months or older. Metastatic, any histology (p47)",
+      "riskGroup": "36 months or older. Metastatic DN, LC/A, or classic over 16 years (p47). Classic under 16 years has no row in Table 11: confirm the plan",
       "components": [
         {
           "label": "Vincristine, carboplatin, etoposide (cycles 1, 3, 5)",
@@ -6196,7 +6202,7 @@
         "Chemotherapy before delayed CSI: one cycle of carboplatin and etoposide (p54) or 1-2 cycles (p40, p48-49); no doses are given and it is not stated whether it replaces later cycles.",
         "Confirm the boost volume (tumour bed or whole posterior fossa) and the dose to the inner ear and pituitary region.",
         "CSF diversion: about 20% of patients need an external drain or shunt (p127); third ventriculostomy is an alternative (p27, p127). Add a CSF shunt if one was placed.",
-        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use lower fixed mg bands (p92-94), so totals in mg/m2 overstate exposure in small children.",
+        "Below 0.6 m2 BSA, drugs dosed per m2 (except high-dose methotrexate) use fixed mg bands (p92-94), usually lower, so totals in mg/m2 mostly overstate exposure in small children.",
         "Totals are planned full doses; hearing, kidney, liver or nerve toxicity and malnutrition may lower them (p96-100)."
       ],
       "addOns": [
@@ -6288,6 +6294,6 @@
     "MED-B-3": "under 36 months",
     "MED-C-1": "36 months or older, average risk",
     "MED-C-2": "36 months or older, high risk or metastatic",
-    "MED-C-3": "under 36 months"
+    "MED-C-3": "under 36 months (the app also uses this ID for some metastatic patients 36 months or older)"
   }
 }

@@ -58,10 +58,10 @@
   "surveillance": [
     {
       "test": "thyroid_check",
-      "text": "If the survivor chooses surveillance: neck palpation every 1 to 2 years, or thyroid ultrasound every 3 to 5 years if the first one is normal, from 5 years after radiation",
+      "text": "If the survivor chooses surveillance: neck palpation every 1 to 2 years, or thyroid ultrasound every 3 to 5 years if the first one is normal, from 5 years after radiation or 131I-MIBG",
       "strength": "shared",
       "basis": "ighg",
-      "evidence": "Level A and B evidence, expert opinion",
+      "evidence": "Level A and B evidence, expert opinion; palpation every 1 to 2 years: weak recommendation",
       "when": {
         "tier": [
           "rt",
@@ -83,7 +83,10 @@
   ],
   "considerations": [
     "Include the neck in every physical examination, even when the survivor does not choose surveillance.",
-    "Ask survivors to report any lump in the neck."
+    "Ask survivors to report any lump in the neck.",
+    "Ultrasound should also show the lymph nodes of the neck. Ultrasound and biopsy belong in centers with experience in thyroid cancer.",
+    "The choice between palpation and ultrasound is made with the survivor. It depends on the setting, local experience and preference.",
+    "After 131I-MIBG, IGHG says it may be reasonable to discuss surveillance with neuroblastoma survivors. For other cancers this is an extension."
   ],
   "ros": [
     "neck_lump"
@@ -91,5 +94,8 @@
   "exam": [
     "neck"
   ],
-  "openQuestions": []
+  "openQuestions": [
+    "After 131I-MIBG the 5 years count from the MIBG treatment (IGHG p 11). The form does not ask for this date, so the year radiation ended or the end of treatment is used. Should it ask?",
+    "A craniospinal field is taken to include the thyroid. This depends on the technique and shielding. Should the form ask to confirm?"
+  ]
 }

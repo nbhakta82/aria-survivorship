@@ -7,14 +7,14 @@
   "reviewed": false,
   "source": {
     "org": "ARIA AMG",
-    "year": 2026,
-    "document": "ARIA Guide Hodgkin Lymphoma Adapted Management Guideline, version 1.4",
+    "year": "2024 and 2026",
+    "document": "ARIA Guide Hodgkin Lymphoma Adapted Management Guideline, version 1.4, June 2024",
     "pages": [
       77
     ],
     "pdf": "https://aria.stjude.org/library",
     "url": "https://aria.stjude.org/library",
-    "citation": "ARIA Guide AMGs, version 1.4: Hodgkin Lymphoma (Table 31, p 77) and Neuroblastoma (Table 35, p 89)"
+    "citation": "ARIA Guide AMGs: Hodgkin Lymphoma, version 1.4, June 2024 (Table 31, p 77); Neuroblastoma, version 1.4, November 2026, Steering Committee draft (Table 35, p 89)"
   },
   "summary": "After radiation to the neck, or treatment for high-risk neuroblastoma, the ARIA guidelines ask for regular thyroid blood tests to find an underactive thyroid.",
   "riskFactors": [
@@ -74,7 +74,7 @@
     },
     {
       "test": "ft4_tsh",
-      "text": "TSH every year until 5 years after treatment (every 6 months in the first 2 years); free T4 if TSH is abnormal",
+      "text": "TSH every 6 months for 2 years, then every year until 5 years after treatment; free T4 if TSH is abnormal",
       "strength": "context",
       "basis": "aria-amg",
       "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",
@@ -106,12 +106,15 @@
     "Abnormal result: refer to endocrinology or a doctor who treats thyroid disease. The ARIA guideline does not state this step."
   ],
   "considerations": [
-    "Radiation near the pituitary can also lower thyroid hormone: see Hypothalamic-pituitary dysfunction."
+    "Radiation near the pituitary can also lower thyroid hormone: see Hypothalamic-pituitary dysfunction.",
+    "A mantle field includes the neck. Enter both the chest and the neck as radiation fields, so that the thyroid tests are planned.",
+    "The Hodgkin guideline adds that thyroid tests are likely not needed for low-risk patients and nodular lymphocyte-predominant Hodgkin lymphoma (p 77)."
   ],
   "ros": [],
   "exam": [],
   "openQuestions": [
     "The ARIA guideline names neck fields only. Should chest, head and neck, craniospinal and total body fields count as well?",
-    "Which referral step should follow an abnormal result?"
+    "Which referral step should follow an abnormal result?",
+    "The neck rule comes from the Hodgkin guideline. The tool also uses it after neck radiation for other cancers. Is this right?"
   ]
 }
