@@ -1,0 +1,56 @@
+# Testing
+
+| Command | What it checks | Runs on GitHub |
+|---|---|---|
+| `npm run check:content` | Every rule, reference, dose and source in the content files | Every change |
+| `npm test` | Engine, content pages, PDF, integration, design rules, and that these documents match the code (Vitest, jsdom) | Every change |
+| `npm run build`, `npm run build:lib` | Both builds | Every change |
+| `npm run check` | All of the above, with the longest set of treatment combinations | |
+| `npm run e2e` | A clinician's path in a real browser engine, and every page at 7 screen widths. Add `-- webkit`, `-- firefox` or `-- all` | No. Run before a release |
+| `npm run e2e:security` | Network traffic, browser storage, Content Security Policy, hostile links, accessibility | No. Run before a release |
+| `python3 -m unittest discover -s tests_tools` | The tools for working together | Every change |
+
+The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
+
+## What the tests protect
+
+| File | Subject |
+|---|---|
+| `tests/engine.test.js` | Rules, dose limits, schedules, plan links |
+| `tests/combinations.test.js` and the two after it | Cases from the independent reviews: several treatments, unknown answers, dates in the past. **Add one whenever a wrong plan is found** |
+| `tests/integration.test.js` | The module inside a copy of ARIA's routes, sign-in guard, scrolling and stores |
+| `tests/pdf.test.js` | The PDF |
+| `tests/content-pages.test.js` | Topic pages and tools |
+| `tests/design.test.js` | Only ARIA's text sizes and weights |
+| `tests/instructions.test.js` | Names, versions, numbers and links in the documents |
+
+There is no measured code coverage, no load test (there is no server) and no test on physical devices.
+
+## Taking the tests into ARIA
+
+They need `vitest` 4, `jsdom` and `@vue/test-utils`, and in ARIA's Vite configuration `test: { environment: 'jsdom', include: ['tests/**/*.test.js'] }`. The exact versions are in `package.json`. Take all files except `tests/instructions.test.js`, which compares these documents with the code. The tests import from `../src/survivorship/`: change the path if ARIA keeps the module elsewhere. In `tests/integration.test.js`, replace the imitation of ARIA's router and stores by the real ones.
+
+## Review so far
+
+A second AI model recalculated every drug dose from the guidelines (829 in the plans and 70 in optional additions) and reviewed the engine in three rounds. The last corrections were tested but not reviewed again. **People with clinical expertise have not yet reviewed the content.** That is the first release gate.
+
+## Acceptance test in ARIA
+
+Do this in ARIA's staging environment, once in each of Chrome, Edge, Firefox and Safari, and on one Android phone and one iPhone.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Turn the feature flag off | ARIA is exactly as before, no file of the module is downloaded, and `/care-book/survivorship` is not found |
+| 2 | Turn it on, sign out, open `/care-book/survivorship/late-effects/cardiomyopathy` | Sign-in, then that page |
+| 3 | Care Book, Survivorship | Each menu entry opens its topic or the landing page |
+| 4 | Open the plan `HOD-C-3`, use the survivorship card | Survivorship page of `HOD-C-3`, doxorubicin 160 mg/m² |
+| 5 | Open a plan that is not linked yet, for example `LGG-C-2` | A message and a list. No doses |
+| 6 | Sign in as users of two hospitals with different resources | Each gets its own stratum. Changing it on the page leaves the hospital's profile as it was |
+| 7 | Make a plan from `HOD-C-3` for a woman born in 2007, diagnosed 2019, treatment ended 2020 | Unanswered questions are listed first; then the plan opens |
+| 8 | Copy the link, sign out, open it | The same plan after sign-in |
+| 9 | In the server log and in analytics, look for that visit | No `p=` anywhere |
+| 10 | Download the PDF, type a name into it, print it | Fields can be filled; the QR code opens the plan |
+| 11 | Use the generator with the keyboard only | Every control can be reached and used |
+| 12 | Use a screen reader: open a late effect from the list | The new page is announced, in English, with the title "Late effect guideline" |
+| 13 | Publish a new version while a page is open, then click on | The page reloads once and goes on |
+| 14 | Open other ARIA pages: treatment, calculator, library | They look and work as before |

@@ -2,10 +2,10 @@ import { onMounted } from 'vue'
 
 /**
  * The plan sits after the # of the address. Browsers do not send that part to a server, so no treatment history
- * reaches server logs. Older links with ?p= still open.
+ * reaches server logs. A plan in the part after ? is ignored on purpose: that part does reach servers.
  */
 export function planCode(route) {
-  return /^#(?:.*&)?p=([^&]*)/.exec(route.hash || '')?.[1] || String(route.query.p || '')
+  return /^#(?:.*&)?p=([^&]*)/.exec(route.hash || '')?.[1] || ''
 }
 export const planHash = (code) => (code ? `#p=${code}` : '')
 export const planRoute = (code, query = {}, name = 'surv-plan') => ({ name, query, hash: planHash(code) })

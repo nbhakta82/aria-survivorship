@@ -17,11 +17,7 @@
       "id": "landing-learn",
       "name": "Landing and Learn pages",
       "description": "The first page, the what/why/who pages and their text",
-      "paths": [
-        "src/survivorship/views/LandingView.vue",
-        "src/survivorship/views/LearnView.vue",
-        "src/survivorship/content/learn.json"
-      ]
+      "paths": ["src/survivorship/views/LandingView.vue", "src/survivorship/views/LearnView.vue", "src/survivorship/content/learn.json"]
     },
     {
       "id": "late-effects-pages",
@@ -78,9 +74,16 @@
       "paths": ["src/host/**", "public/**", "index.html", "vite*.js"]
     },
     {
+      "id": "instructions",
+      "name": "Instructions",
+      "description": "Documents. Shared: everybody updates them together with their own change",
+      "shared": true,
+      "paths": ["docs/**", "README.md", "SECURITY.md", "CHANGELOG.md", "THIRD-PARTY-NOTICES.md"]
+    },
+    {
       "id": "project",
       "name": "Everything else",
-      "description": "Documents, tools, automation and package files",
+      "description": "Tools, automation, rules for AI agents and package files",
       "paths": ["**"]
     }
   ]

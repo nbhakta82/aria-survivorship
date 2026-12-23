@@ -29,3 +29,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests_tools
+
+  # The instructions must be reviewed with every change: see "Instructions stay true" in AGENTS.md
+  instructions:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - run: python3 tools/instructions.py --base origin/main

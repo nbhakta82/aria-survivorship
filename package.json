@@ -10,6 +10,8 @@
     "build:lib": "vite build --config vite.lib.config.js",
     "preview": "vite preview",
     "test": "vitest run",
+    "e2e": "node e2e/journey.mjs",
+    "e2e:security": "node e2e/security.mjs",
     "check:content": "node scripts/check-content.mjs",
     "check": "npm run check:content && FULL=1 npm test && npm run build && npm run build:lib"
   },
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.2",
     "@vue/test-utils": "2.6.0",
+    "axe-core": "4.14.1",
     "jsdom": "31.3.0",
     "playwright": "1.66.1",
     "vite": "7.3.8",

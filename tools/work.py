@@ -480,7 +480,7 @@ class Work:
         self.gh.comment(co["number"], text.strip())
         self.out(f"Note added to #{co['number']} ({co['area']}): {co['url']}")
 
-    def save(self, message):
+    def save(self, message, instructions=None):
         folder, branch = self.workspace()
         message = message.strip()
         if not message:
@@ -492,8 +492,9 @@ class Work:
             raise Stop("Not saved. These files could hold passwords or patient data, and the project is public:\n  "
                        + "\n  ".join(risky) + "\nMove them out of the project folder and save again.")
         if changed:
+            note = self.instructions_note(folder, [path for _, path in changed], instructions)
             self.git("add", "-A", cwd=folder)
-            self.git(*self.identity(folder, login), "commit", "-m", message, cwd=folder)
+            self.git(*self.identity(folder, login), "commit", "-m", message, *note, cwd=folder)
         else:
             self.out("No new changes since your last save.")
         if not self.ahead(folder):
@@ -502,6 +503,17 @@ class Work:
         self.push(folder, branch)
         self.out(f"Saved and sent to GitHub (branch {branch}).")
         self.warn_outside(folder, branch, login)
+
+    def instructions_note(self, folder, files, instructions):
+        """The rule of 22 December 2026: at every save the instructions are reviewed, and updated where needed."""
+        import instructions as rule
+        text = " ".join((instructions or "").split())
+        open_items = rule.to_review(files, rule.load_rules(folder))
+        if open_items and not rule.explained(text):
+            raise Stop("Not saved yet. Your change may make these instructions wrong:\n" + rule.listing(open_items)
+                       + "\nRead them and update what has changed. Then save again and say what you did:\n"
+                         f'  {ME} save "what you changed" --instructions "what you updated, or why nothing needs changing"')
+        return ["-m", f"{rule.TRAILER}: {text}"] if text else []
 
     def warn_outside(self, folder, branch, login):
         items = checkouts(self.gh)
@@ -513,7 +525,7 @@ class Work:
         outside = {}
         for path in self.branch_files(folder):
             area = area_of(path, self.areas)
-            if area != co["area"]:
+            if area != co["area"] and not next((a.get("shared") for a in self.areas if a["id"] == area), False):
                 outside.setdefault(area, []).append(path)
         if outside:
             self.out(f"\nWARNING: you changed files outside your area ({co['area']}):")
@@ -648,7 +660,9 @@ def main(argv=None):
     p = command("note", "add a comment to your check-out")
     p.add_argument("text")
     p.add_argument("--issue", type=int)
-    command("save", "save your changes and send them to GitHub").add_argument("message")
+    p = command("save", "save your changes and send them to GitHub")
+    p.add_argument("message")
+    p.add_argument("--instructions", help="what you updated in the instructions, or why nothing needs changing")
     command("sync", "bring the latest approved version into your work folder")
     command("finish", "send your change for approval").add_argument("summary")
     command("release", "give up your check-out").add_argument("--issue", type=int)

@@ -77,6 +77,13 @@ The project is split into **areas** (for example one late effect, or one screen)
 Before changing an area, your agent **checks it out** in your name. Others see this and leave it alone.
 The team page on the live site shows who has what.
 
+## The instructions are kept up to date
+
+At every save, your agent looks at which instructions your change affects, updates them, and writes down what it did.
+A change cannot be saved or approved without this. The documents are shared, so you never have to wait for somebody to finish with them.
+
+If your agent says that nothing needs changing, you can ask: "Which instructions did you read, and why are they still right?"
+
 ## When somebody else has the area
 
 Your agent will tell you who it is and give a link. Then:

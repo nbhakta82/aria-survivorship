@@ -17,6 +17,10 @@ import work  # noqa: E402
 NOW = dt.datetime(2026, 12, 22, 12, 0, tzinfo=dt.timezone.utc)
 
 
+def run_tool(name, *args):
+    return subprocess.run([sys.executable, str(ROOT / "tools" / name), *args], capture_output=True, text=True)
+
+
 def stamp(hours_ago=0):
     return (NOW - dt.timedelta(hours=hours_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 

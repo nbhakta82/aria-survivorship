@@ -26,7 +26,7 @@ class Areas(unittest.TestCase):
             "src/host/team.js": "host",
             "vite.lib.config.js": "host",
             "index.html": "host",
-            "docs/index.html": "project",
+            "docs/index.html": "instructions",
             "package.json": "project",
         }
         self.assertEqual({p: work.area_of(p, areas) for p in expected}, expected)
@@ -84,10 +84,10 @@ class SaveSyncFinish(Project):
     def test_save_pushes_and_warns_about_other_areas(self):
         self.gh.add_issue("[check-out] project: docs", "", "ben")
         write(self.folder, CARDIAC, "line one changed\n")
-        write(self.folder, "docs/notes.md", "changed\n")
+        write(self.folder, "tools/notes.md", "changed\n")
         self.work().save("edit")  # from the main folder: finds the work folder
         self.assertIn("TAKEN by ben", self.said())
-        self.assertIn("docs/notes.md", self.said())
+        self.assertIn("tools/notes.md", self.said())
         branch = work.checkouts(self.gh)[0]["branch"]
         self.assertEqual(sh(self.remote, "log", "-1", "--format=%s %ae", branch),
                          "edit maria@users.noreply.github.com")

@@ -24,6 +24,7 @@ def evaluate(files, author, branch, items, areas):
     for path in files:
         touched.setdefault(area_of(path, areas), []).append(path)
     rows, problems, warnings, unheld, owns_one = [], [], [], [], False
+    shared = {a["id"] for a in areas if a.get("shared")}
     for area, paths in sorted(touched.items()):
         co = holder(items, area)
         if not co:
@@ -35,6 +36,9 @@ def evaluate(files, author, branch, items, areas):
             if branch and co["branch"] and branch != co["branch"]:
                 warnings.append(f"Check-out #{co['number']} names the branch {co['branch']}, "
                                 f"but this pull request comes from {branch}.")
+        elif area in shared:
+            rows.append((area, paths, f"#{co['number']} {co['person']}", "shared"))
+            warnings.append(f"{co['person']} is also working on {area} ({co['url']}). Keep each other's lines.")
         else:
             rows.append((area, paths, f"#{co['number']} {co['person']}", "BLOCKED"))
             problems.append(f"{area} is checked out by {co['person']} ({co['url']}). Remove your changes to it, "
@@ -42,11 +46,11 @@ def evaluate(files, author, branch, items, areas):
                             f"{area} --agreed")
     if touched and not owns_one:
         problems.append(f"{author} has no check-out for anything changed here ({', '.join(sorted(touched))}). "
-                        'Run: python3 tools/work.py start <area> "what you are doing"  '
+                        'Run: python3 tools/work.py start AREA "what you are doing"  '
                         "(only project members can; others should ask Nickhill).")
     else:
         warnings += [f"{area} was changed but nobody has checked it out. Fine if the change is small."
-                     for area in unheld]
+                     for area in unheld if area not in shared]
     return rows, problems, warnings
 
 

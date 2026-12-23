@@ -11,6 +11,11 @@ const organs = new Set(ex.radiationSites.flatMap((s) => Object.keys(s.reaches)))
 const BASIS = ['ighg', 'aria-amg', 'cog', 'placeholder']; const STRENGTH = ['strong', 'moderate', 'shared', 'notRecommended', 'context']
 const SCHEDULE = ['everyYears', 'everyMonths', 'everyVisit', 'once', 'onceThenAges', 'bands', 'range', 'alsoYearsAfterDx', 'chosenEvery', 'shared', 'none', 'context', 'onModifier']
 
+const KINDS = ['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing', 'postpubertal', 'highRiskNeuroblastoma']
+const START = ['when', 'yearsAfterEot', 'yearsAfterRt', 'yearsAfterDx', 'minAge', 'ltfuEntry']
+const END = ['then', 'afterAge', 'yearsAfterDx', 'yearsAfterRt', 'yearsAfterEot']
+const strange = (file, object, known, what) => { for (const k of Object.keys(object || {})) if (!known.includes(k)) say(file, `unknown word "${k}" in a ${what}: ${JSON.stringify(object)}`) }
+
 function rule(file, c, tiers = new Set()) {
   if (!c || typeof c !== 'object') return say(file, 'a rule is empty')
   for (const l of [c.all, c.any]) if (l) { if (!l.length) say(file, 'an all/any rule has no parts'); l.forEach((x) => rule(file, x, tiers)) }
@@ -20,7 +25,11 @@ function rule(file, c, tiers = new Set()) {
   known('hct', new Set(['any', 'autologous', 'allogeneic'])); known('sex', new Set(['female', 'male']))
   for (const t of c.tier || []) if (!tiers.has(t)) say(file, `unknown risk group "${t}"`)
   for (const d of c.diagnosis || []) if (!diagnoses.has(d)) say(file, `unknown diagnosis "${d}"`)
-  if (!['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing', 'postpubertal', 'highRiskNeuroblastoma'].some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
+  if (!KINDS.some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
+  // A misspelled limit would be ignored by the engine, and the rule would then be true at any dose
+  strange(file, c, [...KINDS, 'gte', 'gt'], 'rule')
+  for (const limit of ['gte', 'gt']) if (limit in c && !(typeof c[limit] === 'number' && (c.agent || c.rt || c.doxEq))) say(file, `"${limit}" needs a number, and a drug, organ or anthracycline total: ${JSON.stringify(c)}`)
+  if (c.doxEq && c.gte === undefined && c.gt === undefined) say(file, 'doxEq needs a limit')
 }
 function item(file, i, tiers) {
   if (!tests.has(i.test)) say(file, `unknown test "${i.test}"`)
@@ -28,6 +37,8 @@ function item(file, i, tiers) {
   if (!STRENGTH.includes(i.strength)) say(file, `${i.test}: unknown strength "${i.strength}"`)
   if (!i.text || !i.evidence) say(file, `${i.test}: text or evidence is missing`)
   const keys = Object.keys(i.schedule || {}); if (!keys.length || keys.some((k) => !SCHEDULE.includes(k))) say(file, `${i.test}: schedule not understood`)
+  for (const start of [i.start || []].flat()) { strange(file, start, START, 'start'); if (start.when) rule(file, start.when, tiers) }
+  strange(file, i.end, END, 'end'); strange(file, i.early, ['everyMonths', 'years', 'label'], 'early')
   rule(file, i.when, tiers); if (i.unless) rule(file, i.unless, tiers)
 }
 const visit = read('visit.json'); const ros = new Set(visit.reviewOfSystems.flatMap((s) => s.items.map((x) => x.id))); const exam = ids(visit.exam)

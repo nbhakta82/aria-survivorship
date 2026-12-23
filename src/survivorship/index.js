@@ -3,7 +3,7 @@ import { bundledContent, buildContent } from './content/index.js'
 import { SURVIVORSHIP } from './context.js'
 import { readSite } from './engine/site.js'
 
-const page = (name, path, load, meta = {}) => ({ name, path, component: load, meta: { survivorship: true, requiresAuth: true, ...meta } })
+const page = (name, title, path, load, meta = {}) => ({ name, path, component: load, meta: { survivorship: true, requiresAuth: true, title, ...meta } })
 
 /**
  * A page that was open while a new version was published asks for files that no longer exist, and the click seems to do
@@ -39,16 +39,16 @@ export function createSurvivorship(options = {}) {
   }
   const base = options.basePath || '/care-book/survivorship'
   const routes = [
-    page('surv-landing', base, () => import('./views/LandingView.vue')),
-    page('surv-learn', `${base}/learn/:slug`, () => import('./views/LearnView.vue')),
-    page('surv-late-effects', `${base}/late-effects`, () => import('./views/LateEffectsView.vue')),
-    page('surv-topic', `${base}/late-effects/:topic`, () => import('./views/TopicView.vue')),
-    page('surv-regimens', `${base}/regimens`, () => import('./views/RegimensView.vue')),
-    page('surv-plan-intro', `${base}/care-plan`, () => import('./views/PlanIntroView.vue')),
-    page('surv-generator', `${base}/care-plan/new`, () => import('./views/GeneratorView.vue')),
-    page('surv-plan', `${base}/care-plan/view`, () => import('./views/CarePlanView.vue')),
-    page('surv-resources', `${base}/resources`, () => import('./views/ResourcesView.vue')),
-    page('surv-disease', '/:cancer/survivorship/:planId?', () => import('./views/DiseaseSurvivorshipView.vue'), { host: 'disease' })
+    page('surv-landing', 'Survivorship', base, () => import('./views/LandingView.vue')),
+    page('surv-learn', 'Learn about survivorship', `${base}/learn/:slug`, () => import('./views/LearnView.vue')),
+    page('surv-late-effects', 'Late effects', `${base}/late-effects`, () => import('./views/LateEffectsView.vue')),
+    page('surv-topic', 'Late effect guideline', `${base}/late-effects/:topic`, () => import('./views/TopicView.vue')),
+    page('surv-regimens', 'Survivorship by cancer', `${base}/regimens`, () => import('./views/RegimensView.vue')),
+    page('surv-plan-intro', 'Survivorship care plans', `${base}/care-plan`, () => import('./views/PlanIntroView.vue')),
+    page('surv-generator', 'Generate a survivorship care plan', `${base}/care-plan/new`, () => import('./views/GeneratorView.vue')),
+    page('surv-plan', 'Survivorship care plan', `${base}/care-plan/view`, () => import('./views/CarePlanView.vue')),
+    page('surv-resources', 'Survivorship tools and resources', `${base}/resources`, () => import('./views/ResourcesView.vue')),
+    page('surv-disease', 'Survivorship by treatment plan', '/:cancer/survivorship/:planId?', () => import('./views/DiseaseSurvivorshipView.vue'), { host: 'disease' })
   ]
   return {
     routes, content,
