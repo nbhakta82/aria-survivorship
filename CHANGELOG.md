@@ -2,6 +2,21 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org). The record of each change is its pull request; this page is written when a version is released.
 
+## [0.2.0] - 2026-12-22
+
+The module behaves as in 0.1.0; no patient gets a different plan. New are the safeguards and the tools around it.
+
+### Added
+- [Fixed rules](RULES.md): sources, look, identifiers and safeguards. GitHub checks them on every change, for owners too. Only the director can override, in writing, for one change.
+- A table on every pull request of what changes for more than 700 invented patients.
+- Tools and a [skill](.agents/skills/update-guideline/SKILL.md) for new guideline versions: read a PDF, find what changed, recalculate every dose, make a file in the right format.
+- The format of the content files as JSON Schema (`schemas/`), and `ighgGap`: why a recommendation does not come from IGHG.
+- The review page is a form: 40 questions for clinical experts with options, reasons and examples.
+- [Version control](docs/VERSION-CONTROL.md): how the team works, goes back, and uses OneDrive.
+
+### Changed
+- `buildContent` is in `content/build.js` and needs no Vite. `index.js` still exports it.
+
 ## [0.1.0] - 2026-12-22
 
 First version for the ARIA engineering team. A prototype: not approved for clinical use.
@@ -26,4 +41,5 @@ First version for the ARIA engineering team. A prototype: not approved for clini
 ### Known limits
 - See [HANDOFF.md, section 8](docs/HANDOFF.md#8-known-limits).
 
+[0.2.0]: https://github.com/nbhakta82/aria-survivorship/releases/tag/v0.2.0
 [0.1.0]: https://github.com/nbhakta82/aria-survivorship/releases/tag/v0.1.0

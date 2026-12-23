@@ -30,6 +30,7 @@ Clinicians and designers in several cities improve this prototype, each with the
 - Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your area.
 - **At every save, review the instructions** (rule of the director of ARIA, 22 December 2026). See "Instructions stay true".
 - For a long piece of work, keep `python3 tools/snapshot.py --every 10` running in the background. It keeps safety copies on this computer without touching the files; `--list` and `--restore ID` bring one back.
+- To take back a change that is live: check out its section, then in the work folder `git revert --no-commit -m 1 <merge commit of the pull request>`, look at the result, and `save` and `finish` as always. Say in the save what this changes for patients. Never reset or force-push.
 - To get the latest version: `python3 tools/work.py sync`. If it reports a clash, keep both people's intent; if unsure, ask. Never discard the other person's lines.
 
 ## Instructions stay true

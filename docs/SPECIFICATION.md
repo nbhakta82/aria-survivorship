@@ -1,6 +1,6 @@
 # Technical specification
 
-Version 0.1.0. The code is the authority; `tests/instructions.test.js` checks the names and numbers on this page against it.
+Version 0.2.0. The code is the authority; `tests/instructions.test.js` checks the names and numbers on this page against it.
 
 ## 1. Runtime
 
