@@ -16,7 +16,7 @@ export function buildPlan(history, content) {
   for (const a of [...atRisk, ...possible]) a.topic.surveillance.forEach((item, i) => add(item, a, `${a.topic.id}-${i}`))
   const rows = Object.entries(byTest)
     .map(([id, entries]) => buildRow(content.testById[id], entries, history, content))
-    .filter((row) => sampleYears(history).some((y) => row.cell(y).status !== 'none'))
+    .map(onceOnly).filter((row) => sampleYears(history).some((y) => row.cell(y).status !== 'none'))
 
   return {
     history, content, assessments, atRisk, possible, pending, rows,
@@ -25,6 +25,13 @@ export function buildPlan(history, content) {
     reasonsFor: (row) => reasonsFor(row),
     visit: (year) => buildVisit(year, { history, content, atRisk, possible, rows })
   }
+}
+
+/** A test that is part of a larger one is not asked for separately in the same year. */
+function onceOnly(row, _i, rows) {
+  const whole = row.test.partOf && rows.find((r) => r.test.id === row.test.partOf)
+  if (!whole) return row
+  return { ...row, cell: (year) => { const c = row.cell(year); return c.status === 'due' && whole.cell(year).status === 'due' ? { ...c, status: 'context', label: `Part of: ${whole.test.name}` } : c } }
 }
 
 const sampleYears = (h) => Array.from({ length: 90 }, (_, i) => h.start + i)

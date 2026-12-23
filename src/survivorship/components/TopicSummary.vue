@@ -4,14 +4,14 @@ import { computed } from 'vue'
 import { useSurvivorship, STRENGTH } from '../context.js'
 import { planHash } from '../address.js'
 import { modality } from '../engine/schedule.js'
-import { evaluate, NO } from '../engine/rules.js'
+import { applies, NO } from '../engine/rules.js'
 import { isGrowing, isPubertyComplete } from '../engine/schedule.js'
 import BasisTag from './BasisTag.vue'
 import StratumDots from './StratumDots.vue'
 import CommentLink from './CommentLink.vue'
 const props = defineProps({ assessment: { type: Object, required: true }, history: { type: Object, required: true }, year: { type: Number, required: true }, backToPlan: { type: String, default: '' } })
 const { content } = useSurvivorship()
-const items = computed(() => props.assessment.topic.surveillance.filter((i) => evaluate(i.when, { history: props.history, content, tier: props.assessment.tier, possibleTiers: props.assessment.possibleTiers, growing: isGrowing(props.history, props.year), pubertyComplete: isPubertyComplete(props.history, props.year) }) !== NO))
+const items = computed(() => props.assessment.topic.surveillance.filter((i) => applies(i, { history: props.history, content, tier: props.assessment.tier, possibleTiers: props.assessment.possibleTiers, growing: isGrowing(props.history, props.year), pubertyComplete: isPubertyComplete(props.history, props.year) }) !== NO))
 const via = (test) => modality(content.testById[test], props.history, props.year, content)
 </script>
 <template>

@@ -138,7 +138,7 @@
     },
     {
       "test": "audiometry",
-      "text": "After carboplatin: hearing test every 4 to 6 months for 2 years, then every year until 5 years after treatment, then as clinically indicated. Less often may do where resources are limited",
+      "text": "After carboplatin: hearing test every 4 to 6 months for 2 years, then every year until 5 years after treatment. Less often may do where resources are limited",
       "strength": "context",
       "basis": "aria-amg",
       "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (every 4 to 6 months in years 1 and 2, then yearly in years 3 to 5); retinoblastoma v1.4, p 70 (hearing test at follow-up visits, no interval given)",
@@ -172,7 +172,7 @@
     },
     {
       "test": "audiometry",
-      "text": "After carboplatin: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "text": "After carboplatin: hearing test every year until 5 years after treatment",
       "strength": "context",
       "basis": "aria-amg",
       "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5); neuroblastoma p 89 and medulloblastoma p 62 (yearly for 5 years); retinoblastoma p 70 (at follow-up visits)",
@@ -192,7 +192,7 @@
     },
     {
       "test": "audiometry",
-      "text": "After high-risk neuroblastoma: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "text": "After high-risk neuroblastoma: hearing test every year until 5 years after treatment",
       "strength": "context",
       "basis": "aria-amg",
       "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",

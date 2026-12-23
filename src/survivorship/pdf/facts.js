@@ -1,5 +1,5 @@
 /* Turns the plan object into the facts and wording shared by the pages. Nothing here adds clinical content. */
-import { evaluate, explain, doxorubicinEquivalent, NO, UNKNOWN } from '../engine/rules.js'
+import { explain, doxorubicinEquivalent, NO, UNKNOWN, applies } from '../engine/rules.js'
 import { describe, modality, isGrowing, isPubertyComplete } from '../engine/schedule.js'
 import { missingEssentials } from '../engine/history.js'
 import { number } from './text.js'
@@ -150,10 +150,10 @@ export function rowSummary(plan, row, from = plan.history.start) {
   const active = cells.filter((c) => c.status !== 'none' || c.label)
   const first = active.find((c) => c.status !== 'none') || active[0]
   const due = cells.find((c) => c.status === 'due')
-  const waiting = row.entries.filter((e) => evaluate(e.item.when, context(plan, e.assessment, start)) === UNKNOWN)
+  const waiting = row.entries.filter((e) => applies(e.item, context(plan, e.assessment, start)) === UNKNOWN)
   const gaps = (entries, year) => unique(entries.flatMap((e) => missingFor(plan, [e.item], e.assessment, year).concat(e.assessment?.missing || [])))
   const unsure = cells.find((c) => c.status === 'unknown')
-  const missing = unique([...(waiting.length || !unsure ? gaps(waiting, start) : gaps(unsure.entries, unsure.year)), ...(due?.check || [])])
+  const missing = unique([...(waiting.length || !unsure ? gaps(waiting, start) : gaps(unsure.entries, unsure.year)), ...(due?.check || []), ...(due && cells[0].status === 'unknown' ? cells[0].check || [] : [])])
   let kind = 'context'
   let label = first?.label || ''
   if (due) {
@@ -173,7 +173,7 @@ export function rowSummary(plan, row, from = plan.history.start) {
   return {
     kind, label, missing,
     source: bases.includes('ighg') ? null : BASIS_NOTE[bases[0]] || null,
-    mayChange: (waiting.length > 0 || Boolean(due?.check?.length)) && kind !== 'unknown',
+    mayChange: (waiting.length > 0 || Boolean(due?.check?.length) || cells[0].status === 'unknown') && kind !== 'unknown',
     nextDue: due?.year ?? null,
     because: topics.length ? topics.join(', ') : 'All survivors'
   }
@@ -183,7 +183,7 @@ export function rowSummary(plan, row, from = plan.history.start) {
 export function needsHistory(plan) {
   const list = []
   for (const a of [...plan.atRisk, ...plan.possible]) {
-    const waiting = a.topic.surveillance.filter((item) => evaluate(item.when, context(plan, a, plan.history.start)) === UNKNOWN)
+    const waiting = a.topic.surveillance.filter((item) => applies(item, context(plan, a, plan.history.start)) === UNKNOWN)
     if (a.status === 'risk' && !a.possibleTiers.length && !waiting.length) continue
     list.push({
       topic: a.topic,
@@ -208,13 +208,13 @@ export const notRecorded = (plan) => missingEssentials(plan.history)
 export function topicAdvice(plan, assessment) {
   const year = plan.history.start
   return assessment.topic.surveillance
-    .map((item) => ({ item, value: Math.max(...[true, false].map((growing) => evaluate(item.when, { ...context(plan, assessment, year), growing }))) }))
+    .map((item) => ({ item, value: Math.max(...[true, false].map((growing) => applies(item, { ...context(plan, assessment, year), growing }))) }))
     .filter(({ value }) => value !== NO)
     .map(({ item, value }) => {
       const test = plan.content.testById[item.test]
       const sch = item.schedule
       const choice = plan.history.choices?.[test.id]
-      const chosen = sch.shared && choice && (typeof choice === 'number' ? choice : sch.chosenEvery || methodOf(plan, test, year)?.everyYears)
+      const chosen = sch.shared && choice && (typeof choice === 'number' ? Math.min(choice, methodOf(plan, test, year)?.everyYears || choice) : sch.chosenEvery || methodOf(plan, test, year)?.everyYears)
       return {
         item, test,
         unsure: value === UNKNOWN,

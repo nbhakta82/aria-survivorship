@@ -1,4 +1,4 @@
-import { evaluate, explain, YES, NO, UNKNOWN } from './rules.js'
+import { applies, evaluate, explain, YES, NO, UNKNOWN } from './rules.js'
 
 const HORIZON = 90
 const OLDEST = 120
@@ -94,10 +94,7 @@ export function buildRow(test, entries, history, content) {
     if (!values.has(year)) {
       const base = { history, content, growing: isGrowing(history, year), pubertyComplete: isPubertyComplete(history, year) }
       values.set(year, entries.map((e) => {
-        const ctx = { ...base, tier: e.assessment?.tier, possibleTiers: e.assessment?.possibleTiers }
-        // `unless` hands over to a stricter reason, but only once that one is certain: until then this one still counts
-        const value = e.item.unless && evaluate(e.item.unless, ctx) === YES ? NO : evaluate(e.item.when, ctx)
-        return { ...e, value }
+        return { ...e, value: applies(e.item, { ...base, tier: e.assessment?.tier, possibleTiers: e.assessment?.possibleTiers }) }
       }).filter((e) => e.value !== NO))
     }
     return values.get(year)
@@ -160,7 +157,7 @@ export function buildRow(test, entries, history, content) {
 
   /** An older plan: a one-time test that was planned but never recorded cannot be taken as done. */
   function unproven(year) {
-    if (done !== null || year <= t.start || year > today) return null
+    if (year <= t.start || year > today) return null
     const planned = [...dueYears().keys()].filter((y) => y < year)
     return planned.length ? planned[planned.length - 1] : null
   }
@@ -174,8 +171,10 @@ export function buildRow(test, entries, history, content) {
     if (due) {
       if (sch.onModifier) return { e, rank: 0, status: 'due', label: 'Recommended this year' }
       const own = sch.shared || ended(item, history, year)
-      const n = own ? agreed(item, year) : isEarly(item, year) ? item.early.everyMonths / 12 : sch.bands ? every(e, year) : interval(sch)
-      return { e, rank: 1, every: n, soon: Boolean(sch.everyMonths || isEarly(item, year)), status: 'due', label: own ? `${describe({ everyYears: n })}, by choice` : isEarly(item, year) ? item.early.label || describe(item.early) : describe(sch) }
+      const usual = sch.bands ? every({ item: { schedule: sch } }, year) : interval(sch)
+      const shorter = typeof choice === 'number' && !own && !isEarly(item, year) && choice < usual
+      const n = own ? agreed(item, year) : isEarly(item, year) ? item.early.everyMonths / 12 : shorter ? choice : usual
+      return { e, rank: 1, every: n, soon: Boolean(sch.everyMonths || isEarly(item, year)), status: 'due', label: own || shorter ? `${describe({ everyYears: n })}, by choice` : isEarly(item, year) ? item.early.label || describe(item.early) : describe(sch) }
     }
     if (sch.none) return { e, rank: 6, status: 'not', label: describe(sch) }
     const later = { e, rank: 5, status: 'none', label: '', next: waits }
@@ -209,6 +208,7 @@ export function buildRow(test, entries, history, content) {
     // The fullest version of the test among the reasons that apply now, for example with free T4 or LH
     const named = claims.filter((c) => c.rank === claims[0].rank || c.rank <= 2).map((c) => c.e.item).sort((a, b) => (b.panel ?? 1) - (a.panel ?? 1))[0]
     best.name = named.testName || test.name
+    best.main = named
     // A firmer or more frequent recommendation is still possible: say so, and never let a "not recommended" stand.
     const rank = ({ item: { schedule: s } }) => (s.none || s.context || s.onModifier ? 9 : s.shared ? 3 : 1)
     const open = all.filter((e) => e.value === UNKNOWN && (best.rank > 2 ? rank(e) < best.rank : rank(e) === 1 && interval(e.item.schedule) < (best.every ?? 98)))

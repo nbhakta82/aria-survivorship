@@ -22,7 +22,7 @@ export function doxorubicinEquivalent(history, content) {
     parts.push({ agent, dose: dose ?? null, factor: factors[agent], equivalent: dose == null ? null : dose * factors[agent] })
   }
   // Sums of decimals drift in binary arithmetic, enough to miss a threshold that is met exactly
-  return { known: Math.round(known * 1e6) / 1e6, complete, parts }
+  return { known: Math.round(known * 1e9) / 1e9, complete, parts }
 }
 
 function agentValue(cond, ctx) {
@@ -122,6 +122,9 @@ export function evaluate(cond, ctx) {
   }
   throw new Error(`Unknown rule: ${JSON.stringify(cond)}`)
 }
+
+/** Does a recommendation apply? `unless` hands over to a stricter one, but only once that is certain; until then this one counts. */
+export const applies = (item, ctx) => (item.unless && evaluate(item.unless, ctx) === YES ? NO : evaluate(item.when, ctx))
 
 /* Not known: keep checking growth and puberty, and ask before relying on puberty being complete. */
 const pubertyValue = (wanted, complete) => (wanted ? (complete === true ? YES : complete === false ? NO : UNKNOWN) : complete === true ? NO : YES)

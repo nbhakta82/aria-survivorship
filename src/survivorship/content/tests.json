@@ -162,7 +162,8 @@
         "basis": "ighg",
         "note": "MRI can be considered under national guidelines for moderate-risk women."
       }
-    ]
+    ],
+    "partOf": "breast_imaging"
   },
   {
     "id": "neuro_exam",
