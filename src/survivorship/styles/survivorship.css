@@ -92,3 +92,4 @@
 /* Rows and entries that appear or leave while the user changes a choice */
 .s-live-enter-active { transition: background-color 1.2s ease-out, opacity .25s; } .s-live-enter-from { background-color: #fdecb8; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .s-live-enter-active { transition: none; } }
+
