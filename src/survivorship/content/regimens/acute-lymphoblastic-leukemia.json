@@ -23,7 +23,7 @@
     "Omitted variant - other blinatumomab arms (COG Cb/Db/Eb; BFM non-HR Cb/Db/Eb): 2 blinatumomab blocks added, each with dexamethasone 5 mg/m2 x1 and 1 IT methotrexate; other chemotherapy essentially unchanged; favourable-risk patients are excluded (pp152-164, 200-218).",
     "Omitted variant - Ph+ strata A/B: no anthracycline, no cyclophosphamide (COG SR/HR-like backbone + imatinib; B adds DI and IM2), empiric cRT 12-18 Gy, pulses every 4 weeks, boys 3 years (pp235-238). Ph+ stratum C: daunorubicin 100, doxorubicin 75, cyclophosphamide 2000, cytarabine 1200 (p239).",
     "Omitted variant - Down syndrome (pp112-116, 165-183, 219-234): no induction anthracycline; COG HR B uses 2 g/m2 instead of 5 g/m2 methotrexate; no nelarabine; no empiric/prophylactic cRT (CNS3 or special indications only); 2-year maintenance for both sexes; pulses every 12 weeks; BFM HR transfers to COG HR.",
-    "Omitted variant - infants (pp121-127): strata A/B palliative care unless KMT2A-germline (then COG HR); C-E HR (or IR) COG/BFM tables with mg/kg (BSA dose/30) dosing.",
+    "Omitted variant - infants (pp121-127): strata A/B palliative care is recommended unless KMT2A-germline is found or the family and provider choose treatment with curative intent (then COG HR with infant doses) (pp123-124); C-E HR (or IR) COG/BFM tables with mg/kg (BSA dose/30) dosing. Do not use the totals of a non-infant plan.",
     "Substitutions (pp249-250, 257): doxorubicin for daunorubicin at 80% (daunorubicin for doxorubicin at 125%); mercaptopurine 60 mg/m2 replaces thioguanine 60 mg/m2; prednisone replaces dexamethasone at 6-10:1. Severe malnutrition: induction vincristine and daunorubicin at 2/3 dose. Record actual drugs given."
   ],
   "regimens": [
@@ -1227,7 +1227,7 @@
         {
           "agent": "methotrexate",
           "dose": null,
-          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x69 = 2380 without cRT, or 20x71 = 2420 with cRT (no oral dose in weeks with IT methotrexate); methotrexate it: 22 doses without cRT (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses given only without cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
           "pages": [
             141,
             143
@@ -1408,7 +1408,7 @@
         {
           "agent": "methotrexate",
           "dose": null,
-          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x69 = 2380 without cRT, or 20x71 = 2420 with cRT (no oral dose in weeks with IT methotrexate); methotrexate it: 22 doses without cRT (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses given only without cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
           "pages": [
             145,
             147,
@@ -1577,7 +1577,7 @@
         {
           "agent": "methotrexate",
           "dose": null,
-          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x79 = 2580; methotrexate it: 19 doses (induction 2, consolidation 4, IM1 2, DI 3, maintenance 8); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "basis": "methotrexate low: IM1 100-300 200x5 + oral weekly 20x79 = 2580 with cRT, or 20x75 = 2500 without cRT (no oral dose in weeks with IT methotrexate); methotrexate it: 19 doses with cRT (induction 2, consolidation 4, IM1 2, DI 3, maintenance 8), 23 without cRT (day 29 of the first 4 maintenance cycles added); CNS3 changes the count; age-based 6-15 mg per dose, so mg/m2 not calculable",
           "pages": [
             142,
             143
@@ -1596,7 +1596,7 @@
           "agent": "thioguanine",
           "dose": 840,
           "unit": "mg/m2",
-          "basis": "DI 60x14 = 840; omitted for CNS3 patients receiving cRT",
+          "basis": "DI 60x14 = 840 if given; the table says no thioguanine for patients receiving cRT (p142)",
           "pages": [
             142,
             143
@@ -1675,7 +1675,8 @@
         "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
         "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
         "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
-        "Same maintenance length for both sexes (2 years from start of IM)."
+        "Same maintenance length for both sexes (2 years from start of IM).",
+        "Thioguanine: \"No TG for patients receiving cRT\" is printed after the CNS3 instructions (p142). Does it also apply to CNS1/2 patients who had 12 Gy prophylactic cRT? Confirm whether thioguanine was given."
       ]
     },
     {
@@ -1775,7 +1776,7 @@
           "agent": "thioguanine",
           "dose": 840,
           "unit": "mg/m2",
-          "basis": "DI 60x14 = 840; omitted for CNS3 patients receiving cRT",
+          "basis": "DI 60x14 = 840 if given; the table says no thioguanine for patients receiving cRT (p146, p150)",
           "pages": [
             146,
             147,
@@ -1861,7 +1862,8 @@
         "Maintenance totals are nominal: calculated from scheduled phase start days with no count-related delays; maintenance weeks are divided into 12-week cycles.",
         "Oral mercaptopurine and methotrexate are titrated to blood counts; totals assume 100% of the target dose.",
         "Escalating IV methotrexate assumes every 50 mg/m2 step is tolerated.",
-        "Nelarabine availability changes prednisone, vincristine, mercaptopurine, methotrexate and schedule; totals assume nelarabine given."
+        "Nelarabine availability changes prednisone, vincristine, mercaptopurine, methotrexate and schedule; totals assume nelarabine given. If all 6 courses are given: 650 mg/m2 x 5 days x 6 = 19500 mg/m2 (p146, p150). Record what was given.",
+        "Thioguanine: \"No TG for patients receiving cRT\" is printed after the CNS3 instructions (p146, p150). Does it also apply to CNS1/2 patients who had 12 Gy prophylactic cRT? Confirm whether thioguanine was given."
       ]
     },
     {
@@ -2615,7 +2617,7 @@
           "site": "cranial",
           "doseGy": 12,
           "conditional": true,
-          "note": "CNS1/2 aged >=2 y, interim maintenance cycle 1 days 8-22",
+          "note": "CNS1/2 aged >=2 y, interim maintenance cycle 1 days 8-22. Stratum E with WBC <100k: p109 says no, the table on p198 gives it. Confirm if given",
           "pages": [
             109,
             192,
@@ -2720,7 +2722,7 @@
         {
           "agent": "methotrexate",
           "dose": null,
-          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x71 = 2420; methotrexate it: 22 doses (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses when no cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
+          "basis": "methotrexate iv hd: IM1 5000x4 = 20000; methotrexate low: IM2 100-300 200x5 + oral weekly 20x69 = 2380 without cRT, or 20x71 = 2420 with cRT (no oral dose in weeks with IT methotrexate); methotrexate it: 22 doses without cRT (induction 2, consolidation 4, IM1 2, DI 3, IM2 2, maintenance 7 + 2 day-29 doses given only without cRT); age-based 6-15 mg per dose, so mg/m2 not calculable",
           "pages": [
             241,
             243

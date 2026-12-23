@@ -207,9 +207,9 @@
       "surgery": [
         {
           "id": "other",
-          "label": "other",
+          "label": "removal of the involved node",
           "relevant": false,
-          "note": "Complete resection of involved node at diagnosis or re-surgery"
+          "note": "Complete resection at diagnosis or at re-surgery (p67). Confirm that the node was completely removed, not only biopsied, and record the operation"
         }
       ],
       "hct": null,
@@ -891,9 +891,9 @@
       "surgery": [
         {
           "id": "other",
-          "label": "other",
+          "label": "removal of the involved node",
           "relevant": false,
-          "note": "Complete resection of involved node at diagnosis or re-surgery"
+          "note": "Complete resection at diagnosis or at re-surgery (p67). Confirm that the node was completely removed, not only biopsied, and record the operation"
         }
       ],
       "hct": null,
@@ -1707,9 +1707,9 @@
       "surgery": [
         {
           "id": "other",
-          "label": "other",
+          "label": "removal of the involved node",
           "relevant": false,
-          "note": "Complete resection of involved node at diagnosis or re-surgery"
+          "note": "Complete resection at diagnosis or at re-surgery (p67). Confirm that the node was completely removed, not only biopsied, and record the operation"
         }
       ],
       "hct": null,
@@ -2523,9 +2523,9 @@
       "surgery": [
         {
           "id": "other",
-          "label": "other",
+          "label": "removal of the involved node",
           "relevant": false,
-          "note": "Complete resection of involved node at diagnosis or re-surgery"
+          "note": "Complete resection at diagnosis or at re-surgery (p67). Confirm that the node was completely removed, not only biopsied, and record the operation"
         }
       ],
       "hct": null,
@@ -4138,8 +4138,9 @@
           "site": "neck",
           "doseGy": 21,
           "conditional": true,
-          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "note": "Only involved sites without adequate response on PET after cycle 1 of AVPC (Deauville above 3 is positive, p32). Confirm the fields treated. Applies if neck involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
           "pages": [
+            32,
             33,
             43,
             44,
@@ -4151,8 +4152,9 @@
           "site": "chest",
           "doseGy": 21,
           "conditional": true,
-          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
+          "note": "Only involved sites without adequate response on PET after cycle 1 of AVPC (Deauville above 3 is positive, p32). Confirm the fields treated. Applies if mediastinum/hilum/axilla or other thoracic site involved. 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded.",
           "pages": [
+            32,
             33,
             43,
             44,
@@ -4164,8 +4166,9 @@
           "site": "involved_site",
           "doseGy": 21,
           "conditional": true,
-          "note": "Only involved sites without adequate response after cycle 2 (Stratum C: CT; D: PET). Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
+          "note": "Only involved sites without adequate response on PET after cycle 1 of AVPC (Deauville above 3 is positive, p32). Confirm the fields treated. Any other involved nodal or E site (e.g. abdomen, spleen, pelvis). 19.8 Gy/11 fx or 21 Gy/14 fx; upper value recorded. Team may irradiate all initially involved sites (required where no salvage therapy exists).",
           "pages": [
+            32,
             45,
             46,
             53
@@ -4187,7 +4190,7 @@
         "Prednisone has a daily mg cap (usually 60 mg), so delivered mg/m2 is lower in larger patients.",
         "Vincristine is capped at 2 mg per dose.",
         "Alternative regimen; confirm which regimen was actually given. ARIA app plan ID not matchable from the PDF.",
-        "AVPC response: PET after cycle 1, Deauville >3 positive (page 32), which differs from the general cycle-2 rule; confirm RT decision."
+        "AVPC response: PET after cycle 1, Deauville >3 positive (page 32), which differs from the general cycle-2 rule; the radiation notes follow page 32. Confirm RT decision."
       ]
     }
   ]

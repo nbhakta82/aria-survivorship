@@ -12,7 +12,7 @@
   "reviewed": false,
   "notes": [
     "Cumulative doses are planned totals of the principal regimen at full dose (p80-87); toxicity reductions, shortage substitutions and abandonment change actual exposure.",
-    "Infants <6 months: first cycle 50% of standard dose, second 75% if tolerated, 100% later only if criteria met; no vincristine at <=2 months (p94). Actual cumulative doses are then lower.",
+    "Infants up to 6 months (p94): first cycle 50% of standard dose, second 75% if tolerated. 100% later only if older than 3 months, no grade III toxicity at 75% and too little response to 75%. No vincristine at <=2 months. Actual cumulative doses are then lower. At exactly 6 months the page is not clear (\"less than 6 months\" and \"<=6 months\"): confirm.",
     "Vincristine is capped at 2 mg per dose, so mg/m2 totals overstate exposure in larger children.",
     "The guideline gives no mg/kg regimens; it equates cyclophosphamide >1000 mg/m2 with >33 mg/kg (p54). Only the GALOP source-trial summary (p121) quotes mg/kg.",
     "No idarubicin-to-doxorubicin conversion factor is given (p56, p58: consult local pharmacy).",
@@ -379,7 +379,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "at discretion"
+          "note": "Confirm if done: only at the discretion of the ophthalmologist"
         }
       ],
       "hct": null,
@@ -410,7 +410,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -466,7 +466,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -534,7 +534,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -565,7 +565,7 @@
           "agent": "carboplatin",
           "dose": null,
           "unit": "mg",
-          "basis": "Intra-arterial (not systemic), added according to severity: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
+          "basis": "Confirm if given: carboplatin is added to melphalan only in more severe disease. Intra-arterial, not systemic: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
           "pages": [
             47,
             48
@@ -582,7 +582,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -591,7 +591,8 @@
         "Intravitreal melphalan 20-30 mcg or topotecan 30 mcg per injection (3-4 injections) may be added for vitreous seeds (p49).",
         "CONFLICT: Table 9 lists RBU-B-4 under principal regimen VCE, but the treatment tables give IAC +/- intravitreal only. If 6 x VCE was given: carboplatin 3300, etoposide 1800, vincristine 9 mg/m2.",
         "IAC is contraindicated below 6 kg; text says it is for children older than 6 months but doses are listed from 3 months.",
-        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given.",
+        "Do hearing, kidney and other checks after systemic carboplatin apply after intra-arterial carboplatin alone? The plan now treats both the same."
       ]
     },
     {
@@ -1268,7 +1269,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "at discretion (Table 5)"
+          "note": "Confirm if done: only at the discretion of the ophthalmologist (Table 5)"
         }
       ],
       "hct": null,
@@ -1298,7 +1299,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -1354,7 +1355,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -1422,7 +1423,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -1453,7 +1454,7 @@
           "agent": "carboplatin",
           "dose": null,
           "unit": "mg",
-          "basis": "Intra-arterial (not systemic), added according to severity: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
+          "basis": "Confirm if given: carboplatin is added to melphalan only in more severe disease. Intra-arterial, not systemic: 30 / 30 / 40 / 40 mg per session by age; 3-4 sessions every 3-4 weeks; age-based flat dose (3-6 mo, 6-12 mo, 1-3 y, >3 y); 90-160 mg total if given every session.",
           "pages": [
             47,
             48
@@ -1470,7 +1471,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "conditional: only if globe salvage fails (progression)"
+          "note": "Confirm if done: not planned, only if globe salvage fails (progression)"
         }
       ],
       "hct": null,
@@ -1479,7 +1480,8 @@
         "Intravitreal melphalan 20-30 mcg or topotecan 30 mcg per injection (3-4 injections) may be added for vitreous seeds (p49).",
         "CONFLICT: Table 9 lists RBU-C-4 under principal regimen VCE, but the treatment tables give IAC +/- intravitreal only. If 6 x VCE was given: carboplatin 3300, etoposide 1800, vincristine 9 mg/m2.",
         "IAC is contraindicated below 6 kg; text says it is for children older than 6 months but doses are listed from 3 months.",
-        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given."
+        "Failure of globe salvage leads to enucleation and completion of chemotherapy (p64); record what was actually given.",
+        "Do hearing, kidney and other checks after systemic carboplatin apply after intra-arterial carboplatin alone? The plan now treats both the same."
       ]
     },
     {
@@ -2262,7 +2264,7 @@
           "id": "enucleation",
           "label": "enucleation",
           "relevant": true,
-          "note": "at discretion (Table 5)"
+          "note": "Confirm if done: only at the discretion of the ophthalmologist (Table 5)"
         }
       ],
       "hct": null,
