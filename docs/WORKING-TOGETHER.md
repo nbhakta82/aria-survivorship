@@ -28,13 +28,17 @@ Somebody picks it up from there.
 
 ### Once per computer
 
-1. Ask Nickhill to add you to the project, and accept the email invitation.
+1. Make a free account at https://github.com/signup and send Nickhill your username.
+   He adds you to the project. Accept the invitation in the email from GitHub.
 2. Give your AI agent this:
 
 > Set up my computer for the project https://github.com/nbhakta82/aria-survivorship.
 > Install git, the GitHub command line tool (gh) and Node 22 if they are missing,
-> help me sign in with `gh auth login`, download the project into my Documents folder,
-> run `npm ci`, then read AGENTS.md and tell me in plain English who is working on what.
+> help me sign in with `gh auth login`, download the project into my home folder (not into
+> Documents, Desktop, OneDrive, iCloud or Dropbox), run `npm ci`, then read AGENTS.md and tell me in plain English who is working on what.
+
+GitHub holds the shared version. Do not share the project folder through OneDrive or a similar service:
+such services can damage its history, and changes made there do not reach anybody else.
 
 ### Each time
 
