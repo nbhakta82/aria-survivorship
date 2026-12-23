@@ -160,13 +160,13 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 
 <template>
   <div class="ag-surv container">
+    <h1 :class="{ 's-topic': topic }">{{ name }}</h1><span v-if="topic" class="badge" style="background:#4b7a2b">{{ topic.source.org }} {{ topic.source.year }}</span>
     <AppCrumbs :trail="[{ label: 'Late effects', to: { name: 'surv-late-effects' } }]" :current="name" />
     <p v-if="planOpen" class="no-print">
       <RouterLink :to="planRoute(planOpen, { tab: 'risks' })"><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Back to the care plan</RouterLink>
     </p>
 
     <article v-if="topic" :key="topic.id">
-      <h1 class="s-topic">{{ topic.name }}</h1><span class="badge" style="background:#4b7a2b">{{ topic.source.org }} {{ topic.source.year }}</span>
       <p class="s-muted mb-2">
         {{ topic.ariaStatus }}<template v-if="!topic.reviewed">. <strong>Not yet reviewed for ARIA</strong></template>.
       </p>
@@ -273,7 +273,6 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
     </article>
 
     <article v-else-if="pending">
-      <h1>{{ pending.name }}</h1>
       <p class="s-muted">Pending finalized recommendations</p>
       <p class="s-note">{{ pending.note }}</p>
       <p v-if="pending.why">May matter after: {{ pending.why.charAt(0).toLowerCase() + pending.why.slice(1) }}.</p>
@@ -281,14 +280,12 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
     </article>
 
     <article v-else-if="during">
-      <h1>{{ during.name }}</h1>
       <p class="s-note">{{ during.note }}</p>
       <p><a :href="during.url" target="_blank" rel="noopener">Read it on the IGHG site</a></p>
       <RouterLink :to="{ name: 'surv-late-effects' }">See all late effects</RouterLink>
     </article>
 
     <div v-else>
-      <h1>Topic not found</h1>
       <p>There is no late effect with this address.</p>
       <RouterLink :to="{ name: 'surv-late-effects' }">See all late effects</RouterLink>
     </div>

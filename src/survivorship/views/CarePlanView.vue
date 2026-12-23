@@ -43,10 +43,10 @@ function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!st
 </script>
 <template>
   <div class="ag-surv container">
+    <h1>Survivorship care plan</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />
     <div v-if="!plan" class="s-note error" role="alert"><strong>{{ code ? loaded.error : 'No care plan is open.' }}</strong><p><RouterLink :to="{ name: 'surv-generator' }">Make a care plan</RouterLink></p></div>
     <template v-else>
-      <h1>Survivorship care plan</h1>
       <PlanSummary :plan="plan" :year="year" :code="code" />
       <div class="top no-print">
         <details class="s-card how"><summary><i class="fas fa-info-circle me-1" aria-hidden="true"></i>How to use this plan</summary><ul class="s-list mt-2"><li><strong>Visit</strong> shows what to do this year. <strong>Surveillance overview</strong> shows the years ahead. <strong>Late effects risks</strong> explains why.</li><li>Change a test to fit local resources, choose who does it, or record when it was last done.</li><li>The plan is saved in its link. Bookmark it, copy it to the patient's record or print the QR code. When you change the plan, save the new link.</li><li>The link holds the treatment history and birth year, but no name. Share it as you would share a treatment summary.</li></ul></details>

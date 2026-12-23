@@ -10,7 +10,7 @@ const label = (y) => (followUpYear(props.history, y) !== null ? `Year ${followUp
   <nav class="stepper" aria-label="Visit year">
     <button type="button" class="arrow" :disabled="year <= history.start" aria-label="Previous year" @click="emit('change', year - 1)"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
     <button v-for="y in around" :key="y" type="button" class="step" :class="{ on: y === year }" :aria-current="y === year ? 'true' : undefined" @click="emit('change', y)">
-      <strong>{{ label(y) }}</strong><span>{{ y }}<template v-if="ageIn(history, y) !== null">, age {{ ageIn(history, y) }}</template></span>
+      <strong>{{ label(y) }}</strong><span>{{ y }}</span><span v-if="ageIn(history, y) !== null">age {{ ageIn(history, y) }}</span>
     </button>
     <button type="button" class="arrow" aria-label="Next year" @click="emit('change', year + 1)"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
   </nav>
@@ -18,5 +18,5 @@ const label = (y) => (followUpYear(props.history, y) !== null ? `Year ${followUp
 <style scoped>
 .stepper { display: flex; align-items: stretch; gap: .35rem; }
 .arrow { border: 0; background: var(--s-slate); color: #fff; border-radius: .35rem; min-width: 40px; min-height: 44px; } .arrow:disabled { background: #adb5bd; }
-.step { flex: 1 1 0; min-width: 0; border: 2px solid var(--s-slate); background: #fff; border-radius: .5rem; padding: .35rem .3rem; line-height: 1.25; } .step span { display: block; font-size: .8rem; color: var(--s-muted); } .step.on { background: var(--s-dark); border-color: var(--s-dark); color: #fff; } .step.on span { color: #fff; }
+.step { flex: 1 1 0; min-width: 0; border: 2px solid var(--s-slate); background: #fff; border-radius: .5rem; padding: .35rem .3rem; line-height: 1.25; } .step span { display: block; white-space: nowrap; font-size: .8rem; color: var(--s-muted); } .step.on { background: var(--s-dark); border-color: var(--s-dark); color: #fff; } .step.on span { color: #fff; }
 </style>

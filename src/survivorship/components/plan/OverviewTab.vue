@@ -61,7 +61,7 @@ const last = (row) => h.value.lastDone[row.test.id] ?? ''
 </template>
 <style scoped>
 .bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; margin-bottom: 1rem; } .legend { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .key { background: none; border: 2px solid transparent; border-radius: 1.2rem; padding: .15rem; min-height: 36px; } .key[aria-pressed='true'] { border-color: var(--s-primary); }
-.stepcard { max-width: 26rem; padding: .75rem; } .test { min-width: 15rem; } td.who { min-width: 16rem; } .who input { width: 5.5rem; } .yr { text-align: center !important; min-width: 4.5rem; } td.now { background: var(--s-lilac-soft); border-left: 2px solid #712d91; border-right: 2px solid #712d91; } th.now { background: #712d91; color: #fff !important; border-radius: .25rem .25rem 0 0; } td { min-width: 6.5rem; }
+.stepcard { max-width: 26rem; padding: .75rem; } .test { min-width: 15rem; } td.who { min-width: 18.5rem; } .who input { width: 5.5rem; } .yr { text-align: center !important; min-width: 4.5rem; } td.now { background: var(--s-lilac-soft); border-left: 2px solid #712d91; border-right: 2px solid #712d91; } th.now { background: #712d91; color: #fff !important; border-radius: .25rem .25rem 0 0; } td { min-width: 6.5rem; }
 thead .test { background: #e2eedb; } .test { position: sticky; left: 0; z-index: 1; } tbody .test { background: #fff; } .s-group th { position: static; }
 @media (max-width: 575.98px) { .test { min-width: 9.5rem; max-width: 9.5rem; } td.who { min-width: 12rem; } }
 @media print { .test { position: static; } }

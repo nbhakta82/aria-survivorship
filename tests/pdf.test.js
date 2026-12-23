@@ -91,8 +91,10 @@ describe('care plan PDF', () => {
     expect(pages).toBeLessThan(120)
   }, 30000)
 
+  // All of them before publishing (npm run check sets FULL); otherwise a sample, because this takes most of a minute
   test('every regimen builds', async () => {
-    for (const set of c.regimenSets) for (const regimen of set.regimens) {
+    for (const set of c.regimenSets) for (const [i, regimen] of set.regimens.entries()) {
+      if (!process.env.FULL && i % 8) continue
       const { history } = applyRegimen(base(), set, regimen)
       const bytes = await buildCarePlanPdf({ plan: buildPlan(history, c), url: 'https://example.org/p', years: [2026], now })
       expect(bytes.length).toBeGreaterThan(5000)
