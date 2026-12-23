@@ -22,6 +22,8 @@ A front-end module for the existing Vue 3 app. No back end, no new service, no s
 | [Architecture](docs/ARCHITECTURE.md) | Diagrams and design decisions |
 | [Security and privacy](SECURITY.md) | Data, threats and controls, policy, checklist |
 | [Accessibility](docs/ACCESSIBILITY.md) | Standard, results, what ARIA must supply |
+| [Add or update a guideline](.agents/skills/update-guideline/SKILL.md) | Tools and procedure for new AMG, IGHG or other guideline versions, for people and AI agents |
+| [Fixed rules](RULES.md), [version control](docs/VERSION-CONTROL.md) | What may not change without an override; branches, releases, going back |
 | [Testing](docs/TESTING.md) | Tests, and the acceptance test in ARIA |
 | [Changelog](CHANGELOG.md), [third-party notices](THIRD-PARTY-NOTICES.md) | Versions and licenses |
 
@@ -31,6 +33,8 @@ A front-end module for the existing Vue 3 app. No back end, no new service, no s
 |---|---|
 | Comment, or change something with my AI agent | [Working together](docs/WORKING-TOGETHER.md) |
 | See, build or test the proposed screen changes | [Proposals for the screens](docs/UI-PROPOSALS.md), [mock-ups](https://nbhakta82.github.io/aria-survivorship/proposals/) |
+| Know what nobody may change in passing | [Fixed rules](RULES.md) |
+| Understand versions, and go back | [Version control](docs/VERSION-CONTROL.md) |
 | Know the rules for AI agents | [AGENTS.md](AGENTS.md) |
 
 ## Run it on your computer

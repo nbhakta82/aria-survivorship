@@ -40,3 +40,17 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
       - run: python3 tools/instructions.py --base origin/main
+
+  # What would change for patients? A difference must be explained in words: RULES.md, R10
+  effect:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/clinical-effect.mjs --base origin/main --require-words

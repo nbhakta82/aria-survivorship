@@ -77,6 +77,15 @@ The project is split into **areas** (for example one late effect, or one screen)
 Before changing an area, your agent **checks it out** in your name. Others see this and leave it alone.
 The team page on the live site shows who has what.
 
+## Fixed rules
+
+Some things do not change in passing: the order of the sources, the look of ARIA, the names behind links and QR codes, and the safeguards. They are listed in [RULES.md](../RULES.md) and checked on every change.
+If your change breaks one, GitHub stops it and says which. Only the director of ARIA can make an exception, in writing, for that one change.
+
+If a change alters what the tool recommends, GitHub shows it in a table: what changes, and for how many of about 700 invented patients. Read it before you approve.
+
+How versions work, and how to go back: [VERSION-CONTROL.md](VERSION-CONTROL.md).
+
 ## The instructions are kept up to date
 
 At every save, your agent looks at which instructions your change affects, updates them, and writes down what it did.

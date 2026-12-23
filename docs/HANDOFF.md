@@ -26,6 +26,9 @@ Start here if you are the engineer who reviews this code or puts it into ARIA.
 | [SECURITY.md](../SECURITY.md) | Data classification, threats and controls, security policy, checklist |
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Standard, results, and what ARIA must supply |
 | [TESTING.md](TESTING.md) | What is tested, how to run it, acceptance tests |
+| [Update a guideline](../.agents/skills/update-guideline/SKILL.md) | How new guideline versions come in, with the tools for it. Written as a skill, so that an AI agent can follow it |
+| [RULES.md](../RULES.md) | What may not change without an override of the director |
+| [VERSION-CONTROL.md](VERSION-CONTROL.md) | Branches, releases, going back |
 | [CHANGELOG.md](../CHANGELOG.md) | What changed in each version |
 | [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md) | Licenses of packages, fonts and content |
 
@@ -79,7 +82,8 @@ Which treatment leads to which risk, test and interval is in the content files. 
 |---|---|---|
 | `src/survivorship/` | **Yes** | The module. It imports nothing from the rest of the repository |
 | `tests/` | **Yes** | Protects the clinical logic. Leave `instructions.test.js` behind: it tests these documents. See [TESTING.md](TESTING.md#taking-the-tests-into-aria) |
-| `scripts/check-content.mjs` | **Yes** | Finds broken rules and references. Run it in ARIA's CI |
+| `scripts/`, `schemas/` | **Yes** | `check-content.mjs` finds broken rules, references and formats (needs `ajv`). `clinical-effect.mjs` shows what a change means for more than 700 invented patients. Run both in ARIA's CI |
+| `tools/guideline.py`, `.agents/skills/` | **Yes**, if ARIA's team will update content | Reads guideline PDFs, compares versions, recalculates doses |
 | `e2e/` | Adapt | Browser tests. They start in the prototype site |
 | `src/host/`, `public/`, `index.html` | No | Imitates ARIA so that the module can be tried. `public/proposals/` holds mock-ups of screens that may change ([UI-PROPOSALS.md](UI-PROPOSALS.md)) |
 | `tools/`, `tests_tools/`, `.github/`, `AGENTS.md` | No | Lets several people and AI agents edit this repository safely |
@@ -148,6 +152,7 @@ If the name of a store or of a field in a store differs, change it in `src/survi
 ## 9. Working with this repository after the handoff
 
 - **Take a tagged release**, not `main`: https://github.com/nbhakta82/aria-survivorship/releases. Note the version in ARIA's release notes.
+- **New guideline versions** come in here, with the procedure in [update-guideline](../.agents/skills/update-guideline/SKILL.md). It is made for automation: the format is a JSON Schema (`schemas/`), every step is a command, and the last step is a person.
 - **Clinical content** continues to be edited here by the content experts. To update ARIA, copy `src/survivorship/content/` from a newer tag and run the content check and tests.
 - **Code changes made in ARIA** should come back here as a pull request, or the next update will overwrite them. Agree early which repository leads once the module is live.
 - **Plan links must keep working.** Do not rename identifiers in the content files, and see [plan link versions](SPECIFICATION.md#plan-link).

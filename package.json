@@ -12,6 +12,7 @@
     "test": "vitest run",
     "e2e": "node e2e/journey.mjs",
     "e2e:security": "node e2e/security.mjs",
+    "clinical:effect": "node scripts/clinical-effect.mjs",
     "check:content": "node scripts/check-content.mjs",
     "check": "npm run check:content && FULL=1 npm test && npm run build && npm run build:lib"
   },
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@vitejs/plugin-vue": "6.1.2",
     "@vue/test-utils": "2.6.0",
+    "ajv": "8.20.0",
     "axe-core": "4.14.1",
     "jsdom": "31.3.0",
     "playwright": "1.66.1",

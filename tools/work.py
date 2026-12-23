@@ -399,6 +399,7 @@ class Work:
     def start(self, area, what, agent=None, new=False):
         definition, paths = self.check_area(area)
         what = self.one_line(what)
+        self.safe_place()
         self.fetch()
         if not new and "<" in definition["id"] and \
                 self.git("cat-file", "-e", f"origin/main:{paths[0]}", check=False).returncode:
@@ -438,6 +439,17 @@ class Work:
             n += 1
             branch = f"{base}-{n}"
         return branch
+
+    def safe_place(self):
+        """Work folders and the history must not lie where a cloud service copies files while they are written."""
+        where = str(self.root)
+        if re.search(r"CloudStorage|OneDrive|iCloud|Mobile Documents|Dropbox|Google ?Drive", where, re.I):
+            raise Stop(f"The project lies in a folder that is synchronised with the cloud:\n  {where}\n"
+                       "That can damage its history. Download it again into your home folder, and work there. "
+                       "See docs/VERSION-CONTROL.md, \"OneDrive\".")
+        if re.search(r"[/\\](Documents|Desktop)[/\\]", where + "/"):
+            self.out("Note: on many computers Documents and Desktop are synchronised with the cloud, which can damage "
+                     "the project's history. Your home folder is a safer place.")
 
     def claim(self, area, what, login, agent):
         branch = self.new_branch(area, login)
@@ -480,7 +492,7 @@ class Work:
         self.gh.comment(co["number"], text.strip())
         self.out(f"Note added to #{co['number']} ({co['area']}): {co['url']}")
 
-    def save(self, message, instructions=None):
+    def save(self, message, instructions=None, effect=None):
         folder, branch = self.workspace()
         message = message.strip()
         if not message:
@@ -494,6 +506,10 @@ class Work:
         if changed:
             note = self.instructions_note(folder, [path for _, path in changed], instructions)
             self.git("add", "-A", cwd=folder)
+            if effect and effect.strip():
+                note += ["-m", f"Clinical-effect: {' '.join(effect.split())}"]
+            # One block at the end, so that git and the checks find both lines
+            note = ["-m", "\n".join(n for n in note if n != "-m")] if note else []
             self.git(*self.identity(folder, login), "commit", "-m", message, *note, cwd=folder)
         else:
             self.out("No new changes since your last save.")
@@ -576,6 +592,14 @@ class Work:
                            f"this, save, and run finish again.\n\n{tail}")
         self.out("Checks passed.")
 
+    def show_rules(self, folder):
+        """Say now what GitHub would stop later."""
+        tool = folder / "tools" / "rules.py"
+        if tool.exists():
+            p = run([sys.executable, str(tool), "--base", "origin/main", "--root", str(folder)], cwd=folder)
+            if p.returncode:
+                self.out("\n" + (p.stdout or p.stderr).strip())
+
     def finish(self, summary):
         folder, branch = self.workspace()
         summary = summary.strip()
@@ -590,6 +614,7 @@ class Work:
         if not self.ahead(folder):
             raise Stop("There are no changes to send for approval yet.")
         self.run_checks(folder)
+        self.show_rules(folder)
         self.push(folder, branch)
         pull = open_pull(self.gh.open_pulls(), co)
         if not pull:
@@ -663,6 +688,7 @@ def main(argv=None):
     p = command("save", "save your changes and send them to GitHub")
     p.add_argument("message")
     p.add_argument("--instructions", help="what you updated in the instructions, or why nothing needs changing")
+    p.add_argument("--effect", help="if the tool now recommends something else for a patient: what changes, for whom, and why")
     command("sync", "bring the latest approved version into your work folder")
     command("finish", "send your change for approval").add_argument("summary")
     command("release", "give up your check-out").add_argument("--issue", type=int)

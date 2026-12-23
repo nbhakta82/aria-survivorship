@@ -127,6 +127,17 @@ class SaveSyncFinish(Project):
         self.work(self.folder).sync()
         self.assertTrue((self.local / "docs/new.md").exists())
 
+    def test_never_works_inside_a_cloud_folder(self):
+        cloud = self.tmp / "OneDrive - Hospital" / "tool"
+        sh(self.tmp, "clone", "-q", str(self.remote), str(cloud))
+        with self.assertRaisesRegex(work.Stop, "synchronised with the cloud"):
+            self.work(cloud).start("content/fatigue", "x", new=True)
+
+    def test_a_save_carries_what_changes_for_patients(self):
+        write(self.folder, CARDIAC, "changed\n")
+        self.work(self.folder).save("edit", effect="Echocardiograms every 2 years for more women")
+        self.assertIn("Clinical-effect: Echocardiograms every 2 years", sh(self.folder, "log", "-1", "--format=%B"))
+
     def test_finish_opens_one_pull_request(self):
         write(self.folder, CARDIAC, "better\n")
         w = self.work(self.folder)

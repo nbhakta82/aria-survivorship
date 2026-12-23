@@ -141,7 +141,7 @@
       "text": "After carboplatin: hearing test every 4 to 6 months for 2 years, then every year until 5 years after treatment. Less often may do where resources are limited",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (every 4 to 6 months in years 1 and 2, then yearly in years 3 to 5); retinoblastoma v1.4, p 70 (hearing test at follow-up visits, no interval given)",
+      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (every 4 to 6 months in years 1 and 2, then yearly in years 3 to 5); retinoblastoma v1.4, p 70 (hearing test at follow-up visits, no interval given)", "ighgGap": "IGHG (July 2026, p 21) covers carboplatin only when it is given with cisplatin. It has no recommendation for carboplatin alone.",
       "when": {
         "all": [
           {
@@ -175,7 +175,7 @@
       "text": "After carboplatin: hearing test every year until 5 years after treatment",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5); neuroblastoma p 89 and medulloblastoma p 62 (yearly for 5 years); retinoblastoma p 70 (at follow-up visits)",
+      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5); neuroblastoma p 89 and medulloblastoma p 62 (yearly for 5 years); retinoblastoma p 70 (at follow-up visits)", "ighgGap": "IGHG (July 2026, p 21) covers carboplatin only when it is given with cisplatin. It has no recommendation for carboplatin alone.",
       "when": {
         "agent": "carboplatin"
       },
@@ -195,7 +195,7 @@
       "text": "After high-risk neuroblastoma: hearing test every year until 5 years after treatment",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",
+      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35", "ighgGap": "IGHG sets the interval by age. The neuroblastoma guideline asks for more after high-risk treatment, which also contains carboplatin.",
       "when": {
         "highRiskNeuroblastoma": true
       },

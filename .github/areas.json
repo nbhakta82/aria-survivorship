@@ -78,7 +78,7 @@
       "name": "Instructions",
       "description": "Documents. Shared: everybody updates them together with their own change",
       "shared": true,
-      "paths": ["docs/**", "README.md", "SECURITY.md", "CHANGELOG.md", "THIRD-PARTY-NOTICES.md"]
+      "paths": ["docs/**", ".agents/**", "README.md", "SECURITY.md", "CHANGELOG.md", "THIRD-PARTY-NOTICES.md"]
     },
     {
       "id": "project",
