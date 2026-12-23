@@ -57,7 +57,7 @@ flowchart LR
 | Wrong doses for an unknown plan | Nothing is shown until the user chooses a treatment | `tests/integration.test.js` |
 | Clickjacking, injected scripts | Works under the strict policy below | `e2e/security.mjs` |
 | A harmful package | Exact versions, lock file, `npm ci`, two small added packages | `npm audit` |
-| Harmful change to clinical content | Content and engine need the owner's approval (`CODEOWNERS`); automatic checks; every statement has a source | Pull request history |
+| Harmful or accidental change to clinical content | [Fixed rules](RULES.md) checked with their approved version; a table of what changes for patients; the owner's approval for content and engine; every statement has a source | Pull request history |
 
 ### Decision for the privacy office
 
@@ -89,6 +89,8 @@ A software bill of materials (CycloneDX) is attached to each [release](https://g
 
 - Public. No patient data, passwords or tokens. The save command refuses file types that could hold them, and GitHub's secret scanning and push protection are on.
 - The live prototype runs on GitHub Pages, apart from ARIA. It has no sign-in. Do not enter real patients there.
+- The rules for `main` hold for owners too: nobody can push to it, skip a required check, or delete it. An owner can merge without a second reviewer. **The limit:** an AI agent that works through the director's account could technically write an override. The rules forbid it; a separate account for agents would prevent it.
+- `rules.yml` runs with write access to comments and statuses, on the approved version of the code. It reads the change as text and never runs it.
 - Workflows use GitHub's own short-lived token. Actions are pinned to major versions, not to commit hashes.
 - The comment links to GitHub exist only in the prototype (options `repo` and `review`). They carry the identifier of the content, never the plan.
 

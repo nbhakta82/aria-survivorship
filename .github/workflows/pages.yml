@@ -72,9 +72,17 @@ jobs:
           else
             python3 tools/deploy_pages.py --target "${PR:+pr/}${PR:-root}" --site .worktrees/site
           fi
-      # Pushes made with the workflow token do not start a Pages build by themselves.
-      - name: Ask GitHub Pages to rebuild
-        run: gh api --method POST "repos/$REPO/pages/builds" || echo "::warning::Pages build not requested. In Settings > Pages, publish from the gh-pages branch."
+      # Pushes made with the workflow token do not start a Pages build by themselves. Several at once can get stuck.
+      - name: Ask GitHub Pages to rebuild, and see that it does
+        run: |
+          gh api --method POST "repos/$REPO/pages/builds" || echo "::warning::Pages build not requested. In Settings > Pages, publish from the gh-pages branch."
+          for turn in $(seq 1 24); do
+            sleep 10
+            state=$(gh api "repos/$REPO/pages/builds/latest" --jq .status || true)
+            [ "$state" = "built" ] && exit 0
+            if [ "$turn" = 12 ] || [ "$state" = "errored" ]; then gh api --method POST "repos/$REPO/pages/builds" || true; fi
+          done
+          echo "::warning::GitHub Pages has not finished publishing. The files are in the gh-pages branch; it usually follows within minutes."
       - name: Comment the preview link once
         if: needs.build.result == 'success' && github.event_name == 'pull_request'
         run: |

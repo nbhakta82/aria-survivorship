@@ -103,7 +103,7 @@ The object that the generator builds, the engine reads and the plan link carries
 
 ## 6. Content documents
 
-Plain JSON in `src/survivorship/content/`. `npm run check:content` checks every reference, rule and source.
+Plain JSON in `src/survivorship/content/`. The format of late effects and treatment plans is in `schemas/` (JSON Schema 2020-12). `npm run check:content` checks format, references, rules and sources.
 
 | Document | Holds |
 |---|---|
@@ -131,7 +131,7 @@ To load them from elsewhere, pass `content` with the keys `exposures`, `tests`, 
 | `riskFactors`, `tables`, `actions`, `specialPopulations`, `considerations`, `openQuestions` | Text for the topic page |
 | `ros`, `exam`, `filters` | Links to the visit note and the filters |
 
-`basis` says where a recommendation comes from: `ighg`, `aria-amg`, `cog` or `placeholder`. `strength` is `strong`, `moderate`, `shared`, `notRecommended` or `context`.
+`basis` says where a recommendation comes from: `ighg`, `aria-amg`, `cog` or `placeholder`. If it is not `ighg`, `ighgGap` says why IGHG does not cover the point. When `reviewed` becomes `true`, `review` says who approved it, in which role, when, and where the answer is kept. `strength` is `strong`, `moderate`, `shared`, `notRecommended` or `context`.
 
 ### The rule language (`when`, `unless`)
 

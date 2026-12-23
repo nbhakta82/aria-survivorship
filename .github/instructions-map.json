@@ -1,15 +1,16 @@
 {
   "comment": "Which instructions to review when something changes. Used by tools/instructions.py at every save and on every pull request.",
   "rules": [
-    { "changed": ["src/survivorship/index.js", "src/survivorship/context.js", "src/survivorship/store.js", "src/survivorship/address.js", "src/survivorship/aria/**", "src/survivorship/engine/site.js"], "review": ["docs/INTEGRATION.md", "docs/SPECIFICATION.md"] },
-    { "changed": ["src/survivorship/engine/codec.js", "src/survivorship/engine/history.js"], "review": ["docs/SPECIFICATION.md", "SECURITY.md"] },
-    { "changed": ["src/survivorship/engine/**"], "review": ["docs/SPECIFICATION.md", "docs/ARCHITECTURE.md"] },
-    { "changed": ["src/survivorship/content/**"], "review": ["docs/SPECIFICATION.md", "docs/HANDOFF.md"] },
-    { "changed": ["src/survivorship/pdf/**"], "review": ["docs/SPECIFICATION.md", "SECURITY.md"] },
-    { "changed": ["src/survivorship/views/**", "src/survivorship/components/**"], "review": ["docs/HANDOFF.md", "docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"] },
-    { "changed": ["src/survivorship/styles/**"], "review": ["docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"] },
-    { "changed": ["package.json", "package-lock.json", "vite*.js"], "review": ["docs/HANDOFF.md", "SECURITY.md", "THIRD-PARTY-NOTICES.md"] },
-    { "changed": ["tests/**", "e2e/**", "scripts/**"], "review": ["docs/TESTING.md"] },
-    { "changed": ["tools/**", ".github/**"], "review": ["docs/WORKING-TOGETHER.md", "AGENTS.md"] }
+    {"changed": ["src/survivorship/index.js", "src/survivorship/context.js", "src/survivorship/store.js", "src/survivorship/address.js", "src/survivorship/aria/**", "src/survivorship/engine/site.js"], "review": ["docs/INTEGRATION.md", "docs/SPECIFICATION.md"]},
+    {"changed": ["src/survivorship/engine/codec.js", "src/survivorship/engine/history.js"], "review": ["docs/SPECIFICATION.md", "SECURITY.md"]},
+    {"changed": ["src/survivorship/engine/**"], "review": ["docs/SPECIFICATION.md", "docs/ARCHITECTURE.md"]},
+    {"changed": ["src/survivorship/content/**"], "review": ["docs/SPECIFICATION.md", "docs/HANDOFF.md"]},
+    {"changed": ["src/survivorship/pdf/**"], "review": ["docs/SPECIFICATION.md", "SECURITY.md"]},
+    {"changed": ["src/survivorship/views/**", "src/survivorship/components/**"], "review": ["docs/HANDOFF.md", "docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"]},
+    {"changed": ["src/survivorship/styles/**"], "review": ["docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"]},
+    {"changed": ["package.json", "package-lock.json", "vite*.js"], "review": ["docs/HANDOFF.md", "SECURITY.md", "THIRD-PARTY-NOTICES.md"]},
+    {"changed": ["tests/**", "e2e/**", "scripts/**"], "review": ["docs/TESTING.md", "docs/HANDOFF.md"]},
+    {"changed": ["tools/**", ".github/**"], "review": ["docs/WORKING-TOGETHER.md", "docs/VERSION-CONTROL.md", "AGENTS.md"]},
+    {"changed": ["schemas/**", "tools/guideline.py"], "review": [".agents/skills/update-guideline/SKILL.md", "docs/SPECIFICATION.md"]}
   ]
 }

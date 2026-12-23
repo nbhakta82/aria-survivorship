@@ -59,6 +59,7 @@ sequenceDiagram
 
 | Folder | What it holds | Who normally edits it |
 |---|---|---|
+| `content/build.js` | Turns the documents into the object that the engine reads. Needs neither Vite nor a browser | Engineers |
 | `content/late-effects/*.json` | One file per late effect: risk rules, surveillance, actions, sources | Survivorship experts |
 | `content/regimens/*.json` | Cumulative exposures of each ARIA treatment plan | Disease experts |
 | `content/*.json` | Exposure lists, resource strata, tests, risk levels, visit note, education text | Experts and designers |

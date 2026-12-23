@@ -6,6 +6,9 @@
 | `npm test` | Engine, content pages, PDF, integration, design rules, and that these documents match the code (Vitest, jsdom) | Every change |
 | `npm run build`, `npm run build:lib` | Both builds | Every change |
 | `npm run check` | All of the above, with the longest set of treatment combinations | |
+| `npm run clinical:effect` | What a change of content or engine means for more than 700 invented patients, compared with the approved version | Every change; a difference must be explained in words |
+| `python3 tools/guideline.py check-doses` | Recalculates every dose from the calculation beside it | Every change |
+| `python3 tools/rules.py` | The fixed rules of [RULES.md](../RULES.md) | Every change, with the approved version of the rules |
 | `npm run e2e` | A clinician's path in a real browser engine, and every page at 7 screen widths. Add `-- webkit`, `-- firefox` or `-- all` | No. Run before a release |
 | `npm run e2e:security` | Network traffic, browser storage, Content Security Policy, hostile links, accessibility | No. Run before a release |
 | `python3 -m unittest discover -s tests_tools` | The tools for working together | Every change |
@@ -22,13 +25,14 @@ The browser tests need `npm run build` first, and once per computer `npx playwri
 | `tests/pdf.test.js` | The PDF |
 | `tests/content-pages.test.js` | Topic pages and tools |
 | `tests/design.test.js` | Only ARIA's text sizes and weights |
+| `tests/rules.test.js` | The rules that can be read from the code: colors, no network, no storage, separate from the stand-in site |
 | `tests/instructions.test.js` | Names, versions, numbers and links in the documents |
 
 There is no measured code coverage, no load test (there is no server) and no test on physical devices.
 
 ## Taking the tests into ARIA
 
-They need `vitest` 4, `jsdom` and `@vue/test-utils`, and in ARIA's Vite configuration `test: { environment: 'jsdom', include: ['tests/**/*.test.js'] }`. The exact versions are in `package.json`. Take all files except `tests/instructions.test.js`, which compares these documents with the code. The tests import from `../src/survivorship/`: change the path if ARIA keeps the module elsewhere. In `tests/integration.test.js`, replace the imitation of ARIA's router and stores by the real ones.
+They need `vitest` 4, `jsdom` and `@vue/test-utils`, and in ARIA's Vite configuration `test: { environment: 'jsdom', include: ['tests/**/*.test.js'] }`. The exact versions are in `package.json`. Take all files except `tests/instructions.test.js`, which compares these documents with the code, and `tests/rules.test.js`, which also reads the stand-in site. The tests import from `../src/survivorship/`: change the path if ARIA keeps the module elsewhere. In `tests/integration.test.js`, replace the imitation of ARIA's router and stores by the real ones.
 
 ## Review so far
 

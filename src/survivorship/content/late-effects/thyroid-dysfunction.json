@@ -54,7 +54,7 @@
       "text": "TSH and serum T4 at the end of treatment, at 6 months, then every year",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG Hodgkin lymphoma v1.4, p 77, Table 31",
+      "evidence": "ARIA AMG Hodgkin lymphoma v1.4, p 77, Table 31", "ighgGap": "The IGHG recommendations of July 2026 cover thyroid cancer, and TSH deficiency that starts in the pituitary. They do not cover damage to the thyroid gland itself.",
       "when": {
         "site": "neck"
       },
@@ -76,7 +76,7 @@
       "text": "TSH every 6 months for 2 years, then every year until 5 years after treatment; free T4 if TSH is abnormal",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35",
+      "evidence": "ARIA AMG neuroblastoma v1.4, p 89, Table 35", "ighgGap": "The IGHG recommendations of July 2026 cover thyroid cancer, and TSH deficiency that starts in the pituitary. They do not cover damage to the thyroid gland itself.",
       "when": {
         "highRiskNeuroblastoma": true
       },

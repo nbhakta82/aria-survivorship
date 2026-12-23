@@ -7,3 +7,4 @@ dist-lib/
 coverage/
 __pycache__/
 tests_tools/.scratch/
+.guidelines/

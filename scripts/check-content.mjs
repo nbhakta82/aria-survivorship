@@ -1,5 +1,6 @@
 // Checks the content files: every rule, reference and source is usable. Run by npm run check:content and on every change.
 import { readdirSync, readFileSync } from 'node:fs'
+import Ajv from 'ajv/dist/2020.js'
 const dir = new URL('../src/survivorship/content/', import.meta.url)
 const read = (f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8'))
 const problems = []
@@ -54,6 +55,17 @@ for (const f of readdirSync(new URL('late-effects/', dir)).filter((x) => x.endsW
 }
 read('pending-topics.json').topics.forEach((t) => rule('pending-topics.json', t.when))
 for (const t of read('tests.json')) { if (!providers.has(t.provider)) say('tests.json', `${t.id}: unknown provider`); for (const m of t.modalities || []) if (!strata.has(m.from) || !BASIS.includes(m.basis)) say('tests.json', `${t.id}: stratum or basis not understood`); if (t.modalities && t.modalities[0].from !== 'A') say('tests.json', `${t.id}: needs an entry for stratum A`) }
+// The format of the files: schemas/. Also refuses unknown words, empty texts, and a value that nobody has filled in yet
+const ajv = new Ajv({ allErrors: true, strict: false })
+for (const [folder, name] of [['late-effects', 'late-effect'], ['regimens', 'treatment-plans']]) {
+  const valid = ajv.compile(JSON.parse(readFileSync(new URL(`../schemas/${name}.schema.json`, import.meta.url), 'utf8')))
+  for (const f of readdirSync(new URL(`${folder}/`, dir)).filter((x) => x.endsWith('.json'))) {
+    const text = readFileSync(new URL(`${folder}/${f}`, dir), 'utf8')
+    if (/\bTODO\b/.test(text)) say(f, `${text.match(/\bTODO\b/g).length} places still say TODO`)
+    if (!valid(JSON.parse(text))) for (const e of valid.errors.filter((e) => !['if', 'oneOf'].includes(e.keyword)).slice(0, 8)) say(f, `${e.instancePath || 'the file'} ${e.message}${e.params?.additionalProperty ? `: "${e.params.additionalProperty}"` : ''}`)
+  }
+}
+for (const i of visit.baseline) if (i.basis !== 'ighg' && !i.ighgGap) say('visit.json', `${i.test}: say in ighgGap why IGHG does not cover this`)
 const seen = new Set()
 for (const f of readdirSync(new URL('regimens/', dir)).filter((x) => x.endsWith('.json'))) {
   const s = read(`regimens/${f}`)
