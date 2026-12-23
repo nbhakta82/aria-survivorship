@@ -5,7 +5,7 @@ Start here if you are the engineer who reviews this code or puts it into ARIA.
 | | |
 |---|---|
 | **What it is** | A front-end module (Vue 3, plain JavaScript) that adds a Survivorship section to the ARIA Guide |
-| **State** | Working prototype, version 0.1.0. **Not approved for clinical use**; see [Release gates](#6-release-gates) |
+| **State** | Working prototype, version 0.2.0. **Not approved for clinical use**; see [Release gates](#6-release-gates) |
 | **Fits** | ARIA Guide 6.3.0: Vue 3.5.47, Vue Router 4.5.0, Pinia 3.0.4, Bootstrap 5.3.3, Font Awesome 5 |
 | **Back end** | None needed. No API calls, no database, no new service, no environment variables, no secrets |
 | **Data stored** | None. A care plan is held in memory and in its own link |

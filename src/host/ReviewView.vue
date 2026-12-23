@@ -42,7 +42,7 @@ function pick(item, n, on = true) {
   else a.picks = on ? [...a.picks.filter((x) => x !== 'none' && x !== 'explain'), n] : a.picks.filter((x) => x !== n)
 }
 const suggested = (item, n) => [item.recommended].flat().includes(n)
-const extra = (item) => [...(item.type === 'multi' ? [{ n: 'none', text: 'None of these' }] : []), { n: 'other', text: 'Something else', note: 'Say what' }, { n: 'explain', text: 'Explain this one to me first', changes: 'This is not an answer. After you send the form, we write to you with an explanation, and you can answer then.' }]
+const extra = (item) => [...(item.type === 'multi' ? [{ n: 'none', text: 'None of these' }] : []), { n: 'other', text: 'Something else', note: 'Say what' }, { n: 'explain', text: 'Explain this one to me first', changes: 'This is not an answer. Send the form with this choice, and the explanation comes back to you the same way.' }]
 const choices = (item) => [...item.options.map((o, n) => ({ ...o, n })), ...extra(item)]
 const state = (item) => (answered(item, answers[item.id]) ? ['Answered', 'text-bg-success'] : asksFirst(item, answers[item.id]) ? ['Explanation requested', 'text-bg-warning'] : waiting(item, answers[item.id]) ? ['A note is needed', 'text-bg-warning'] : ['Not answered', 'text-bg-light border'])
 const link = (to) => (!to ? null : to.topic ? { name: 'surv-topic', params: { topic: to.topic }, query: to.section ? { section: to.section } : {} } : to.cancer ? { name: 'surv-disease', params: { cancer: to.cancer, planId: to.planId } } : { name: { generator: 'surv-generator', learn: 'surv-learn', site: 'host-site' }[to.page] || 'surv-landing', params: to.page === 'learn' ? { slug: 'what' } : {} })
@@ -60,7 +60,7 @@ function download() {
   const url = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' }))
   Object.assign(document.createElement('a'), { href: url, download: `survivorship-review-${(person.name || 'answers').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt` }).click()
   setTimeout(() => URL.revokeObjectURL(url), 10000)
-  message.value = 'The file is in your downloads. Attach it to an email to the person who invited you.'
+  message.value = 'The file is in your downloads. Attach it to an email to Nickhill Bhakta, or to the person who invited you.'
 }
 async function send() {
   const title = `[review] ${person.name || 'Answers'}: ${done.value} of ${form.items.length} questions`

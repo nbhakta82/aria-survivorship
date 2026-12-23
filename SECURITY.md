@@ -1,6 +1,6 @@
 # Security and privacy
 
-For the ARIA engineer, the security reviewer and the privacy office. Status: prototype 0.1.0, 22 December 2026. The module had automated tests and an AI-assisted code review. It has **not** had a penetration test or a formal security review by people.
+For the ARIA engineer, the security reviewer and the privacy office. Status: prototype 0.2.0, 22 December 2026. The module had automated tests and an AI-assisted code review. It has **not** had a penetration test or a formal security review by people.
 
 ## Report a problem
 
