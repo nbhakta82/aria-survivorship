@@ -9,29 +9,35 @@ export function regimenOutlook(set, regimen, radiation, content) {
   history.conditions = { status: 'no', items: [] }
   const sites = [...history.rt.sites, ...radiation]
   history.rt = { status: sites.length ? 'yes' : 'no', sites }
-  const bySex = ['female', 'male'].map((sex) => ({ sex, h: { ...history, sex } }))
   const topics = new Map()
-  for (const { sex, h } of bySex) for (const topic of content.topics) {
-    const a = assessTopic(topic, h, content)
-    if (a.status === 'none') continue
-    const seen = topics.get(topic.id)
-    if (seen) seen.sexes.push(sex)
-    else topics.set(topic.id, { ...a, history: h, sexes: [sex] })
+  const rows = new Map()
+  const every = (x) => (x.everyMonths ? x.everyMonths / 12 : x.everyVisit ? 1 : x.everyYears ?? (x.bands ? 2 : 50))
+  const add = (item, topic, sex) => {
+    if (!rows.has(item.test)) rows.set(item.test, { test: content.testById[item.test], main: item, entries: [] })
+    const row = rows.get(item.test)
+    const same = row.entries.find((e) => e.item === item && e.topic === topic)
+    if (same) same.sexes.push(sex)
+    else row.entries.push({ item, topic, sexes: [sex] })
+    if (every(item.schedule) < every(row.main.schedule)) row.main = item
+  }
+  for (const sex of ['female', 'male']) {
+    const h = { ...history, sex }
+    content.visit.baseline.forEach((item) => evaluate(item.when, { history: h, content }) !== NO && add(item, null, sex))
+    for (const topic of content.topics) {
+      const a = assessTopic(topic, h, content)
+      if (a.status === 'none') continue
+      const seen = topics.get(topic.id)
+      if (seen) seen.sexes.push(sex)
+      else topics.set(topic.id, { ...a, history: h, sexes: [sex] })
+      for (const item of topic.surveillance) {
+        const on = [true, false].some((growing) => evaluate(item.when, { pubertyComplete: !growing, history: h, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO)
+        if (on) add(item, topic, sex)
+      }
+    }
   }
   const assessments = [...topics.values()]
-  const rows = new Map()
-  const every = (s) => (s.everyMonths ? s.everyMonths / 12 : s.everyVisit ? 1 : s.everyYears ?? (s.bands ? 2 : 50))
-  const add = (item, a) => {
-    const row = rows.get(item.test)
-    const entry = { item, topic: a?.topic || null, sexes: a?.sexes || ['female', 'male'] }
-    if (row) { row.entries.push(entry); if (every(item.schedule) < every(row.main.schedule)) row.main = item } else rows.set(item.test, { test: content.testById[item.test], main: item, entries: [entry] })
-  }
-  content.visit.baseline.forEach((i) => add(i, null))
-  for (const a of assessments) for (const item of a.topic.surveillance) {
-    const on = [true, false].some((growing) => evaluate(item.when, { pubertyComplete: !growing, history: a.history, content, tier: a.tier, possibleTiers: a.possibleTiers, growing }) !== NO)
-    if (on) add(item, a)
-  }
-  const list = [...rows.values()].map((r) => ({ ...r, frequency: r.main.label || describe(r.main.schedule), sexes: [...new Set(r.entries.flatMap((e) => e.sexes))] }))
+  const order = [...content.visit.baseline, ...content.topics.flatMap((x) => x.surveillance)].map((i) => i.test)
+  const list = [...rows.values()].sort((x, y) => order.indexOf(x.test.id) - order.indexOf(y.test.id)).map((r) => ({ ...r, frequency: r.main.label || describe(r.main.schedule), sexes: [...new Set(r.entries.flatMap((e) => e.sexes))] }))
   return { history, assessments, rows: list }
 }
 

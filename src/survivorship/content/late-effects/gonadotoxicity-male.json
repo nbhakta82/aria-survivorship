@@ -178,14 +178,21 @@
     },
     {
       "test": "semen",
-      "text": "Semen analysis when the survivor asks about fertility",
+      "text": "Semen analysis if the survivor asks for it after an informed discussion, or wishes to become a father in the foreseeable future",
       "strength": "context",
       "basis": "ighg",
       "evidence": "Expert opinion",
       "when": {
-        "tier": [
-          "testosterone",
-          "fertility"
+        "all": [
+          {
+            "tier": [
+              "testosterone",
+              "fertility"
+            ]
+          },
+          {
+            "postpubertal": true
+          }
         ]
       },
       "schedule": {
@@ -194,7 +201,7 @@
         ],
         "context": true
       },
-      "label": "If the survivor asks about fertility"
+      "label": "If the survivor asks for it, or wants to become a father"
     },
     {
       "test": "sexual_history",
@@ -242,7 +249,7 @@
   ],
   "considerations": [
     "Testicular volume, FSH and inhibin B may be used when semen analysis is not possible, but can mislead.",
-    "Measure LH with testosterone when there are signs of low testosterone or earlier borderline results."
+    "Measure LH with testosterone when there are signs of low testosterone, earlier low-normal or borderline results, or an early morning sample is not possible."
   ],
   "ros": [
     "sexual"

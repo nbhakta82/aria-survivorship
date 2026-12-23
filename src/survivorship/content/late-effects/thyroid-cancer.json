@@ -58,7 +58,7 @@
   "surveillance": [
     {
       "test": "thyroid_check",
-      "text": "If the survivor chooses surveillance: neck palpation every 1 to 2 years, or thyroid ultrasound every 3 to 5 years, from 5 years after radiation",
+      "text": "If the survivor chooses surveillance: neck palpation every 1 to 2 years, or thyroid ultrasound every 3 to 5 years if the first one is normal, from 5 years after radiation",
       "strength": "shared",
       "basis": "ighg",
       "evidence": "Level A and B evidence, expert opinion",

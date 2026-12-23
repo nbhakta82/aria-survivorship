@@ -17,6 +17,7 @@ export async function buildCarePlanPdf({ plan, url = '', years, parts = PARTS, p
   const wanted = PARTS.filter((p) => parts.includes(p))
   if (!wanted.length) throw new Error('Choose at least one part of the care plan.')
   const visitYears = [...new Set(years?.length ? years : [plan.history.start])].sort((a, b) => a - b)
+  const from = Math.max(visitYears[0], plan.history.start)
   const doc = await Doc.create({ pageSize, now, planId: plan.history.regimen ? clean(plan.history.regimen) : null })
   const link = { url, code: makeQr(url) }
 
@@ -28,9 +29,9 @@ export async function buildCarePlanPdf({ plan, url = '', years, parts = PARTS, p
     return result
   }
 
-  const toc = wanted.includes('cover') ? part('cover', () => cover(doc, plan, { ...link, parts: wanted })) : null
+  const toc = wanted.includes('cover') ? part('cover', () => cover(doc, plan, { ...link, parts: wanted, from })) : null
   if (wanted.includes('lateEffects')) part('lateEffects', () => lateEffects(doc, plan))
-  if (wanted.includes('schedule')) part('schedule', () => schedule(doc, plan))
+  if (wanted.includes('schedule')) part('schedule', () => schedule(doc, plan, from))
   const notes = wanted.includes('visit')
   const ros = wanted.includes('ros')
   if (notes || ros) {

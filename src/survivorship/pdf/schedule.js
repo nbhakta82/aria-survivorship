@@ -18,12 +18,12 @@ function mark(doc, page, status, cx, cy) {
   }
 }
 
-export function schedule(doc, plan) {
+export function schedule(doc, plan, from = plan.history.start) {
   const { history } = plan
-  const years = Array.from({ length: SHOWN }, (_, i) => history.start + i)
+  const years = Array.from({ length: SHOWN }, (_, i) => from + i)
   const cursor = doc.section({
     landscape: true,
-    header: header({ doc, title: 'Surveillance Schedule', subtitle: `${years[0]} to ${years[SHOWN - 1]}, and what follows. Ages are those reached in the year. Methods are for resource stratum ${history.stratum || 'D'} (strata are placeholders).` })
+    header: header({ doc, title: 'Surveillance Schedule', subtitle: `${years[0]} to ${years[SHOWN - 1]}, and what follows. Ages are those reached in the year. Methods are for resource stratum ${history.stratum || 'D'} (contents of each stratum to be decided).` })
   })
   legend(doc, cursor)
 
@@ -32,10 +32,10 @@ export function schedule(doc, plan) {
   const scale = cursor.w / cols.reduce((s, c) => s + c.w, 0)
   const width = (i) => cols[i].w * scale - 6
 
-  const summaries = new Map(plan.rows.map((r) => [r, rowSummary(plan, r)]))
+  const summaries = new Map(plan.rows.map((r) => [r, rowSummary(plan, r, from)]))
   const toRow = (row) => {
     const s = summaries.get(row)
-    const m = method(plan, row.test, s.nextDue || history.start)
+    const m = method(plan, row.test, s.nextDue || from)
     const about = [m?.label, s.source].filter(Boolean).join('. ')
     const name = [
       ...doc.para(row.test.name, width(0), { size: 8, font: 'bold' }),

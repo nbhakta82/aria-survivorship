@@ -111,13 +111,20 @@
     },
     {
       "test": "fsh_estradiol",
-      "text": "FSH and estradiol if puberty is delayed or stalls (from age 11), if periods are irregular or absent, or if the survivor wants to know about fertility",
+      "text": "FSH and estradiol if periods are irregular or absent, or if the survivor wants to know about future fertility",
       "strength": "context",
       "basis": "ighg",
       "evidence": "Expert opinion",
       "when": {
-        "tier": [
-          "risk"
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "postpubertal": true
+          }
         ]
       },
       "schedule": {
@@ -126,19 +133,45 @@
         ],
         "context": true
       },
-      "label": "If symptoms, delayed puberty or fertility questions"
+      "label": "If periods are irregular or absent, or on questions about fertility"
+    },
+    {
+      "test": "fsh_estradiol",
+      "text": "FSH and estradiol if puberty has not started by age 13, or does not progress for 12 months (from age 11)",
+      "strength": "context",
+      "basis": "ighg",
+      "evidence": "Expert opinion",
+      "when": {
+        "all": [
+          {
+            "tier": [
+              "risk"
+            ]
+          },
+          {
+            "postpubertal": false
+          }
+        ]
+      },
+      "schedule": {
+        "context": true
+      },
+      "label": "If puberty is delayed or stalls",
+      "start": {
+        "minAge": 11
+      }
     }
   ],
   "specialPopulations": [],
   "tables": [],
   "actions": [
-    "Refer to pediatric endocrinology or gynecology if there are no signs of puberty by age 13, no periods by age 16, or puberty does not progress.",
+    "Refer to pediatric endocrinology or gynecology if there is no breast development by age 13, no periods by age 16, or no progress in puberty for 12 months.",
     "Refer survivors past puberty with irregular or absent periods, or who ask about fertility, to gynecology, reproductive medicine or endocrinology.",
     "Consider sex hormone replacement when the diagnosis is made."
   ],
   "considerations": [
-    "Stop hormone treatment before the blood tests, ideally for two months.",
-    "AMH is not recommended as the main test. It may be reasonable alongside FSH and estradiol from age 25."
+    "Take blood after stopping the contraceptive pill or hormone replacement, ideally after two months without the pill. Without periods: any day. With irregular periods: day 2 to 5 of the cycle.",
+    "AMH is not recommended as the main test. From age 25 it may be reasonable alongside FSH and estradiol when periods are disturbed or the survivor asks about fertility."
   ],
   "ros": [
     "menstrual"

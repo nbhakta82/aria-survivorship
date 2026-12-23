@@ -10,7 +10,7 @@ const CONTACTS = [
 ]
 
 /** Page one of the printed plan. Returns a function that fills in the table of contents at the end. */
-export function cover(doc, plan, { url, code, parts }) {
+export function cover(doc, plan, { url, code, parts, from = plan.history.start }) {
   const cursor = doc.section({ header: header({ doc, title: 'Survivorship Care Plan', center: true }) })
   summaryBox(doc, cursor, plan, { url, code })
   cursor.y -= 6
@@ -18,7 +18,7 @@ export function cover(doc, plan, { url, code, parts }) {
   contacts(doc, cursor)
   const toc = contents(doc, cursor, parts)
   overview(doc, cursor, plan)
-  surveillance(doc, cursor, plan, parts)
+  surveillance(doc, cursor, plan, parts, from)
   return toc
 }
 
@@ -154,14 +154,14 @@ function overview(doc, cursor, plan) {
   cursor.y -= tallest + 6
 }
 
-function surveillance(doc, cursor, plan, parts) {
-  const summaries = plan.rows.map((row) => ({ row, ...rowSummary(plan, row) }))
+function surveillance(doc, cursor, plan, parts, from) {
+  const summaries = plan.rows.map((row) => ({ row, ...rowSummary(plan, row, from) }))
   doc.heading(cursor, 'Surveillance schedule', {
     keep: 70,
-    noteBelow: `Recommended monitoring from ${plan.history.start}.${parts.includes('schedule') ? ' The year-by-year table follows later in this document.' : ''}`
+    noteBelow: `Recommended monitoring from ${from}.${parts.includes('schedule') ? ' The year-by-year table follows later in this document.' : ''}`
   })
   const name = (s) => {
-    const m = method(plan, s.row.test, s.nextDue || plan.history.start)
+    const m = method(plan, s.row.test, s.nextDue || from)
     return [
       ...doc.para(s.row.test.name, 185, { size: 8, font: 'bold', box: true }),
       ...(m ? doc.para(m.label, 185, { size: 7, color: COLOR.grey, indent: 9 }) : [])

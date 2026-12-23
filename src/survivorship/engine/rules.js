@@ -46,8 +46,14 @@ export function doseToOrgan(organ, ctx) {
   const sites = (ctx.history.rt?.status === 'no' ? [] : ctx.history.rt?.sites || [])
     .map((s) => ({ ...s, reach: ctx.content.siteById[s.site]?.reaches[organ] }))
     .filter((s) => s.reach)
-  const tbi = sites.find((s) => s.site === 'tbi')
-  return sites.map((s) => ({ ...s, total: s.dose == null ? null : s.dose + (tbi && s !== tbi ? tbi.dose || 0 : 0) }))
+  // Total body irradiation adds to every other field. `sure` is the part of the dose that is known.
+  const body = sites.filter((s) => s.site === 'tbi')
+  const bodyDose = body.reduce((n, s) => n + (s.dose || 0), 0)
+  const bodyKnown = body.every((s) => s.dose != null)
+  return sites.map((s) => {
+    const sure = (s.site === 'tbi' ? 0 : s.dose || 0) + bodyDose
+    return { ...s, sure, total: bodyKnown && (s.site === 'tbi' || s.dose != null) ? sure : null }
+  })
 }
 
 function radiationValue(cond, ctx) {
@@ -56,7 +62,7 @@ function radiationValue(cond, ctx) {
   for (const site of doseToOrgan(cond.rt, ctx)) {
     const certainty = site.reach === 'yes' ? YES : UNKNOWN
     let hit = certainty
-    if (cond.gte !== undefined) hit = site.total === null ? UNKNOWN : compare(site.total, cond) ? certainty : NO
+    if (cond.gte !== undefined) hit = compare(site.sure, cond) ? certainty : site.total === null ? UNKNOWN : NO
     value = Math.max(value, hit)
   }
   return value
@@ -102,6 +108,11 @@ export function evaluate(cond, ctx) {
     const all = [ctx.history.diagnosis, ...(ctx.history.otherDiagnoses || [])]
     return all.some((d) => cond.diagnosis.includes(d)) ? YES : ctx.history.diagnosis ? NO : UNKNOWN
   }
+  if (cond.highRiskNeuroblastoma) {
+    const all = [ctx.history.diagnosis, ...(ctx.history.otherDiagnoses || [])]
+    if (!all.includes('NBL')) return ctx.history.diagnosis ? NO : UNKNOWN
+    return ctx.history.highRisk === 'yes' ? YES : ctx.history.highRisk === 'no' ? NO : UNKNOWN
+  }
   if (cond.postpubertal !== undefined) return pubertyValue(cond.postpubertal, ctx.pubertyComplete)
   if (cond.growing !== undefined) return ctx.growing === cond.growing ? YES : NO
   if (cond.tier) {
@@ -114,7 +125,8 @@ export function evaluate(cond, ctx) {
 /* Not known: keep checking growth and puberty, and ask before relying on puberty being complete. */
 const pubertyValue = (wanted, complete) => (wanted ? (complete === true ? YES : complete === false ? NO : UNKNOWN) : complete === true ? NO : YES)
 
-const mg = (dose, unit) => `${Number(dose.toFixed(1)).toLocaleString('en-US')} ${unit}`
+/* Three decimals: rounding must not move a dose to the other side of a threshold. */
+const mg = (dose, unit) => `${dose.toLocaleString('en-US', { maximumFractionDigits: 3 })} ${unit}`
 
 /** Plain-language reasons behind a rule: what in the history made it true, and what is missing. */
 export function explain(cond, ctx, out = { because: new Set(), missing: new Set() }) {
@@ -157,6 +169,7 @@ export function explain(cond, ctx, out = { because: new Set(), missing: new Set(
   } else if (cond.postpubertal && value === UNKNOWN) out.missing.add('Whether puberty is complete')
   else if (cond.sex && value === UNKNOWN) out.missing.add('Sex assigned at birth')
   else if (cond.diagnosis) value === YES ? out.because.add([h.diagnosis, ...(h.otherDiagnoses || [])].filter((d) => cond.diagnosis.includes(d)).map((d) => c.diagnosisById[d].name).join(', ')) : out.missing.add('Diagnosis')
+  else if (cond.highRiskNeuroblastoma) value === YES ? out.because.add('High-risk neuroblastoma') : out.missing.add('Whether the neuroblastoma was high risk')
   else if (cond.always) out.because.add('All survivors')
   return out
 }

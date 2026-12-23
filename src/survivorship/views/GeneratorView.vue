@@ -84,6 +84,7 @@ const removeItem = (key, id) => { h.value[key].items = h.value[key].items.filter
 const doseUnknown = computed(() => h.value.chemo.status === 'unknown' || h.value.rt.status === 'unknown' || chemoRows.value.some((r) => r.dose == null && !['corticosteroids', 'methotrexate', 'targeted', 'cytarabine'].includes(r.id)))
 const likely = computed(() => (doseUnknown.value ? likelyExposures(h.value, content) : null))
 const range = (e, unit) => (e.min === null ? 'dose not stated' : e.min === e.max ? `${e.min} ${unit}` : `${e.min} to ${e.max} ${unit}`)
+const isNeuroblastoma = computed(() => [h.value.diagnosis, ...h.value.otherDiagnoses].includes('NBL'))
 const isRetino = computed(() => [h.value.diagnosis, ...h.value.otherDiagnoses].some((d) => ['RBU', 'RBB'].includes(d)))
 
 const year = (key, e) => { const v = Number(e.target.value); h.value[key] = e.target.value === '' ? null : v }
@@ -147,6 +148,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
           <div v-for="(d, i) in h.otherDiagnoses" :key="i" class="d-flex gap-2 align-items-end mt-2"><div class="flex-grow-1" style="max-width:26rem"><label class="form-label" :for="`dx-${i}`">Additional diagnosis</label><select :id="`dx-${i}`" v-model="h.otherDiagnoses[i]" class="form-select"><option v-for="x in content.diagnoses" :key="x.id" :value="x.id">{{ x.name }}</option></select></div><button type="button" class="btn btn-link" @click="h.otherDiagnoses.splice(i, 1)">Remove</button></div>
           <p class="mt-2"><button type="button" class="btn btn-link" @click="h.otherDiagnoses.push('OTH')"><i class="fas fa-plus-circle me-1" aria-hidden="true"></i>Add another diagnosis</button><span v-if="h.otherDiagnoses.length" class="s-small s-muted d-block">Enter the treatment for all diagnoses together below.</span></p>
           <div v-if="isRetino"><span id="her" class="form-label d-block">Heritable retinoblastoma (RB1)?</span><div class="s-yesno" role="group" aria-labelledby="her"><button v-for="o in [['yes','Yes'],['no','No'],['unknown','Not known']]" :key="o[0]" type="button" :aria-pressed="h.heritable === o[0]" @click="h.heritable = o[0]">{{ o[1] }}</button></div></div>
+          <div v-if="isNeuroblastoma"><span id="nbl" class="form-label d-block">High-risk neuroblastoma?</span><div class="s-yesno" role="group" aria-labelledby="nbl"><button v-for="o in [['yes','Yes'],['no','No'],['unknown','Not known']]" :key="o[0]" type="button" :aria-pressed="h.highRisk === o[0]" @click="h.highRisk = o[0]">{{ o[1] }}</button></div><p class="s-small s-muted mt-1 mb-0">The ARIA guideline asks for more follow-up after high-risk treatment.</p></div>
         </fieldset>
 
         <h2>Treatment received</h2>

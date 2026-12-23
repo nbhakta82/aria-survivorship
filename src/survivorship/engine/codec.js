@@ -1,6 +1,7 @@
 import { emptyHistory, SCHEMA_VERSION } from './history.js'
 
-const MAX_LENGTH = 6000
+/* A lifetime of yearly answers is about 10,000 characters. Browsers accept far longer addresses. */
+const MAX_LENGTH = 40000
 const toBase64Url = (text) => btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const fromBase64Url = (text) => new TextDecoder().decode(Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))
 
@@ -29,10 +30,10 @@ export function decodePlan(text, content) {
   Object.assign(h, {
     sex: one(raw.sex, ['female', 'male']), yob: year(raw.yob), yod: year(raw.yod), eot: year(raw.eot),
     diagnosis: typeof raw.diagnosis === 'string' && has(content.diagnosisById, raw.diagnosis) ? raw.diagnosis : null,
-    otherDiagnoses: (Array.isArray(raw.otherDiagnoses) ? raw.otherDiagnoses : []).filter((d) => typeof d === 'string' && has(content.diagnosisById, d)).slice(0, 5),
+    otherDiagnoses: [...new Set((Array.isArray(raw.otherDiagnoses) ? raw.otherDiagnoses : []).filter((d) => typeof d === 'string' && has(content.diagnosisById, d)))],
     country: typeof raw.country === 'string' && /^[A-Z]{2}$/.test(raw.country) ? raw.country : '',
     regimen: typeof raw.regimen === 'string' && content.findRegimen(raw.regimen) ? raw.regimen : null,
-    heritable: one(raw.heritable, STATUS) || 'unknown', stratum: one(raw.stratum, levels) || 'D', level: one(raw.level, [1, 2, 3])
+    heritable: one(raw.heritable, STATUS) || 'unknown', highRisk: one(raw.highRisk, STATUS) || 'unknown', stratum: one(raw.stratum, levels) || 'D', level: one(raw.level, [1, 2, 3])
   })
   if (raw.chemo) h.chemo = { status: one(raw.chemo.status, STATUS), agents: pick(raw.chemo.agents, (k) => has(content.agentById, k), (v) => ({ dose: dose(v?.dose), ...(v?.assumed === true ? { assumed: true } : {}) })) }
   if (raw.rt) h.rt = { status: one(raw.rt.status, STATUS), sites: (Array.isArray(raw.rt.sites) ? raw.rt.sites : []).slice(0, 20).filter((s) => typeof s?.site === 'string' && has(content.siteById, s.site)).map((s) => ({ site: s.site, dose: dose(s.dose), ...(s.assumed === true ? { assumed: true } : {}) })), end: year(raw.rt.end) }
@@ -44,7 +45,7 @@ export function decodePlan(text, content) {
   h.lastDone = pick(raw.lastDone, isTest, year)
   h.choices = pick(raw.choices, isTest, (v) => (v === true || (Number.isInteger(v) && v >= 1 && v <= 10) ? v : null))
   h.strataByTest = pick(raw.strataByTest, isTest, (v) => ({ all: one(v?.all, levels), years: pick(v?.years, year2, (s) => one(s, levels)) }))
-  h.mods = pick(raw.mods, year2, (v) => pick(v, (k) => ['growing', 'puberty_complete', 'pregnant', 'planning_pregnancy', 'fertility_question'].includes(k), Boolean))
+  h.mods = pick(raw.mods, year2, (v) => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, x]) => ['growing', 'puberty_complete', 'pregnant', 'planning_pregnancy', 'fertility_question'].includes(k) && typeof x === 'boolean')))
   return h
 }
 const year2 = (k) => /^(19|20|21)\d\d$/.test(k)

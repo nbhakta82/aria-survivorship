@@ -20,7 +20,7 @@ const names = (topics) => topics.map((t) => t.name).join(', ')
     <div class="s-sticky">
       <div class="s-card"><h2>{{ year }} annual visit</h2><YearStepper :history="plan.history" :year="year" @change="(y) => emit('year', y)" /></div>
       <div class="s-card no-print"><h2>Patient factors</h2><PatientFactors :history="plan.history" :year="year" @update="(f) => emit('update', f)" /></div>
-      <div class="s-card"><h2>Coming up</h2><p v-if="!visit.upcoming.length" class="mb-0 s-muted">Nothing new next year.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></div>
+      <div class="s-card"><h2>Coming up</h2><p v-if="!visit.upcoming.length" class="mb-0 s-muted">No test falls due in the next two years.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></div>
     </div>
     <div>
       <section class="s-card" aria-labelledby="v1"><div class="d-flex justify-content-between flex-wrap gap-2"><h2 id="v1">1. Review of systems</h2><button type="button" class="btn btn-link no-print" :aria-expanded="all" @click="all = !all">{{ all ? 'Show targeted symptoms only' : 'Show all symptoms' }}</button></div>

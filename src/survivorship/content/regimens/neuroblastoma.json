@@ -59,7 +59,8 @@
       "ariaPlanIds": [
         "NBL-A-COG-1",
         "NBL-A-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-COG-LR-SURG",
@@ -79,7 +80,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Gross total resection, no chemotherapy planned"
@@ -91,7 +92,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-COG-LR-RES2",
@@ -152,7 +154,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Before chemotherapy"
@@ -168,7 +170,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-COG-IR-4",
@@ -233,7 +236,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients: considered if less than partial response"
@@ -249,7 +252,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-COG-IR-8",
@@ -318,7 +322,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe"
@@ -334,7 +338,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-COG-3",
@@ -403,7 +408,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe; stage MS: biopsy only"
@@ -502,7 +507,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-LR-OBS",
@@ -533,7 +539,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-1",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-LR-SURG",
@@ -553,7 +560,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "No chemotherapy planned"
@@ -565,7 +572,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-SIOPEN-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE2",
@@ -606,7 +614,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -625,7 +633,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE4",
@@ -666,7 +675,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -686,7 +695,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE2-CADO2",
@@ -761,7 +771,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -781,7 +791,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE4-CADO2",
@@ -856,7 +867,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -875,7 +886,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE2-CADO4",
@@ -950,7 +962,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -970,7 +982,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-CE4-CADO4",
@@ -1045,7 +1058,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -1066,7 +1079,8 @@
       "ariaPlanIds": [
         "NBL-A-SIOPEN-2",
         "NBL-A-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-A-SIOPEN-HR-L2-CE4",
@@ -1107,7 +1121,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only if safe"
@@ -1124,7 +1138,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-SIOPEN-3"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-A-SIOPEN-HR-L2-CE4-CADO4",
@@ -1199,7 +1214,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only if safe"
@@ -1217,7 +1232,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-SIOPEN-3"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-A-SIOPEN-HR-OPEC",
@@ -1295,7 +1311,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 5 courses, only if resectable"
@@ -1313,7 +1329,8 @@
       ],
       "ariaPlanIds": [
         "NBL-A-SIOPEN-3"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-B-COG-LR-OBS",
@@ -1346,7 +1363,8 @@
       "ariaPlanIds": [
         "NBL-B-COG-1",
         "NBL-B-COG-5"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-LR-SURG",
@@ -1366,7 +1384,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Gross total resection, no chemotherapy planned"
@@ -1378,7 +1396,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-LR-RES2",
@@ -1439,7 +1458,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Before chemotherapy"
@@ -1455,7 +1474,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-IR-4",
@@ -1520,7 +1540,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients: considered if less than partial response"
@@ -1536,7 +1556,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-IR-8",
@@ -1605,7 +1626,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe"
@@ -1621,7 +1642,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-3",
@@ -1690,7 +1712,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe; stage MS: surgery considered"
@@ -1705,7 +1727,8 @@
         "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-COG-4",
@@ -1864,7 +1887,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After cycle 4 or 5"
@@ -1962,7 +1985,8 @@
             104
           ]
         }
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-B-COG-IR-MS2",
@@ -2040,7 +2064,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-COG-5"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-LR-OBS",
@@ -2071,7 +2096,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-1",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-LR-SURG",
@@ -2091,7 +2117,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "No chemotherapy planned"
@@ -2103,7 +2129,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE2",
@@ -2144,7 +2171,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2162,7 +2189,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE4",
@@ -2203,7 +2231,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2220,7 +2248,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE2-CADO2",
@@ -2295,7 +2324,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2314,7 +2343,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE4-CADO2",
@@ -2389,7 +2419,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2407,7 +2437,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE2-CADO4",
@@ -2482,7 +2513,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2501,7 +2532,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-CE4-CADO4",
@@ -2576,7 +2608,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -2595,7 +2627,8 @@
       "ariaPlanIds": [
         "NBL-B-SIOPEN-2",
         "NBL-B-SIOPEN-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-HR-OPEC",
@@ -2739,7 +2772,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 5 courses, if resectable"
@@ -2788,7 +2821,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-3"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-B-SIOPEN-HR-CE4-CADO2",
@@ -2935,7 +2969,7 @@
           "note": "Open biopsy when clinically stable"
         },
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -2953,7 +2987,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-3"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-B-SIOPEN-IR-L2DIFF-CE2",
@@ -2994,7 +3029,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -3010,7 +3045,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-5"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-IR-L2DIFF-CE2-CADO2",
@@ -3085,7 +3121,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -3102,7 +3138,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-5"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-IR-L2UD-4",
@@ -3222,7 +3259,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If no IDRF"
@@ -3240,7 +3277,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-B-SIOPEN-IR-L2UD-6",
@@ -3360,7 +3398,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If indicated after 6 cycles"
@@ -3379,7 +3417,8 @@
       ],
       "ariaPlanIds": [
         "NBL-B-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-LR-OBS",
@@ -3412,7 +3451,8 @@
       "ariaPlanIds": [
         "NBL-C-COG-1",
         "NBL-C-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-LR-SURG",
@@ -3432,7 +3472,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Gross total resection, no chemotherapy planned"
@@ -3445,7 +3485,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-IR-4",
@@ -3510,7 +3551,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients: considered if less than partial response"
@@ -3526,7 +3567,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-IR-8",
@@ -3595,7 +3637,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe"
@@ -3611,7 +3653,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-COG-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-3",
@@ -3680,7 +3723,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe"
@@ -3693,7 +3736,8 @@
         "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-IR-MS2",
@@ -3770,7 +3814,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-COG-5",
@@ -3929,7 +3974,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After cycle 4 or 5"
@@ -4026,7 +4071,8 @@
             104
           ]
         }
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-C-SIOPEN-LR-OBS",
@@ -4057,7 +4103,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-1",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-LR-SURG",
@@ -4077,7 +4124,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "No chemotherapy planned"
@@ -4089,7 +4136,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE2",
@@ -4130,7 +4178,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4148,7 +4196,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE4",
@@ -4189,7 +4238,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4206,7 +4255,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE2-CADO2",
@@ -4281,7 +4331,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4299,7 +4349,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE4-CADO2",
@@ -4374,7 +4425,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4391,7 +4442,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE2-CADO4",
@@ -4466,7 +4518,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4484,7 +4536,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-CE4-CADO4",
@@ -4559,7 +4612,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -4577,7 +4630,8 @@
       "ariaPlanIds": [
         "NBL-C-SIOPEN-2",
         "NBL-C-SIOPEN-6"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-CE4-CADO2",
@@ -4658,7 +4712,7 @@
           "note": "Open biopsy when clinically stable"
         },
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -4673,7 +4727,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-OPEC",
@@ -4763,7 +4818,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients, after 5 courses"
@@ -4811,7 +4866,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-4",
@@ -4953,7 +5009,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -4966,7 +5022,8 @@
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-C-SIOPEN-5",
@@ -5061,7 +5118,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -5074,7 +5131,8 @@
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-L2DIFF-CE2",
@@ -5115,7 +5173,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -5130,7 +5188,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-L2DIFF-CE2-CADO2",
@@ -5205,7 +5264,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -5220,7 +5279,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-L2UD-4",
@@ -5340,7 +5400,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If no IDRF"
@@ -5356,7 +5416,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-8"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-C-SIOPEN-IR-L2UD-6",
@@ -5476,7 +5537,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If indicated after 6 cycles"
@@ -5493,7 +5554,8 @@
       ],
       "ariaPlanIds": [
         "NBL-C-SIOPEN-8"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-LR-OBS",
@@ -5526,7 +5588,8 @@
       "ariaPlanIds": [
         "NBL-D-COG-1",
         "NBL-D-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-LR-SURG",
@@ -5546,7 +5609,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Gross total resection, no chemotherapy planned"
@@ -5559,7 +5622,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-COG-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-IR-4",
@@ -5628,7 +5692,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients: considered if less than partial response"
@@ -5647,7 +5711,8 @@
       "ariaPlanIds": [
         "NBL-D-COG-2",
         "NBL-D-COG-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-IR-8",
@@ -5720,7 +5785,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After 4-8 cycles, if safe"
@@ -5737,7 +5802,8 @@
       "ariaPlanIds": [
         "NBL-D-COG-2",
         "NBL-D-COG-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-IR-MS2",
@@ -5818,7 +5884,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-COG-4"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-COG-HR-BUMEL",
@@ -5997,7 +6064,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After cycle 4 or 5"
@@ -6017,7 +6084,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-COG-5"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-D-COG-HR-CEM",
@@ -6188,7 +6256,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After cycle 4 or 5"
@@ -6208,7 +6276,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-COG-5"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-D-SIOPEN-LR-OBS",
@@ -6239,7 +6308,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-1",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-LR-SURG",
@@ -6259,7 +6329,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "No chemotherapy planned"
@@ -6271,7 +6341,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-1"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE2",
@@ -6314,7 +6385,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6330,7 +6401,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE4",
@@ -6373,7 +6445,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6391,7 +6463,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE2-CADO2",
@@ -6471,7 +6544,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6488,7 +6561,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE4-CADO2",
@@ -6568,7 +6642,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6585,7 +6659,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE2-CADO4",
@@ -6665,7 +6740,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6683,7 +6758,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-CE4-CADO4",
@@ -6763,7 +6839,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Most groups, if safe (IDRF negative or about 90% resection possible); stage MS usually biopsy only"
@@ -6781,7 +6857,8 @@
       "ariaPlanIds": [
         "NBL-D-SIOPEN-2",
         "NBL-D-SIOPEN-7"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-M12-CE4",
@@ -6822,7 +6899,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -6838,7 +6915,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-M12-CE2-CADO2",
@@ -6913,7 +6991,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -6929,7 +7007,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-3"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-HR-BUMEL",
@@ -7088,7 +7167,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": ""
@@ -7107,7 +7186,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-4"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-D-SIOPEN-HR-CEM",
@@ -7258,7 +7338,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": ""
@@ -7277,7 +7357,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-4"
-      ]
+      ],
+      "highRisk": true
     },
     {
       "id": "NBL-D-SIOPEN-5",
@@ -7353,7 +7434,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": ""
@@ -7366,7 +7447,8 @@
         "Children below 0.6 m2 (most infants and toddlers) get fixed doses by size band that are lower per m2 than the total shown (p117-120). Use the dose actually given.",
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up."
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-6",
@@ -7463,7 +7545,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "Only some patients"
@@ -7477,7 +7559,8 @@
         "Totals are the planned full doses. Severe malnutrition may halve early doses (p55), and kidney, heart, liver, hearing or nerve toxicity can lower or stop drugs (p55-61).",
         "Enter where the primary tumor was and what operation was done: this file cannot know it. Chest, pelvic or spinal surgery, or loss of a kidney (guideline target below 10% when renal vessels are encased, p78), changes follow-up.",
         "The radiation field follows the primary tumor and any metastatic sites still active; enter the real field and dose."
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-L2DIFF-CE2",
@@ -7518,7 +7601,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -7533,7 +7616,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-8"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-L2DIFF-CE2-CADO2",
@@ -7608,7 +7692,7 @@
       "radiation": [],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "After chemotherapy"
@@ -7623,7 +7707,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-8"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-L2UD-4",
@@ -7745,7 +7830,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If no IDRF"
@@ -7763,7 +7848,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-9"
-      ]
+      ],
+      "highRisk": false
     },
     {
       "id": "NBL-D-SIOPEN-IR-L2UD-6",
@@ -7885,7 +7971,7 @@
       ],
       "surgery": [
         {
-          "id": "other",
+          "id": "tumor_resection",
           "label": "primary tumor resection",
           "relevant": true,
           "note": "If indicated after 6 cycles"
@@ -7904,7 +7990,8 @@
       ],
       "ariaPlanIds": [
         "NBL-D-SIOPEN-9"
-      ]
+      ],
+      "highRisk": false
     }
   ],
   "planGroups": {

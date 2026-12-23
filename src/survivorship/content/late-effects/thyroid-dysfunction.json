@@ -16,7 +16,7 @@
     "url": "https://aria.stjude.org/library",
     "citation": "ARIA Guide AMGs, version 1.4: Hodgkin Lymphoma (Table 31, p 77) and Neuroblastoma (Table 35, p 89)"
   },
-  "summary": "Radiation to the neck, and intensive treatment for neuroblastoma, can damage the thyroid gland, sometimes years later. An underactive thyroid is common, easy to find with a blood test and easy to treat.",
+  "summary": "After radiation to the neck, or treatment for high-risk neuroblastoma, the ARIA guidelines ask for regular thyroid blood tests to find an underactive thyroid.",
   "riskFactors": [
     {
       "text": "Radiation to the neck (cervical or mantle field)",
@@ -44,26 +44,7 @@
       "label": "High-risk neuroblastoma treatment",
       "level": "recommended",
       "when": {
-        "all": [
-          {
-            "diagnosis": [
-              "NBL"
-            ]
-          },
-          {
-            "any": [
-              {
-                "agent": "cisplatin"
-              },
-              {
-                "hct": "any"
-              },
-              {
-                "agent": "mibg"
-              }
-            ]
-          }
-        ]
+        "highRiskNeuroblastoma": true
       }
     }
   ],
@@ -84,6 +65,11 @@
       },
       "start": {
         "yearsAfterEot": 0
+      },
+      "early": {
+        "everyMonths": 6,
+        "years": 1,
+        "label": "Now, again at 6 months, then yearly"
       }
     },
     {
@@ -106,7 +92,12 @@
       "end": {
         "yearsAfterEot": 5,
         "then": "context"
-      }
+      },
+      "early": {
+        "everyMonths": 6,
+        "years": 2
+      },
+      "testName": "TSH, and free T4 if TSH is abnormal"
     }
   ],
   "specialPopulations": [],
@@ -121,7 +112,6 @@
   "exam": [],
   "openQuestions": [
     "The ARIA guideline names neck fields only. Should chest, head and neck, craniospinal and total body fields count as well?",
-    "Which referral step should follow an abnormal result?",
-    "The neuroblastoma guideline asks for TSH after \"high-risk\" treatment. The tool reads that as cisplatin, a transplant or MIBG. Is this right?"
+    "Which referral step should follow an abnormal result?"
   ]
 }

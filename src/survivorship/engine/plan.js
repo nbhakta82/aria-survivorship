@@ -1,5 +1,5 @@
 import { assessTopic, evaluate, NO, YES } from './rules.js'
-import { buildRow, timeline, ageIn, followUpYear, isGrowing, modality, bandLabel, describe } from './schedule.js'
+import { buildRow, timeline, ageIn, followUpYear, isGrowing, modality, bandLabel, describe, testName } from './schedule.js'
 import { followUpLevel } from './ncsi.js'
 
 export const AGE_BANDS = [[0, 19], [20, 34], [35, 39], [40, 49], [50, 60], [61, null]]
@@ -56,10 +56,11 @@ function buildVisit(year, { history, content, atRisk, possible, rows }) {
   }
 }
 
+/** What to arrange now: half-yearly checks, and everything that falls due within the next two years. Yearly tests go without saying. */
 function upcoming(year, cells) {
-  const soon = cells.filter((c) => c.cell.entry?.item.schedule.everyMonths && c.cell.status === 'due').map((c) => ({ when: 'In 6 months', name: c.row.test.name }))
-  const next = cells.filter((c) => c.cell.status !== 'due' && c.row.cell(year + 1).status === 'due').map((c) => ({ when: `In ${year + 1}`, name: c.row.test.name }))
-  return [...soon, ...next]
+  const soon = cells.filter((c) => c.cell.soon).map((c) => ({ when: 'In 6 months', name: testName(c.row, c.cell) }))
+  const next = cells.filter((c) => c.cell.next && c.cell.next <= year + 2 && !(c.cell.status === 'due' && c.cell.every <= 1)).map((c) => ({ year: c.cell.next, when: `In ${c.cell.next}`, name: c.row.test.name }))
+  return [...soon, ...next.sort((x, y) => x.year - y.year)]
 }
 
 export { bandLabel, describe, YES }

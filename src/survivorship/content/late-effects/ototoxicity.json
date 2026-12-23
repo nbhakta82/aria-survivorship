@@ -130,13 +130,22 @@
     },
     {
       "test": "audiometry",
-      "text": "After carboplatin: hearing test every year until 5 years after treatment, then as clinically indicated",
+      "text": "After carboplatin: hearing test every 4 to 6 months for 2 years, then every year until 5 years after treatment, then as clinically indicated. Less often may do where resources are limited",
       "strength": "context",
       "basis": "aria-amg",
       "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5, every 4 to 6 months before that); retinoblastoma v1.4, p 70",
       "when": {
-        "tier": [
-          "carboplatin"
+        "all": [
+          {
+            "agent": "carboplatin"
+          },
+          {
+            "not": {
+              "tier": [
+                "risk"
+              ]
+            }
+          }
         ]
       },
       "schedule": {
@@ -148,13 +157,18 @@
       "end": {
         "yearsAfterEot": 5,
         "then": "context"
+      },
+      "early": {
+        "everyMonths": 6,
+        "years": 2,
+        "label": "Every 4 to 6 months"
       }
     }
   ],
   "specialPopulations": [],
   "tables": [],
   "actions": [
-    "Refer to audiology when there are symptoms, tinnitus, or a loss of more than 15 dB."
+    "Refer to audiology for symptoms of hearing loss, tinnitus, or a hearing threshold worse than 15 dB (1000 to 8000 Hz)."
   ],
   "considerations": [
     "Children under 6 need testing by an audiologist."

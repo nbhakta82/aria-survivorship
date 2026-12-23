@@ -115,7 +115,7 @@
   "surveillance": [
     {
       "test": "growth_puberty",
-      "text": "Height and pubertal stage every 6 months while growing",
+      "text": "Height and pubertal stage every 6 months until growth and puberty are complete",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",
@@ -128,7 +128,14 @@
             ]
           },
           {
-            "growing": true
+            "any": [
+              {
+                "growing": true
+              },
+              {
+                "postpubertal": false
+              }
+            ]
           }
         ]
       },
@@ -183,7 +190,14 @@
           },
           {
             "not": {
-              "growing": true
+              "any": [
+                {
+                  "growing": true
+                },
+                {
+                  "postpubertal": false
+                }
+              ]
             }
           }
         ]
@@ -224,6 +238,7 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
       }
     },
@@ -250,9 +265,6 @@
               },
               {
                 "surgery": "hp_surgery"
-              },
-              {
-                "surgery": "csf_shunt"
               }
             ]
           },
@@ -274,6 +286,7 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
       }
     },
@@ -300,9 +313,6 @@
               },
               {
                 "surgery": "hp_surgery"
-              },
-              {
-                "surgery": "csf_shunt"
               }
             ]
           },
@@ -324,6 +334,7 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
       }
     },
@@ -344,6 +355,9 @@
             "not": {
               "growing": true
             }
+          },
+          {
+            "postpubertal": true
           }
         ]
       },
@@ -359,9 +373,6 @@
               },
               {
                 "surgery": "hp_surgery"
-              },
-              {
-                "surgery": "csf_shunt"
               }
             ]
           },
@@ -383,6 +394,7 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
       }
     },
@@ -406,6 +418,9 @@
             "not": {
               "growing": true
             }
+          },
+          {
+            "postpubertal": true
           }
         ]
       },
@@ -421,9 +436,6 @@
               },
               {
                 "surgery": "hp_surgery"
-              },
-              {
-                "surgery": "csf_shunt"
               }
             ]
           },
@@ -445,8 +457,10 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
-      }
+      },
+      "testName": "Morning testosterone and LH"
     },
     {
       "test": "sex_hormones_f",
@@ -468,6 +482,9 @@
             "not": {
               "growing": true
             }
+          },
+          {
+            "postpubertal": true
           }
         ]
       },
@@ -483,9 +500,6 @@
               },
               {
                 "surgery": "hp_surgery"
-              },
-              {
-                "surgery": "csf_shunt"
               }
             ]
           },
@@ -507,6 +521,7 @@
       ],
       "end": {
         "yearsAfterDx": 15,
+        "yearsAfterRt": 15,
         "then": "shared"
       }
     },
@@ -644,6 +659,8 @@
     "general"
   ],
   "openQuestions": [
-    "For TBI and shunts IGHG calls growth hormone surveillance reasonable; confirm that growth checks alone are the right plan."
+    "For TBI and shunts IGHG calls growth hormone surveillance reasonable; confirm that growth checks alone are the right plan.",
+    "IGHG (p 31) asks for at least 15 years \"after cancer diagnosis or from treatment exposure\". The later of the two is used. Is this right?",
+    "After a CSF shunt IGHG starts from the shunt. The form does not ask when it was placed, so the year of diagnosis is used."
   ]
 }

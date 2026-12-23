@@ -4,7 +4,7 @@ export function emptyHistory(year = new Date().getFullYear()) {
   return {
     v: SCHEMA_VERSION, start: year, sex: null, yob: null, diagnosis: null, otherDiagnoses: [], yod: null, eot: null, country: '', regimen: null,
     chemo: { status: null, agents: {} }, rt: { status: null, sites: [], end: null }, surgery: { status: null, items: [] },
-    hct: { status: null, type: null }, conditions: { status: null, items: [] }, heritable: 'unknown',
+    hct: { status: null, type: null }, conditions: { status: null, items: [] }, heritable: 'unknown', highRisk: 'unknown',
     stratum: 'D', strataByTest: {}, providers: {}, mods: {}, lastDone: {}, choices: {}, level: null
   }
 }
@@ -19,12 +19,13 @@ export function applyRegimen(history, set, regimen, planId = regimen.id) {
   h.chemo = { status: Object.keys(agents).length ? 'yes' : 'no', agents }
   const fixed = regimen.radiation.filter((r) => !r.conditional && r.site !== 'involved_site')
   const asks = regimen.radiation.filter((r) => r.conditional || r.site === 'involved_site')
-  h.rt = { status: fixed.length ? 'yes' : asks.length ? null : 'no', sites: fixed.map((r) => ({ site: r.site, dose: r.doseGy ?? null })), end: history.rt.end ?? null }
+  h.rt = { status: fixed.length ? 'yes' : asks.length ? null : 'no', sites: fixed.map((r) => ({ site: r.site, dose: r.doseGy ?? null })), end: null }
+  h.highRisk = regimen.highRisk === undefined ? 'unknown' : regimen.highRisk ? 'yes' : 'no'
   const surgeries = [...new Set(regimen.surgery.filter((s) => s.relevant).map((s) => s.id))]
   const either = surgeries.includes('amputation') && surgeries.includes('limb_salvage')
   h.surgery = { status: surgeries.length ? 'yes' : 'no', items: either ? surgeries.filter((s) => s !== 'amputation') : surgeries }
   h.hct = regimen.hct ? { status: 'yes', type: regimen.hct } : { status: 'no', type: null }
-  return { history: h, radiationToConfirm: asks, surgeryToConfirm: either, addOns: regimen.addOns || [] }
+  return { history: h, radiationToConfirm: asks, surgeryToConfirm: either, addOns: (regimen.addOns || []).map((a) => ({ ...a, done: false })) }
 }
 
 /** Fields without which dates and risks cannot be worked out, in plain words. */
@@ -46,6 +47,7 @@ export function yearProblems(h, now = new Date().getFullYear()) {
   if (h.yod && h.eot && h.eot < h.yod) out.push('End of treatment is before the diagnosis.')
   if (h.rt.end && !range(h.rt.end)) out.push('Year radiation ended is not a valid year.')
   if (h.yob && h.rt.end && h.rt.end < h.yob) out.push('Radiation ended before the year of birth.')
+  if (h.yod && h.rt.end && h.rt.end < h.yod && !(h.otherDiagnoses || []).length) out.push('Radiation ended before the diagnosis.')
   if (h.yob && h.eot && h.eot < h.yob) out.push('End of treatment is before the year of birth.')
   return out
 }

@@ -54,4 +54,4 @@ export function wrap(value, font, size, width) {
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 export const formatDate = (d) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`
-export const number = (n) => Number(n.toFixed(1)).toLocaleString('en-US')
+export const number = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 3 })

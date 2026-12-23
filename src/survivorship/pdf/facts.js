@@ -77,6 +77,7 @@ export function treatmentSummary(plan) {
   if ([history.diagnosis, ...(history.otherDiagnoses || [])].some((d) => d === 'RBU' || d === 'RBB')) {
     about.push({ text: `Heritable disease: ${history.heritable === 'yes' ? 'yes' : history.heritable === 'no' ? 'no' : 'not known'}` })
   }
+  if ([history.diagnosis, ...(history.otherDiagnoses || [])].includes('NBL')) about.push({ text: `High-risk neuroblastoma: ${history.highRisk === 'yes' ? 'yes' : history.highRisk === 'no' ? 'no' : 'not known'}` })
   const conditions = history.conditions?.items?.length || history.conditions?.status === 'unknown' ? listed(history.conditions, content.conditionById) : null
   return {
     about,
@@ -129,8 +130,8 @@ const missingFor = (plan, items, assessment, year = plan.history.start) => {
 
 
 /** How a surveillance row behaves over the coming decades. */
-export function rowSummary(plan, row) {
-  const { start } = plan.history
+export function rowSummary(plan, row, from = plan.history.start) {
+  const start = Math.max(from, plan.history.start)
   const cells = Array.from({ length: YEARS_AHEAD }, (_, i) => ({ year: start + i, ...row.cell(start + i) }))
   const active = cells.filter((c) => c.status !== 'none' || c.label)
   const first = active.find((c) => c.status !== 'none') || active[0]

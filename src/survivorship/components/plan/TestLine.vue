@@ -5,11 +5,12 @@ import { useSurvivorship } from '../../context.js'
 import BasisTag from '../BasisTag.vue'
 import StatusPill from '../StatusPill.vue'
 import StratumDots from '../StratumDots.vue'
-import { modality } from '../../engine/schedule.js'
+import { modality, testName } from '../../engine/schedule.js'
 const props = defineProps({ entry: { type: Object, required: true }, plan: { type: Object, required: true }, year: { type: Number, required: true } })
 const emit = defineEmits(['update', 'modality', 'open'])
 const { content } = useSurvivorship()
 const test = computed(() => props.entry.row.test)
+const name = computed(() => testName(props.entry.row, props.entry.cell))
 const via = computed(() => modality(test.value, props.plan.history, props.year, content))
 const why = computed(() => props.entry.cell.entries.filter((e) => e.assessment))
 const main = computed(() => (props.entry.cell.entry || props.entry.cell.entries[0]).item)
@@ -22,8 +23,8 @@ const canChoose = computed(() => props.entry.cell.status === 'shared' || Boolean
 <template>
   <li class="line">
     <div class="body">
-      <strong>{{ test.name }}</strong> <BasisTag :basis="main.basis" /> <StatusPill v-if="entry.cell.status !== 'due'" :status="entry.cell.status" :label="entry.cell.label" />
-      <div v-if="via && entry.cell.status !== 'not'" class="via"><StratumDots :level="via.stratum" /> <span>Stratum {{ via.stratum }}: {{ via.name }}</span> <BasisTag :basis="via.basis" /> <button type="button" class="btn btn-link s-small no-print" @click="emit('modality', entry.row)">{{ via.higher.length ? 'Higher stratum available: change' : 'Change' }}<span class="visually-hidden"> stratum for {{ test.name }}</span></button></div>
+      <strong>{{ name }}</strong> <BasisTag :basis="main.basis" /> <StatusPill v-if="entry.cell.status !== 'due'" :status="entry.cell.status" :label="entry.cell.label" />
+      <div v-if="via && entry.cell.status !== 'not'" class="via"><StratumDots :level="via.stratum" /> <span>Stratum {{ via.stratum }}: {{ via.name }}<template v-if="via.basis === 'placeholder' && via.higher?.length">. Recommended: {{ via.higher[via.higher.length - 1].name }}. Refer if it is not available here</template></span> <BasisTag :basis="via.basis" /> <button type="button" class="btn btn-link s-small no-print" @click="emit('modality', entry.row)">{{ via.higher.length ? 'Higher stratum available: change' : 'Change' }}<span class="visually-hidden"> stratum for {{ test.name }}</span></button></div>
       <div class="s-small">{{ main.text }}</div>
       <div v-if="why.length" class="s-small s-muted">For: <template v-for="(e, i) in why" :key="i"><button v-if="why.findIndex((x) => x.assessment.topic.id === e.assessment.topic.id) === i" type="button" class="btn btn-link s-small me-2" @click="emit('open', e.assessment.topic.id)">{{ e.assessment.topic.name }}</button></template></div>
       <div v-if="missing.length" class="s-small"><strong>{{ note }}:</strong> {{ missing.join('; ') }}</div>

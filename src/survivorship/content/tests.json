@@ -223,7 +223,12 @@
         "name": "Pure tone and high-frequency audiometry (above 8000 Hz)",
         "basis": "ighg"
       }
-    ]
+    ],
+    "young": {
+      "below": 6,
+      "name": "Refer to an audiologist for tests suited to the age",
+      "basis": "ighg"
+    }
   },
   {
     "id": "growth_puberty",
@@ -269,7 +274,7 @@
   },
   {
     "id": "testosterone",
-    "name": "Morning testosterone (with LH if indicated)",
+    "name": "Morning testosterone",
     "kind": "lab",
     "system": "reproductive",
     "provider": "endocrinology"

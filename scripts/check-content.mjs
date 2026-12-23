@@ -20,7 +20,7 @@ function rule(file, c, tiers = new Set()) {
   known('hct', new Set(['any', 'autologous', 'allogeneic'])); known('sex', new Set(['female', 'male']))
   for (const t of c.tier || []) if (!tiers.has(t)) say(file, `unknown risk group "${t}"`)
   for (const d of c.diagnosis || []) if (!diagnoses.has(d)) say(file, `unknown diagnosis "${d}"`)
-  if (!['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing', 'postpubertal'].some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
+  if (!['all', 'any', 'not', 'agent', 'class', 'rt', 'site', 'surgery', 'condition', 'hct', 'sex', 'tier', 'diagnosis', 'always', 'never', 'doxEq', 'growing', 'postpubertal', 'highRiskNeuroblastoma'].some((k) => k in c)) say(file, `rule not understood: ${JSON.stringify(c)}`)
 }
 function item(file, i, tiers) {
   if (!tests.has(i.test)) say(file, `unknown test "${i.test}"`)

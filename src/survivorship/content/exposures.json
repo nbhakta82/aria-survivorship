@@ -461,6 +461,10 @@
       "name": "Oophorectomy"
     },
     {
+      "id": "tumor_resection",
+      "name": "Removal of the main tumor (not listed above)"
+    },
+    {
       "id": "other",
       "name": "Other surgery or biopsy only"
     }

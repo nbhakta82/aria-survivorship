@@ -1,62 +1,68 @@
-const spread = (v) => (v === true ? [1] : v === false ? [0] : [0, 1])
+const all = (values) => [...new Set(values)].sort()
 
 /** Suggested follow-up level from the published NCSI table. Unknown treatments give every level still possible. */
 export function followUpLevel(history, content) {
-  const all = [history.diagnosis, ...(history.otherDiagnoses || [])].map((diagnosis) => levelFor({ ...history, diagnosis }, content))
-  if (all.length === 1) return all[0]
-  const best = all.reduce((a, b) => ((b.level || 0) > (a.level || 0) ? b : a))
-  return { ...best, notes: [...best.notes, 'More than one diagnosis: all treatment is counted together and the highest level is shown.'] }
-}
-
-function levelFor(history, content) {
-  const { matrix } = content.riskLevels
-  const key = history.diagnosis ? content.diagnosisById[history.diagnosis].ncsi : null
+  const diagnoses = [history.diagnosis, ...(history.otherDiagnoses || [])]
   if (!history.diagnosis) return none('The diagnosis is not known.')
-  if (!key) return none('This diagnosis is not in the published table. The clinician decides the level.')
-  const given = (section, test) => (section?.status === 'no' ? false : test ? true : section?.status === 'yes' ? false : null)
-  const chemo = given(history.chemo, Object.keys(history.chemo?.agents || {}).length)
-  const rt = given(history.rt, (history.rt?.sites || []).length)
-  const surgery = given(history.surgery, (history.surgery?.items || []).some((s) => s !== 'other'))
-  const hct = history.hct?.status === 'yes' ? true : history.hct?.status === 'no' ? false : null
-  const relapse = (history.conditions?.items || []).includes('relapse') ? true : ['yes', 'no'].includes(history.conditions?.status) ? false : null
-  const notes = []
-  const levels = new Set()
+  const known = diagnoses.filter((d) => content.diagnosisById[d]?.ncsi)
+  if (!known.length) return none('This diagnosis is not in the published table. The clinician decides the level.')
 
-  for (const t of spread(hct)) for (const r of spread(rt)) {
-    if (t) { levels.add(3); continue }
-    if (key === 'ALL') {
-      for (const again of spread(relapse)) {
-        if (again) levels.add(3)
-        else if (!r) levels.add(1)
-        else for (const l of allRadiation(history, notes)) levels.add(l)
-      }
-      continue
-    }
-    for (const c of spread(chemo)) for (const s of spread(surgery)) {
-      const code = `${s ? 'S' : ''}${r ? 'R' : ''}${c ? 'C' : ''}`
-      if (!code) continue
-      const rows = key === 'RETINO' ? (history.heritable === 'no' && history.diagnosis !== 'RBB' ? 'RETINO_NONHERITABLE' : 'RETINO_HERITABLE') : key
-      levels.add(matrix[rows][code])
-    }
+  const notes = new Set()
+  const levels = new Set()
+  // Every treatment that is still possible is tried once, for all diagnoses together: they share the same history.
+  for (const given of possibleTreatments(history, notes)) {
+    const each = known.map((d) => levelFor(d, given, history, content)).filter(Boolean)
+    if (each.length) levels.add(Math.max(...each))
   }
   if (!levels.size) return none('No treatment is recorded, and the published table starts from the treatment given.')
-  if (key === 'RETINO' && history.heritable === 'unknown') notes.push('Heritability is not known, so it is treated as heritable.')
-  if (hct && key !== 'ALL') notes.push('Transplant is outside the published table and is placed in Level 3.')
-  const sorted = [...levels].sort()
-  return { level: sorted[sorted.length - 1], possible: sorted, notes: [...new Set(notes)], reason: sorted.length > 1 ? `Level ${sorted.join(' or ')}, depending on missing history. The higher level is shown.` : 'From diagnosis and treatment.' }
+  const keys = known.map((d) => content.diagnosisById[d].ncsi)
+  if (keys.includes('RETINO') && history.heritable === 'unknown') notes.add('Heritability is not known, so it is treated as heritable.')
+  if (history.hct?.status === 'yes' && keys.some((k) => k !== 'ALL')) notes.add('Transplant is outside the published table and is placed in Level 3.')
+  if (diagnoses.length > 1) notes.add('More than one diagnosis: all treatment is counted together and the highest level is shown.')
+  if (!keys.includes('ALL')) for (const n of ALL_NOTES) notes.delete(n)
+  const sorted = all(levels)
+  return { level: sorted[sorted.length - 1], possible: sorted, notes: [...notes], reason: sorted.length > 1 ? `Level ${sorted.join(' or ')}, depending on missing history. The higher level is shown.` : 'From diagnosis and treatment.' }
 }
 
-function allRadiation(history, notes) {
-  const sites = history.rt?.sites || []
+const spread = (v) => (v === true ? [true] : v === false ? [false] : [false, true])
+const status = (section, some) => (section?.status === 'no' ? false : some ? true : section?.status === 'yes' ? false : null)
+
+function possibleTreatments(h, notes) {
+  const relapse = (h.conditions?.items || []).includes('relapse') ? true : ['yes', 'no'].includes(h.conditions?.status) ? false : null
+  const out = []
+  for (const hct of spread(h.hct?.status === 'yes' ? true : h.hct?.status === 'no' ? false : null))
+    for (const rt of spread(status(h.rt, (h.rt?.sites || []).length)))
+      for (const chemo of spread(status(h.chemo, Object.keys(h.chemo?.agents || {}).length)))
+        for (const surgery of spread(status(h.surgery, (h.surgery?.items || []).some((s) => s !== 'other'))))
+          for (const again of spread(relapse))
+            for (const allLevel of rt ? levelsAfterRadiationForAll(h, notes) : [1]) out.push({ hct, rt, chemo, surgery, relapse: again, allLevel })
+  return out
+}
+
+function levelFor(diagnosis, given, history, content) {
+  if (given.hct) return 3
+  const key = content.diagnosisById[diagnosis].ncsi
+  if (key === 'ALL') return given.relapse ? 3 : given.allLevel
+  const code = `${given.surgery ? 'S' : ''}${given.rt ? 'R' : ''}${given.chemo ? 'C' : ''}`
+  if (!code) return null
+  const row = key === 'RETINO' ? (history.heritable === 'no' && diagnosis !== 'RBB' ? 'RETINO_NONHERITABLE' : 'RETINO_HERITABLE') : key
+  return content.riskLevels.matrix[row][code]
+}
+
+const ALL_NOTES = ['Radiation outside the brain is not covered by the published ALL rule and is placed in Level 3.', 'Exactly 24 Gy is not covered by the published wording and is placed in Level 3.']
+
+/** ALL: Level 2 after brain radiation under 24 Gy, otherwise Level 3. A list that may be incomplete can always hide a Level 3 field. */
+function levelsAfterRadiationForAll(h, notes) {
+  const sites = h.rt?.sites || []
   if (!sites.length) return [2, 3]
-  if (sites.some((s) => !['cranial', 'craniospinal'].includes(s.site))) {
-    notes.push('Radiation outside the brain is not covered by the published ALL rule and is placed in Level 3.')
-    return [3]
+  let possible = [2]
+  for (const s of sites) {
+    const brain = ['cranial', 'craniospinal'].includes(s.site)
+    if (!brain) notes.add(ALL_NOTES[0])
+    if (brain && s.dose === 24) notes.add(ALL_NOTES[1])
+    const own = !brain ? [3] : s.dose == null ? [2, 3] : s.dose < 24 ? [2] : [3]
+    possible = all(possible.flatMap((p) => own.map((o) => Math.max(p, o))))
   }
-  return sites.reduce((worst, s) => {
-    const l = s.dose == null ? [2, 3] : s.dose < 24 ? [2] : [3]
-    if (s.dose === 24) notes.push('Exactly 24 Gy is not covered by the published wording and is placed in Level 3.')
-    return Math.max(...l) > Math.max(...worst) ? l : worst
-  }, [2])
+  return h.rt.status === 'unknown' ? all([...possible, 3]) : possible
 }
 const none = (reason) => ({ level: null, possible: [], notes: [], reason })

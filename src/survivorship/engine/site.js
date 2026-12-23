@@ -7,7 +7,7 @@ export const resourceIds = (level) => String(level.resourceList || '').split(','
  */
 export function assignStratum(available, levels) {
   const has = new Set(available || [])
-  return [...levels].reverse().find((l) => resourceIds(l).every((r) => has.has(r)))?.id ?? levels[0].id
+  return [...levels].reverse().find((l) => resourceIds(l).every((r) => has.has(r)))?.id ?? null
 }
 
 /**
@@ -23,7 +23,7 @@ export function readSite(site, content) {
   return {
     known: Boolean(given || Array.isArray(site?.resources)),
     name: site?.name || '', profile: site?.profile || null,
-    stratum: given || assignStratum(site?.resources, table.length ? table : levels),
+    stratum: given || assignStratum(site?.resources, table.length ? table : levels) || levels[0].id,
     treatmentStratum: (disease) => (site?.treatmentStrata || []).find((s) => s.diseaseCode === disease)?.strataCode || null
   }
 }

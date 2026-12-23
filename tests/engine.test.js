@@ -88,10 +88,10 @@ describe('other recommendations', () => {
     expect(due(history({ rt: rt({ cranial: 24 }) }), 'dxa', 2026, 2060)).toEqual([2026, 2035])
     expect(due(history({ yob: 1995, rt: rt({ cranial: 24 }) }), 'dxa', 2026, 2060)).toEqual([2026])
   })
-  test('pituitary blood tests yearly until 15 years after diagnosis, then shared', () => {
+  test('pituitary blood tests yearly until 15 years after diagnosis or radiation, whichever is later, then shared', () => {
     const h = history({ rt: rt({ cranial: 30 }) })
-    expect(row(h, 'cortisol').cell(2033).status).toBe('due')
-    expect(row(h, 'cortisol').cell(2034).status).toBe('shared')
+    expect(row(h, 'cortisol').cell(2035).status).toBe('due')
+    expect(row(h, 'cortisol').cell(2036).status).toBe('shared')
   })
   test('lung function tests are not advised; bleomycin alone is not an IGHG lung risk', () => {
     expect(row(history({ rt: rt({ chest: 20 }) }), 'pft').cell(2026).status).toBe('not')
@@ -101,11 +101,11 @@ describe('other recommendations', () => {
     const h = history({ yob: 2000, chemo: chemo({ doxorubicin: 60 }), mods: { 2027: { pregnant: true } } })
     expect(due(h, 'pregnancy_echo', 2026, 2029)).toEqual([2027])
   })
-  test('growth checks stop when growth is complete', () => {
+  test('growth checks stop when growth and puberty are complete', () => {
     const h = history({ rt: rt({ cranial: 18 }) })
     expect(row(h, 'growth_puberty').cell(2026).status).toBe('due')
     expect(row(h, 'growth_puberty').cell(2029).status).toBe('none')
-    expect(row({ ...h, mods: { 2026: { growing: false } } }, 'growth_puberty')?.cell(2026).status ?? 'none').toBe('none')
+    expect(row({ ...h, mods: { 2026: { growing: false, puberty_complete: true } } }, 'growth_puberty')?.cell(2026).status ?? 'none').toBe('none')
   })
   test('a test asked for by two topics appears once, at the higher frequency', () => {
     const rows = buildPlan(history({ rt: rt({ tbi: 12 }), hct: { status: 'yes', type: 'allogeneic' } }), c).rows
