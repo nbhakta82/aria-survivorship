@@ -217,6 +217,7 @@ function print() {
 .ag-top {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   min-height: 76px;
@@ -359,6 +360,9 @@ function print() {
   }
 }
 @media (max-width: 359.98px) {
+  .ag-top {
+    gap: 0.25rem;
+  }
   .ag-top__logo img {
     width: 100px;
   }

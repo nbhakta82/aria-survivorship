@@ -44,4 +44,4 @@ const print = (close) => { close(); setTimeout(() => window.print(), 150) }
     </template>
   </ModalDialog>
 </template>
-<style scoped>.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; } .linkrow { display: flex; flex-wrap: wrap; gap: 1rem; } .qr { width: 12rem; }</style>
+<style scoped>.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; } .linkrow { display: flex; flex-wrap: wrap; gap: 1rem; } .qr { flex: none; }</style>

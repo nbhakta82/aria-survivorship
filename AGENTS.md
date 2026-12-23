@@ -51,6 +51,7 @@ The MURAL and the workshop report are ideas, not sources. Something that appears
 - `src/survivorship/` must not import from `src/host/`.
 - `src/survivorship/aria/` is the only place that knows the names of ARIA's stores.
 - Keep library versions as pinned.
+- Test in Playwright's own browsers (`npx playwright install chromium webkit firefox`), hidden. Never start or close the person's own Chrome, Safari or Edge: it opens windows and "download in progress" questions on their screen.
 
 ## Before asking for approval
 

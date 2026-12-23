@@ -92,6 +92,7 @@ input.form-control:focus { background-color: #fff !important; }
 .form-control, .form-select { padding: 0.5rem 0.75rem; }
 .form-select { padding-right: 2.25rem; }
 .form-select:focus { border: 1px solid #712d91; box-shadow: none !important; }
+.form-select:focus-visible { outline: 3px solid #4871b7; outline-offset: 2px; }
 .form-control-sm, .form-select-sm { padding: 0.25rem 0.75rem; font-size: 0.9rem; }
 .form-select-sm { padding-right: 2.25rem; }
 .btn { text-decoration: none !important; }

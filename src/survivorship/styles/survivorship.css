@@ -75,7 +75,7 @@
 .cell-strong { background: #b8d5a2; font-weight: 600; } .cell-moderate { background: #fdecb8; font-weight: 600; } .cell-none { background: #e9ecef; }
 .ag-surv fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .ag-surv legend { font-size: 1.2rem; font-weight: 600; float: none; margin-bottom: .5rem; } .ag-surv .form-label { font-weight: 600; margin-bottom: .25rem; } .ag-surv .form-check-input { width: 1.2em; height: 1.2em; background-color: #fff; border-color: #6c757d; } .ag-surv .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); } .ag-surv .form-check { margin-bottom: .35rem; min-height: 1.75rem; } .ag-surv .form-check-label { padding-left: .25rem; }
 .s-yesno { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid #6c757d; border-radius: .35rem; overflow: hidden; } .s-yesno button { border: 0; background: #fff; padding: .4rem .9rem; min-height: 40px; font-weight: 600; color: #343a40; } .s-yesno button + button { border-left: 1px solid #6c757d; } .s-yesno button[aria-pressed='true'] { background: var(--s-primary); color: #fff; }
-.ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog::backdrop { background: #2129; }
+.ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog .d-flex { flex-wrap: wrap; } .ag-surv dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; } .ag-surv dialog .d-flex:first-child { flex-wrap: nowrap; } .ag-surv dialog::backdrop { background: #2129; }
 @media (max-width: 767.98px) { .s-swipe::before { content: 'Swipe the table to see more \2192'; display: block; font-size: .9rem; color: var(--s-muted); position: sticky; left: 0; } }
 @media (max-width: 575.98px) {
   .s-tabs { flex-wrap: wrap; }
@@ -87,7 +87,7 @@
 }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } }
-@media print { .ag-surv { padding: 0; } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
+@media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */
 .s-live-enter-active { transition: background-color 1.2s ease-out, opacity .25s; } .s-live-enter-from { background-color: #fdecb8; opacity: 0; }

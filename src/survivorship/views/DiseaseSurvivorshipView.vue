@@ -51,6 +51,7 @@ const changed = computed(() => {
 })
 const tab = computed(() => (route.query.tab === 'risks' ? 'risks' : 'schedule'))
 const setTab = (t) => stay(router, { query: { ...route.query, tab: t } })
+async function otherTab() { const next = tab.value === 'risks' ? 'schedule' : 'risks'; await setTab(next); document.getElementById(`d-tab-${next}`)?.focus({ preventScroll: true }) }
 const chosen = ref('')
 const current = computed(() => outlook.value.assessments.find((a) => a.topic.id === chosen.value) || outlook.value.assessments[0])
 const sort = ref('system')
@@ -96,7 +97,7 @@ function makePlan() {
           </div>
           <section class="s-card prep" aria-labelledby="prep"><h3 id="prep">Preparing your patient for long-term follow-up</h3><ul class="list-unstyled"><li v-for="t in ['Give the patient a treatment summary','Create a survivorship care plan','Discuss the plan with the patient and family']" :key="t"><i class="fas fa-check me-2" aria-hidden="true"></i>{{ t }}</li></ul><button type="button" class="btn btn-primary" @click="makePlan">Generate a survivorship care plan</button><p class="s-small s-muted mt-2 mb-2">The doses of this plan are carried over.</p><RouterLink :to="{ name: 'surv-resources' }">More survivorship resources</RouterLink></section>
         </div>
-        <div class="s-tabs" role="tablist" aria-label="Survivorship views"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
+        <div class="s-tabs" role="tablist" aria-label="Survivorship views" @keydown.left.right.prevent="otherTab"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :id="`d-tab-${t[0]}`" :tabindex="tab === t[0] ? 0 : -1" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
         <p v-show="changed" class="s-note" role="status"><strong>With this radiation.</strong> {{ changed }}</p>
         <template v-if="tab === 'schedule'">
           <div class="mb-3" style="max-width:16rem"><label class="form-label" for="d-sort">Sort by</label><select id="d-sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option></select></div>
