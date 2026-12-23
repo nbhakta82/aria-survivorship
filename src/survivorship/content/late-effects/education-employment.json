@@ -20,12 +20,28 @@
   "summary": "Some survivors need extra help at school or finding and keeping work, especially after a brain tumor or treatment directed at the brain.",
   "riskFactors": [
     {
-      "text": "CNS tumor or CNS-directed treatment",
+      "text": "CNS tumor",
       "evidence": "Level B for education; Level A for employment"
+    },
+    {
+      "text": "CNS-directed treatment",
+      "evidence": "Existing guidelines and expert opinion for education; Level A for employment"
     },
     {
       "text": "Impaired neurocognitive function",
       "evidence": "Level A"
+    },
+    {
+      "text": "Education: parents with a lower level of education; in some regions, non-white race or immigration status",
+      "evidence": "Level B; Level A for specific regions"
+    },
+    {
+      "text": "Employment: lower education or any late effect",
+      "evidence": "Level A"
+    },
+    {
+      "text": "Employment: female sex, second cancer or relapse, psychological distress, physical disability",
+      "evidence": "Level B"
     }
   ],
   "filters": [
@@ -66,7 +82,7 @@
   "surveillance": [
     {
       "test": "education_work_review",
-      "text": "Ask about school each year until education is complete, and about work and career plans from adolescence",
+      "text": "Ask about school at every follow-up visit, and at least once a year, from diagnosis until education is complete. Ask about career plans and work at every visit from adolescence. The survivor or a parent can report",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Expert opinion, strong recommendation",

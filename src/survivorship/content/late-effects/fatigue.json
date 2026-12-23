@@ -69,7 +69,7 @@
   "actions": [
     "If fatigue is likely, use a validated measure (for example PROMIS Pediatric Fatigue or PedsQL Multidimensional Fatigue Scale).",
     "Look for a medical cause.",
-    "Refer to a fatigue specialist, psychologist or physiotherapist. Physical activity and education help; relaxation, mindfulness and cognitive behavioral therapy may help."
+    "If a validated measure confirms fatigue and no medical cause is found: refer to a fatigue specialist, psychologist or physiotherapist. Useful: physical activity and education about fatigue (level B); relaxation, mindfulness, cognitive behavioral therapy and adventure-based training (level C)."
   ],
   "considerations": [],
   "ros": [

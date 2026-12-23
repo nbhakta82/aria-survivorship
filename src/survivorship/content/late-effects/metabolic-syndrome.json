@@ -17,7 +17,7 @@
     "url": "https://www.ighg.org/guidelines/topics/metabolic-syndrome/",
     "citation": "van den Oever SR, et al. Eur J Endocrinol 2025;192(4):S27-S40"
   },
-  "summary": "Radiation to the brain or whole body raises the risk of high blood pressure, high lipids, diabetes and weight gain, which together lead to heart disease.",
+  "summary": "Radiation to the brain or whole body raises the risk of metabolic syndrome: high blood pressure, high lipids, high blood glucose and a large waist. These raise the risk of heart disease and type 2 diabetes.",
   "riskFactors": [
     {
       "text": "Cranial or craniospinal radiation",
@@ -178,7 +178,9 @@
     "When one part is abnormal, look for the others, refer for treatment, and consider an endocrinologist."
   ],
   "considerations": [
-    "Counsel on healthy lifestyle and consider referral to a dietitian."
+    "Counsel on healthy lifestyle and consider referral to a dietitian or lifestyle coach.",
+    "After brain or whole body radiation, consider testing more often, up to once a year.",
+    "IGHG uses the NCEP ATP III definition of metabolic syndrome."
   ],
   "ros": [
     "weight_change"

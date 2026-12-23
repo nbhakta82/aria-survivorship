@@ -24,7 +24,7 @@
       "evidence": "Level C"
     },
     {
-      "text": "Ifosfamide, or busulfan or melphalan conditioning",
+      "text": "Ifosfamide; busulfan with cyclophosphamide, or fludarabine with melphalan, before a transplant",
       "evidence": "Expert opinion"
     },
     {
@@ -136,7 +136,7 @@
       "text": "Height and pubertal stage, including testicular volume, until puberty is complete",
       "strength": "strong",
       "basis": "ighg",
-      "evidence": "Expert opinion",
+      "evidence": "Expert opinion. IGHG gives no interval: yearly is a placeholder",
       "when": {
         "all": [
           {
@@ -205,10 +205,10 @@
     },
     {
       "test": "sexual_history",
-      "text": "Take a sexual history",
+      "text": "Take an appropriate sexual history and advise on the risk of sexual dysfunction",
       "strength": "strong",
       "basis": "ighg",
-      "evidence": "Expert opinion",
+      "evidence": "Expert opinion. IGHG gives no interval and no age: every visit, and only after puberty, are local choices",
       "when": {
         "all": [
           {
@@ -244,11 +244,11 @@
   "tables": [],
   "actions": [
     "Refer to pediatric endocrinology if there are no signs of puberty by age 14 or puberty does not progress.",
-    "Refer to male reproductive medicine when sperm count is 5 million per ml or lower, when the survivor is seeking to become a father, or after 6 months of trying to conceive.",
+    "Refer to male reproductive medicine when sperm count is 5 million per ml or lower, when the survivor is seeking to become a father, or after 6 months of trying to conceive. Sperm freezing can be discussed there if not already done.",
     "Refer when results suggest low testosterone or there are symptoms of sexual dysfunction."
   ],
   "considerations": [
-    "Testicular volume, FSH and inhibin B may be used when semen analysis is not possible, but can mislead.",
+    "Testicular volume, FSH and inhibin B may be used when the survivor wants to know about fertility but semen analysis is declined or not possible, but can mislead.",
     "Measure LH with testosterone when there are signs of low testosterone, earlier low-normal or borderline results, or an early morning sample is not possible."
   ],
   "ros": [
@@ -257,5 +257,8 @@
   "exam": [
     "genitourinary"
   ],
-  "openQuestions": []
+  "openQuestions": [
+    "IGHG names busulfan with cyclophosphamide, and fludarabine with melphalan, before a transplant (p 18). The tool counts busulfan or melphalan alone, with or without a transplant, and does not list fludarabine. Is this right?",
+    "Which interval should be used for growth and pubertal stage? IGHG gives none (p 19); yearly is a placeholder."
+  ]
 }

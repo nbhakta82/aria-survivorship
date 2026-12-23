@@ -133,7 +133,7 @@
       "text": "After carboplatin: hearing test every 4 to 6 months for 2 years, then every year until 5 years after treatment, then as clinically indicated. Less often may do where resources are limited",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (yearly in years 3 to 5, every 4 to 6 months before that); retinoblastoma v1.4, p 70",
+      "evidence": "ARIA AMG low-grade glioma v1.4, p 80 (every 4 to 6 months in years 1 and 2, then yearly in years 3 to 5); retinoblastoma v1.4, p 70 (hearing test at follow-up visits, no interval given)",
       "when": {
         "all": [
           {
@@ -171,7 +171,8 @@
     "Refer to audiology for symptoms of hearing loss, tinnitus, or a hearing threshold worse than 15 dB (1000 to 8000 Hz)."
   ],
   "considerations": [
-    "Children under 6 need testing by an audiologist."
+    "Children under 6 need testing by an audiologist.",
+    "Tell survivors about hearing loss and tinnitus. Tinnitus is a risk after cisplatin, with or without high-dose carboplatin (level C), and after 30 Gy or more to the head or brain (expert opinion)."
   ],
   "ros": [
     "hearing"
@@ -181,6 +182,7 @@
   ],
   "openQuestions": [
     "After carboplatin without cisplatin the ARIA guidelines ask for hearing tests but give no schedule beyond 5 years. \"As clinically indicated\" is shown after that. Is this right?",
-    "After cisplatin the ARIA medulloblastoma (p 62) and neuroblastoma (p 89) guidelines ask for a yearly hearing test for 5 years; IGHG gives an interval by age (every 2 years from age 6, every 5 years from 13). IGHG is followed. Should the ARIA interval apply in the first 5 years?"
+    "After cisplatin the ARIA medulloblastoma (p 62) and neuroblastoma (p 89) guidelines ask for a yearly hearing test for 5 years, and the osteosarcoma guideline (p 49) for one every 6 months only if the result at the end of treatment is abnormal; IGHG gives an interval by age (every 2 years from age 6, every 5 years from 13). IGHG is followed. Should the ARIA interval apply in the first 5 years?",
+    "The retinoblastoma guideline (p 70) asks for hearing tests at follow-up visits but gives no interval. The low-grade glioma schedule is used for every cancer treated with carboplatin and no cisplatin. Is this right?"
   ]
 }

@@ -79,7 +79,9 @@
     "Investigate promptly when there are new or worsening headaches, vomiting, seizures, balance problems, or changes in thinking, movement, sensation or behavior."
   ],
   "considerations": [
-    "IGHG publishes a survivor brochure on meningioma screening to support the decision."
+    "IGHG publishes a survivor brochure on meningioma screening to support the decision.",
+    "Tell survivors which symptoms to report: headaches that are severe or get worse, nausea and vomiting, seizures, balance problems, or changes in thinking, movement, sensation or behavior.",
+    "IGHG asks for the history and examination at every long-term follow-up visit, which may be 1 to 5 years apart. It does not ask for yearly visits."
   ],
   "ros": [
     "headache",

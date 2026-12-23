@@ -89,10 +89,10 @@
     },
     {
       "test": "menstrual_history",
-      "text": "Ask about periods and symptoms of ovarian insufficiency at each visit after puberty",
+      "text": "Detailed history and physical examination after puberty: ask about absent or irregular periods and other symptoms of ovarian insufficiency",
       "strength": "strong",
       "basis": "ighg",
-      "evidence": "Expert opinion",
+      "evidence": "Expert opinion. IGHG gives no interval: every visit is a local choice",
       "when": {
         "all": [
           {
@@ -171,7 +171,8 @@
   ],
   "considerations": [
     "Take blood after stopping the contraceptive pill or hormone replacement, ideally after two months without the pill. Without periods: any day. With irregular periods: day 2 to 5 of the cycle.",
-    "AMH is not recommended as the main test. From age 25 it may be reasonable alongside FSH and estradiol when periods are disturbed or the survivor asks about fertility."
+    "AMH is not recommended as the main test. From age 25 it may be reasonable alongside FSH and estradiol when periods are disturbed or the survivor asks about fertility.",
+    "IGHG definition of premature ovarian insufficiency: before age 40, no periods for at least 4 months and two FSH results in the menopausal range."
   ],
   "ros": [
     "menstrual"

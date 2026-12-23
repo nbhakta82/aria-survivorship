@@ -44,7 +44,7 @@
   "surveillance": [
     {
       "test": "psychosocial_review",
-      "text": "Ask about mood, worry, distressing memories, self-harm and wish for support at every visit",
+      "text": "Ask at every visit, from the first follow-up visit and for life, about mood, worry, distressing memories, thoughts of self-harm or suicide, and wish for support. A parent can report when appropriate",
       "strength": "strong",
       "basis": "ighg",
       "evidence": "Level C evidence, strong recommendation",
@@ -60,10 +60,12 @@
   "tables": [],
   "actions": [
     "Severe problems or thoughts of self-harm: refer immediately to a mental health professional or crisis service.",
-    "Other symptoms: prompt referral for assessment with a validated measure.",
+    "Other symptoms: prompt referral for assessment by a mental health professional, with a validated measure completed by the survivor or a parent.",
     "Cognitive behavioral therapy is recommended for anxiety, depression and post-traumatic stress."
   ],
-  "considerations": [],
+  "considerations": [
+    "Mental health problems can already be present at diagnosis or start during treatment. Ask then too."
+  ],
   "ros": [
     "mood"
   ],
