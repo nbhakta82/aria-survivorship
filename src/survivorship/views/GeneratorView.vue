@@ -102,6 +102,8 @@ const asked = ref(false)
 const live = computed(() => (asked.value ? check() : []))
 const canSkip = computed(() => live.value.length > 0 && live.value.every((p) => p.skip))
 async function submit() {
+  const unclear = document.querySelector('form [aria-invalid="true"]')
+  if (unclear) { goTo(unclear.id); return }
   asked.value = true
   if (live.value.length) { await nextTick(); errorBox.value.focus(); return }
   track('Survivorship care plan', editing ? 'changed' : 'created')

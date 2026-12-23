@@ -8,6 +8,7 @@ import { followUpLevel } from '../src/survivorship/engine/ncsi.js'
 import { encodePlan, decodePlan } from '../src/survivorship/engine/codec.js'
 import { readSite } from '../src/survivorship/engine/site.js'
 import { ariaSite } from '../src/survivorship/aria/site.js'
+import { readDose } from '../src/survivorship/engine/number.js'
 import { likelyExposures } from '../src/survivorship/engine/estimate.js'
 
 const none = { status: 'no', items: [] }
@@ -315,4 +316,9 @@ test('craniospinal radiation with a boost counts the highest dose to an organ, n
   expect(doseToOrgan('brain', { history: h, content: c }).map((s) => s.total)).toEqual([23.4, 54])
   expect(topic('ototoxicity', h).tier.id).toBe('risk')
   expect(followUpLevel(h, c).level).toBe(3)
+})
+
+test('doses typed with a comma are read as written, or questioned', () => {
+  for (const [text, dose] of [['37,5', 37.5], ['37.5', 37.5], ['0,125', 0.125], ['.5', 0.5], ['1200', 1200], ['1 200', 1200], ['1,200.5', 1200.5], ['1,200,000', 1200000], ['', null]]) expect([text, readDose(text)]).toEqual([text, dose])
+  for (const text of ['1,200', '12a', '-3', '1.2.3', '1e5']) expect(readDose(text)).toBeUndefined()
 })

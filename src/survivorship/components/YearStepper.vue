@@ -16,7 +16,7 @@ const label = (y) => (followUpYear(props.history, y) !== null ? `Year ${followUp
   </nav>
 </template>
 <style scoped>
-.stepper { display: flex; align-items: stretch; gap: .35rem; }
+.stepper { display: flex; flex-wrap: wrap; align-items: stretch; gap: .35rem; }
 .arrow { border: 0; background: var(--s-slate); color: #fff; border-radius: .35rem; min-width: 40px; min-height: 44px; } .arrow:disabled { background: #adb5bd; }
-.step { flex: 1 1 0; min-width: 0; border: 2px solid var(--s-slate); background: #fff; border-radius: .5rem; padding: .35rem .3rem; line-height: 1.25; } .step span { display: block; white-space: nowrap; font-size: .8rem; color: var(--s-muted); } .step.on { background: var(--s-dark); border-color: var(--s-dark); color: #fff; } .step.on span { color: #fff; }
+.step { flex: 1 1 4rem; min-width: 0; border: 2px solid var(--s-slate); background: #fff; border-radius: .5rem; padding: .35rem .3rem; line-height: 1.25; } .step span { display: block; white-space: nowrap; font-size: .8rem; color: var(--s-muted); } .step.on { background: var(--s-dark); border-color: var(--s-dark); color: #fff; } .step.on span { color: #fff; }
 </style>

@@ -20,6 +20,12 @@ export async function stay(router, to, how = 'replace') {
   requestAnimationFrame(() => window.scrollTo({ left, top, behavior: 'instant' }))
 }
 
+/** On a phone the details are below the list: go there after a choice, once the page has settled. */
+export function showOnSmallScreen(id) {
+  if (window.innerWidth >= 992) return
+  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })))
+}
+
 /** ARIA's router takes a # for a place on the page and then does not go to the top of a new page. */
 export function useTopOfPage() {
   onMounted(() => window.scrollTo({ left: 0, top: 0, behavior: 'instant' }))

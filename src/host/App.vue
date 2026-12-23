@@ -65,6 +65,7 @@ watch(
 }
 #app > main {
   flex: 1;
+  min-height: 80vh;
 }
 #app > main:focus {
   outline: none;

@@ -1,6 +1,6 @@
 <script setup>
 // Show/hide menu (disclosure pattern): Tab moves through it, Escape closes it.
-import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 defineProps({
@@ -13,6 +13,19 @@ const id = useId()
 const root = ref(null)
 const button = ref(null)
 const open = ref(false)
+
+async function place() {
+  const panel = document.getElementById(id)
+  panel.style.transform = ''
+  if (!open.value) return
+  await nextTick()
+  const box = panel.getBoundingClientRect()
+  const wide = document.documentElement.clientWidth
+  const shift = box.right > wide - 12 ? Math.max(wide - 12 - box.right, 12 - box.left) : box.left < 12 ? 12 - box.left : 0
+  panel.style.transform = shift ? `translateX(${shift}px)` : ''
+  panel.style.maxHeight = `${Math.max(200, window.innerHeight - box.top - 12)}px`
+}
+watch(open, place)
 
 function close() {
   open.value = false

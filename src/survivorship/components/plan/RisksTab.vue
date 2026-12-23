@@ -1,12 +1,14 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
+import { showOnSmallScreen } from '../../address.js'
 import SystemRiskList from '../SystemRiskList.vue'
 import TopicSummary from '../TopicSummary.vue'
 const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true }, code: { type: String, required: true }, topic: { type: String, default: '' } })
 const emit = defineEmits(['select'])
 const all = computed(() => [...props.plan.atRisk, ...props.plan.possible])
 const chosen = computed(() => all.value.find((a) => a.topic.id === props.topic) || all.value[0])
-function select(id) { emit('select', id); if (window.innerWidth < 992) requestAnimationFrame(() => document.getElementById('topic-detail')?.scrollIntoView({ behavior: 'smooth' })) }
+const select = (id) => (id === chosen.value?.topic.id ? showOnSmallScreen('topic-detail') : emit('select', id))
+watch(() => props.topic, () => showOnSmallScreen('topic-detail'), { flush: 'post' })
 </script>
 <template>
   <div class="s-two">
@@ -18,4 +20,3 @@ function select(id) { emit('select', id); if (window.innerWidth < 992) requestAn
     <div id="topic-detail" class="s-sticky detail"><TopicSummary v-if="chosen" :assessment="chosen" :history="plan.history" :year="year" :back-to-plan="code" /></div>
   </div>
 </template>
-<style scoped>@media (min-width: 992px) { .detail { max-height: calc(100vh - 2rem); overflow: auto; } }</style>

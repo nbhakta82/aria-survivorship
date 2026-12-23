@@ -60,7 +60,7 @@ const outline = computed(() => {
   }[section.value]
 })
 function jump(n) {
-  const heads = [...document.querySelectorAll(`[data-panel="${section.value}"] h3`)]
+  const heads = [...document.querySelectorAll(`[data-panel="${section.value}"] h3, [data-panel="${section.value}"] caption`)]
   const list = section.value === 'surveillance' ? heads : [document.querySelector(`[data-panel="${section.value}"]`), ...heads]
   list[n]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
