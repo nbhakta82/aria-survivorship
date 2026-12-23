@@ -50,7 +50,7 @@ const feedbackUrl = computed(() => {
         &copy; Copyright {{ year }}. St. Jude Children's Research Hospital, a not-for-profit, section 501(c)(3).
       </p>
     </div></div>
-    <a class="ag-feedback" :href="feedbackUrl" target="_blank" rel="noopener">
+    <a v-if="route.name !== 'host-review'" class="ag-feedback" :href="feedbackUrl" target="_blank" rel="noopener">
       <i class="far fa-question-circle" aria-hidden="true"></i> <span class="ag-feedback__text">Feedback</span>
       <span class="visually-hidden">(opens GitHub in a new tab)</span>
     </a>

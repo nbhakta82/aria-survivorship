@@ -25,6 +25,7 @@ The browser tests need `npm run build` first, and once per computer `npx playwri
 | `tests/pdf.test.js` | The PDF |
 | `tests/content-pages.test.js` | Topic pages and tools |
 | `tests/design.test.js` | Only ARIA's text sizes and weights |
+| `tests/review.test.js` | The questions for experts: every open question is asked, each can be decided from the page, notes are required |
 | `tests/rules.test.js` | The rules that can be read from the code: colors, no network, no storage, separate from the stand-in site |
 | `tests/instructions.test.js` | Names, versions, numbers and links in the documents |
 
@@ -32,7 +33,7 @@ There is no measured code coverage, no load test (there is no server) and no tes
 
 ## Taking the tests into ARIA
 
-They need `vitest` 4, `jsdom` and `@vue/test-utils`, and in ARIA's Vite configuration `test: { environment: 'jsdom', include: ['tests/**/*.test.js'] }`. The exact versions are in `package.json`. Take all files except `tests/instructions.test.js`, which compares these documents with the code, and `tests/rules.test.js`, which also reads the stand-in site. The tests import from `../src/survivorship/`: change the path if ARIA keeps the module elsewhere. In `tests/integration.test.js`, replace the imitation of ARIA's router and stores by the real ones.
+They need `vitest` 4, `jsdom` and `@vue/test-utils`, and in ARIA's Vite configuration `test: { environment: 'jsdom', include: ['tests/**/*.test.js'] }`. The exact versions are in `package.json`. Take all files except `tests/instructions.test.js`, which compares these documents with the code, and `tests/rules.test.js` and `tests/review.test.js`, which also read the stand-in site. The tests import from `../src/survivorship/`: change the path if ARIA keeps the module elsewhere. In `tests/integration.test.js`, replace the imitation of ARIA's router and stores by the real ones.
 
 ## Review so far
 

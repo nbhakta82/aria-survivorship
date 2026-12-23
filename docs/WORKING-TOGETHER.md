@@ -7,6 +7,11 @@ For clinicians and designers. You do not need to program.
 
 Everything there is public. **Never include patient information**, also not in screenshots.
 
+## Clinical experts: answer the open questions
+
+https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, download them and send them by email. Nickhill's agent puts them together, and he decides.
+How such questions are written: [rules for questions](../.agents/skills/update-guideline/references/questions.md).
+
 ## Three ways to take part
 
 | You want to | You need |
@@ -62,6 +67,12 @@ Copy a prompt, fill in the gaps, and paste it to your agent.
 **Deal with a comment**
 
 > Follow AGENTS.md. Look at comment number ___ on the project page and propose a change.
+
+**Deal with answers from the review form**
+
+> Follow AGENTS.md. Here are the answers of ______ to the review form (file or issue ___).
+> Put them beside the earlier answers. Show me where experts agree and disagree, and what each change would do for patients.
+> Change nothing until I have decided.
 
 **Finish**
 

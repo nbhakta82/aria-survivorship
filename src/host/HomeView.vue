@@ -21,7 +21,7 @@ const choices = [
     text: 'Start from treatment plan HOD-A-2 and follow the link into survivorship care.'
   },
   { to: '/team', icon: 'fa-users', title: 'Who is working', text: 'The people building and checking this section.' },
-  { to: '/review', icon: 'fa-check-double', title: 'Content to review', text: 'What still needs an expert to look at it.' }
+  { to: '/review', icon: 'fa-check-double', title: 'Questions for experts', text: 'Clinical questions that wait for your answer.' }
 ]
 </script>
 

@@ -6,7 +6,7 @@ A working prototype of the survivorship section for the [ARIA Guide](https://ari
 
 - **Try it:** https://nbhakta82.github.io/aria-survivorship/
 - **See who is working on what:** https://nbhakta82.github.io/aria-survivorship/#/team
-- **Content that needs review:** https://nbhakta82.github.io/aria-survivorship/#/review
+- **Clinical experts, please answer:** https://nbhakta82.github.io/aria-survivorship/#/review
 
 ## For the ARIA software engineer
 
