@@ -8,12 +8,30 @@ A working prototype of the survivorship section for the [ARIA Guide](https://ari
 - **See who is working on what:** https://nbhakta82.github.io/aria-survivorship/#/team
 - **Content that needs review:** https://nbhakta82.github.io/aria-survivorship/#/review
 
+## For the ARIA software engineer
+
+**Start with the [engineering handoff](docs/HANDOFF.md).** It says what is in the tool, how it works, what to take, the work packages, and what is still open.
+
+A front-end module for the existing Vue 3 app. No back end, no new service, no stored data, two small MIT packages.
+
+| Read | For |
+|---|---|
+| [Handoff](docs/HANDOFF.md) | Scope, work packages, release gates, known limits |
+| [Integration guide](docs/INTEGRATION.md) | The code to add, and every place that touches ARIA |
+| [Technical specification](docs/SPECIFICATION.md) | Interface, routes, data formats, rule language, sizes |
+| [Architecture](docs/ARCHITECTURE.md) | Diagrams and design decisions |
+| [Security and privacy](SECURITY.md) | Data, threats and controls, policy, checklist |
+| [Accessibility](docs/ACCESSIBILITY.md) | Standard, results, what ARIA must supply |
+| [Testing](docs/TESTING.md) | Tests, and the acceptance test in ARIA |
+| [Changelog](CHANGELOG.md), [third-party notices](THIRD-PARTY-NOTICES.md) | Versions and licenses |
+
+## For clinicians, designers and their AI agents
+
 | I want to | Read |
 |---|---|
 | Comment, or change something with my AI agent | [Working together](docs/WORKING-TOGETHER.md) |
-| Put this into ARIA | [Integration guide](docs/INTEGRATION.md) |
-| Understand the code | [Architecture](docs/ARCHITECTURE.md) |
-| Set the rules for AI agents | [AGENTS.md](AGENTS.md) |
+| See, build or test the proposed screen changes | [Proposals for the screens](docs/UI-PROPOSALS.md), [mock-ups](https://nbhakta82.github.io/aria-survivorship/proposals/) |
+| Know the rules for AI agents | [AGENTS.md](AGENTS.md) |
 
 ## Run it on your computer
 
@@ -24,7 +42,7 @@ npm ci
 npm run dev
 ```
 
-`npm run check` runs every check.
+`npm run check` runs every check. More in [Testing](docs/TESTING.md).
 
 ## Sources
 

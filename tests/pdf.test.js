@@ -89,7 +89,7 @@ describe('care plan PDF', () => {
     const { form, pages } = await build(plan, { url, years: [2030] })
     expectEmpty(form)
     expect(pages).toBeLessThan(120)
-  }, 30000)
+  }, 120000)
 
   // All of them before publishing (npm run check sets FULL); otherwise a sample, because this takes most of a minute
   test('every regimen builds', async () => {

@@ -92,12 +92,13 @@ describe('topic pages', () => {
   })
 
   test('section tab comes from the URL and moves with the arrow keys; back link keeps the plan', async () => {
-    const { wrapper, router } = await open(`${base}/late-effects/cardiomyopathy?section=surveillance&plan=abc`)
+    const { wrapper, router } = await open(`${base}/late-effects/cardiomyopathy?section=surveillance#p=abc`)
     const selected = () => wrapper.find('[role="tab"][aria-selected="true"]')
     expect(selected().text()).toBe('Surveillance')
     await selected().trigger('keydown', { key: 'ArrowRight' })
     await flushPromises()
-    expect(router.currentRoute.value.query).toEqual({ section: 'actions', plan: 'abc' })
+    expect(router.currentRoute.value.query).toEqual({ section: 'actions' })
+    expect(router.currentRoute.value.hash).toBe('#p=abc')
     expect(selected().text()).toBe('Recommended Actions')
     const back = wrapper.findAll('a').find((a) => a.text() === 'Back to the care plan')
     expect(back.attributes('href')).toBe(`${base}/care-plan/view?tab=risks#p=abc`)

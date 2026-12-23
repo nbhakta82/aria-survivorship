@@ -33,7 +33,7 @@ const TABS = [
 ]
 const section = computed(() => (TABS.some((t) => t.id === route.query.section) ? route.query.section : 'background'))
 const select = (tab) => stay(router, { query: { ...route.query, section: tab }, hash: route.hash })
-const planOpen = computed(() => planCode(route) || String(route.query.plan || ''))
+const planOpen = computed(() => planCode(route))
 useTopOfPage()
 
 function onKey(event, i) {

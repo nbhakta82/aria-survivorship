@@ -19,6 +19,8 @@ const router = useRouter()
 const store = useHistoryStore()
 const set = computed(() => content.regimenSetBySlug[route.params.cancer])
 const found = computed(() => (route.params.planId ? content.findRegimen(route.params.planId) : null))
+/** ARIA has a plan that this module does not know. Never show the doses of another plan in its place. */
+const notLinked = computed(() => Boolean(route.params.planId && set.value && found.value?.set !== set.value))
 watch(set, (s) => s && onDisease({ code: s.disease, name: s.name, slug: s.slug }), { immediate: true })
 const ownStratum = computed(() => site.value.treatmentStratum(set.value?.disease))
 const regimen = computed(() => (found.value?.set === set.value ? found.value.regimen : set.value?.regimens.find((r) => r.stratum === ownStratum.value) || set.value?.regimens[0]))
@@ -74,6 +76,13 @@ function makePlan() {
 <template>
   <div class="ag-surv">
     <p v-if="!set" class="s-note">There is no survivorship content for this cancer yet. <RouterLink :to="{ name: 'surv-generator' }">Enter the treatment by hand</RouterLink>.</p>
+    <section v-else-if="notLinked" class="s-card" role="alert">
+      <h2>Plan {{ route.params.planId }} is not linked to survivorship care yet</h2>
+      <p>No doses or recommendations are shown, because they would belong to another plan. Choose the treatment that was given, or enter it by hand.</p>
+      <label for="d-any" class="form-label">Treatment given for {{ set.name }}</label>
+      <select id="d-any" class="form-select mb-3" @change="open(set.regimens.find((r) => r.id === $event.target.value))"><option value="">Select</option><optgroup v-for="s in strata" :key="s" :label="/^[A-E]$/.test(s) ? `Stratum ${s}` : s"><option v-for="r in set.regimens.filter((x) => x.stratum === s)" :key="r.id" :value="r.id">{{ r.id }}: {{ r.name }}</option></optgroup></select>
+      <RouterLink class="btn btn-outline-primary" :to="{ name: 'surv-generator' }">Enter the treatment by hand</RouterLink>
+    </section>
     <div v-else class="s-side">
       <aside class="s-dark" aria-label="Treatment plan">
         <h2 class="s-dark-head">Find survivorship care</h2>

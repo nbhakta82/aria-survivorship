@@ -67,6 +67,18 @@ describe('inside ARIA', () => {
     expect(document.querySelector('#d-p').value).toBe('MED-B-1')
   })
 
+  test('a plan of ARIA that is not linked yet shows no doses of another plan', async () => {
+    const { router } = await start('/low-grade-glioma/survivorship/LGG-C-2')
+    expect(document.querySelector('[role=alert]').textContent).toContain('LGG-C-2 is not linked')
+    expect(document.querySelectorAll('.s-dose, .s-table')).toHaveLength(0)
+    const given = document.querySelector('#d-any'); given.value = 'LGG-P-CARBO'; given.dispatchEvent(new Event('change'))
+    await settle()
+    expect(router.currentRoute.value.params.planId).toBe('LGG-P-CARBO')
+    expect(document.querySelector('.s-dose').textContent).toContain('Carboplatin')
+    await router.push('/osteosarcoma/survivorship/HOD-C-3'); await settle() // a plan of another cancer
+    expect(document.querySelector('[role=alert]').textContent).toContain('HOD-C-3 is not linked')
+  })
+
   test('a choice does not throw the user to the top of the page', async () => {
     await start('/hodgkin-lymphoma/survivorship')
     window.scrollY = 600
@@ -115,7 +127,7 @@ describe('inside ARIA', () => {
 
   test('the treatment history is never in the part of the address that a server receives, nor in browser storage', async () => {
     const code = encodePlan({ ...emptyHistory(2026), sex: 'female', yob: 2010, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } } })
-    await start(`/care-book/survivorship/care-plan/view?p=${code}`)
+    await start(`/care-book/survivorship/care-plan/view#p=${code}`)
     await settle()
     expect(window.location.search).not.toContain(code.slice(0, 20))
     expect(window.location.hash).toContain(code)
@@ -124,6 +136,8 @@ describe('inside ARIA', () => {
     expect(window.location.search).toContain('tab=overview')
     expect(window.location.hash).toContain(code)
     expect(JSON.stringify({ ...window.localStorage, ...window.sessionStorage })).not.toContain('doxorubicin')
+    await aria.router.push(`/care-book/survivorship/care-plan/view?p=${code}`); await settle() // servers see this part, so it is not read
+    expect(document.body.textContent).not.toContain('300 mg')
   })
 
   test("the entries of ARIA's Survivorship menu find their topic", async () => {

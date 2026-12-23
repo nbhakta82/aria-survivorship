@@ -8,7 +8,7 @@ from helpers import CARDIAC, ROOT, FakeGitHub, Scratch, work, write
 import guard
 
 AREAS = work.load_areas(ROOT)
-DOC = "docs/notes.md"
+DOC = "tools/notes.md"
 
 
 class Guard(Scratch):
@@ -34,6 +34,13 @@ class Guard(Scratch):
         _, problems, _ = self.check([CARDIAC, DOC])
         self.assertEqual(len(problems), 1)
         self.assertIn("checked out by ben", problems[0])
+
+    def test_instructions_are_shared_so_nobody_is_blocked(self):
+        self.hold("content/cardiac", "maria")
+        self.hold("instructions", "ben")
+        _, problems, warnings = self.check([CARDIAC, "docs/HANDOFF.md"])
+        self.assertEqual(problems, [])
+        self.assertIn("ben is also working on instructions", warnings[0])
 
     def test_no_check_out_fails(self):
         _, problems, _ = self.check([CARDIAC])

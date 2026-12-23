@@ -17,8 +17,20 @@ Clinicians and designers in several cities improve this prototype, each with the
 - Never edit or commit on `main`. Never force-push. Never rewrite history.
 - Never edit, delete or run commands in another person's work folder or branch.
 - Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your area.
+- **At every save, review the instructions** (rule of the director of ARIA, 22 December 2026). See "Instructions stay true".
 - For a long piece of work, keep `python3 tools/snapshot.py --every 10` running in the background. It keeps safety copies on this computer without touching the files; `--list` and `--restore ID` bring one back.
 - To get the latest version: `python3 tools/work.py sync`. If it reports a clash, keep both people's intent; if unsure, ask. Never discard the other person's lines.
+
+## Instructions stay true
+
+An ARIA engineer and the rest of the team work from the documents. At every save:
+
+1. The save command lists the documents that your change could make wrong (from `.github/instructions-map.json`). **Read those sections.** Do not answer from memory.
+2. Update what is no longer right: names, numbers, steps, limits, security statements. The documents are shared: you do not need to check them out. Change only the lines your work affects, and keep other people's lines.
+3. Save again and say what you did: `python3 tools/work.py save "what changed" --instructions "what you updated, or why nothing needs changing"`. Give the real reason. Never write one only to get past the check.
+4. A new option, route, package, content format or risk always needs an update. If a new kind of file is not in the map, add it.
+
+GitHub checks the same on every pull request, and `tests/instructions.test.js` compares the documents with the code. `CHANGELOG.md` is written at a release, from the pull requests.
 
 ## Content rules
 
@@ -45,6 +57,10 @@ Decided by the director of ARIA, 22 December 2026. When sources disagree, the fi
 4. **Look, words and behavior of controls:** the live ARIA Guide.
 
 The MURAL and the workshop report are ideas, not sources. Something that appears only there is not shown as a recommendation. `placeholder` marks a gap that the content panel must fill; `cog` marks a Children's Oncology Group value used because neither IGHG nor an AMG gives one.
+
+## Proposed screen changes
+
+`docs/UI-PROPOSALS.md` lists the proposals, their status, and how to build and test each. **Do not build one whose status is not "Approved"**, also not in part. Only the director of ARIA approves. Keep the status up to date when you build one.
 
 ## Code rules
 
