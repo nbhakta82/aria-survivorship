@@ -576,12 +576,31 @@ class Work:
                              f"You can leave a note with: {ME} note \"...\"")
         self.out("Your work folder is up to date with the latest version.")
 
+    def packages_ready(self, folder):
+        """Does this folder, or else the main folder, have every package in the version that is asked for?"""
+        try:
+            asked = json.loads((folder / "package.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return True
+        wanted = {**asked.get("dependencies", {}), **asked.get("devDependencies", {})}
+        for name, version in wanted.items():
+            for place in (folder, self.root):
+                file = place / "node_modules" / name / "package.json"
+                if file.exists():
+                    if json.loads(file.read_text(encoding="utf-8")).get("version") != version:
+                        return False
+                    break
+            else:
+                return False
+        return any((d / "node_modules").is_dir() for d in (folder, self.root))
+
     def run_checks(self, folder):
         if not self.npm or not (folder / "package.json").exists():
             self.out("Checks were not run here (npm is not installed). GitHub will run them.")
             return
         steps = [["run", "check"]]
-        if not any((d / "node_modules").is_dir() for d in (folder, self.root)):
+        if not self.packages_ready(folder):
+            self.out("Installing the packages that this version needs...")
             steps.insert(0, ["ci"])
         self.out("Running the checks (this can take a few minutes)...")
         for step in steps:
