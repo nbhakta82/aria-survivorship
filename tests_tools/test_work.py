@@ -115,6 +115,18 @@ class SaveSyncFinish(Project):
         self.work(self.folder).sync()
         self.assertTrue((self.folder / "docs/new.md").exists())
 
+    def test_the_approved_copy_follows_github_but_never_over_unsaved_work(self):
+        write(self.seed, "docs/new.md", "new\n")
+        self.upstream("new doc")
+        write(self.local, "docs/notes.md", "my unsaved words\n")
+        self.work(self.folder).sync()
+        self.assertFalse((self.local / "docs/new.md").exists())
+        self.assertEqual((self.local / "docs/notes.md").read_text(), "my unsaved words\n")
+        self.assertIn("changed by hand", self.said())
+        sh(self.local, "checkout", "-q", "--", "docs/notes.md")
+        self.work(self.folder).sync()
+        self.assertTrue((self.local / "docs/new.md").exists())
+
     def test_finish_opens_one_pull_request(self):
         write(self.folder, CARDIAC, "better\n")
         w = self.work(self.folder)

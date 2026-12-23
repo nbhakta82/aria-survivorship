@@ -259,6 +259,18 @@ class Work:
                        "If it asks for a password, run: gh auth setup-git")
         if not self.has_ref("origin/main"):
             raise Stop("GitHub has no 'main' branch yet. Ask Nickhill to publish the project first.")
+        self.refresh_main()
+
+    def refresh_main(self):
+        """Bring the folder that shows the approved version up to date, unless it holds unsaved or unsent work."""
+        folder = self.worktree_of("main")
+        if not folder:
+            return
+        behind = self.git("rev-list", "--count", "HEAD..origin/main", cwd=folder).stdout.strip() != "0"
+        if behind and (self.unsaved(folder) or
+                       self.git("merge", "--ff-only", "--quiet", "origin/main", cwd=folder, check=False).returncode):
+            self.out(f"Note: the copy of the approved version in {folder} was changed by hand, so it was not "
+                     "brought up to date. Move those changes to a work folder, or undo them.")
 
     def has_ref(self, ref):
         return self.git("rev-parse", "--verify", "--quiet", ref, check=False).returncode == 0
@@ -336,6 +348,8 @@ class Work:
     # ---- commands
 
     def status(self):
+        if not self.git("fetch", "--prune", "origin", check=False).returncode and self.has_ref("origin/main"):
+            self.refresh_main()
         items, pulls = checkouts(self.gh), self.gh.open_pulls()
         self.out(f"Who is working on what ({self.gh.repo})")
         if not items:
@@ -374,7 +388,7 @@ class Work:
             self.out(f"{area['name']}: {area['description']}")
             for area_id in ids:
                 co = holder(items, area_id)
-                self.out(f"    {area_id:<28}" + (f"taken by {co['person']}" if co else "free"))
+                self.out(f"    {area_id:<46}" + (f"taken by {co['person']}" if co else "free"))
 
     def check_area(self, area):
         found = find_area(area, self.areas)

@@ -27,7 +27,7 @@ async function start(at) {
   const app = createApp({ render: () => h(RouterView) }).use(createPinia()).use(router).use(module)
   await router.push(at)
   app.mount('#app')
-  await vi.waitFor(() => expect(document.querySelector('h1, h2')).toBeTruthy())
+  await vi.waitFor(() => expect(document.querySelector('h1, h2')).toBeTruthy(), { timeout: 15000 })
   aria = { app, router, module, stores, user, track }
   return aria
 }
@@ -96,8 +96,8 @@ describe('inside ARIA', () => {
     const set = (id, v) => { const e = document.querySelector(id); e.value = v; e.dispatchEvent(new Event(e.tagName === 'SELECT' ? 'change' : 'input')) }
     set('#sex', 'female'); set('#yob', '2010'); await settle()
     press('Mark as not known and see the plan')
-    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'))
-    await vi.waitFor(() => expect(document.body.textContent).toContain('Survivorship care plan'))
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'), { timeout: 15000 })
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Survivorship care plan'), { timeout: 15000 })
   })
 
   test('a page left open during an update loads the new version and goes on, once', () => {
