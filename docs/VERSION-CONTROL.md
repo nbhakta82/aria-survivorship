@@ -69,6 +69,6 @@ A OneDrive folder may hold **a copy to read**, and the reports. It is not where 
 
 - Trunk-based: short branches `work/<section>-<login>-<date>`, pull request, merge commit. Branches are deleted after the merge.
 - `main` has two GitHub rulesets. **Checks**, without exception for anybody: pull request, required checks `app`, `tools`, `guard`, `instructions`, `effect`, `rules`; no force-push, no deletion. **Approval**: one review, and the owner's for content and engine; repository admins may bypass this one, because GitHub does not let an author approve his own change.
-- `rules` is a commit status written by `.github/workflows/rules.yml` (`pull_request_target`, approved version of the checker, the change is only read). The others are jobs of `checks.yml` and `guard.yml`.
+- `rules` is a commit status written by `.github/workflows/rules.yml`. It starts after `guard` (`workflow_run`) or when somebody comments an override, always in the approved version, and only reads the change. The others are jobs of `checks.yml` and `guard.yml`.
 - Worktrees: `tools/work.py` makes one for each check-out, under `.worktrees/`. The read-only copy is a worktree on `main`; its `.git` is a file that points to the history outside OneDrive.
 - `gh-pages` is written by the workflow only.

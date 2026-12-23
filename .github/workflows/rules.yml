@@ -1,10 +1,12 @@
 name: rules
 
-# Checks a change against RULES.md. Runs the APPROVED version of the rules and of the checker (pull_request_target),
-# and only reads the change as text, so a change cannot loosen the rules it is judged by. No code of the change is run.
+# Checks a change against RULES.md. Starts after "guard" has run for a pull request, or when somebody writes an override.
+# Both events run the APPROVED version of this file, of the rules and of the checker, and the change is only read as
+# text, so a change cannot loosen the rules it is judged by. No code of the change is run here.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: [guard]
+    types: [completed]
   issue_comment:
     types: [created, edited, deleted]
 
@@ -15,13 +17,13 @@ permissions:
   statuses: write
 
 concurrency:
-  group: rules-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: rules-${{ github.event.workflow_run.head_branch || github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
   evaluate:
     if: >-
-      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
       (github.event.issue.pull_request && contains(github.event.comment.body, 'OVERRIDE R') && github.event.comment.user.type != 'Bot')
     runs-on: ubuntu-latest
     steps:
@@ -29,8 +31,9 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
-      - run: python3 tools/rules.py --pull "$NUMBER"
+      - run: python3 tools/rules.py ${NUMBER:+--pull "$NUMBER"} ${SHA:+--sha "$SHA"}
         env:
-          NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          NUMBER: ${{ github.event.issue.number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
           GH_TOKEN: ${{ github.token }}
           ARIA_REPO: ${{ github.repository }}

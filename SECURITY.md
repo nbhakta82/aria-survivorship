@@ -90,7 +90,7 @@ A software bill of materials (CycloneDX) is attached to each [release](https://g
 - Public. No patient data, passwords or tokens. The save command refuses file types that could hold them, and GitHub's secret scanning and push protection are on.
 - The live prototype runs on GitHub Pages, apart from ARIA. It has no sign-in. Do not enter real patients there.
 - The rules for `main` hold for owners too: nobody can push to it, skip a required check, or delete it. An owner can merge without a second reviewer. **The limit:** an AI agent that works through the director's account could technically write an override. The rules forbid it; a separate account for agents would prevent it.
-- `rules.yml` runs with write access to comments and statuses, on the approved version of the code. It reads the change as text and never runs it.
+- `rules.yml` runs with write access to comments and statuses, on the approved version of the code (`workflow_run`; GitHub's protection against `pull_request_target` stays on). It reads the change as text and never runs it.
 - Workflows use GitHub's own short-lived token. Actions are pinned to major versions, not to commit hashes.
 - The comment links to GitHub exist only in the prototype (options `repo` and `review`). They carry the identifier of the content, never the plan.
 

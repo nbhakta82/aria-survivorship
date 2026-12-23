@@ -127,6 +127,15 @@ class SaveSyncFinish(Project):
         self.work(self.folder).sync()
         self.assertTrue((self.local / "docs/new.md").exists())
 
+    def test_notices_a_package_that_is_missing_or_old(self):
+        write(self.folder, "package.json", '{"devDependencies": {"ajv": "8.1.0"}}')
+        ready = lambda: self.work().packages_ready(self.folder)
+        self.assertFalse(ready())
+        write(self.local, "node_modules/ajv/package.json", '{"version": "8.0.0"}')
+        self.assertFalse(ready())
+        write(self.local, "node_modules/ajv/package.json", '{"version": "8.1.0"}')
+        self.assertTrue(ready())
+
     def test_never_works_inside_a_cloud_folder(self):
         cloud = self.tmp / "OneDrive - Hospital" / "tool"
         sh(self.tmp, "clone", "-q", str(self.remote), str(cloud))

@@ -200,9 +200,15 @@ def main(argv=None):
     ap.add_argument("--base", default="origin/main")
     ap.add_argument("--head", default="HEAD")
     ap.add_argument("--pull", type=int, help="number of a pull request; needs GH_TOKEN")
+    ap.add_argument("--sha", help="or the last commit of a pull request")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     args = ap.parse_args(argv)
     try:
+        if args.sha:
+            args.pull = pull_of(GitHub(repo_name(args.root)), args.sha)
+            if not args.pull:
+                print("No open pull request ends with this commit. Nothing to check.")
+                return 0
         if args.pull:
             return check_pull(args)
         rules = json.loads(show(args.root, args.base)(RULES) or (Path(args.root) / RULES).read_text(encoding="utf-8"))
@@ -213,6 +219,13 @@ def main(argv=None):
         return 2
     print(report(found, {}))
     return 1 if found else 0
+
+
+def pull_of(gh, sha):
+    """The open pull request whose last commit this is. An older commit has nothing to be judged for any more."""
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise Stop("That is not a commit.")
+    return next((p["number"] for p in gh.open_pulls() if p["head"]["sha"] == sha), None)
 
 
 def check_pull(args):
