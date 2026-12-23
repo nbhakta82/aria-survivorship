@@ -93,7 +93,7 @@ function useInPlan() {
 </template>
 
 <style scoped>
-.title { font-size: 1.2rem; font-weight: 600; }
+.title { font-size: 1.4rem; font-weight: 600; }
 /* Keeps the screen-reader text in table cells inside the scrolling box */
 .s-scroll { position: relative; }
 .dose { min-width: 4.5rem; max-width: 9rem; min-height: 40px; }

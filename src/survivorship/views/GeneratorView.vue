@@ -28,7 +28,6 @@ if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { s
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 
 const dialog = ref('')
-const problems = ref([])
 const errorBox = ref(null)
 const planId = ref(h.value.regimen || '')
 const notKnown = ref({ diagnosis: editing && !h.value.diagnosis, yod: editing && !h.value.yod, eot: editing && !h.value.eot })
@@ -88,18 +87,28 @@ const range = (e, unit) => (e.min === null ? 'dose not stated' : e.min === e.max
 const isRetino = computed(() => [h.value.diagnosis, ...h.value.otherDiagnoses].some((d) => ['RBU', 'RBB'].includes(d)))
 
 const year = (key, e) => { const v = Number(e.target.value); h.value[key] = e.target.value === '' ? null : v }
+const SECTIONS = { Chemotherapy: ['chemo', 'chemo-none'], 'Radiation therapy': ['rt', 'rt-none'], Surgery: ['surgery', 'surgery-none'], 'Stem cell transplant': ['hct', 'hct-no'], 'Other history that changes the plan': ['conditions', 'conditions-none'] }
+/** What stops the plan. Everything except sex and year of birth can be left as not known. */
+function check() {
+  const out = missingEssentials(h.value).map((x) => (SECTIONS[x]
+    ? { text: x, to: SECTIONS[x][1], skip: () => { h.value[SECTIONS[x][0]].status = 'unknown' } }
+    : { text: x, to: x === 'Year of birth' ? 'yob' : 'sex' }))
+  for (const [key, id, text] of [['diagnosis', 'dx', 'Diagnosis'], ['yod', 'yod', 'Year of diagnosis'], ['eot', 'eot', 'Year treatment ended']]) if (!h.value[key] && !notKnown.value[key]) out.push({ text, to: id, skip: () => { notKnown.value[key] = true } })
+  for (const a of pendingAddOns.value) out.push({ text: `Whether the patient also received ${a.label}`, to: 'add-ons' })
+  return [...out, ...yearProblems(h.value).map((text) => ({ text, to: /radiation/i.test(text) ? 'rt-end' : /diagnosis/i.test(text) ? 'yod' : /treatment/i.test(text) ? 'eot' : 'yob' }))]
+}
+const asked = ref(false)
+const live = computed(() => (asked.value ? check() : []))
+const canSkip = computed(() => live.value.length > 0 && live.value.every((p) => p.skip))
 async function submit() {
-  const gaps = missingEssentials(h.value).map((x) => `${x}: give an answer${['Chemotherapy', 'Radiation therapy', 'Surgery', 'Stem cell transplant', 'Other history that changes the plan'].includes(x) ? ' or tick "I don\'t know"' : ''}.`)
-  if (!h.value.diagnosis && !notKnown.value.diagnosis) gaps.push('Diagnosis: choose one or tick "I don\'t know".')
-  if (!h.value.yod && !notKnown.value.yod) gaps.push('Year of diagnosis: fill in or tick "I don\'t know".')
-  if (!h.value.eot && !notKnown.value.eot) gaps.push('End of treatment: fill in or tick "I don\'t know".')
-  for (const a of pendingAddOns.value) gaps.push(`Say whether the patient received ${a.label}.`)
-  problems.value = [...gaps, ...yearProblems(h.value)]
-  if (problems.value.length) { await nextTick(); errorBox.value.focus(); return }
+  asked.value = true
+  if (live.value.length) { await nextTick(); errorBox.value.focus(); return }
   track('Survivorship care plan', editing ? 'changed' : 'created')
   router.push(planRoute(encodePlan(h.value)))
 }
-function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; problems.value = []; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function skipAll() { live.value.forEach((p) => p.skip()); submit() }
+function goTo(id) { const e = document.getElementById(id); e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true }) }
+function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
 </script>
 <template>
   <div class="ag-surv container">
@@ -125,7 +134,6 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
       </aside>
 
       <form class="s-card" novalidate @submit.prevent="submit">
-        <div v-if="problems.length" ref="errorBox" class="s-note error" role="alert" tabindex="-1"><strong>Before the plan can be made:</strong><ul class="s-list"><li v-for="p in problems" :key="p">{{ p }}</li></ul></div>
         <fieldset>
           <legend>Demographics and diagnosis</legend>
           <div class="fields">
@@ -145,7 +153,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
         <p class="s-muted">Enter total (cumulative) doses. Leave a dose empty if it is not known.</p>
         <ExposureList id="chemo" title="Chemotherapy" none-label="No chemotherapy" add-label="Add a drug" :options="ex.agents" :rows="chemoRows" :status="h.chemo.status" :unit="(id) => content.agentById[id].unit" @status="(v) => setStatus('chemo', v)" @add="(id) => addAgent(id)" @remove="removeAgent" @dose="(id, d) => { h.chemo.agents[id] = { dose: d } }" />
 
-        <div v-for="a in pendingAddOns" :key="a.label" class="s-note warn"><strong>Did this patient also receive {{ a.label }}?</strong><p>The ARIA guideline allows it (page {{ a.pages[0] }}), and it changes the follow-up.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, true)">Yes, add the doses</button><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, false)">No</button></div></div>
+        <div v-for="(a, i) in pendingAddOns" :id="i ? undefined : 'add-ons'" :key="a.label" class="s-note warn"><strong>Did this patient also receive {{ a.label }}?</strong><p>The ARIA guideline allows it (page {{ a.pages[0] }}), and it changes the follow-up.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, true)">Yes, add the doses</button><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, false)">No</button></div></div>
         <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
         <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => { const s = h.rt.sites.find((x) => x.site === id); s.dose = d; delete s.assumed }" />
 
@@ -161,11 +169,16 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
         <ExposureList id="surgery" title="Surgery" none-label="No surgery" add-label="Add an operation" :options="ex.surgeries" :rows="surgeryRows" :status="h.surgery.status" @status="(v) => setStatus('surgery', v)" @add="(id) => addItem('surgery', id)" @remove="(id) => removeItem('surgery', id)" />
 
         <fieldset><legend>Hematopoietic cell transplantation (HCT)</legend>
-          <div class="s-yesno" role="group" aria-label="Transplant"><button v-for="o in [['no','No'],['yes','Yes'],['unknown','I don\'t know']]" :key="o[0]" type="button" :aria-pressed="h.hct.status === o[0]" @click="h.hct = { status: o[0], type: o[0] === 'yes' ? h.hct.type || 'unspecified' : null }">{{ o[1] }}</button></div>
+          <div class="s-yesno" role="group" aria-label="Transplant"><button v-for="o in [['no','No'],['yes','Yes'],['unknown','I don\'t know']]" :id="`hct-${o[0]}`" :key="o[0]" type="button" :aria-pressed="h.hct.status === o[0]" @click="h.hct = { status: o[0], type: o[0] === 'yes' ? h.hct.type || 'unspecified' : null }">{{ o[1] }}</button></div>
           <div v-if="h.hct.status === 'yes'" class="mt-2"><label class="form-label" for="hct-type">Type</label><select id="hct-type" v-model="h.hct.type" class="form-select" style="max-width:26rem"><option v-for="t in ex.hct.filter((t) => t.id !== 'none')" :key="t.id" :value="t.id">{{ t.name }}</option></select></div>
         </fieldset>
         <ExposureList id="conditions" title="Other history that changes the plan" none-label="None of these" add-label="Add a condition" :options="ex.conditions.filter((c) => c.id !== 'rb1')" :rows="conditionRows" :status="h.conditions.status" @status="(v) => setStatus('conditions', v)" @add="(id) => addItem('conditions', id)" @remove="(id) => removeItem('conditions', id)" />
 
+        <div v-if="live.length" ref="errorBox" class="s-note error" role="alert" tabindex="-1">
+          <strong>{{ live.length === 1 ? 'One answer is' : `${live.length} answers are` }} still needed before the plan can be made:</strong>
+          <ul class="s-list my-2"><li v-for="p in live" :key="p.text"><button type="button" class="btn btn-link" @click="goTo(p.to)">{{ p.text }}</button></li></ul>
+          <template v-if="canSkip"><p class="mb-2">You can also go on without them. The plan then shows what depends on them.</p><button type="button" class="btn btn-outline-primary" @click="skipAll">Mark as not known and see the plan</button></template>
+        </div>
         <div class="d-flex flex-wrap gap-3 align-items-center"><button type="submit" class="btn btn-primary btn-lg">See your plan</button><CommentLink id="generator" kind="design" label="Comment on this page" /></div>
       </form>
     </div>

@@ -3,7 +3,7 @@ import { createApp, h, nextTick, reactive } from 'vue'
 import { createPinia } from 'pinia'
 import { createRouter, createWebHistory, RouterView } from 'vue-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { createSurvivorship, ariaSite, diseaseLink, encodePlan, emptyHistory, survivorshipLink, syncDisease } from '../src/survivorship/index.js'
+import { createSurvivorship, reloadIfOutdated, ariaSite, diseaseLink, encodePlan, emptyHistory, survivorshipLink, syncDisease } from '../src/survivorship/index.js'
 
 const Page = { render: () => h('p', 'ARIA page') }
 const ARIA_ROUTES = [
@@ -84,6 +84,33 @@ describe('inside ARIA', () => {
     expect(document.body.textContent).toContain('Changed for this patient')
     expect(stores.resources.resourcesProfile).toHaveLength(2)
     expect(track).toHaveBeenCalledWith('Stratum', 'Stratum D')
+  })
+
+  test('missing answers are listed at the button and can be left as not known in one click', async () => {
+    const { router } = await start('/care-book/survivorship/care-plan/new')
+    const press = (text) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === text).click()
+    press('See your plan'); await settle()
+    const box = document.querySelector('[role=alert]')
+    expect(box.textContent).toContain('10 answers are still needed')
+    expect(document.activeElement).toBe(box)
+    const set = (id, v) => { const e = document.querySelector(id); e.value = v; e.dispatchEvent(new Event(e.tagName === 'SELECT' ? 'change' : 'input')) }
+    set('#sex', 'female'); set('#yob', '2010'); await settle()
+    press('Mark as not known and see the plan')
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-plan'))
+    await vi.waitFor(() => expect(document.body.textContent).toContain('Survivorship care plan'))
+  })
+
+  test('a page left open during an update loads the new version and goes on, once', () => {
+    const store = {}
+    const page = { sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, history: { state: {}, replaceState: vi.fn() }, location: { reload: vi.fn() }, alert: vi.fn() }
+    const gone = new TypeError('Importing a module script failed.')
+    reloadIfOutdated(gone, { fullPath: '/x#p=abc', href: '/x#p=abc' }, null, page)
+    expect(page.history.replaceState).toHaveBeenCalledWith({}, '', '/x#p=abc')
+    reloadIfOutdated(gone, { fullPath: '/x' }, null, page)
+    expect(page.location.reload).toHaveBeenCalledTimes(1)
+    expect(page.alert).toHaveBeenCalled()
+    reloadIfOutdated(new Error('other'), { fullPath: '/x' }, null, page)
+    expect(page.location.reload).toHaveBeenCalledTimes(1)
   })
 
   test('the treatment history is never in the part of the address that a server receives, nor in browser storage', async () => {

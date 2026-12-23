@@ -20,9 +20,9 @@ const count = computed(() => all.value.reduce((n, x) => n + x.questions.length, 
 <template>
   <div class="container py-4">
     <h1>Content to review</h1>
-    <p class="lead fs-6">All clinical content here is a draft taken from published sources. It needs review before it goes near a patient. There are {{ count }} open questions.</p>
+    <p class="lead">All clinical content here is a draft taken from published sources. It needs review before it goes near a patient. There are {{ count }} open questions.</p>
     <div class="form-check"><input id="only" v-model="who" class="form-check-input" type="checkbox"><label class="form-check-label" for="only">Show only items with open questions</label></div>
-    <section v-for="{ g, items } in groups" :key="g" class="mt-4"><h2 class="h4">{{ g }}</h2>
+    <section v-for="{ g, items } in groups" :key="g" class="mt-4"><h2>{{ g }}</h2>
       <article v-for="x in items" :key="x.id" class="card mb-2"><div class="card-body"><div class="d-flex flex-wrap justify-content-between gap-2"><h3 class="h6 mb-1"><RouterLink :to="x.to">{{ x.name }}</RouterLink></h3><span class="badge text-bg-light border">{{ x.status }}</span></div><p class="small mb-2 text-secondary">{{ x.source }}</p><ul v-if="x.questions.length" class="mb-2"><li v-for="q in x.questions" :key="q">{{ q }}</li></ul><a :href="commentUrl(repo, x.id)" target="_blank" rel="noopener" class="small">Answer or comment</a></div></article>
     </section>
   </div>

@@ -29,6 +29,10 @@ def delete(path):
         path.unlink()
 
 
+# Pages load their parts when needed. Someone who had the site open during an update still asks for the old files.
+KEEP_DAYS = 14
+
+
 class Moved(Exception):
     """gh-pages changed while we were publishing."""
 
@@ -63,9 +67,13 @@ def publish_once(repo, target, site=None):
         git(work, "rm", "-rqf", ".")
     try:
         if target == "root":
+            recent = git(work, "log", f"--since={KEEP_DAYS}.days", "--diff-filter=A", "--name-only", "--format=", "--", "assets").split("\n") if exists else []
             for entry in work.iterdir():
-                if entry.name not in (".git", "pr"):
+                if entry.name not in (".git", "pr", "assets"):
                     delete(entry)
+            for old in (work / "assets").glob("*"):
+                if f"assets/{old.name}" not in recent:
+                    delete(old)
             shutil.copytree(site, work, dirs_exist_ok=True,
                             ignore=lambda d, names: ["pr", ".git"] if Path(d) == Path(site) else [])
         else:

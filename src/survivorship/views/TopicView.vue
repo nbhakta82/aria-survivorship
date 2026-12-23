@@ -296,7 +296,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 </template>
 
 <style scoped>
-.panel.off { display: none; } .panel { padding: 1.5rem; } .jump { color: #fff; font-weight: 400; text-decoration: none; padding: .3rem 0; min-height: 32px; } .jump:hover { text-decoration: underline; } .rec { border-bottom: 1px solid #ced4da; padding: 0 0 1rem; margin-bottom: 1rem; }
+.panel.off { display: none; } .panel { padding: 1.5rem; } .jump { color: #fff; text-decoration: none; padding: .3rem 0; min-height: 32px; } .jump:hover { text-decoration: underline; } .rec { border-bottom: 1px solid #ced4da; padding: 0 0 1rem; margin-bottom: 1rem; }
 /* Keeps the screen-reader text in table cells inside the scrolling box */
 .s-scroll { position: relative; }
 .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .15rem 1rem; margin: 0; }
