@@ -36,3 +36,7 @@ Content is data, not code: the engine has no clinical thresholds of its own. Thi
 | `/care-book/survivorship/resources` | Tools and resources | 1 |
 
 `/team` and `/review` belong to the prototype host only.
+
+## How a test gets its dates
+
+`engine/schedule.js` works through the years in order for each test. A test is due when any of its reasons asks for it; once done it counts for all of them. So a reason that starts later cannot hide one that applies now, and two reasons never ask for the same test twice. A test recorded before the end of treatment does not replace the first one afterwards. `tests/combinations.test.js` holds the cases from the independent review; add one there whenever a wrong plan is found.
