@@ -41,7 +41,7 @@ const router = createRouter({
       path: '/review',
       name: 'host-review',
       component: () => import('./ReviewView.vue'),
-      meta: { title: 'Content to review' }
+      meta: { title: 'Questions for clinical experts' }
     },
     { path: '/:pathMatch(.*)*', name: 'host-missing', component: NotInPrototype }
   ],
