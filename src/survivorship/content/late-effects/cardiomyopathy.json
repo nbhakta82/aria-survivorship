@@ -44,7 +44,7 @@
         "any": [
           {
             "doxEq": true,
-            "gte": 250
+            "gte": 200
           },
           {
             "rt": "heart",

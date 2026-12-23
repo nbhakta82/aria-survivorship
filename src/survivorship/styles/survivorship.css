@@ -8,7 +8,7 @@
  * 1rem text, .9rem secondary text and tables, .8rem tags and notes. Weights: 400 text, 600 headings and bold, 800 bands.
  */
 .ag-surv {
-  --s-primary: #712d91; --s-dark: #491367; --s-lilac: #e3d5e9; --s-lilac-soft: #f6f1f8; --s-link: #4871b7; --s-info: #4871b7; --s-info-soft: #dfe8f5;
+  --s-primary: #0066cc; --s-dark: #491367; --s-lilac: #e3d5e9; --s-lilac-soft: #f6f1f8; --s-link: #4871b7; --s-info: #4871b7; --s-info-soft: #dfe8f5;
   --s-green: #3f6b1f; --s-green-soft: #e3eed9; --s-yellow: #fac013; --s-yellow-soft: #fef2cf; --s-red: #c12026; --s-red-soft: #f7dcdd; --s-orange: #ec7c35;
   --s-text: var(--bs-body-color, #000); --s-muted: #495057; --s-line: #ced4da; --s-panel: #fff; --s-slate: #495057;
   color: var(--s-text); padding-bottom: 3rem;
