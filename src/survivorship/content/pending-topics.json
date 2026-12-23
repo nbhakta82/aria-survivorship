@@ -63,7 +63,7 @@
         ]
       },
       "why": "Brain tumor, brain surgery or brain radiation",
-      "note": "IGHG recommendations are in development."
+      "note": "IGHG recommendations are in development. After medulloblastoma, the ARIA guideline asks for neurocognitive testing every year (p 62)."
     },
     {
       "id": "splenic-dysfunction",
@@ -165,7 +165,7 @@
       "id": "fertility-preservation",
       "name": "Fertility preservation",
       "system": "reproductive",
-      "note": "Guidance for before and during treatment (IGHG 2020, pages 41 to 51).",
+      "note": "Guidance for before and during treatment (IGHG 2020, pages 41 to 51). Talks about fertility continue during survivorship: in private, suited to the age, with referral to a fertility specialist when needed. Ask for consent again before stored material is used (pages 50 and 51).",
       "url": "https://www.ighg.org/guidelines/topics/fertility-preservation/"
     },
     {

@@ -2,10 +2,10 @@
   "baseline": [
     {
       "test": "history_physical",
-      "text": "History and physical examination every year. In the first two years after treatment the ARIA guidelines ask for more frequent visits, to look for relapse",
+      "text": "History and physical examination every year. This is a general minimum. In the first years after treatment the ARIA guidelines ask for more frequent visits, to look for relapse; follow the schedule of the guideline for the cancer",
       "strength": "context",
       "basis": "aria-amg",
-      "evidence": "ARIA AMG Hodgkin lymphoma v1.4, pages 76-77 (annually from the third year); retinoblastoma p 70 and low-grade glioma pages 79-80 say the same",
+      "evidence": "ARIA AMGs v1.4: Hodgkin lymphoma p 77 and low-grade glioma pages 79-80, yearly from the third year. Others differ: medulloblastoma p 62, every 6 months from the third year; osteosarcoma p 49, every 6 months in years 2 and 3; neuroblastoma p 89, high risk, every 6 months in years 4 and 5; retinoblastoma pages 70-71, once or twice a year after year 2, and optional for some children after enucleation only",
       "when": {
         "always": true
       },
@@ -307,5 +307,5 @@
     "Survivorship care plan reviewed; updated copy given if needed",
     "If relevant: transition of care plan discussed (for example, pediatric to adult)"
   ],
-  "source": "Structure from the co-design workshops (MURAL section 7.3 and the printed templates). Items linked to a late effect come from the IGHG text or were matched to it, and need clinical review."
+  "source": "Structure from the co-design workshops (MURAL section 7.3 and the printed templates). Items linked to a late effect come from the IGHG text or were matched to it, and need clinical review. Prompts without a late-effect link (for example dental, skin, sun protection, insurance and transition) are local suggestions, not recommendations."
 }
