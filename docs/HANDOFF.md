@@ -85,6 +85,7 @@ Which treatment leads to which risk, test and interval is in the content files. 
 | `scripts/`, `schemas/` | **Yes** | `check-content.mjs` finds broken rules, references and formats (needs `ajv`). `clinical-effect.mjs` shows what a change means for more than 700 invented patients. Run both in ARIA's CI |
 | `tools/guideline.py`, `.agents/skills/` | **Yes**, if ARIA's team will update content | Reads guideline PDFs, compares versions, recalculates doses |
 | `e2e/` | Adapt | Browser tests. They start in the prototype site |
+| `scripts/preview-file.mjs` | No | Writes the prototype as one file for viewing |
 | `src/host/`, `public/`, `index.html` | No | Imitates ARIA so that the module can be tried. `public/proposals/` holds mock-ups of screens that may change ([UI-PROPOSALS.md](UI-PROPOSALS.md)) |
 | `tools/`, `tests_tools/`, `.github/`, `AGENTS.md` | No | Lets several people and AI agents edit this repository safely |
 

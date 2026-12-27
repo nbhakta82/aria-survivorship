@@ -252,7 +252,7 @@ function print() {
   display: block;
   padding: 0 0.9rem;
   color: #4871b7;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }

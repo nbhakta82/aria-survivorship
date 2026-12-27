@@ -2,6 +2,15 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org). The record of each change is its pull request; this page is written when a version is released.
 
+## Not released yet
+
+### Added
+- `npm run preview:file`: the whole site as one file; on a computer that has ARIA's font files, in St. Jude Sans.
+
+### Changed
+- Page titles and h2 take their size from ARIA (h2 1.5rem instead of 1.4rem on wide screens; both smaller on tablets and phones). 1.4rem was ARIA's size for print.
+- Stand-in site: weight of the top menu and text sizes of the footer as in ARIA.
+
 ## [0.2.0] - 2026-12-22
 
 The module behaves as in 0.1.0; no patient gets a different plan. New are the safeguards and the tools around it.

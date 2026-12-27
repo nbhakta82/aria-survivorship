@@ -8,3 +8,7 @@ coverage/
 __pycache__/
 tests_tools/.scratch/
 .guidelines/
+.cache/
+# May hold the licensed St. Jude Sans: never in this public repository
+preview/
+sjs-*

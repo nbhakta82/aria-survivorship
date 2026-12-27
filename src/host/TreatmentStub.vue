@@ -281,7 +281,6 @@ const chips = computed(() => {
   border-bottom: 1px solid #ced4da;
 }
 .treatment h2:not(.ag-sidebar__header) {
-  font-size: 1.4rem;
   font-weight: 600;
 }
 .treatment__cards {

@@ -138,7 +138,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
 
       <form class="s-card" novalidate @submit.prevent="submit">
         <fieldset>
-          <legend>Demographics and diagnosis</legend>
+          <legend class="h2">Demographics and diagnosis</legend>
           <div class="fields">
             <div><label class="form-label" for="sex">Sex assigned at birth</label><select id="sex" v-model="h.sex" class="form-select"><option :value="null">Select</option><option value="female">Female</option><option value="male">Male</option></select></div>
             <div><label class="form-label" for="yob">Year of birth</label><input id="yob" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.yob ?? ''" @input="year('yob', $event)"></div>

@@ -68,18 +68,21 @@ body {
 h1,
 .h1 {
   color: #343a40;
-  font-size: 2rem;
+  font-size: calc(1.325rem + 0.9vw);
   line-height: 1.2;
 }
 
 /* ARIA's type scale, for the pages around the module */
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 600; }
-h2, .h2 { font-size: 1.4rem; }
+h2, .h2 { font-size: calc(1.275rem + 0.3vw); }
+@media (min-width: 1200px) { h1, .h1 { font-size: 2rem; } h2, .h2 { font-size: 1.5rem; } }
+@media print { h2, .h2 { font-size: 1.4rem; } }
 h3, .h3 { font-size: 1.2rem; }
 h4, h5, h6, .h4, .h5, .h6 { font-size: 1rem; }
 small, .small { font-size: 0.9rem; }
 .lead { font-size: 1rem; font-weight: 400; }
 main a { font-weight: 600; }
+main .ag-breadcrumb a, main .s-crumbs a { font-weight: 400; }
 
 /* Element rules of ARIA 6.3.0 that reach into every page. Kept here so the module is tested against them. */
 p { line-height: 1.8; }
