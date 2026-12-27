@@ -15,9 +15,9 @@
 
 The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
 
-## See it in ARIA's own lettering
+## The lettering
 
-`ARIA_FONTS=<folder> npm run preview:file` writes the whole site as one file, `preview/ARIA-survivorship-with-StJude-font.html`, that opens by double-click. The folder holds ARIA's files `sjs-regular.woff2`, `sjs-book.woff2`, `sjs-bold.woff2` and, if you have them, `sjs-medium.woff2`, `sjs-regular-italic.woff2` and `sjs-book-italic.woff2`. **St. Jude Sans is licensed: never commit, publish or send the font or this file.** Git ignores both. Without `ARIA_FONTS` the file uses Open Sans and may be passed on.
+The site and the mock-ups use ARIA's own font, St. Jude Sans, from `public/fonts/` (licensed to St. Jude: [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES.md)). `npm run preview:file` writes the whole site as one file, `preview/ARIA-survivorship.html`, that opens by double-click and holds the font too.
 
 ## What the tests protect
 
