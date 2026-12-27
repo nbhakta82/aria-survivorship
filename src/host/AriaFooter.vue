@@ -90,6 +90,7 @@ const feedbackUrl = computed(() => {
   font-weight: 600;
 }
 .ag-footer__disclaimer {
+  font-size: .8rem;
   max-width: 60rem;
   margin-inline: auto;
 }
@@ -142,7 +143,7 @@ const feedbackUrl = computed(() => {
   color: #fff;
 }
 .ag-footer__links a {
-  font-size: 1rem;
+  font-size: .9rem;
   font-weight: 400;
   text-decoration: underline;
 }

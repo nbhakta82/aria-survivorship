@@ -9,6 +9,7 @@
     "build": "vite build",
     "build:lib": "vite build --config vite.lib.config.js",
     "preview": "vite preview",
+    "preview:file": "node scripts/preview-file.mjs",
     "test": "vitest run",
     "e2e": "node e2e/journey.mjs",
     "e2e:security": "node e2e/security.mjs",

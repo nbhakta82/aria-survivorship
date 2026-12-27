@@ -9,6 +9,7 @@
 | [Pinia](https://github.com/vuejs/pinia) | 3.0.4 | MIT | From ARIA |
 | [Bootstrap](https://github.com/twbs/bootstrap) | 5.3.3 | MIT | From ARIA |
 | [Font Awesome Free](https://fontawesome.com) | 5.15.4 | Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT | From ARIA |
+| St. Jude Sans | | Licensed to St. Jude. **Not in this repository** | No. ARIA supplies it |
 | Open Sans, adjusted | | SIL OFL 1.1, in `public/fonts/OFL.txt` | No, prototype site only |
 
 Packages used only for building and testing are listed in `package.json`.

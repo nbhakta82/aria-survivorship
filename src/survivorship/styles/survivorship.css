@@ -4,8 +4,9 @@
  *   .s-tabs = .nav-tabs   .s-steps = .ag-site-nav   .s-band = .ag-menu__title   .s-dark = .ag-sidebar
  *   .s-table = .table     .s-card = .card           .s-bar = .card-header       .s-list = .ag-widget ul
  *
- * Type follows ARIA's scale and nothing in between: 2rem page title, 1.6rem topic title, 1.4rem h2, 1.2rem h3,
+ * Type follows ARIA's scale and nothing in between: 1.6rem topic title, 1.2rem h3,
  * 1rem text, .9rem secondary text and tables, .8rem tags and notes. Weights: 400 text, 600 headings and bold, 800 bands.
+ * Page titles (h1) and h2 have no size here: ARIA's own rule applies (2rem and 1.5rem from 1200px, smaller below, h2 1.4rem in print).
  */
 .ag-surv {
   --s-primary: #712d91; --s-dark: #491367; --s-lilac: #e3d5e9; --s-lilac-soft: #f6f1f8; --s-link: #4871b7; --s-info: #4871b7; --s-info-soft: #dfe8f5;
@@ -17,8 +18,8 @@
 /* ARIA styles bare <section> and <article> tags (3rem gaps, a yellow bar, a float). They are used here for meaning only. */
 .ag-surv :where(section, article) { float: none; width: auto; margin-bottom: 0; padding: 0; border: 0; background: none; }
 .ag-surv p.s-small, .ag-surv .s-note p, .ag-surv td p { line-height: 1.5; }
-.ag-surv h1 { color: #343a40; font-size: 2rem; font-weight: 600; margin: 0 0 1rem; line-height: 1.2; }
-.ag-surv h2 { font-size: 1.4rem; font-weight: 600; margin: 0 0 .75rem; }
+.ag-surv h1 { color: #343a40; font-weight: 600; margin: 0 0 1rem; line-height: 1.2; }
+.ag-surv h2 { font-weight: 600; margin: 0 0 .75rem; }
 .ag-surv b, .ag-surv strong { font-weight: 600; }
 .ag-surv h2.h6 { font-size: 1rem; }
 .ag-surv h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 .5rem; }
@@ -37,7 +38,7 @@
 .s-crumbs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; padding: .85rem 0; margin: 0 0 1.25rem; border-bottom: 1px solid var(--s-line); list-style: none; }
 .ag-surv .s-crumbs li { padding: 0; line-height: 1.5; }
 .s-crumbs li + li::before { content: '>'; color: #6c757d; margin-right: .5rem; }
-.s-hero { background: var(--s-lilac); border-radius: .25rem; padding: 1.75rem 2rem; margin: 1.5rem 0; } .s-hero h1 { color: var(--s-dark); font-size: 2rem; }
+.s-hero { background: var(--s-lilac); border-radius: .25rem; padding: 1.75rem 2rem; margin: 1.5rem 0; } .s-hero h1 { color: var(--s-dark); }
 .s-band { background: #712d9133; border-radius: .25rem; padding: .5rem 1rem; min-height: 56px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; margin: 0 0 1rem; } .ag-surv .s-band { font-size: 1rem; font-weight: 800; }
 .s-bar { background: #712d91; color: #fff; font-weight: 600; border-radius: .25rem; padding: .65rem 1rem; } .ag-surv h2.s-bar, .ag-surv h3.s-bar { font-size: 1rem; color: #fff; margin: 0; }
 .s-menu { background: #fff; padding: 1.5rem; margin-bottom: 1.5rem; } .s-menu h3 { font-size: 1rem; margin: 1.25rem 0 .35rem; } .s-menu section:first-child > h3:first-child, .s-menu section > h3:first-child { margin-top: 0; } .s-menu section { padding-bottom: 1.25rem; } .s-menu ul { list-style: none; padding-left: 1.5rem; margin: 0; } .s-menu li { display: list-item; list-style: square; padding: .3rem 0; } .s-menu li::marker { color: #adb5bd; } .s-menu .off { color: #6c757d; font-weight: 600; }
@@ -81,9 +82,9 @@
 
 .s-scroll { overflow-x: auto; position: relative; } .s-table { width: 100%; border-collapse: collapse; background: #fff; font-size: .9rem; } .s-table th, .s-table td { border: 0; border-bottom: 1px solid #e9ecef; padding: .6rem .5rem; vertical-align: top; text-align: left; } .s-table thead tr { background: #e2eedb; border-bottom: 2px solid #71ab454d; } .s-table thead th { font-weight: 600; color: #000; } .s-table tbody th { font-weight: 600; } .s-table .s-group th { background: #e3d5e9; font-weight: 800; font-size: .9rem; }
 .cell-strong { background: #b8d5a2; font-weight: 600; } .cell-moderate { background: #fdecb8; font-weight: 600; } .cell-none { background: #e9ecef; }
-.ag-surv fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .ag-surv legend { font-size: 1.2rem; font-weight: 600; float: none; margin-bottom: .5rem; } .ag-surv .form-label { font-weight: 600; margin-bottom: .25rem; } .ag-surv .form-check-input { width: 1.2em; height: 1.2em; background-color: #fff; border-color: #6c757d; } .ag-surv .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); } .ag-surv .form-check { margin-bottom: .35rem; min-height: 1.75rem; } .ag-surv .form-check-label { padding-left: .25rem; }
+.ag-surv fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .ag-surv legend { font-weight: 600; float: none; margin-bottom: .5rem; } .ag-surv legend:not(.h2, .fs-6) { font-size: 1.2rem; } .ag-surv .form-label { font-weight: 600; margin-bottom: .25rem; } .ag-surv .form-check-input { width: 1.2em; height: 1.2em; background-color: #fff; border-color: #6c757d; } .ag-surv .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); } .ag-surv .form-check { margin-bottom: .35rem; min-height: 1.75rem; } .ag-surv .form-check-label { padding-left: .25rem; }
 .s-yesno { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid #6c757d; border-radius: .35rem; overflow: hidden; } .s-yesno button { border: 0; background: #fff; padding: .4rem .9rem; min-height: 40px; font-weight: 600; color: #343a40; } .s-yesno button + button { border-left: 1px solid #6c757d; } .s-yesno button[aria-pressed='true'] { background: var(--s-primary); color: #fff; }
-.ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog .d-flex { flex-wrap: wrap; } .ag-surv dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; } .ag-surv dialog .d-flex:first-child { flex-wrap: nowrap; } .ag-surv dialog::backdrop { background: #2129; }
+.ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog .d-flex { flex-wrap: wrap; } .ag-surv dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; } .ag-surv dialog .d-flex:first-child { flex-wrap: nowrap; } .ag-surv dialog h2 { font-size: 1.2rem; } .ag-surv dialog h3 { font-size: 1rem; } .ag-surv dialog::backdrop { background: #2129; }
 @media (max-width: 767.98px) { .s-swipe::before { content: 'Swipe the table to see more \2192'; display: block; font-size: .9rem; color: var(--s-muted); position: sticky; left: 0; } }
 @media (max-width: 575.98px) {
   .s-tabs { flex-wrap: wrap; }
