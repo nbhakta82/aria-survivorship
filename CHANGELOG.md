@@ -5,9 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## Not released yet
 
 ### Added
-- `npm run preview:file`: the whole site as one file; on a computer that has ARIA's font files, in St. Jude Sans.
+- `npm run preview:file`: the whole site as one file.
 
 ### Changed
+- The prototype site, the mock-ups and the one-file copy are in St. Jude Sans, the St. Jude brand font, on the approval of the ARIA director.
 - Page titles and h2 take their size from ARIA (h2 1.5rem instead of 1.4rem on wide screens; both smaller on tablets and phones). 1.4rem was ARIA's size for print.
 - Stand-in site: weight of the top menu and text sizes of the footer as in ARIA.
 

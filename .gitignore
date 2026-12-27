@@ -9,6 +9,5 @@ __pycache__/
 tests_tools/.scratch/
 .guidelines/
 .cache/
-# May hold the licensed St. Jude Sans: never in this public repository
+# Built by `npm run preview:file`
 preview/
-sjs-*

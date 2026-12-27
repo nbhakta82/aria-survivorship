@@ -1,4 +1,10 @@
 /* Only what the proposals add. Colours, sizes and weights are those of survivorship.css. */
+/* ARIA's font, as on the site (public/fonts/, see THIRD-PARTY-NOTICES.md) */
+@font-face { font-family: 'St. Jude Sans'; font-weight: 400; font-display: swap; src: url('../../fonts/sjs-regular.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url('../../fonts/sjs-regular-italic.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 600; font-display: swap; src: url('../../fonts/sjs-book.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 700; font-display: swap; src: url('../../fonts/sjs-medium.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 800; font-display: swap; src: url('../../fonts/sjs-bold.woff2') format('woff2'); }
 .ag-surv.container { padding-top: 1.5rem; }
 .ag-surv h1 { margin-bottom: 0; }
 .ag-surv .s-crumbs { padding: .5rem 0; margin-bottom: 1rem; }

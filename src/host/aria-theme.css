@@ -4,9 +4,19 @@
  */
 
 /*
- * St. Jude Sans is licensed and cannot be in a public repository, so Open Sans (SIL Open Font License 1.1,
- * public/fonts/OFL.txt) stands in. Each file has the stroke thickness that ARIA's file has at that weight.
+ * ARIA's own font, St. Jude Sans (public/fonts/sjs-*.woff2): the St. Jude brand font, licensed to St. Jude and included
+ * on the ARIA director's approval (26 December 2026). See THIRD-PARTY-NOTICES.md. No book-italic file is included.
  * ARIA's 700 is its "Medium" cut, which is lighter than its 600 ("Book"): this is not a mistake here.
+ */
+@font-face { font-family: 'St. Jude Sans'; font-weight: 400; font-display: swap; src: url('/fonts/sjs-regular.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url('/fonts/sjs-regular-italic.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 600; font-display: swap; src: url('/fonts/sjs-book.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 700; font-display: swap; src: url('/fonts/sjs-medium.woff2') format('woff2'); }
+@font-face { font-family: 'St. Jude Sans'; font-weight: 800; font-display: swap; src: url('/fonts/sjs-bold.woff2') format('woff2'); }
+
+/*
+ * Fallback only, for characters or files that are missing: Open Sans (SIL Open Font License 1.1, public/fonts/OFL.txt),
+ * each file with the stroke thickness that ARIA's file has at that weight.
  */
 @font-face { font-family: 'Open Sans'; font-weight: 400; font-display: swap; src: url('/fonts/OpenSans-aria-400.woff2') format('woff2'); }
 @font-face { font-family: 'Open Sans'; font-weight: 600; font-display: swap; src: url('/fonts/OpenSans-aria-600.woff2') format('woff2'); }
