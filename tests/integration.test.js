@@ -112,6 +112,24 @@ describe('inside ARIA', () => {
     await vi.waitFor(() => expect(document.body.textContent).toContain('Survivorship care plan'), { timeout: 15000 })
   })
 
+  test('a form that still holds an earlier patient says so, and clearing it empties the years tests were done', async () => {
+    const { router } = await start('/care-book/survivorship/care-plan/new')
+    expect(document.querySelector('.s-note.warn')).toBeNull()
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, lastDone: { echo: 2025 } }
+    await router.push({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await router.push({ name: 'surv-generator', hash: `#p=${encodePlan(history)}` })
+    await settle()
+    await router.push({ name: 'surv-plan-intro' })
+    await router.push({ name: 'surv-generator' })
+    await settle()
+    const note = document.querySelector('.s-note.warn')
+    expect(note.textContent).toMatch(/born 2007.*when tests were last done/s)
+    note.querySelector('button').click()
+    await settle()
+    expect(document.querySelector('.s-note.warn')).toBeNull()
+    expect(document.querySelector('#yob').value).toBe('')
+  })
+
   test('a page left open during an update loads the new version and goes on, once', () => {
     const store = {}
     const page = { sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, history: { state: {}, replaceState: vi.fn() }, location: { reload: vi.fn() }, alert: vi.fn() }
