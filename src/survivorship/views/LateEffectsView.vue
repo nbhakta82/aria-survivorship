@@ -165,7 +165,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
                 <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}<i class="fas fa-external-link-alt ms-1 s-small" aria-hidden="true"></i><span class="visually-hidden"> (IGHG website, opens in a new tab)</span></a>
                 <span class="d-block s-small s-muted">{{ t.note }}</span>
               </th>
-              <td data-label="Risk factors">During treatment</td><td data-label="Tests and checks">See the IGHG website</td><td data-label="Source"><span class="s-tag ighg">IGHG</span></td>
+              <td colspan="2">Not a late effect: IGHG advice for use during treatment, on its website.</td><td data-label="Source"><span class="s-tag ighg">IGHG</span></td>
             </tr>
             <tr v-for="t in s.pending" :key="t.id" class="off">
               <th scope="row" data-kind="pending"><span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span></th>
@@ -197,7 +197,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
 .menu .panel { position: absolute; z-index: 1020; top: calc(100% + .25rem); left: 0; width: min(20rem, 80vw); max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid var(--s-line); border-radius: .35rem; box-shadow: 0 .4rem .9rem #0003; padding: .75rem; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
 .list { margin-bottom: 1rem; }
-.effects .what { width: 18%; } .effects .risk { width: 34%; } .effects .from { width: 14%; } @media (max-width: 991.98px) { .effects th, .effects td { overflow-wrap: anywhere; hyphens: auto; } .effects .s-tag { white-space: normal; } .effects .from { width: 18%; } } .effects li + li { margin-top: .15rem; } .effects .off th, .effects .off td { color: #6c757d; }
+.effects .what { width: 18%; } .effects .risk { width: 34%; } .effects .from { width: 14%; } @media (max-width: 991.98px) { .effects th, .effects td { overflow-wrap: break-word; } .effects .s-tag { white-space: normal; } .effects .from { width: 18%; } } .effects li + li { margin-top: .15rem; } .effects .off th, .effects .off td { color: #6c757d; }
 .disclaimer { font-size: .9rem; border-top: 1px solid #dee2e6; margin: 1.5rem 0 0; padding-top: .75rem; font-style: italic; } .disclaimer span { border-left: 1px solid #ced4da; margin-left: 10px; padding-left: 10px; }
 .info { font-size: 1.2rem; min-width: 44px; min-height: 44px; text-align: center; }
 @media (max-width: 767.98px) {

@@ -42,14 +42,14 @@ const print = (close) => { close(); setTimeout(() => window.print(), 150) }
       <div class="sets">
         <button v-for="s in SETS" :key="s.id" type="button" class="set" :disabled="state === 'busy'" :data-set="s.id" @click="download(s.parts, [year])"><strong><i class="fas fa-file-pdf me-1" aria-hidden="true"></i>{{ s.label }}</strong><span class="s-small">{{ s.holds }}</span></button>
       </div>
-      <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><label class="form-label mb-0" for="size">Paper size</label><select id="size" v-model="size" class="form-select" style="max-width:12rem"><option value="a4">A4</option><option value="letter">US Letter</option></select><button type="button" class="btn btn-outline-primary" @click="print(close)">Print this view</button></div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><button type="button" class="s-toggle" :aria-expanded="choosing" aria-controls="choose-pages" @click="choosing = !choosing">Choose the pages</button><label class="form-label mb-0 ms-2" for="size">Paper size</label><select id="size" v-model="size" class="form-select" style="max-width:10rem"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
       <p role="status" class="s-small">{{ state === 'busy' ? 'Making the PDF' : state === 'done' ? 'The PDF is in your downloads.' : state === 'error' ? 'The PDF could not be made. Try again, or print this view.' : '' }}</p>
+      <p v-if="!choosing"><button type="button" class="btn btn-link" @click="print(close)">Print this view</button></p>
       <p class="s-small s-muted">Names and dates of birth are typed into the PDF on your own computer. They are never sent to this website.</p>
-      <p><button type="button" class="s-toggle" :aria-expanded="choosing" aria-controls="choose-pages" @click="choosing = !choosing">Choose the pages</button></p>
       <div v-show="choosing" id="choose-pages">
         <div class="cols"><fieldset><legend class="fs-6">Include</legend><div v-for="p in PARTS" :key="p[0]" class="form-check"><input :id="`x-${p[0]}`" v-model="parts" class="form-check-input" type="checkbox" :value="p[0]"><label class="form-check-label" :for="`x-${p[0]}`">{{ p[1] }}</label></div></fieldset>
           <fieldset v-if="parts.includes('visit') || parts.includes('ros')"><legend class="fs-6">Visit years</legend><div v-for="y in choices" :key="y" class="form-check"><input :id="`y-${y}`" v-model="years" class="form-check-input" type="checkbox" :value="y"><label class="form-check-label" :for="`y-${y}`">{{ y }}<template v-if="ageIn(plan.history, y) !== null">, age {{ ageIn(plan.history, y) }}</template></label></div></fieldset></div>
-        <button type="button" class="btn btn-primary" :disabled="state === 'busy' || !parts.length" @click="download()">{{ state === 'busy' ? 'Making the PDF' : 'Download PDF' }}</button>
+        <button type="button" class="btn btn-primary" :disabled="state === 'busy' || !parts.length" @click="download()">{{ state === 'busy' ? 'Making the PDF' : 'Download PDF' }}</button> <button type="button" class="btn btn-outline-primary" @click="print(close)">Print this view</button>
       </div>
       <h3 class="mt-3">Link and QR code</h3>
       <p>Anyone with this link can see the treatment history, birth year and plan. It holds no name. Keep it in the patient's record.</p>

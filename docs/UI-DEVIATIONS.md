@@ -52,6 +52,7 @@ Compared with the live ARIA Guide 6.3.0 stylesheet. No new color or text size is
 Seen while checking, not changed:
 
 - The thyroid advice reads "TSH and serum T4" (`thyroid-dysfunction.json`) while the test is named "TSH and free T4". Both are shown together, on the live tool too.
+- In the late effects table, the hearing risk factor "Cisplatin, with or without carboplatin over 1500 mg/m2" can be read as a dose limit for cisplatin. The words come from the content file.
 
 ## Not checked
 
