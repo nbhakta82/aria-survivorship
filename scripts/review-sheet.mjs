@@ -110,7 +110,7 @@ const field = (name, label, height, width = W - 2 * M) => {
 
 newPage()
 write(title, { f: bold, size: 18, color: PURPLE, gap: 6 })
-write(`Where these screens differ from the ARIA Guide (${items.length - questions.length} differences${questions.length ? ` and ${questions.length} questions` : ''}). Nothing here is accepted until you say so. For each, mark Accept (keep the difference), Change (say how) or Reject (make it match ARIA), then save the file and send it back.`, { gap: 10 })
+write(`Where these screens differ from the ARIA Guide (${items.length - questions.length} differences${questions.length ? ` and ${questions.length} ${questions.length === 1 ? 'question' : 'questions'}` : ''}). Nothing here is accepted until you say so. For each, mark Accept (keep the difference), Change (say how) or Reject (make it match ARIA), then save the file and send it back.`, { gap: 10 })
 write('The pictures are taken from this build with an invented patient. Numbers with no picture are about behaviour or print.', { color: GREY, gap: 14 })
 field('reviewer.name', 'Your name', 18, 260)
 field('reviewer.date', 'Date', 18, 160)
