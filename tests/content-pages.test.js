@@ -46,6 +46,17 @@ describe('late effects filter', () => {
     expect(names(wrapper)).toHaveLength(content.topics.length)
   })
 
+  test('a search word stays in the address, and Clear all removes it with the filters', async () => {
+    const { wrapper, router } = await open(`${base}/late-effects?f=site:chest`)
+    await wrapper.find('input[type=search]').setValue('cardio')
+    await flushPromises()
+    expect(router.currentRoute.value.query).toMatchObject({ q: 'cardio', f: 'site:chest' })
+    await wrapper.findAll('button').find((b) => b.text() === 'Clear all').trigger('click')
+    await flushPromises()
+    expect(router.currentRoute.value.query.q).toBeUndefined()
+    expect(router.currentRoute.value.query.f).toBeUndefined()
+  })
+
   test('kidney problems show only for exposures that affect the kidney', async () => {
     const chest = await open(`${base}/late-effects?f=site:chest`)
     const cisplatin = await open(`${base}/late-effects?f=agent:cisplatin`)

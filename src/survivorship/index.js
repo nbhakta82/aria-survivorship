@@ -55,6 +55,8 @@ export function createSurvivorship(options = {}) {
     routes, content,
     install(app) {
       app.provide(SURVIVORSHIP, context)
+      // Scrolling over a number field that has the focus would change the year in it
+      globalThis.document?.addEventListener('wheel', (e) => { if (e.target === document.activeElement && e.target.matches?.('.ag-surv input[type=number]')) e.target.blur() }, { passive: true })
       watchRoutes(app.config.globalProperties.$router, reloadIfOutdated)
     }
   }

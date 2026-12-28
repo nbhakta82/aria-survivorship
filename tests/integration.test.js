@@ -58,6 +58,20 @@ describe('inside ARIA', () => {
     expect(router.resolve(diseaseLink(stores.globalSearch, 'HOD-C-3')).path).toBe('/hodgkin-lymphoma/survivorship/HOD-C-3')
   })
 
+  test('doses carried over from a disease page are not reported as an earlier patient\'s answers', async () => {
+    const { router } = await start('/hodgkin-lymphoma/survivorship/HOD-C-3')
+    ;[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Generate a survivorship care plan')).click()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-generator'), { timeout: 15000 })
+    await settle()
+    expect(document.body.textContent).not.toContain('The form already holds answers')
+    // Coming back later, the answers are old, and it says so
+    await router.push('/hodgkin-lymphoma/survivorship/HOD-C-3')
+    await settle()
+    await router.push({ name: 'surv-generator' })
+    await settle()
+    expect(document.body.textContent).toContain('The form already holds answers')
+  })
+
   test('a plan ID that ARIA uses for several treatments opens, and the treatment can be chosen', async () => {
     await start('/medulloblastoma/survivorship/MED-B-1')
     expect(document.querySelector('#d-p').value).toBe('MED-B-1')
@@ -128,6 +142,78 @@ describe('inside ARIA', () => {
     await settle()
     expect(document.querySelector('.s-note.warn')).toBeNull()
     expect(document.querySelector('#yob').value).toBe('')
+  })
+
+  test('a PDF with a visit note cannot be made without a visit year', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, chemo: { status: 'no', agents: {} }, rt: { status: 'no', sites: [], end: null } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect(document.querySelector('[role=tab]')).toBeTruthy(), { timeout: 15000 })
+    const button = (text) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === text)
+    button('Export or print').click()
+    await settle()
+    const year = document.querySelector('dialog input[id^=y-]:checked')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(true)
+    expect(document.querySelector('dialog [role=alert]').textContent).toContain('Choose at least one visit year')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(false)
+  })
+
+  test('adding one offered radiation field keeps the question about the others', async () => {
+    await start('/care-book/survivorship/care-plan/new')
+    const select = document.querySelector('#plan-id')
+    select.value = 'HOD-C-3'; select.dispatchEvent(new Event('change'))
+    await settle()
+    const offered = () => [...document.querySelectorAll('.s-note.warn button')].filter((b) => b.textContent.startsWith('Add '))
+    const before = offered().length
+    expect(before).toBeGreaterThan(1)
+    offered()[0].click()
+    await settle()
+    expect(offered()).toHaveLength(before - 1)
+  })
+
+  test('a "last done" year that cannot be one is refused and keeps the saved year', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, diagnosis: 'HOD', yod: 2019, eot: 2020, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } }, rt: { status: 'no', sites: [], end: null }, lastDone: { echo: 2024 } }
+    const { router } = await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}`, query: { tab: 'overview' } })
+    await vi.waitFor(() => expect(document.querySelector('[data-test=echo] button.name')).toBeTruthy(), { timeout: 15000 })
+    document.querySelector('[data-test=echo] button.name').click()
+    await settle()
+    const link = router.currentRoute.value.fullPath
+    const field = document.querySelector('#last-echo')
+    expect(field.value).toBe('2024')
+    field.value = '2099'; field.dispatchEvent(new Event('change'))
+    await settle()
+    expect(router.currentRoute.value.fullPath).toBe(link)
+    expect(field.value).toBe('2024')
+    expect(document.querySelector('.wrong').textContent).toContain('Not saved')
+  })
+
+  test('unticking "No chemotherapy" gives the drugs back', async () => {
+    await start('/care-book/survivorship/care-plan/new')
+    const select = document.querySelector('#plan-id')
+    select.value = 'HOD-C-3'; select.dispatchEvent(new Event('change'))
+    await settle()
+    const doses = () => document.querySelectorAll('#chemo input[id^=chemo-]:not([type=checkbox])').length
+    const before = doses()
+    expect(before).toBeGreaterThan(0)
+    document.querySelector('#chemo-none').click()
+    await settle()
+    expect(doses()).toBe(0)
+    document.querySelector('#chemo-none').click()
+    await settle()
+    expect(doses()).toBe(before)
+  })
+
+  test('"Answer now" opens the step of the form that holds the missing answer and names it', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2012, diagnosis: 'HOD', yod: 2020, eot: 2021, chemo: { status: 'yes', agents: { doxorubicin: { dose: 200 } } }, rt: { status: 'no', sites: [], end: null }, surgery: { status: 'no', items: {} }, hct: { status: 'unknown', type: null }, conditions: { status: 'no', items: {} } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect([...document.querySelectorAll('a')].some((a) => a.textContent.trim() === 'Answer now')).toBe(true), { timeout: 15000 })
+    ;[...document.querySelectorAll('a')].find((a) => a.textContent.trim() === 'Answer now').click()
+    await vi.waitFor(() => expect(document.body.textContent).toContain('The plan is waiting for'), { timeout: 15000 })
+    expect(document.querySelector('[data-step=treatment]').style.display).not.toBe('none')
+    expect(document.querySelector('[data-step=patient]').style.display).toBe('none')
   })
 
   test('a page left open during an update loads the new version and goes on, once', () => {

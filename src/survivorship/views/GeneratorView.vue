@@ -27,7 +27,9 @@ const editing = Boolean(planCode(route))
 useTopOfPage()
 /* The history is kept while the site is open, so say so before it is taken for the next patient's */
 const patientOnly = ({ v, start, stratum, ...rest }) => JSON.stringify(rest)
-const held = ref(!editing && patientOnly(h.value) !== patientOnly(emptyHistory()))
+/* Doses just carried over from a disease page are this patient's: no warning on that first arrival */
+const held = ref(!editing && !store.carried && patientOnly(h.value) !== patientOnly(emptyHistory()))
+store.carried = false
 if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 
@@ -55,6 +57,7 @@ function fillFromPlan() {
 function undoFill() { const b = JSON.parse(before.value); store.set(b.history, b.ask); planId.value = b.history.regimen || ''; before.value = null }
 watch(() => h.value.diagnosis, (d) => { if (planId.value && content.findRegimen(planId.value)?.set.disease !== d) planId.value = '' })
 const askSites = computed(() => ask.value.radiation.filter((r) => r.site !== 'involved_site').filter((r, i, all) => all.findIndex((x) => x.site === r.site && x.doseGy === r.doseGy) === i))
+const openFields = computed(() => askSites.value.filter((r) => !h.value.rt.sites.some((s) => s.site === r.site)))
 const pendingAddOns = computed(() => (ask.value.addOns || []).filter((a) => !a.done))
 /** Adds the doses of an optional part of the plan to what is already there. */
 function addOn(a, given) {
@@ -71,7 +74,22 @@ const rtRows = computed(() => h.value.rt.sites.map((s) => ({ id: s.site, dose: s
 const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })))
 const surgeryRows = listRows('surgery')
 const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
-const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') { h.value.rt.sites = []; h.value.rt.end = null } else h.value[key].items = [] } }
+/* "No chemotherapy" empties the list; unticking it gives the list back */
+let kept = {}
+const entries = (key) => Object.keys(h.value[key].agents || h.value[key].sites || h.value[key].items).length
+const setStatus = (key, v) => {
+  const section = h.value[key]
+  if (v === 'no') {
+    if (entries(key)) kept[key] = JSON.stringify(section)
+    if (key === 'chemo') section.agents = {}
+    else if (key === 'rt') { section.sites = []; section.end = null } else section.items = []
+  } else if (kept[key] && !entries(key)) {
+    Object.assign(section, JSON.parse(kept[key]))
+    delete kept[key]
+    if (v !== 'unknown') v = 'yes'
+  }
+  section.status = v
+}
 const addAgent = (id, dose = null, assumed) => { h.value.chemo.agents[id] = { dose, ...(assumed ? { assumed } : {}) }; settle(h.value.chemo, 1) }
 const removeAgent = (id) => { delete h.value.chemo.agents[id]; settle(h.value.chemo, chemoRows.value.length) }
 const addSite = (site, dose = null, assumed) => { h.value.rt.sites = [...h.value.rt.sites.filter((s) => s.site !== site), { site, dose, ...(assumed ? { assumed } : {}) }]; settle(h.value.rt, 1) }
@@ -97,12 +115,15 @@ function check() {
 }
 /* The form in three steps. Answers stay where they are: the steps only decide what is on screen. */
 const STEPS = [{ id: 'patient', name: 'Patient' }, { id: 'treatment', name: 'Treatment' }, { id: 'other', name: 'Other history' }]
-const step = ref('patient')
+const step = ref(['treatment', 'other'].includes(route.query.step) ? route.query.step : 'patient')
+const waiting = ref(editing ? [...store.waiting] : [])
+store.waiting = []
 const stepOf = (to) => (['sex', 'yob', 'dx', 'yod', 'eot'].includes(to) ? 'patient' : to === 'conditions-none' ? 'other' : 'treatment')
-const stillOpen = computed(() => check())
+// Listed in the order of the steps, so that one step is cleared before the next
+const stillOpen = computed(() => check().sort((a, b) => STEPS.findIndex((s) => s.id === stepOf(a.to)) - STEPS.findIndex((s) => s.id === stepOf(b.to))))
 const openIn = (id) => stillOpen.value.filter((p) => stepOf(p.to) === id)
 const at = computed(() => STEPS.findIndex((s) => s.id === step.value))
-async function show(id) { step.value = id; await nextTick(); document.getElementById('gen-steps').scrollIntoView({ block: 'nearest' }); document.getElementById(`step-${id}`).focus({ preventScroll: true }) }
+async function show(id) { step.value = id; await nextTick(); document.getElementById('gen-steps')?.scrollIntoView?.({ block: 'nearest' }); document.getElementById(`step-${id}`)?.focus({ preventScroll: true }) }
 const conditionChoices = computed(() => ex.conditions.filter((c) => c.id !== 'rb1'))
 
 const asked = ref(false)
@@ -124,7 +145,9 @@ async function goTo(id) {
   await nextTick()
   e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true })
 }
-function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; step.value = 'patient'; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function startAgain() { kept = {}; store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; step.value = 'patient'; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+/* The button goes with its note, so the keyboard is put at the start of the form */
+function clearHeld() { startAgain(); return show('patient') }
 </script>
 <template>
   <div class="ag-surv container">
@@ -132,7 +155,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
     <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
-    <div v-if="held" class="s-note warn"><p class="mb-2"><strong>The form already holds answers</strong><template v-if="h.yob || h.regimen"> ({{ [h.yob && `born ${h.yob}`, h.regimen && `ARIA plan ${h.regimen}`].filter(Boolean).join(', ') }})</template>. Check all three steps, or clear the form if this is another patient.<template v-if="Object.keys(h.lastDone).length"> It also holds when tests were last done, which the form does not show: clear it unless this is the same patient.</template></p><button type="button" class="btn btn-outline-primary" @click="startAgain">Clear the form</button></div>
+    <div v-if="held" class="s-note warn"><p class="mb-2"><strong>The form already holds answers</strong><template v-if="h.yob || h.regimen"> ({{ [h.yob && `born ${h.yob}`, h.regimen && `ARIA plan ${h.regimen}`].filter(Boolean).join(', ') }})</template>. Check all three steps, or clear the form if this is another patient.<template v-if="Object.keys(h.lastDone).length"> It also holds when tests were last done, which the form does not show: clear it unless this is the same patient.</template></p><button type="button" class="btn btn-outline-primary" @click="clearHeld">Clear the form</button></div>
     <nav id="gen-steps" class="s-steps" aria-label="Steps of the form">
       <button v-for="(s, i) in STEPS" :key="s.id" type="button" :aria-current="step === s.id ? 'step' : undefined" @click="show(s.id)">{{ i + 1 }}. {{ s.name }}<span v-if="openIn(s.id).length" class="d-block s-small fw-normal">{{ openIn(s.id).length }} still needed</span></button>
     </nav>
@@ -167,7 +190,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
           <h2 id="step-treatment" tabindex="-1">Treatment received</h2>
           <p class="s-muted">Enter total (cumulative) doses. Leave a dose empty if it is not known.</p>
           <div v-for="(a, i) in pendingAddOns" :id="i ? undefined : 'add-ons'" :key="a.label" class="s-note warn"><strong>Did this patient also receive {{ a.label }}?</strong><p>The ARIA guideline allows it (page {{ a.pages[0] }}), and it changes the follow-up.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, true)">Yes, add the doses</button><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, false)">No</button></div></div>
-          <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
+          <div v-if="openFields.length && !['no', 'unknown'].includes(h.rt.status)" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in openFields" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button><button v-if="h.rt.sites.length" type="button" class="btn btn-sm btn-outline-primary" @click="ask.radiation = []">No other field</button></div></div>
           <div v-if="ask.surgery" class="s-note warn">This plan includes limb surgery. Limb-sparing surgery is filled in; change it if the limb was amputated.</div>
           <ExposureList id="chemo" title="Chemotherapy" none-label="No chemotherapy" add-label="Add a drug" :options="ex.agents" :rows="chemoRows" :status="h.chemo.status" :unit="(id) => content.agentById[id].unit" @status="(v) => setStatus('chemo', v)" @add="(id) => addAgent(id)" @remove="removeAgent" @dose="(id, d) => { h.chemo.agents[id] = { dose: d } }" />
           <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => { const s = h.rt.sites.find((x) => x.site === id); s.dose = d; delete s.assumed }" />
@@ -200,6 +223,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
           </fieldset>
         </div>
 
+        <p v-if="waiting.length" class="s-note warn">The plan is waiting for: {{ waiting.join('; ') }}.</p>
         <p v-if="openIn(step).length && !live.length" class="s-note">Still needed on this step: <template v-for="(p, i) in openIn(step)" :key="p.text"><button type="button" class="btn btn-link" @click="goTo(p.to)">{{ p.text }}</button><template v-if="i < openIn(step).length - 1">, </template></template></p>
         <div v-if="live.length" ref="errorBox" class="s-note error" role="alert" tabindex="-1">
           <strong>{{ live.length === 1 ? 'One answer is' : `${live.length} answers are` }} still needed before the plan can be made:</strong>

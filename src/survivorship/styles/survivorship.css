@@ -25,6 +25,8 @@
 .ag-surv h2.h6 { font-size: 1rem; }
 .ag-surv h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 .5rem; }
 .ag-surv a:not(.btn):not(.s-tile):not(.s-tab) { color: var(--s-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; font-weight: 400; } .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab):hover, .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab):hover { text-decoration: underline; }
+/* ARIA's link blue is too faint on the pink of an error and the lilac of a card: one of the approved darker shades */
+.ag-surv .s-note.error a:not(.btn), .ag-surv .s-note.error .btn-link, .ag-surv .prep a:not(.btn) { color: #2b4a80; }
 .ag-surv.container { padding-top: 2rem; } .ag-surv h1.s-topic { font-size: 1.6rem; color: var(--s-link); display: inline-block; margin-right: .5rem; }
 .ag-surv :focus-visible { outline: 3px solid var(--s-info); outline-offset: 2px; }
 .ag-surv .s-lead { color: var(--s-muted); font-size: 1rem; max-width: 46rem; }
@@ -86,6 +88,8 @@
 .ag-surv fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .ag-surv legend { font-weight: 600; float: none; margin-bottom: .5rem; } .ag-surv legend:not(.h2, .fs-6) { font-size: 1.2rem; } .ag-surv .form-label { font-weight: 600; margin-bottom: .25rem; } .ag-surv .form-check-input { width: 1.2em; height: 1.2em; background-color: #fff; border-color: #6c757d; } .ag-surv .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); } .ag-surv .form-check { margin-bottom: .35rem; min-height: 1.75rem; } .ag-surv .form-check-label { padding-left: .25rem; }
 .s-yesno { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid #6c757d; border-radius: .35rem; overflow: hidden; } .s-yesno button { border: 0; background: #fff; padding: .4rem .9rem; min-height: 40px; font-weight: 600; color: #343a40; } .s-yesno button + button { border-left: 1px solid #6c757d; } .s-yesno button[aria-pressed='true'] { background: var(--s-primary); color: #fff; }
 .ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog .d-flex { flex-wrap: wrap; } .ag-surv dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; } .ag-surv dialog .d-flex:first-child { flex-wrap: nowrap; } .ag-surv dialog h2 { font-size: 1.2rem; } .ag-surv dialog h3 { font-size: 1rem; } .ag-surv dialog::backdrop { background: #2129; }
+/* The close button stays in reach while a long window scrolls */
+.ag-surv dialog > .d-flex:first-child { position: sticky; top: -1.5rem; margin-top: -1.5rem; padding-top: 1.5rem; background: #fff; z-index: 3; }
 @media (max-width: 767.98px) { .s-swipe::before { content: 'Swipe the table to see more \2192'; display: block; font-size: .9rem; color: var(--s-muted); position: sticky; left: 0; } }
 @media (max-width: 575.98px) {
   .s-tabs { flex-wrap: wrap; }
@@ -107,9 +111,15 @@
   .ag-surv .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; padding-left: 0; }
   .ag-surv .form-check .form-check-input { margin: 0; flex: none; }
   .ag-surv .form-check .form-check-label { padding: .6rem 0; }
+  .ag-surv .s-tap, .ag-surv button.key, .ag-surv .s-fold > summary { min-height: 44px; }
+  .ag-surv .s-tap { display: inline-flex; align-items: center; }
 }
+/* On the plan page the panel stays below the patient line */
+@media (min-width: 992px) { .ag-surv #topic-detail.s-sticky { top: 3.75rem; max-height: calc(100vh - 4.5rem); } }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } .ag-surv .s-crumbs li { display: flex; align-items: center; } }
+/* Paper gets the whole width, folded parts open, and no narrow column */
+@media print { .ag-surv.container { max-width: none; width: 100%; } .ag-surv details::details-content { content-visibility: visible; display: block; } .ag-surv table th.now { color: #000 !important; border-bottom: 3px solid #000; } }
 @media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */

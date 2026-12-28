@@ -36,7 +36,8 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', follow)
   document.documentElement.style.scrollPaddingTop = ''
 })
-function showDetails() { emit('details', true); bar.value.scrollIntoView({ block: 'start' }) }
+/* The button goes with the fixed line, so the keyboard moves to the summary it opens */
+function showDetails() { emit('details', true); bar.value.scrollIntoView({ block: 'start' }); bar.value.querySelector('[aria-controls="plan-details"]')?.focus({ preventScroll: true }) }
 </script>
 <template>
   <template v-if="compact">

@@ -8,7 +8,7 @@ const emit = defineEmits(['select'])
 const all = computed(() => [...props.plan.atRisk, ...props.plan.possible])
 const chosen = computed(() => all.value.find((a) => a.topic.id === props.topic) || all.value[0])
 const select = (id) => (id === chosen.value?.topic.id ? showOnSmallScreen('topic-detail') : emit('select', id))
-watch(() => props.topic, () => showOnSmallScreen('topic-detail'), { flush: 'post' })
+watch(() => props.topic, () => { document.getElementById('topic-detail')?.scrollTo?.(0, 0); showOnSmallScreen('topic-detail') }, { flush: 'post' })
 </script>
 <template>
   <div class="s-two">

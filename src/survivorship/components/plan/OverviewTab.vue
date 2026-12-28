@@ -6,6 +6,7 @@ import { ageIn, followUpYear, modality, testName } from '../../engine/schedule.j
 import YearStepper from '../YearStepper.vue'
 import StatusPill from '../StatusPill.vue'
 import StratumDots from '../StratumDots.vue'
+import YearDone from '../YearDone.vue'
 const props = defineProps({ plan: { type: Object, required: true }, year: { type: Number, required: true } })
 const emit = defineEmits(['year', 'update', 'modality', 'open'])
 const { content } = useSurvivorship()
@@ -28,8 +29,7 @@ function allGroups(rows = props.plan.rows) {
 /* Paper shows the same tests as the screen, also when the key filters them */
 const groups = computed(() => allGroups(props.plan.rows.filter((r) => !only.value || six.value.some((y) => r.cell(y).status === only.value))))
 const via = (row) => modality(row.test, h.value, props.year, content)
-const last = (row) => h.value.lastDone[row.test.id] ?? ''
-const setLast = (row, v) => emit('update', (x) => { const n = Number(v); if (n >= 1950 && n <= new Date().getFullYear()) x.lastDone[row.test.id] = n; else delete x.lastDone[row.test.id] })
+const setLast = (row, v) => emit('update', (x) => { if (v === null) delete x.lastDone[row.test.id]; else x.lastDone[row.test.id] = v })
 
 /* On screen: six years side by side, the years after them in words, and one line per test */
 const six = computed(() => Array.from({ length: 6 }, (_, i) => props.year + i))
@@ -99,13 +99,14 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
             <tr v-if="open[row.test.id]" class="detail"><td colspan="9">
               <div class="more">
                 <div>
-                  <button v-if="via(row)" type="button" class="btn btn-link s-small d-block" @click="emit('modality', row)"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></button>
+                  <button v-if="via(row)" type="button" class="btn btn-link s-small s-tap d-flex" @click="emit('modality', row)"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></button>
+                  <span v-if="via(row)?.basis === 'placeholder' && via(row).higher?.length" class="d-block fw-normal s-small mb-1">Recommended: {{ via(row).higher[via(row).higher.length - 1].name }}. Refer if it is not available here</span>
                   <p v-if="reason(row)" class="s-small mb-1">{{ reason(row) }}</p>
                   <p v-if="row.cell(year).check?.length" class="s-small mb-1"><strong>Check history:</strong> {{ row.cell(year).check.join('; ') }}</p>
-                  <button v-for="a in plan.reasonsFor(row)" :key="a.topic.id" type="button" class="btn btn-link s-small me-2" @click="emit('open', a.topic.id)">{{ a.topic.name }}</button>
+                  <button v-for="a in plan.reasonsFor(row)" :key="a.topic.id" type="button" class="btn btn-link s-small s-tap me-2" @click="emit('open', a.topic.id)">{{ a.topic.name }}</button>
                 </div>
                 <div><strong class="s-small">By age</strong><ul class="list-unstyled s-small mb-0"><li v-for="b in bands" :key="b[0]">Age {{ b[1] === null ? 'over 60' : b[0] === 0 ? 'under 20' : `${b[0]} to ${b[1]}` }}: <span v-for="l in bandLabel(row, h, b[0], b[1])" :key="l.label"><template v-if="l.status === 'due'">{{ l.label }}</template><StatusPill v-else :status="l.status" :label="l.label" /> </span></li></ul></div>
-                <div class="set"><label class="form-label s-small" :for="`who-${row.test.id}`">Who coordinates</label><select :id="`who-${row.test.id}`" class="form-select form-select-sm mb-2" :value="provider(row)" @change="emit('update', (x) => { x.providers[row.test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select><label class="form-label s-small" :for="`last-${row.test.id}`">Last done (year)</label><input :id="`last-${row.test.id}`" type="number" inputmode="numeric" class="form-control form-control-sm" placeholder="yyyy" :value="last(row)" @change="setLast(row, $event.target.value)"></div>
+                <div class="set"><label class="form-label s-small" :for="`who-${row.test.id}`">Who coordinates</label><select :id="`who-${row.test.id}`" class="form-select form-select-sm mb-2" :value="provider(row)" @change="emit('update', (x) => { x.providers[row.test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select><label class="form-label s-small" :for="`last-${row.test.id}`">Last done (year)</label><YearDone :id="`last-${row.test.id}`" class="form-control form-control-sm" :value="h.lastDone[row.test.id] ?? null" @save="(v) => setLast(row, v)" /></div>
               </div>
             </td></tr>
           </template>
@@ -123,6 +124,7 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
           <tr v-for="row in g.rows" :key="row.test.id">
             <th scope="row" class="test">{{ testName(row, row.cell(year)) }}
               <span v-if="via(row)" class="d-block s-small"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></span>
+              <span v-if="via(row)?.basis === 'placeholder' && via(row).higher?.length" class="d-block fw-normal s-small">Recommended: {{ via(row).higher[via(row).higher.length - 1].name }}. Refer if it is not available here</span>
               <span v-if="reason(row)" class="d-block fw-normal s-small s-muted">{{ reason(row) }}</span>
             </th>
             <td v-for="y in years" :key="y" class="yr" :class="{ now: y === year }"><template v-if="row.cell(y).status !== 'none' && row.cell(y).status !== 'past'"><span class="s-pill" :class="STATUS[row.cell(y).status].cls" :title="row.cell(y).label"><i class="fas" :class="STATUS[row.cell(y).status].icon" aria-hidden="true"></i><span class="visually-hidden">{{ row.cell(y).label || STATUS[row.cell(y).status].label }}</span></span><span v-if="checks(row, y)" class="d-block s-small">check history</span></template><span v-else class="s-muted"><span aria-hidden="true">–</span><span class="visually-hidden">Not due</span></span></td>

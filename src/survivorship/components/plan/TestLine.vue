@@ -1,6 +1,6 @@
 <script setup>
 /* One test in the visit: what, how in this stratum, why, who. */
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useSurvivorship } from '../../context.js'
 import BasisTag from '../BasisTag.vue'
 import StatusPill from '../StatusPill.vue'
@@ -11,6 +11,7 @@ import { lineOf } from './line.js'
 const props = defineProps({ entry: { type: Object, required: true }, plan: { type: Object, required: true }, year: { type: Number, required: true }, brief: { type: Boolean, default: false } })
 const emit = defineEmits(['update', 'modality', 'open'])
 const { content } = useSurvivorship()
+const uid = useId()
 const test = computed(() => props.entry.row.test)
 const line = computed(() => lineOf(props.entry))
 const via = computed(() => modality(test.value, props.plan.history, props.year, content))
@@ -24,16 +25,16 @@ const canChoose = computed(() => props.entry.cell.status === 'shared' || Boolean
   <li class="line">
     <div class="body">
       <template v-if="!brief"><strong>{{ line.name }}</strong> <BasisTag :basis="line.main.basis" /> <StatusPill v-if="entry.cell.status !== 'due'" :status="entry.cell.status" :label="entry.cell.label" /></template>
-      <div v-if="via && entry.cell.status !== 'not'" class="via"><StratumDots :level="via.stratum" /> <span>Stratum {{ via.stratum }}: {{ via.name }}<template v-if="via.basis === 'placeholder' && via.higher?.length">. Recommended: {{ via.higher[via.higher.length - 1].name }}. Refer if it is not available here</template></span> <BasisTag :basis="via.basis" /> <button type="button" class="btn btn-link s-small no-print" @click="emit('modality', entry.row)">{{ via.higher.length ? 'Higher stratum available: change' : 'Change' }}<span class="visually-hidden"> stratum for {{ test.name }}</span></button></div>
+      <div v-if="via && entry.cell.status !== 'not'" class="via"><StratumDots :level="via.stratum" /> <span>Stratum {{ via.stratum }}: {{ via.name }}<template v-if="via.basis === 'placeholder' && via.higher?.length">. Recommended: {{ via.higher[via.higher.length - 1].name }}. Refer if it is not available here</template></span> <BasisTag :basis="via.basis" /> <button type="button" class="btn btn-link s-small s-tap no-print" @click="emit('modality', entry.row)">{{ via.higher.length ? 'Higher stratum available: change' : 'Change' }}<span class="visually-hidden"> stratum for {{ test.name }}</span></button></div>
       <div v-if="!brief" class="s-small">{{ line.text }}</div>
       <div v-if="why.length" class="s-small s-muted">For: <template v-for="(e, i) in why" :key="i"><button v-if="why.findIndex((x) => x.assessment.topic.id === e.assessment.topic.id) === i" type="button" class="btn btn-link s-small" @click="emit('open', e.assessment.topic.id)">{{ e.assessment.topic.name }}</button><template v-if="lastWhy !== i && why.findIndex((x) => x.assessment.topic.id === e.assessment.topic.id) === i">, </template></template></div>
       <div v-if="!brief && line.missing.length" class="s-small"><strong>{{ line.note }}:</strong> {{ line.missing.join('; ') }}</div>
       <div v-if="canChoose" class="d-flex flex-wrap align-items-center gap-2 mt-1 no-print">
         <button type="button" class="btn btn-sm btn-outline-primary" :aria-pressed="Boolean(choice)" @click="choose(choice ? null : true)">{{ choice ? 'Survivor chose this. Undo' : 'Survivor chooses this test' }}</button>
-        <template v-if="choice"><label class="s-small" :for="`often-${test.id}`">How often</label><select :id="`often-${test.id}`" class="form-select form-select-sm w-auto" :value="choice === true ? '' : choice" @change="choose(Number($event.target.value) || true)"><option value="">{{ entry.cell.needsInterval ? 'Agree how often' : 'As in the guideline' }}</option><option v-for="n in [1, 2, 3, 5]" :key="n" :value="n">{{ n === 1 ? 'Every year' : `Every ${n} years` }}</option></select></template>
+        <template v-if="choice"><label class="s-small" :for="`${uid}-often`">How often</label><select :id="`${uid}-often`" class="form-select form-select-sm w-auto" :value="choice === true ? '' : choice" @change="choose(Number($event.target.value) || true)"><option value="">{{ entry.cell.needsInterval ? 'Agree how often' : 'As in the guideline' }}</option><option v-for="n in [1, 2, 3, 5]" :key="n" :value="n">{{ n === 1 ? 'Every year' : `Every ${n} years` }}</option></select></template>
       </div>
     </div>
-    <div class="who no-print"><label :for="`who-${test.id}`" class="s-small">Who</label><select :id="`who-${test.id}`" class="form-select form-select-sm" :value="plan.history.providers[test.id] || test.provider" @change="emit('update', (h) => { h.providers[test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select></div>
+    <div class="who no-print"><label :for="`${uid}-who`" class="s-small">Who</label><select :id="`${uid}-who`" class="form-select form-select-sm" :value="plan.history.providers[test.id] || test.provider" @change="emit('update', (h) => { h.providers[test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select></div>
   </li>
 </template>
 <style scoped>

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppCrumbs from '../components/AppCrumbs.vue'
 import ModuleNav from '../components/ModuleNav.vue'
@@ -49,6 +49,9 @@ function tokensOf(when) {
 }
 
 const search = ref(String(route.query.q || ''))
+/* The search word is kept in the address, as the filters are, so that a reload or Back gives the same list */
+const keepSearch = () => stay(router, { query: { ...route.query, q: search.value.trim() || undefined } })
+watch(() => route.query.q, (v) => { if (String(v || '').trim() !== search.value.trim()) search.value = String(v || '') })
 const found = (name) => name.toLowerCase().includes(search.value.trim().toLowerCase())
 const hit = (filters) => !ticked.value.length || ticked.value.some((t) => matches(filters, t))
 
@@ -119,7 +122,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
 
     <div class="s-card filters">
       <div class="d-flex flex-wrap align-items-end gap-2">
-        <div class="search"><label class="form-label" :for="`${uid}-search`">Search by name</label><input :id="`${uid}-search`" v-model="search" type="search" class="form-control" autocomplete="off" /></div>
+        <div class="search"><label class="form-label" :for="`${uid}-search`">Search by name</label><input :id="`${uid}-search`" v-model="search" type="search" class="form-control" autocomplete="off" @input="keepSearch" /></div>
         <button type="button" class="btn btn-outline-primary toggle" :aria-expanded="drawer" :aria-controls="`${uid}-bar`" @click="drawer = !drawer"><i class="fas fa-sliders-h me-1" aria-hidden="true"></i>Filters<template v-if="ticked.length"> ({{ ticked.length }})</template></button>
         <div :id="`${uid}-bar`" ref="bar" class="bar" :class="{ shut: !drawer }" @keydown.esc="escape">
           <details v-for="g in groups" :key="g.id" class="menu" @toggle="$event.target.open && closeMenus($event.target)">
@@ -175,7 +178,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
             </tr>
             <tr v-for="t in s.pending" :key="t.id" class="off">
               <th scope="row" data-kind="pending"><span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span></th>
-              <td data-label="Risk factors">{{ t.why }}</td><td data-label="Tests and checks">{{ t.note }}</td><td data-label="Source"><span class="s-muted">None yet</span></td>
+              <td data-label="Risk factors">{{ t.why }}</td><td data-label="Tests and checks">{{ t.note }}</td><td data-label="Source"><span class="s-muted">IGHG recommendation awaited</span></td>
             </tr>
           </tbody>
         </table>
