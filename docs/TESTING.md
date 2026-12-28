@@ -11,6 +11,9 @@
 | `python3 tools/rules.py` | The fixed rules of [RULES.md](../RULES.md) | Every change, with the approved version of the rules |
 | `npm run e2e` | A clinician's path in a real browser engine, and every page at 7 screen widths. Add `-- webkit`, `-- firefox` or `-- all` | No. Run before a release |
 | `npm run e2e:security` | Network traffic, browser storage, Content Security Policy, hostile links, accessibility | No. Run before a release |
+| `npm run audit:screens` | Every page and window at four screen sizes: errors, cut-off or covered text, scrolling, repeated ids, accessibility rules, print width and the testing warning. Pictures and measured styles go to `screen-audit/` | No. Run after a change of screens |
+| `npm run screens:compare` | The words on the printed plan, every disease page, the late effects filter and the plan link, compared with the approved version | No. Run when a screen shows clinical facts differently |
+| `npm run review:sheet` | Writes a fillable form on which a person accepts or rejects each difference from the ARIA Guide | No. Run when the differences change |
 | `python3 -m unittest discover -s tests_tools` | The tools for working together | Every change |
 
 The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
