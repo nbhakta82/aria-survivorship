@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppCrumbs from '../components/AppCrumbs.vue'
+import ModuleNav from '../components/ModuleNav.vue'
 import CommentLink from '../components/CommentLink.vue'
 import { useSurvivorship } from '../context.js'
 
@@ -15,6 +16,7 @@ const others = computed(() => pages.filter((p) => p !== page.value))
 
 <template>
   <div class="ag-surv container">
+    <ModuleNav />
 
     <article v-if="page">
       <h1>{{ page.title }}</h1>

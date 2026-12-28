@@ -1,6 +1,7 @@
 <script setup>
 import AnthracyclineCalculator from '../components/AnthracyclineCalculator.vue'
 import AppCrumbs from '../components/AppCrumbs.vue'
+import ModuleNav from '../components/ModuleNav.vue'
 import StratumDots from '../components/StratumDots.vue'
 import { useSurvivorship } from '../context.js'
 
@@ -13,6 +14,7 @@ const audiences = [
 
 <template>
   <div class="ag-surv container">
+    <ModuleNav />
     <h1>Tools and resources</h1>
     <AppCrumbs current="Tools and resources" />
     <p class="s-lead">{{ content.resources.note }}</p>

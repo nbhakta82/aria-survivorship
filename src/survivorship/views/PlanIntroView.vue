@@ -5,6 +5,8 @@ import { useSurvivorship } from '../context.js'
 import { applyRegimen, emptyHistory } from '../engine/history.js'
 import { encodePlan } from '../engine/codec.js'
 import AppCrumbs from '../components/AppCrumbs.vue'
+import ModuleNav from '../components/ModuleNav.vue'
+import { routeState } from '../route-state.js'
 import OpenPlan from '../components/OpenPlan.vue'
 import CommentLink from '../components/CommentLink.vue'
 const { content } = useSurvivorship()
@@ -30,8 +32,10 @@ async function template() {
 </script>
 <template>
   <div class="ag-surv container">
+    <ModuleNav />
     <h1>Survivorship care plans</h1>
     <AppCrumbs current="Care plans" />
+    <p v-if="routeState.plan" class="s-note">A care plan is open in this window. <RouterLink :to="planRoute(routeState.plan)">Return to the open plan</RouterLink></p>
     <div class="s-two">
       <div class="s-card">
         <h2>What is a survivorship care plan?</h2><p>A summary of the cancer treatment, the late effects it can cause, and the checks that are due each year. It is made for one patient.</p>

@@ -1,10 +1,12 @@
 <script setup>
 import { useSurvivorship } from '../context.js'
 import AppCrumbs from '../components/AppCrumbs.vue'
+import ModuleNav from '../components/ModuleNav.vue'
 const { content } = useSurvivorship()
 </script>
 <template>
   <div class="ag-surv container">
+    <ModuleNav />
     <h1>Survivorship by cancer</h1>
     <AppCrumbs current="Survivorship by cancer" />
     <p class="s-lead">See the late effects and tests to expect after each ARIA Guide treatment plan. To fit one patient, make a care plan.</p>

@@ -5,6 +5,7 @@ import HostMenu from './HostMenu.vue'
 import { MENU, diseaseName, isDisease } from './diseases'
 
 const route = useRoute()
+const VERSION = 'Recommended'
 const base = import.meta.env.BASE_URL
 
 const topLinks = [
@@ -67,8 +68,9 @@ function print() {
   <header class="ag-header d-print-none">
     <div class="ag-notice">
       <p class="container">
-        <span class="ag-notice__pill">New</span>
-        <strong>Prototype for testing. Not for clinical use.</strong>
+        <span class="ag-notice__pill">Trial</span>
+        <strong>{{ VERSION }} changes. Not for clinical use.</strong>
+        <a href="https://nbhakta82.github.io/aria-survivorship/">Original</a>
       </p>
     </div>
 
@@ -197,6 +199,11 @@ function print() {
 }
 .ag-notice {
   background: #edf1f9;
+}
+.ag-notice a {
+  margin-left: 0.5rem;
+  color: #2b4a80;
+  font-weight: 600;
 }
 .ag-notice p {
   margin-bottom: 0;
