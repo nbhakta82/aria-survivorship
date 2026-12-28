@@ -42,7 +42,7 @@ function showDetails() { emit('details', true); bar.value.scrollIntoView({ block
 <template>
   <template v-if="compact">
     <section ref="bar" class="s-card summary bar no-print" aria-labelledby="sum-bar">
-      <h2 id="sum-bar" class="visually-hidden">Treatment summary</h2>
+      <h2 id="sum-bar" class="visually-hidden">This patient</h2>
       <div class="top">
         <p class="mini"><strong>{{ oneLine }}</strong></p>
         <dl class="facts">
