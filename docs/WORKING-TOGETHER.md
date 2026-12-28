@@ -35,7 +35,9 @@ To say something else is wrong or missing: open the item on the live page and us
 
 ## Editors
 
-**Once per computer.** Make a free account at https://github.com/signup and send Nickhill your username. Accept the invitation in GitHub's email within 7 days. Then give your AI agent this:
+### Once per computer
+
+Make a free account at https://github.com/signup and send Nickhill your username. Accept the invitation in GitHub's email within 7 days. Then give your AI agent this:
 
 > Set up my computer for the project https://github.com/nbhakta82/aria-survivorship.
 > Install git, Python 3, the GitHub command line tool (gh) and Node 22 if they are missing,

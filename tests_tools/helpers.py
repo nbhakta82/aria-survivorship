@@ -31,7 +31,7 @@ class FakeGitHub:
     def __init__(self, user="maria"):
         self.user, self.issues, self.notes, self.pulls, self.branch_dates = user, {}, {}, [], {}
         self.next, self.drop_label, self.rival = 1, False, None
-        self.states = {"project": "success", "guard": "success", "rules": "success"}
+        self.states = {name: "success" for name in ("app", "tools", "guard", "instructions", "rules")}
         self.merged, self.waiting, self.asked = [], [], []
         self.bypass, self.words = set(), ""
 
@@ -117,6 +117,9 @@ class FakeGitHub:
         return {"login": login, "id": login}
 
     def is_member(self, login):
+        return True
+
+    def has_rules(self):
         return True
 
     def trusted_ids(self):

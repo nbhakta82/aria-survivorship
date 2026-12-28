@@ -1,10 +1,13 @@
 import datetime as dt
+import json
 import unittest
 
 from helpers import CARDIAC, NOW, Project, sh, stamp, work, write
 
 import guard
 import stale
+
+REASON = "Nothing changes for readers, only a label"
 
 
 class Areas(unittest.TestCase):
@@ -150,6 +153,7 @@ class SaveSyncFinish(Project):
 
     def test_finish_opens_one_pull_request(self):
         write(self.folder, CARDIAC, "better\n")
+        self.settings(preview="https://nbhakta82.github.io/aria-survivorship/pr/NUMBER/")
         w = self.work(self.folder)
         with self.assertRaisesRegex(work.Stop, "not saved"):
             w.finish("Better intervals")
@@ -174,18 +178,23 @@ class SaveSyncFinish(Project):
 
     def test_free_areas_join_the_check_out_and_taken_ones_do_not(self):
         self.gh.add_issue("[check-out] look: theirs", "", "ben")
-        write(self.folder, "src/app.js", "x\n")
-        write(self.folder, "styles/main.css", "x\n")
+        write(self.folder, "src/host/app.js", "x\n")
+        write(self.folder, "src/survivorship/styles/main.css", "x\n")
         self.work(self.folder).save("two parts")
         mine = work.checkouts(self.gh)[0]
-        self.assertEqual(mine["areas"], ["content/cardiac", "site"])
+        self.assertEqual(mine["areas"], ["content/cardiac", "host"])
         self.assertIn('"branch": "work/content-cardiac', self.gh.issues[mine["number"]]["body"])
-        _, problems, _ = guard.evaluate(["src/app.js", "styles/main.css"], "maria", "", work.checkouts(self.gh), mine_areas())
+        areas = work.load_areas(work.Path(__file__).resolve().parent.parent)
+        _, problems, _ = guard.evaluate(["src/host/app.js", "src/survivorship/styles/main.css"], "maria", "",
+                                        work.checkouts(self.gh), areas)
         self.assertEqual(len(problems), 1)
         self.assertIn("look is checked out by ben", problems[0])
 
+    def settings(self, **facts):
+        write(self.folder, work.SETTINGS, json.dumps(facts))
+
     def ready(self, lead, **facts):
-        write(self.seed, ".github/CODEOWNERS", "# x\n/content/ @lead\n")
+        write(self.seed, ".github/CODEOWNERS", "# x\n/src/survivorship/content/ @lead\n")
         write(self.seed, work.SETTINGS, json.dumps({"lead": lead, **facts}))
         self.upstream("owners")
         self.work(self.folder).sync()
@@ -237,7 +246,7 @@ class SaveSyncFinish(Project):
     def test_the_leads_approve_is_enough_for_a_colleagues_look_change(self):
         write(self.seed, ".github/rules.json", json.dumps({"approval_covers": ["R4"]}))
         self.ready(lead="lead")
-        self.gh.states = {"project": "success", "guard": "success", "rules": "failure"}
+        self.gh.states = {"app": "success", "tools": "success", "guard": "success", "instructions": "success", "rules": "failure"}
         self.gh.words = "Stopped by R4. See the comment"
         self.assertFalse(self.publish())
         self.assertEqual((self.gh.asked, self.gh.waiting), (["lead"], [100]))
@@ -253,16 +262,13 @@ class SaveSyncFinish(Project):
 
     def test_publish_never_merges_past_a_failed_or_missing_check(self):
         self.ready(lead="maria")
-        for states, words in (({"project": "failure", "guard": "success", "rules": "success"}, "failed: project"),
-                              ({"project": "success", "guard": "success"}, "still running")):
+        for states, words in (({"app": "failure", "tools": "success", "guard": "success", "instructions": "success",
+                                "rules": "success"}, "failed: app"),
+                              ({"app": "success", "guard": "success"}, "still running")):
             self.gh.states = states
             with self.assertRaisesRegex(work.Stop, words):
                 self.publish()
         self.assertEqual(self.gh.merged, [])
-
-
-def mine_areas():
-    return work.load_areas(work.Path(__file__).resolve().parent / "example")
 
 
 class Takeover(Project):
