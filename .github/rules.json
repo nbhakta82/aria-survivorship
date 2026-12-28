@@ -1,8 +1,9 @@
 {
   "comment": "The machine-readable part of RULES.md. 'fixed' lists files that only change with an override of the rule beside them. Owners may override.",
   "owners": ["nbhakta82"],
+  "approval_covers": ["R4"],
   "fixed": [
-    { "rule": "R9", "files": ["RULES.md", ".github/rules.json", ".github/CODEOWNERS", ".github/workflows/**", "tools/rules.py", "tools/guard.py", "tools/instructions.py", "scripts/check-content.mjs", "scripts/clinical-effect.mjs", "tests/rules.test.js"] },
+    { "rule": "R9", "files": ["RULES.md", ".github/rules.json", ".github/team.json", ".github/CODEOWNERS", ".github/workflows/**", "tools/rules.py", "tools/guard.py", "tools/instructions.py", "tools/work.py", "tools/answers.py", "scripts/check-content.mjs", "scripts/clinical-effect.mjs", "tests/rules.test.js"] },
     { "rule": "R4", "files": [".github/aria-look.json", "tests/design.test.js", "public/fonts/**"] },
     { "rule": "R8", "files": ["src/survivorship/aria/**"] }
   ],

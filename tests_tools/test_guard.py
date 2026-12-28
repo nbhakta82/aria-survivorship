@@ -35,6 +35,13 @@ class Guard(Scratch):
         self.assertEqual(len(problems), 1)
         self.assertIn("checked out by ben", problems[0])
 
+    def test_another_task_of_the_same_person_is_kept_apart(self):
+        self.gh.add_issue("[check-out] content/cardiac: a", '```json\n{"area":"content/cardiac","branch":"work/a"}\n```', "maria")
+        self.gh.add_issue("[check-out] look: b", '```json\n{"area":"look","branch":"work/b"}\n```', "maria")
+        _, problems, _ = self.check([CARDIAC], branch="work/b")
+        self.assertIn("your other task", problems[0])
+        self.assertEqual(self.check([CARDIAC], branch="work/a")[1], [])
+
     def test_instructions_are_shared_so_nobody_is_blocked(self):
         self.hold("content/cardiac", "maria")
         self.hold("instructions", "ben")
