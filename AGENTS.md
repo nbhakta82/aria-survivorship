@@ -61,6 +61,7 @@ GitHub checks the same on every pull request, and `tests/instructions.test.js` c
 - Reuse the classes in `src/survivorship/styles/survivorship.css`. The comment at its top says which ARIA component each one copies. Do not add colours or a second style for something ARIA already has.
 - Text sizes and weights are ARIA's, listed at the top of that file. `tests/design.test.js` fails on any other.
 - Screens respond at once. When a person changes a dropdown, a tick box, a dose or a tab, the results and the address change without a page reload or an extra button.
+- **Changing or reviewing a screen:** follow the skill `.agents/skills/change-screens/SKILL.md`. If your tool does not load skills from there, open the file and follow it. Every difference from ARIA is numbered in `docs/ARIA-DIFFERENCES.md` (or a trial version's `UI-DEVIATIONS.md`) for a person to accept or reject.
 
 ## Proposed screen changes
 

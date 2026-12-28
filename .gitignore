@@ -11,3 +11,6 @@ tests_tools/.scratch/
 .cache/
 # Built by `npm run preview:file`
 preview/
+# Built by `npm run audit:screens` and `npm run review:sheet`
+screen-audit/
+review-form.pdf
