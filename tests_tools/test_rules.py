@@ -70,7 +70,7 @@ class Rules(Scratch):
 
     def test_the_leads_approval_of_this_version_covers_the_listed_rules_only(self):
         review = lambda state, sha="v2", who="lead": {"state": state, "commit_id": sha, "user": {"login": who}}
-        given = lambda *r: sorted(rules.approvals(r, SETTINGS["owners"], "v2", ["R4"]))
+        given = lambda *r: sorted(rules.approvals(r, ["lead"], "v2", ["R4"]))
         self.assertEqual(given(review("APPROVED"), review("COMMENTED")), ["R4"])
         self.assertEqual(given(review("APPROVED", sha="v1")), [])
         self.assertEqual(given(review("APPROVED", who="maria")), [])

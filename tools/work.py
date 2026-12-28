@@ -503,9 +503,7 @@ class Work:
             flag = f"   [#{pull['number']} {self.pull_state(pull)}]" if pull else ""
             if is_stale(active, pull, self.now):
                 flag = f"   [STALE: quiet for more than {STALE_HOURS} hours]"
-            person = people.get(co["person"].lower())
-            self.out(f"\n  {', '.join(co['areas'])}  -  {co['person']}"
-                     + (f" (assistant of {person})" if person else "") + flag)
+            self.out(f"\n  {', '.join(co['areas'])}  -  {co['person']}{flag}")
             self.out(f"      doing: {co['what']}")
             self.out(f"      since {co['created'][:10]} ({ago(when(co['created']), self.now)}), "
                      f"last activity {ago(active, self.now)}"
