@@ -36,7 +36,10 @@ Compared with the live ARIA Guide 6.3.0 stylesheet. No new color or text size is
 
 | Difference | Why |
 |---|---|
-| Questions that are still open stand just below the due table, with a count and a jump link in the heading | Above the table they pushed the first test off the screen |
+| Questions that are still open stand just below the due table, with a count and a jump link in the heading. A test that no answer can make advisable is listed as not recommended, not as waiting | Above the table they pushed the first test off the screen |
+| "Answer now" goes to the form, "Set patient factors" opens the factors on the page; a pregnancy or fertility question nobody answered reads "not recorded", not "no" | The answer is given where it is asked |
+| "Later in life" is worked out age by age, and a panel that grows (LH added to testosterone) is named with its year | A range must not run past the last year a test is advised |
+| The form says so when it still holds the answers of an earlier plan | On the live tool they are kept without a word (see below) |
 | Review of systems, psychosocial, examination and guidance are folded, with a count each and "Open all" | Proposal 1. Nothing due is folded, and printing opens them ([GOV.UK](https://design-system.service.gov.uk/components/accordion/): do not hide what everyone needs) |
 | "See your plan" stays on every step of the form, and any step can be opened directly | Frequent users are not made to click through ([wizards](https://www.nngroup.com/articles/wizards/)) |
 | "Country of treatment" is not shown; a country already in a plan link is kept | It changes nothing yet (proposal 4) |
@@ -46,6 +49,10 @@ Compared with the live ARIA Guide 6.3.0 stylesheet. No new color or text size is
 ## For the content panel: seen while checking, not changed
 
 - The thyroid advice reads "TSH and serum T4" (`thyroid-dysfunction.json`) while the test is named "TSH and free T4". Both are shown together, on the live tool too.
+
+## Seen on the live tool
+
+- After a plan is opened or made, "Create a plan" still holds that patient's answers, including the years tests were done. These trial versions warn about it; the live tool does not.
 
 ## Not checked
 
