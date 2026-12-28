@@ -42,7 +42,7 @@ function showDetails() { emit('details', true); bar.value.scrollIntoView({ block
           <div><dt>Diagnosis</dt><dd>{{ diagnosis || 'Not known' }}<template v-if="h.regimen">, {{ h.regimen }}</template></dd></div>
           <div><dt>Sex</dt><dd>{{ sex }}</dd></div>
           <div><dt>Year of birth</dt><dd>{{ h.yob ?? 'Not known' }}<template v-if="ageIn(h, year) !== null"> (age {{ ageIn(h, year) }})</template></dd></div>
-          <div><dt>End of treatment</dt><dd>{{ h.eot ?? 'Not known' }}<template v-if="followUpYear(h, year) !== null"> (year {{ followUpYear(h, year) }})</template><span v-if="plan.time.eotAssumed" class="d-block s-small s-muted">Dates count from diagnosis</span></dd></div>
+          <div><dt>End of treatment</dt><dd>{{ h.eot ?? 'Not known' }}<template v-if="followUpYear(h, year) !== null"> (follow-up year {{ followUpYear(h, year) }})</template><span v-if="plan.time.eotAssumed" class="d-block s-small s-muted">Dates count from diagnosis</span></dd></div>
           <div><dt>Follow-up level (UK NCSI)</dt><dd><span v-if="info" class="s-level" :class="info.tone">{{ info.name }}</span><template v-else>Not settled</template></dd></div>
         </dl>
         <div class="acts"><slot name="actions" /></div>
@@ -66,9 +66,9 @@ function showDetails() { emit('details', true); bar.value.scrollIntoView({ block
 </template>
 <style scoped>
 .summary { border-top: 4px solid var(--s-primary); } .full { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .85rem 1.25rem; margin: 0; } .wide { grid-column: 1 / -1; } dt { font-size: .8rem; color: var(--s-muted); font-weight: 600; } dd { margin: 0; font-weight: 600; } dd .s-small, .wide dd { font-weight: 400; }
-.bar { padding: .6rem 1.25rem; margin-bottom: .5rem; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; } .facts { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 0; flex: 1 1 30rem; line-height: 1.3; } .acts { display: flex; flex-wrap: wrap; gap: .5rem; } .mini { display: none; margin: 0; }
+.bar { padding: .6rem 1.25rem; margin-bottom: .5rem; } .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; } .facts { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: 0; flex: 1 1 30rem; line-height: 1.3; } .acts { display: flex; flex-wrap: wrap; gap: .5rem; } .mini { display: none; margin: 0; }
 .expo { font-size: .9rem; flex: 1 1 30rem; line-height: 2; } .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1rem; margin-top: .35rem; } .expo :deep(.chip) { margin-bottom: 0; }
-.stuck { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; background: #fff; border-bottom: 3px solid var(--s-primary); box-shadow: 0 .2rem .4rem #00000026; } .stuck .container { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .3rem; } .stuck strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-@media (max-width: 767.98px) { .mini { display: block; flex: 1 1 100%; } .facts, .expo { display: none; } .acts { flex: 1 1 100%; flex-wrap: nowrap; } .acts :deep(.btn) { flex: 1 1 0; font-size: .9rem; padding-inline: .4rem; } .links { justify-content: space-between; margin-top: .25rem; } .bar { padding: .5rem .75rem; } }
+.stuck { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; background: #fff; border-bottom: 3px solid var(--s-primary); box-shadow: 0 .2rem .4rem #00000026; } .stuck .container { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .3rem; } .stuck strong { min-width: 0; line-height: 1.3; }
+@media (max-width: 767.98px) { .mini { display: block; flex: 1 1 100%; } .facts, .expo { display: none; } .acts { flex: 1 1 100%; flex-wrap: nowrap; } .acts :deep(.btn) { flex: 1 1 0; font-size: .9rem; padding-inline: .4rem; } .links { justify-content: space-between; margin-top: .25rem; } .bar { padding: .5rem .75rem; } .stuck strong { font-size: .9rem; } }
 </style>
 

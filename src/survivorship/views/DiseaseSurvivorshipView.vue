@@ -100,7 +100,7 @@ const given = computed(() => regimen.value.exposures.length + regimen.value.radi
         <p v-if="regimen.idStatus === 'prototype' && !regimen.ariaPlanIds" class="s-small mt-2 mb-0">The name {{ regimen.id }} was made up for this prototype; ARIA has no plan ID for it.</p>
         <div class="make">
           <button type="button" class="btn btn-primary" @click="makePlan">Generate a survivorship care plan</button>
-          <p class="s-small mb-0">For the plan as written, at full dose. Not adjusted to a patient. Its doses are carried over.</p>
+          <p class="s-small mb-0">The doses of this plan are carried over.</p>
         </div>
         <div class="folds d-flex flex-wrap gap-2">
           <button type="button" class="fold-button d-print-none" :aria-expanded="exposures" aria-controls="d-exposures" @click="exposures = !exposures">Key exposures ({{ given }}) <i class="fas" :class="exposures ? 'fa-caret-up' : 'fa-caret-down'" aria-hidden="true"></i></button>
@@ -115,7 +115,7 @@ const given = computed(() => regimen.value.exposures.length + regimen.value.radi
         <p v-if="unspecified" class="s-small mt-3 mb-0">Radiation to the original disease site may be given. The field differs between patients, so it is not counted here.</p>
       </aside>
       <div>
-        <h2 class="mt-2 mb-1">What to expect after {{ regimen.name }}</h2>
+        <div class="d-flex flex-wrap align-items-baseline gap-3 mt-2 mb-1"><h2 class="mb-0">What to expect after {{ regimen.name }}</h2><p class="s-muted s-small mb-0">For the plan as written, at full dose. Not adjusted to a patient.</p></div>
         <p v-if="set.status === 'steering-committee-draft'" class="s-note warn">These doses come from a guideline draft for the ARIA Steering Committee ({{ set.source.date }}). They may still change.</p>
         <div class="views">
           <div class="s-tabs" role="tablist" aria-label="Survivorship views" @keydown.left.right.prevent="otherTab"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :id="`d-tab-${t[0]}`" :tabindex="tab === t[0] ? 0 : -1" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
@@ -135,9 +135,10 @@ const given = computed(() => regimen.value.exposures.length + regimen.value.radi
 <style scoped>
 .prep { background: var(--s-lilac-soft); } .prep i { color: var(--s-green); } .fresh > * { background: #71ab4526; } summary { cursor: pointer; color: var(--s-link); }
 .choose { padding: .75rem 1.25rem; border-radius: .25rem; }
-.selects { display: flex; flex-wrap: wrap; gap: .75rem 1rem; } .selects > div { flex: 1 1 12rem; } .selects > .plan { flex: 3 1 22rem; } .selects label { display: block; }
-.make { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .6rem 1rem 0 0; } .make p { flex: 1 1 11rem; max-width: 16rem; line-height: 1.35; } .folds { display: inline-flex !important; vertical-align: top; margin-top: .6rem; }
+.selects { display: flex; flex-wrap: wrap; gap: .75rem 1rem; } .selects > div { flex: 1 1 16rem; } .selects > .plan { flex: 3 1 22rem; } .selects label { display: block; }
+.make { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .6rem 1rem 0 0; } .make p { line-height: 1.35; } .folds { display: inline-flex !important; vertical-align: top; margin-top: .6rem; }
 .views { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; border-bottom: 1px solid #ced4da; margin-bottom: .75rem; } .views .s-tabs { margin: 0; border: 0; } .views .form-select { width: auto; margin-block: .25rem; }
+@media (max-width: 575.98px) { .views .s-tabs { flex: 1 1 100%; flex-wrap: nowrap; } .views .s-tab { flex: 1 1 0; white-space: normal; font-size: .9rem; line-height: 1.25; padding: .25rem; } }
 .fold-button { background: transparent; color: #fff; border: 1px solid #dee2e6; border-radius: .25rem; font-weight: 600; font-size: .9rem; padding: .35rem .75rem; min-height: 44px; text-align: left; } .fold-button[aria-expanded='true'] { background: #6c757d; }
 .doses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 2rem; } .doses .s-dose { padding-block: .2rem; }
 @media print { .folded { display: block !important; } }

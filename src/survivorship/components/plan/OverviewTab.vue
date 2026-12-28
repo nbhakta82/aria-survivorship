@@ -63,11 +63,11 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
       <div><label class="form-label" for="sort">Sort by</label><select id="sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option><option value="provider">Who coordinates it</option></select></div>
       <div class="legend" role="group" aria-label="Show only one kind"><span class="s-small s-muted">Key. Select one to filter:</span><button v-for="(s, id) in STATUS" :key="id" type="button" class="key" :aria-pressed="only === id" @click="only = only === id ? '' : id"><StatusPill :status="id" /></button></div>
     </div>
-    <div class="s-card stepcard no-print"><YearStepper :history="h" :year="year" @change="(y) => emit('year', y)" /></div>
+    <div class="stepcard no-print"><YearStepper compact :history="h" :year="year" @change="(y) => emit('year', y)" /></div>
     <div v-if="openQuestions.length && !only" class="s-note warn no-print">
       <p class="mb-1"><strong>{{ openQuestions.length }} {{ openQuestions.length === 1 ? 'test depends' : 'tests depend' }} on a missing answer:</strong> {{ [...new Set(openQuestions.flatMap((r) => r.cell(year).check || []))].join('; ') }}.</p>
       <p class="s-small mb-2">{{ openQuestions.map((r) => testName(r, r.cell(year))).join(' · ') }}</p>
-      <button type="button" class="s-toggle" :aria-expanded="showUndecided" @click="showUndecided = !showUndecided">{{ showUndecided ? 'Take them out of the table' : 'Show them in the table' }}</button>
+      <button type="button" class="s-toggle" :aria-expanded="showUndecided" @click="showUndecided = !showUndecided">{{ showUndecided ? 'Take out of the table' : 'Show in the table' }}</button>
     </div>
 
     <p class="s-small s-muted no-print swipe mb-1">Scroll the table sideways for later years <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i></p>
@@ -123,13 +123,15 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
 </template>
 <style scoped>
 .bar { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; margin-bottom: 1rem; } .legend { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .key { background: none; border: 2px solid transparent; border-radius: 1.2rem; padding: .15rem; min-height: 36px; } .key[aria-pressed='true'] { border-color: var(--s-primary); }
-.stepcard { max-width: 26rem; padding: .75rem; } .yr { text-align: center !important; } td.now { background: var(--s-lilac-soft); border-left: 2px solid #712d91; border-right: 2px solid #712d91; } th.now { background: #712d91; color: #fff !important; border-radius: .25rem .25rem 0 0; }
-.screen .test { min-width: 13rem; } .screen .yr { width: 5rem; min-width: 4.25rem; } .screen .later { min-width: 13rem; } .screen td, .screen th { padding-block: .35rem; }
-.name { display: flex; gap: .5rem; align-items: baseline; background: none; border: 0; padding: 0; text-align: left; font-weight: 600; color: var(--s-link); min-height: 28px; } .name i { width: .6rem; }
+.stepcard { margin-bottom: .5rem; } .yr { text-align: center !important; } td.now { background: var(--s-lilac-soft); border-left: 2px solid #712d91; border-right: 2px solid #712d91; } th.now { background: #712d91; color: #fff !important; border-radius: .25rem .25rem 0 0; }
+.screen .test { min-width: 13rem; } .screen .yr { width: 5rem; min-width: 4.25rem; } .screen .later { min-width: 12rem; } .screen td, .screen th { padding-block: .35rem; }
+.name { display: flex; width: 100%; justify-content: flex-start; gap: .5rem; align-items: baseline; background: none; border: 0; padding: 0; text-align: left; font-weight: 600; color: var(--s-link); min-height: 28px; } .name i { width: .6rem; } .name span { text-align: left; }
 .more { display: grid; gap: .75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); max-width: 62rem; padding: .35rem 0; position: sticky; left: 0; } .set { max-width: 16rem; } .detail > td { background: var(--s-lilac-soft); }
 thead .test { background: #e2eedb; } .test { position: sticky; left: 0; z-index: 1; } tbody .test { background: #fff; } .s-group th { position: static; }
 .wide { scroll-padding-left: 14rem; } .swipe { display: none; }
-@media (max-width: 1199.98px) { .swipe { display: block; } }
+@media (max-width: 991.98px) { .swipe { display: block; } }
+/* Where the whole table fits, the years stay in view below the patient line */
+@media (min-width: 1200px) { .wide { overflow: visible; } .screen thead th { position: sticky; top: 2.9rem; z-index: 2; background: #e2eedb; } .screen thead th.now { background: #712d91; } }
 @media (max-width: 575.98px) { .screen .test { min-width: 9.5rem; max-width: 9.5rem; } .wide { scroll-padding-left: 10rem; } .more { max-width: calc(100vw - 4rem); } }
 @media print {
   .test { position: static; min-width: 0; width: 24%; } .s-scroll { overflow: visible; }

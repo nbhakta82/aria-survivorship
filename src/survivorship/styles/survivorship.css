@@ -104,12 +104,12 @@
 @media (max-width: 575.98px), (pointer: coarse) {
   .ag-surv .btn:not(.btn-link):not(.btn-close), .ag-surv .form-select, .ag-surv .form-control, .ag-surv summary, .ag-surv .s-toggle, .ag-surv .s-chip, .ag-surv .s-pick, .ag-surv .s-yesno button, .ag-surv .s-tab, .ag-surv .s-steps button { min-height: 44px; }
   .ag-surv summary:not(.d-flex) { padding-block: .6rem; }
-  .ag-surv .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
+  .ag-surv .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; padding-left: 0; }
   .ag-surv .form-check .form-check-input { margin: 0; flex: none; }
   .ag-surv .form-check .form-check-label { padding: .6rem 0; }
 }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
-@media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } }
+@media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } .ag-surv .s-crumbs li { display: flex; align-items: center; } }
 @media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */

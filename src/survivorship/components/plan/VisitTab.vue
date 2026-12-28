@@ -113,7 +113,7 @@ useOpenForPrint(root)
       <details v-if="visit.notAdvised.length" class="s-fold mt-2"><summary>Not routinely recommended ({{ visit.notAdvised.length }})</summary><ul class="list-unstyled mb-0"><TestLine v-for="e in visit.notAdvised" :key="e.row.test.id" :entry="e" :plan="plan" :year="year" v-bind="forward" /></ul></details>
     </section>
 
-    <section class="s-card no-print" aria-labelledby="soon"><h2 id="soon">Coming up</h2><p v-if="!visit.upcoming.length" class="mb-0 s-muted">Apart from yearly checks, nothing falls due in the next two years.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></section>
+    <section class="s-card no-print" aria-labelledby="soon"><h2 id="soon">Coming up</h2><p v-if="visit.upcoming.length" class="s-small s-muted">Tests that are due every year are not repeated here.</p><p v-if="!visit.upcoming.length" class="mb-0 s-muted">Apart from yearly checks, nothing falls due in the next two years.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></section>
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 no-print"><h2 class="mb-0">Also at this visit</h2><button type="button" class="s-toggle" :aria-expanded="opened" @click="openAll">{{ opened ? 'Close all' : 'Open all' }}</button></div>
 
@@ -141,8 +141,9 @@ useOpenForPrint(root)
 <style scoped>
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; margin-bottom: .5rem; } .head h2 { margin: 0; } section[aria-labelledby='due'] { padding-top: .85rem; }
 .factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0 1rem; border: 1px solid var(--s-line); border-radius: .35rem; padding: .75rem; margin-bottom: 1rem; } .factors > p { grid-column: 1 / -1; }
-.due .what { width: 46%; } .due .act { white-space: nowrap; } .due td[data-label] .btn { min-height: 28px; } .detail > td { background: var(--s-lilac-soft); }
+.due .what { width: 46%; } .due .act { white-space: nowrap; } .due .act > * { min-height: 36px; vertical-align: middle; } .due td[data-label] .btn { min-height: 28px; } .detail > td { background: var(--s-lilac-soft); }
 @media (max-width: 767.98px) { .due .act { white-space: normal; } }
+@media (max-width: 575.98px), (pointer: coarse) { .due .act > * { min-height: 44px; } }
 .ros { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); } .box { border: 1px solid var(--s-line); border-radius: .35rem; padding: .75rem; } .box li { margin-bottom: .35rem; } .box summary { font-weight: 600; color: var(--s-link); cursor: pointer; min-height: 28px; } .star { color: var(--s-primary); font-size: .8rem; } .hot { background: var(--s-lilac-soft); }
 summary h2 { margin: 0 .75rem 0 0; }
 </style>

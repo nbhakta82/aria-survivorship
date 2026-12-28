@@ -58,7 +58,7 @@ const find = () => router.push({ name: 'surv-late-effects', query: search.value.
 <style scoped>
 .tasks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.5rem; align-items: start; }
 @media (min-width: 768px) { .tasks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-.two { columns: 2 12rem; column-gap: 2rem; } .two li { break-inside: avoid; }
+.two { columns: 2 9rem; column-gap: 2rem; } .two li { break-inside: avoid; }
 .s-hero { padding: 1.25rem 2rem; margin: 0 0 1rem; }
 </style>
 

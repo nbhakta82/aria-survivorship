@@ -226,6 +226,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
   </div>
 </template>
 <style scoped>
+@media (max-width: 767.98px) { .s-steps { flex-wrap: nowrap; } .s-steps button { flex: 1 1 0; font-size: .9rem; } }
 .fields { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
 .autofill { border: 1px solid var(--s-line); border-radius: .35rem; background: var(--s-lilac-soft); padding: 1rem; margin-bottom: 1.5rem; } .autofill .form-select { max-width: 32rem; }
 /* The form comes first in the page, and stands beside ARIA's dark panel where there is room */

@@ -36,7 +36,7 @@ function retry() {
   </div>
 </template>
 <style scoped>
-.s-module { margin: 0 0 .75rem; }
+.s-module { margin: 0 0 1rem; }
 .s-module ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; background: #fff; border-radius: .25rem; box-shadow: 0 .2rem .4rem #00000026; }
 .s-module li + li { border-left: 1px solid #712d9133; }
 .ag-surv .s-module a:not(.btn):not(.s-tile):not(.s-tab) { display: flex; align-items: center; justify-content: center; gap: .4rem; height: 100%; min-height: 44px; padding: .3rem .25rem; text-align: center; color: var(--s-primary); font-weight: 600; text-decoration: none; border-bottom: 4px solid transparent; }

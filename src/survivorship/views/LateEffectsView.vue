@@ -176,6 +176,6 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
 .info { font-size: 1.2rem; min-width: 44px; min-height: 44px; text-align: center; }
 @media (max-width: 767.98px) {
   .toggle { display: inline-block; min-height: 44px; } .bar.shut { display: none; } .bar { flex: 1 1 100%; flex-direction: column; align-items: stretch; }
-  .menu .panel { position: static; width: auto; max-height: 40vh; margin-top: .25rem; box-shadow: none; } .search { flex: 1 1 9rem; max-width: none; } .filters { padding: .6rem .75rem; } .list { padding-top: .75rem; } .list .s-band { display: none; }
+  .menu .panel { position: static; width: auto; max-height: 40vh; margin-top: .25rem; box-shadow: none; } .search { flex: 1 1 9rem; max-width: none; } .filters { padding: .6rem .75rem; } .disclaimer span { display: block; border: 0; margin: .35rem 0 0; padding: 0; } .list { padding-top: .75rem; } .list .s-band { display: none; }
 }
 </style>
