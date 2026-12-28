@@ -99,11 +99,11 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
             <tr v-if="open[row.test.id]" class="detail"><td colspan="9">
               <div class="more">
                 <div>
-                  <button v-if="via(row)" type="button" class="btn btn-link s-small d-block" @click="emit('modality', row)"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></button>
+                  <button v-if="via(row)" type="button" class="btn btn-link s-small s-tap d-flex" @click="emit('modality', row)"><StratumDots :level="via(row).stratum" /> Stratum {{ via(row).stratum }}: {{ via(row).name }}<template v-if="via(row).basis === 'placeholder'"> (placeholder)</template></button>
                   <span v-if="via(row)?.basis === 'placeholder' && via(row).higher?.length" class="d-block fw-normal s-small mb-1">Recommended: {{ via(row).higher[via(row).higher.length - 1].name }}. Refer if it is not available here</span>
                   <p v-if="reason(row)" class="s-small mb-1">{{ reason(row) }}</p>
                   <p v-if="row.cell(year).check?.length" class="s-small mb-1"><strong>Check history:</strong> {{ row.cell(year).check.join('; ') }}</p>
-                  <button v-for="a in plan.reasonsFor(row)" :key="a.topic.id" type="button" class="btn btn-link s-small me-2" @click="emit('open', a.topic.id)">{{ a.topic.name }}</button>
+                  <button v-for="a in plan.reasonsFor(row)" :key="a.topic.id" type="button" class="btn btn-link s-small s-tap me-2" @click="emit('open', a.topic.id)">{{ a.topic.name }}</button>
                 </div>
                 <div><strong class="s-small">By age</strong><ul class="list-unstyled s-small mb-0"><li v-for="b in bands" :key="b[0]">Age {{ b[1] === null ? 'over 60' : b[0] === 0 ? 'under 20' : `${b[0]} to ${b[1]}` }}: <span v-for="l in bandLabel(row, h, b[0], b[1])" :key="l.label"><template v-if="l.status === 'due'">{{ l.label }}</template><StatusPill v-else :status="l.status" :label="l.label" /> </span></li></ul></div>
                 <div class="set"><label class="form-label s-small" :for="`who-${row.test.id}`">Who coordinates</label><select :id="`who-${row.test.id}`" class="form-select form-select-sm mb-2" :value="provider(row)" @change="emit('update', (x) => { x.providers[row.test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select><label class="form-label s-small" :for="`last-${row.test.id}`">Last done (year)</label><YearDone :id="`last-${row.test.id}`" class="form-control form-control-sm" :value="h.lastDone[row.test.id] ?? null" @save="(v) => setLast(row, v)" /></div>

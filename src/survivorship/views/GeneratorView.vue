@@ -115,12 +115,15 @@ function check() {
 }
 /* The form in three steps. Answers stay where they are: the steps only decide what is on screen. */
 const STEPS = [{ id: 'patient', name: 'Patient' }, { id: 'treatment', name: 'Treatment' }, { id: 'other', name: 'Other history' }]
-const step = ref('patient')
+const step = ref(['treatment', 'other'].includes(route.query.step) ? route.query.step : 'patient')
+const waiting = ref(editing ? [...store.waiting] : [])
+store.waiting = []
 const stepOf = (to) => (['sex', 'yob', 'dx', 'yod', 'eot'].includes(to) ? 'patient' : to === 'conditions-none' ? 'other' : 'treatment')
-const stillOpen = computed(() => check())
+// Listed in the order of the steps, so that one step is cleared before the next
+const stillOpen = computed(() => check().sort((a, b) => STEPS.findIndex((s) => s.id === stepOf(a.to)) - STEPS.findIndex((s) => s.id === stepOf(b.to))))
 const openIn = (id) => stillOpen.value.filter((p) => stepOf(p.to) === id)
 const at = computed(() => STEPS.findIndex((s) => s.id === step.value))
-async function show(id) { step.value = id; await nextTick(); document.getElementById('gen-steps').scrollIntoView({ block: 'nearest' }); document.getElementById(`step-${id}`).focus({ preventScroll: true }) }
+async function show(id) { step.value = id; await nextTick(); document.getElementById('gen-steps')?.scrollIntoView?.({ block: 'nearest' }); document.getElementById(`step-${id}`)?.focus({ preventScroll: true }) }
 const conditionChoices = computed(() => ex.conditions.filter((c) => c.id !== 'rb1'))
 
 const asked = ref(false)
@@ -220,6 +223,7 @@ function clearHeld() { startAgain(); return show('patient') }
           </fieldset>
         </div>
 
+        <p v-if="waiting.length" class="s-note warn">The plan is waiting for: {{ waiting.join('; ') }}.</p>
         <p v-if="openIn(step).length && !live.length" class="s-note">Still needed on this step: <template v-for="(p, i) in openIn(step)" :key="p.text"><button type="button" class="btn btn-link" @click="goTo(p.to)">{{ p.text }}</button><template v-if="i < openIn(step).length - 1">, </template></template></p>
         <div v-if="live.length" ref="errorBox" class="s-note error" role="alert" tabindex="-1">
           <strong>{{ live.length === 1 ? 'One answer is' : `${live.length} answers are` }} still needed before the plan can be made:</strong>

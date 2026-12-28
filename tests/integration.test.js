@@ -206,6 +206,16 @@ describe('inside ARIA', () => {
     expect(doses()).toBe(before)
   })
 
+  test('"Answer now" opens the step of the form that holds the missing answer and names it', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2012, diagnosis: 'HOD', yod: 2020, eot: 2021, chemo: { status: 'yes', agents: { doxorubicin: { dose: 200 } } }, rt: { status: 'no', sites: [], end: null }, surgery: { status: 'no', items: {} }, hct: { status: 'unknown', type: null }, conditions: { status: 'no', items: {} } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect([...document.querySelectorAll('a')].some((a) => a.textContent.trim() === 'Answer now')).toBe(true), { timeout: 15000 })
+    ;[...document.querySelectorAll('a')].find((a) => a.textContent.trim() === 'Answer now').click()
+    await vi.waitFor(() => expect(document.body.textContent).toContain('The plan is waiting for'), { timeout: 15000 })
+    expect(document.querySelector('[data-step=treatment]').style.display).not.toBe('none')
+    expect(document.querySelector('[data-step=patient]').style.display).toBe('none')
+  })
+
   test('a page left open during an update loads the new version and goes on, once', () => {
     const store = {}
     const page = { sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, history: { state: {}, replaceState: vi.fn() }, location: { reload: vi.fn() }, alert: vi.fn() }

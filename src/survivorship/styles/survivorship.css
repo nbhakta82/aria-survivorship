@@ -111,7 +111,11 @@
   .ag-surv .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; padding-left: 0; }
   .ag-surv .form-check .form-check-input { margin: 0; flex: none; }
   .ag-surv .form-check .form-check-label { padding: .6rem 0; }
+  .ag-surv .s-tap, .ag-surv button.key, .ag-surv .s-fold > summary { min-height: 44px; }
+  .ag-surv .s-tap { display: inline-flex; align-items: center; }
 }
+/* On the plan page the panel stays below the patient line */
+@media (min-width: 992px) { .ag-surv #topic-detail.s-sticky { top: 3.75rem; max-height: calc(100vh - 4.5rem); } }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } .ag-surv .s-crumbs li { display: flex; align-items: center; } }
 /* Paper gets the whole width, folded parts open, and no narrow column */

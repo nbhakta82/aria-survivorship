@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useSurvivorship } from '../../context.js'
+import { useHistoryStore } from '../../store.js'
 import { planRoute } from '../../address.js'
 import { useOpenForPrint } from '../../print.js'
 import BasisTag from '../BasisTag.vue'
@@ -18,6 +19,7 @@ const targeted = (s) => s.items.filter((i) => i.topics.length)
 const shown = computed(() => visit.value.systems.map((s) => ({ ...s, items: all.value ? s.items : targeted(s) })).filter((s) => s.items.length))
 const forward = { onUpdate: (f) => emit('update', f), onModality: (r) => emit('modality', r), onOpen: (id) => emit('open', id) }
 const bedside = computed(() => visit.value.clinical.filter((c) => c.row.test.id !== 'history_physical'))
+const examined = computed(() => visit.value.clinical.some((c) => c.row.test.id === 'history_physical'))
 const names = (topics) => topics.map((t) => t.name).join(', ')
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
@@ -51,6 +53,10 @@ async function setFactors() {
 }
 const based = computed(() => patientFactors(props.plan.history, props.year).map((f) => `${f.name}: ${f.value === null || f.asked ? 'not recorded' : f.value ? 'yes' : 'no'}`).join(' · '))
 const factors = ref(false)
+/* "Answer now" opens the step of the form that holds the question, and the form says what is waited for */
+const store = useHistoryStore()
+const answerStep = computed(() => (unknown.value.missing.some((m) => /transplant|anthracycline|radiation/i.test(m)) ? 'treatment' : 'patient'))
+function wait() { store.waiting = unknown.value.missing }
 function toUnanswered() { const note = document.getElementById('unanswered'); note.scrollIntoView({ block: 'start' }); note.focus({ preventScroll: true }) }
 const expanded = reactive({})
 
@@ -91,7 +97,7 @@ useOpenForPrint(root)
 
     <section class="s-card no-print" aria-labelledby="due">
       <div class="head"><h2 id="due" tabindex="-1">{{ heading }}</h2><YearStepper compact :history="plan.history" :year="year" @change="(y) => emit('year', y)" /></div>
-      <p v-if="unknown.open" class="mb-2"><button type="button" class="btn btn-link s-small" @click="toUnanswered"><i class="fas fa-question-circle me-1" aria-hidden="true"></i>{{ count(unknown.open, 'test waits', 'tests wait') }} for a missing answer</button></p>
+      <p v-if="unknown.open" class="mb-2"><button type="button" class="btn btn-link s-small s-tap" @click="toUnanswered"><i class="fas fa-question-circle me-1" aria-hidden="true"></i>{{ count(unknown.open, 'test waits', 'tests wait') }} for a missing answer</button></p>
       <div role="status">
         <p v-for="d in done" :key="d.id" class="s-note">Marked as done in {{ year }}: <strong>{{ d.name }}</strong>. The plan link holds the year only; save the new link. <button type="button" class="btn btn-link" @click="undo(d)">Undo<span class="visually-hidden"> for {{ d.name }}</span></button></p>
       </div>
@@ -108,7 +114,7 @@ useOpenForPrint(root)
                 <span v-if="r.placeholder" class="d-block fw-normal s-small">Stratum {{ r.placeholder.stratum }}: {{ r.placeholder.name }} <BasisTag basis="placeholder" /><template v-if="r.placeholder.higher?.length"> Recommended: {{ r.placeholder.higher[r.placeholder.higher.length - 1].name }}. Refer if it is not available here</template></span>
                 <span v-if="r.line.missing.length" class="d-block fw-normal s-small"><strong>{{ r.line.note }}:</strong> {{ r.line.missing.join('; ') }}</span>
               </th>
-              <td data-label="Because of"><template v-for="(t, i) in r.topics" :key="t.id"><button type="button" class="btn btn-link s-small" @click="emit('open', t.id)">{{ t.name }}</button><br v-if="i < r.topics.length - 1"></template><span v-if="!r.topics.length" class="s-small">Every survivor</span></td>
+              <td data-label="Because of"><template v-for="(t, i) in r.topics" :key="t.id"><button type="button" class="btn btn-link s-small s-tap" @click="emit('open', t.id)">{{ t.name }}</button><br v-if="i < r.topics.length - 1"></template><span v-if="!r.topics.length" class="s-small">Every survivor</span></td>
               <td data-label="Who">{{ providerOf(r.entry.row) }}</td>
               <td class="act"><button type="button" class="s-toggle" :aria-expanded="Boolean(expanded[r.id])" @click="expanded[r.id] = !expanded[r.id]">{{ expanded[r.id] ? 'Hide Details' : 'Show Details' }}<span class="visually-hidden">: {{ r.line.name }}</span></button> <button v-if="canMark" type="button" class="btn btn-sm btn-outline-primary" @click="markDone(r)">Mark done<span class="visually-hidden">: {{ r.line.name }}</span></button></td>
             </tr>
@@ -117,12 +123,14 @@ useOpenForPrint(root)
         </tbody>
       </table>
 
+      <p v-if="examined" class="s-small mt-2 mb-0">Plus the history and physical examination, as at every visit.</p>
+
       <div v-if="visit.unknown.length" id="unanswered" class="s-note warn mt-3" tabindex="-1">
         <template v-if="unknown.open">
           <p class="mb-1"><strong>{{ count(unknown.open, 'test waits', 'tests wait') }} for a missing answer:</strong> {{ unknown.missing.join('; ') }}. Some may be needed.</p>
           <p class="mb-2 s-small">{{ unknown.names.join(' · ') }}</p>
           <div class="d-flex flex-wrap gap-2 align-items-center">
-            <RouterLink v-if="unknown.form" class="btn btn-outline-primary" :to="planRoute(code, {}, 'surv-generator')">Answer now</RouterLink>
+            <RouterLink v-if="unknown.form" class="btn btn-outline-primary" :to="planRoute(code, { step: answerStep }, 'surv-generator')" @click="wait">Answer now</RouterLink>
             <button v-if="unknown.factors" type="button" class="btn btn-outline-primary" @click="setFactors">Set patient factors</button>
             <span v-if="unknown.record" class="s-small">Check the radiation record for what each field reached.</span>
             <span v-if="unknown.date" class="s-small">Record when a test was done under "Last done" in the Surveillance overview.</span>
@@ -132,14 +140,14 @@ useOpenForPrint(root)
         <details class="s-fold mt-2"><summary class="s-small">Needs more history: show each test ({{ visit.unknown.length }})</summary><ul class="list-unstyled mb-0"><TestLine v-for="e in visit.unknown" :key="e.row.test.id" :entry="e" :plan="plan" :year="year" v-bind="forward" /></ul></details>
       </div>
 
-      <p class="s-small mb-2 mt-3">Based on: {{ based }}. <button type="button" class="btn btn-link s-small" :aria-expanded="factors" aria-controls="factors" @click="factors = !factors">{{ factors ? 'Hide patient factors' : 'Change patient factors' }}</button></p>
+      <p class="s-small mb-2 mt-3">Based on: {{ based }}. <button type="button" class="btn btn-link s-small s-tap" :aria-expanded="factors" aria-controls="factors" @click="factors = !factors">{{ factors ? 'Hide patient factors' : 'Change patient factors' }}</button></p>
       <div v-show="factors" id="factors" class="factors"><PatientFactors :history="plan.history" :year="year" @update="(f) => emit('update', f)" /></div>
 
       <details v-if="visit.selective.length" class="s-fold mt-3"><summary>If indicated, or by shared decision ({{ visit.selective.length }})</summary><ul class="list-unstyled"><TestLine v-for="e in visit.selective" :key="e.row.test.id" :entry="e" :plan="plan" :year="year" v-bind="forward" /></ul></details>
       <details v-if="visit.notAdvised.length" class="s-fold mt-2"><summary>Not routinely recommended ({{ visit.notAdvised.length }})</summary><ul class="list-unstyled mb-0"><TestLine v-for="e in visit.notAdvised" :key="e.row.test.id" :entry="e" :plan="plan" :year="year" v-bind="forward" /></ul></details>
     </section>
 
-    <section class="s-card no-print" aria-labelledby="soon"><h2 id="soon">Coming up</h2><p v-if="visit.upcoming.length" class="s-small s-muted">Tests that are due every year are not repeated here.</p><p v-if="!visit.upcoming.length" class="mb-0 s-muted">Apart from yearly checks, nothing falls due in the next two years.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></section>
+    <section class="s-card no-print" aria-labelledby="soon"><h2 id="soon">Coming up</h2><p v-if="visit.upcoming.length" class="s-small s-muted">What is not on this year's list and falls due in the next two years.</p><p v-if="!visit.upcoming.length" class="mb-0 s-muted">Apart from yearly checks, nothing falls due in the next two years.</p><ul class="s-list"><li v-for="u in visit.upcoming" :key="u.name"><strong>{{ u.when }}:</strong> {{ u.name }}</li></ul></section>
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2 no-print"><h2 class="mb-0">Also at this visit</h2><button type="button" class="s-toggle" :aria-expanded="opened" @click="openAll">{{ opened ? 'Close all' : 'Open all' }}</button></div>
 
