@@ -1,5 +1,7 @@
 # ARIA Guide: survivorship prototype
 
+**New to working together on this? [Start here](https://nbhakta82.github.io/multiplayer-guide/):** a short video and plain answers. No programming needed.
+
 A working prototype of the survivorship section for the [ARIA Guide](https://aria.stjude.org): late effects guidelines, survivorship by treatment plan, and a care plan generator.
 
 **For testing only. Not for clinical use.** The content was taken from published IGHG recommendations (July 2026) and ARIA guidelines, and has not been reviewed by ARIA panels.
