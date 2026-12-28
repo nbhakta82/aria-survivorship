@@ -24,6 +24,8 @@
 .ag-surv h2.h6 { font-size: 1rem; }
 .ag-surv h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 .5rem; }
 .ag-surv a:not(.btn):not(.s-tile):not(.s-tab) { color: var(--s-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; font-weight: 400; } .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab):hover, .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab):hover { text-decoration: underline; }
+/* ARIA's link blue is too faint on the pink of an error and the lilac of a card: one of the approved darker shades */
+.ag-surv .s-note.error a:not(.btn), .ag-surv .s-note.error .btn-link, .ag-surv .prep a:not(.btn) { color: #2b4a80; }
 .ag-surv.container { padding-top: 2rem; } .ag-surv h1.s-topic { font-size: 1.6rem; color: var(--s-link); display: inline-block; margin-right: .5rem; }
 .ag-surv :focus-visible { outline: 3px solid var(--s-info); outline-offset: 2px; }
 .ag-surv .s-lead { color: var(--s-muted); font-size: 1rem; max-width: 46rem; }
