@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useSurvivorship } from '../context.js'
 import { useHistoryStore } from '../store.js'
-import { applyRegimen, missingEssentials, yearProblems } from '../engine/history.js'
+import { applyRegimen, emptyHistory, missingEssentials, yearProblems } from '../engine/history.js'
 import { likelyExposures } from '../engine/estimate.js'
 import { encodePlan, decodePlan } from '../engine/codec.js'
 import { planCode, planRoute, useTopOfPage } from '../address.js'
@@ -24,6 +24,9 @@ const { history: h, ask, stratumChanged } = storeToRefs(store)
 const ex = content.exposures
 const editing = Boolean(planCode(route))
 useTopOfPage()
+/* The history is kept while the site is open, so say so before it is taken for the next patient's */
+const patientOnly = ({ v, start, stratum, ...rest }) => JSON.stringify(rest)
+const held = ref(!editing && patientOnly(h.value) !== patientOnly(emptyHistory()))
 if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 
@@ -111,13 +114,17 @@ async function submit() {
 }
 function skipAll() { live.value.forEach((p) => p.skip()); submit() }
 function goTo(id) { const e = document.getElementById(id); e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true }) }
-function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
 </script>
 <template>
   <div class="ag-surv container">
     <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
+    <div v-if="held" class="s-note warn">
+      <p class="mb-2"><strong>The form already holds answers</strong><template v-if="h.yob || h.regimen"> ({{ [h.yob && `born ${h.yob}`, h.regimen && `ARIA plan ${h.regimen}`].filter(Boolean).join(', ') }})</template>. Check them, or clear the form if this is another patient.<template v-if="Object.keys(h.lastDone).length"> It also holds when tests were last done, which the form does not show: clear it unless this is the same patient.</template></p>
+      <button type="button" class="btn btn-outline-primary" @click="startAgain">Clear the form</button>
+    </div>
     <div class="s-side">
       <aside class="s-dark s-sticky" aria-label="Help, autofill and live plan">
         <h2 class="s-dark-head">Care plan</h2>

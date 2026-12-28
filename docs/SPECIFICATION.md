@@ -57,7 +57,7 @@ A `planId` that the module does not know shows a message and a list to choose fr
 
 ## 4. State
 
-One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link. The care plan page has no other state: everything it shows comes from its address, so reload, back and bookmarks work.
+One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link, and keeps it while the site is open: the generator says so when it still holds an earlier patient's answers, with a button to clear them. The care plan page has no other state: everything it shows comes from its address, so reload, back and bookmarks work.
 
 `sessionStorage` is used in one case only: if a page's file cannot be loaded, usually because a new version was published while the page was open. The key `survivorship-reloaded` then holds the time of the last reload, to prevent a loop. This handler listens to the whole router, so it also reloads when a file of one of ARIA's own pages is missing.
 
