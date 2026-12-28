@@ -1,9 +1,12 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 defineProps({ title: { type: String, required: true } })
 const emit = defineEmits(['close'])
 const el = ref(null)
-onMounted(() => el.value.showModal?.())
+/* The page behind stays where it is while the window is open */
+let before = ''
+onMounted(() => { before = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; el.value.showModal?.() })
+onBeforeUnmount(() => { document.documentElement.style.overflow = before })
 </script>
 <template>
   <dialog ref="el" :aria-label="title" @close="emit('close')" @click.self="el.close()">

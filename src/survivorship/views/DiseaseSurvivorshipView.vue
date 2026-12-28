@@ -44,6 +44,8 @@ watch(regimen, () => { extra.value = [] })
 const added = computed(() => options.value.filter((o) => extra.value.includes(o.key)).map(({ site, dose }) => ({ site, dose })).reduce((all, s) => { const same = all.find((x) => x.site === s.site); if (same) same.dose = Math.max(same.dose ?? 0, s.dose ?? 0) || null; else all.push({ ...s }); return all }, []))
 const outlook = computed(() => regimenOutlook(set.value, regimen.value, added.value, content))
 const plain = computed(() => regimenOutlook(set.value, regimen.value, [], content))
+/* Two doses ticked for one field count once: say so */
+const twice = computed(() => added.value.filter((a) => options.value.filter((o) => extra.value.includes(o.key) && o.site === a.site).length > 1).map((a) => content.siteById[a.site].name))
 const changed = computed(() => {
   if (!added.value.length) return ''
   const had = Object.fromEntries(plain.value.rows.map((r) => [r.test.id, r.frequency]))
@@ -101,13 +103,13 @@ function makePlan() {
         <div class="s-two">
           <div>
             <h2>What to expect after {{ regimen.name }}</h2>
-            <p class="s-muted">For the plan as written, at full dose. Not adjusted to a patient.</p>
+            <p class="s-muted">For the plan as written, at full dose. Not adjusted to a patient.<template v-if="options.length"> Radiation given to some patients is counted only when ticked.</template></p>
             <p v-if="set.status === 'steering-committee-draft'" class="s-note warn">These doses come from a guideline draft for the ARIA Steering Committee ({{ set.source.date }}). They may still change.</p>
           </div>
           <section class="s-card prep" aria-labelledby="prep"><h3 id="prep">Preparing your patient for long-term follow-up</h3><ul class="list-unstyled"><li v-for="t in ['Give the patient a treatment summary','Create a survivorship care plan','Discuss the plan with the patient and family']" :key="t"><i class="fas fa-check me-2" aria-hidden="true"></i>{{ t }}</li></ul><button type="button" class="btn btn-primary" @click="makePlan">Generate a survivorship care plan</button><p class="s-small s-muted mt-2 mb-2">The doses of this plan are carried over.</p><RouterLink :to="{ name: 'surv-resources' }">More survivorship resources</RouterLink></section>
         </div>
         <div class="s-tabs" role="tablist" aria-label="Survivorship views" @keydown.left.right.prevent="otherTab"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :id="`d-tab-${t[0]}`" :tabindex="tab === t[0] ? 0 : -1" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
-        <p v-show="changed" class="s-note" role="status"><strong>With this radiation.</strong> {{ changed }}</p>
+        <p v-show="changed" class="s-note" role="status"><strong>With this radiation.</strong> {{ changed }}<span v-if="twice.length" class="d-block">More than one dose is ticked for: {{ twice.join(', ') }}. Only the highest is counted; check the radiation record.</span></p>
         <template v-if="tab === 'schedule'">
           <div class="mb-3" style="max-width:16rem"><label class="form-label" for="d-sort">Sort by</label><select id="d-sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option></select></div>
           <div class="s-scroll" tabindex="0" role="region" aria-label="Surveillance schedule"><table class="s-table s-stack"><thead><tr><th scope="col">Test</th><th scope="col">How often</th><th scope="col">Details and reason</th></tr></thead><tbody v-for="g in groups" :key="g.id"><tr class="s-group"><th colspan="3" scope="colgroup">{{ g.name }}</th></tr><tr v-for="r in g.rows" :key="r.test.id" :class="{ fresh: !plain.rows.some((x) => x.test.id === r.test.id) }"><th scope="row">{{ r.test.name }} <BasisTag :basis="r.main.basis" /><span v-if="sexNote(r.sexes)" class="d-block s-small s-muted fw-normal">{{ sexNote(r.sexes) }}</span></th><td data-label="How often"><StatusPill v-if="kind(r.main.schedule)" :status="kind(r.main.schedule)" :label="r.frequency" /><template v-else>{{ r.frequency }}</template></td><td>{{ r.main.text }}<span class="d-block s-small s-muted">{{ [...new Set(r.entries.filter((e) => e.topic).map((e) => e.topic.name))].join(', ') }}</span></td></tr></tbody></table></div>

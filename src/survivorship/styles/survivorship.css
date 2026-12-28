@@ -98,6 +98,8 @@
 }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } }
+/* Paper gets the whole width, folded parts open, and no narrow column */
+@media print { .ag-surv.container { max-width: none; width: 100%; } .ag-surv details::details-content { content-visibility: visible; display: block; } }
 @media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */

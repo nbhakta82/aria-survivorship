@@ -60,6 +60,7 @@ function fillFromPlan() {
 function undoFill() { const b = JSON.parse(before.value); store.set(b.history, b.ask); planId.value = b.history.regimen || ''; before.value = null }
 watch(() => h.value.diagnosis, (d) => { if (planId.value && content.findRegimen(planId.value)?.set.disease !== d) planId.value = '' })
 const askSites = computed(() => ask.value.radiation.filter((r) => r.site !== 'involved_site').filter((r, i, all) => all.findIndex((x) => x.site === r.site && x.doseGy === r.doseGy) === i))
+const openFields = computed(() => askSites.value.filter((r) => !h.value.rt.sites.some((s) => s.site === r.site)))
 const pendingAddOns = computed(() => (ask.value.addOns || []).filter((a) => !a.done))
 /** Adds the doses of an optional part of the plan to what is already there. */
 function addOn(a, given) {
@@ -77,7 +78,22 @@ const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })
 const surgeryRows = listRows('surgery')
 const conditionRows = listRows('conditions')
 const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
-const setStatus = (key, v) => { h.value[key].status = v; if (v === 'no') { if (key === 'chemo') h.value.chemo.agents = {}; else if (key === 'rt') { h.value.rt.sites = []; h.value.rt.end = null } else h.value[key].items = [] } }
+/* "No chemotherapy" empties the list; unticking it gives the list back */
+let kept = {}
+const entries = (key) => Object.keys(h.value[key].agents || h.value[key].sites || h.value[key].items).length
+const setStatus = (key, v) => {
+  const section = h.value[key]
+  if (v === 'no') {
+    if (entries(key)) kept[key] = JSON.stringify(section)
+    if (key === 'chemo') section.agents = {}
+    else if (key === 'rt') { section.sites = []; section.end = null } else section.items = []
+  } else if (kept[key] && !entries(key)) {
+    Object.assign(section, JSON.parse(kept[key]))
+    delete kept[key]
+    if (v !== 'unknown') v = 'yes'
+  }
+  section.status = v
+}
 const addAgent = (id, dose = null, assumed) => { h.value.chemo.agents[id] = { dose, ...(assumed ? { assumed } : {}) }; settle(h.value.chemo, 1) }
 const removeAgent = (id) => { delete h.value.chemo.agents[id]; settle(h.value.chemo, chemoRows.value.length) }
 const addSite = (site, dose = null, assumed) => { h.value.rt.sites = [...h.value.rt.sites.filter((s) => s.site !== site), { site, dose, ...(assumed ? { assumed } : {}) }]; settle(h.value.rt, 1) }
@@ -114,7 +130,7 @@ async function submit() {
 }
 function skipAll() { live.value.forEach((p) => p.skip()); submit() }
 function goTo(id) { const e = document.getElementById(id); e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true }) }
-function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function startAgain() { kept = {}; store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
 </script>
 <template>
   <div class="ag-surv container">
@@ -165,7 +181,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
         <ExposureList id="chemo" title="Chemotherapy" none-label="No chemotherapy" add-label="Add a drug" :options="ex.agents" :rows="chemoRows" :status="h.chemo.status" :unit="(id) => content.agentById[id].unit" @status="(v) => setStatus('chemo', v)" @add="(id) => addAgent(id)" @remove="removeAgent" @dose="(id, d) => { h.chemo.agents[id] = { dose: d } }" />
 
         <div v-for="(a, i) in pendingAddOns" :id="i ? undefined : 'add-ons'" :key="a.label" class="s-note warn"><strong>Did this patient also receive {{ a.label }}?</strong><p>The ARIA guideline allows it (page {{ a.pages[0] }}), and it changes the follow-up.</p><div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, true)">Yes, add the doses</button><button type="button" class="btn btn-sm btn-outline-primary" @click="addOn(a, false)">No</button></div></div>
-        <div v-if="ask.radiation.length && h.rt.status === null" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in askSites" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button></div></div>
+        <div v-if="openFields.length && !['no', 'unknown'].includes(h.rt.status)" class="s-note warn"><strong>Did this patient have radiation?</strong><p>{{ h.regimen }} gives radiation to some patients only. Add what was given, or tick "No radiation" or "I don't know" below.</p><div class="d-flex flex-wrap gap-2"><button v-for="r in openFields" :key="r.site + r.doseGy" type="button" class="btn btn-sm btn-outline-primary" @click="addSite(r.site, r.doseGy)">Add {{ siteName(r.site) }}{{ r.doseGy ? `, ${r.doseGy} Gy` : '' }}</button><button v-if="h.rt.sites.length" type="button" class="btn btn-sm btn-outline-primary" @click="ask.radiation = []">No other field</button></div></div>
         <ExposureList id="rt" title="Radiation therapy (RT)" none-label="No radiation" add-label="Add a radiation field" hint="Choose the field, then the total dose to it. If a field may have reached another organ, the plan will ask you to check." :options="ex.radiationSites" :rows="rtRows" :status="h.rt.status" :unit="() => 'Gy'" @status="(v) => setStatus('rt', v)" @add="(id) => addSite(id)" @remove="removeSite" @dose="(id, d) => { const s = h.rt.sites.find((x) => x.site === id); s.dose = d; delete s.assumed }" />
 
         <div v-if="h.rt.sites.length" class="mb-4" style="max-width:26rem"><label class="form-label" for="rt-end">Year radiation ended, if different from the end of treatment</label><input id="rt-end" class="form-control" type="number" inputmode="numeric" placeholder="yyyy" :value="h.rt.end ?? ''" @input="h.rt.end = $event.target.value === '' ? null : Number($event.target.value)"></div>
