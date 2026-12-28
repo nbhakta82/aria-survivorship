@@ -5,7 +5,7 @@ import HostMenu from './HostMenu.vue'
 import { MENU, diseaseName, isDisease } from './diseases'
 
 const route = useRoute()
-const VERSION = 'Recommended'
+const VERSION = 'All proposed'
 const base = import.meta.env.BASE_URL
 
 const topLinks = [

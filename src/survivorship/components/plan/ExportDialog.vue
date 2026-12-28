@@ -12,15 +12,22 @@ const parts = ref(PARTS.map((p) => p[0]))
 const years = ref([props.year])
 const choices = computed(() => Array.from({ length: 6 }, (_, i) => props.year + i))
 const size = ref('a4')
+/* Three ready-made sets, agreed in proposal 8: what each receiver needs */
+const SETS = [
+  { id: 'visit', label: 'For this visit', holds: 'The visit note for the year on screen', parts: ['visit'] },
+  { id: 'clinician', label: 'For another clinician', holds: 'Treatment summary and surveillance schedule', parts: ['cover', 'schedule'] },
+  { id: 'record', label: 'For the medical record', holds: 'Everything', parts: PARTS.map((p) => p[0]) }
+]
+const choosing = ref(false)
 const state = ref('')
 const copied = ref(false)
 async function copy() { try { await navigator.clipboard.writeText(props.link); copied.value = true } catch { document.getElementById('plan-link').select() } }
-async function download() {
+async function download(which = parts.value, visitYears = years.value) {
   track('Survivorship care plan', 'exported')
   state.value = 'busy'
   try {
     const { buildCarePlanPdf } = await import('../../pdf/index.js')
-    const bytes = await buildCarePlanPdf({ plan: props.plan, url: props.link, years: [...years.value].sort(), parts: parts.value, pageSize: size.value })
+    const bytes = await buildCarePlanPdf({ plan: props.plan, url: props.link, years: [...visitYears].sort(), parts: which, pageSize: size.value })
     const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
     const a = Object.assign(document.createElement('a'), { href: url, download: `survivorship-care-plan-${props.year}.pdf` })
     a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000); state.value = 'done'
@@ -32,16 +39,22 @@ const print = (close) => { close(); setTimeout(() => window.print(), 150) }
   <ModalDialog title="Export or print" @close="emit('close')">
     <template #default="{ close }">
       <h3>Fillable PDF</h3>
+      <div class="sets">
+        <button v-for="s in SETS" :key="s.id" type="button" class="set" :disabled="state === 'busy'" :data-set="s.id" @click="download(s.parts, [year])"><strong><i class="fas fa-file-pdf me-1" aria-hidden="true"></i>{{ s.label }}</strong><span class="s-small">{{ s.holds }}</span></button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><label class="form-label mb-0" for="size">Paper size</label><select id="size" v-model="size" class="form-select" style="max-width:12rem"><option value="a4">A4</option><option value="letter">US Letter</option></select><button type="button" class="btn btn-outline-primary" @click="print(close)">Print this view</button></div>
+      <p role="status" class="s-small">{{ state === 'busy' ? 'Making the PDF' : state === 'done' ? 'The PDF is in your downloads.' : state === 'error' ? 'The PDF could not be made. Try again, or print this view.' : '' }}</p>
       <p class="s-small s-muted">Names and dates of birth are typed into the PDF on your own computer. They are never sent to this website.</p>
-      <div class="cols"><fieldset><legend class="fs-6">Include</legend><div v-for="p in PARTS" :key="p[0]" class="form-check"><input :id="`x-${p[0]}`" v-model="parts" class="form-check-input" type="checkbox" :value="p[0]"><label class="form-check-label" :for="`x-${p[0]}`">{{ p[1] }}</label></div></fieldset>
-        <fieldset v-if="parts.includes('visit') || parts.includes('ros')"><legend class="fs-6">Visit years</legend><div v-for="y in choices" :key="y" class="form-check"><input :id="`y-${y}`" v-model="years" class="form-check-input" type="checkbox" :value="y"><label class="form-check-label" :for="`y-${y}`">{{ y }}<template v-if="ageIn(plan.history, y) !== null">, age {{ ageIn(plan.history, y) }}</template></label></div></fieldset></div>
-      <label class="form-label" for="size">Paper size</label><select id="size" v-model="size" class="form-select mb-3" style="max-width:12rem"><option value="a4">A4</option><option value="letter">US Letter</option></select>
-      <button type="button" class="btn btn-primary" :disabled="state === 'busy' || !parts.length" @click="download">{{ state === 'busy' ? 'Making the PDF' : 'Download PDF' }}</button> <button type="button" class="btn btn-outline-primary" @click="print(close)">Print this view</button>
-      <p role="status" class="s-small mt-2">{{ state === 'done' ? 'The PDF is in your downloads.' : state === 'error' ? 'The PDF could not be made. Try again, or print this view.' : '' }}</p>
+      <p><button type="button" class="s-toggle" :aria-expanded="choosing" aria-controls="choose-pages" @click="choosing = !choosing">Choose the pages</button></p>
+      <div v-show="choosing" id="choose-pages">
+        <div class="cols"><fieldset><legend class="fs-6">Include</legend><div v-for="p in PARTS" :key="p[0]" class="form-check"><input :id="`x-${p[0]}`" v-model="parts" class="form-check-input" type="checkbox" :value="p[0]"><label class="form-check-label" :for="`x-${p[0]}`">{{ p[1] }}</label></div></fieldset>
+          <fieldset v-if="parts.includes('visit') || parts.includes('ros')"><legend class="fs-6">Visit years</legend><div v-for="y in choices" :key="y" class="form-check"><input :id="`y-${y}`" v-model="years" class="form-check-input" type="checkbox" :value="y"><label class="form-check-label" :for="`y-${y}`">{{ y }}<template v-if="ageIn(plan.history, y) !== null">, age {{ ageIn(plan.history, y) }}</template></label></div></fieldset></div>
+        <button type="button" class="btn btn-primary" :disabled="state === 'busy' || !parts.length" @click="download()">{{ state === 'busy' ? 'Making the PDF' : 'Download PDF' }}</button>
+      </div>
       <h3 class="mt-3">Link and QR code</h3>
       <p>Anyone with this link can see the treatment history, birth year and plan. It holds no name. Keep it in the patient's record.</p>
       <div class="linkrow"><div class="flex-grow-1"><label class="form-label" for="plan-link">Plan link</label><input id="plan-link" class="form-control" readonly :value="link" @focus="$event.target.select()"><button type="button" class="btn btn-outline-primary mt-2" @click="copy">{{ copied ? 'Copied' : 'Copy link' }}</button></div><div class="qr"><QrCode :text="link" /></div></div>
     </template>
   </ModalDialog>
 </template>
-<style scoped>.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; } .linkrow { display: flex; flex-wrap: wrap; gap: 1rem; } .qr { flex: none; }</style>
+<style scoped>.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .5rem; margin-bottom: .75rem; } .set { display: flex; flex-direction: column; gap: .2rem; text-align: left; background: #fff; border: 1px solid var(--s-primary); border-radius: .5rem; padding: .6rem .75rem; min-height: 44px; color: var(--s-primary); } .set:hover { background: var(--s-lilac-soft); } .set strong { font-weight: 600; } .set span { color: var(--s-muted); } .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0 1rem; } .linkrow { display: flex; flex-wrap: wrap; gap: 1rem; } .qr { flex: none; }</style>

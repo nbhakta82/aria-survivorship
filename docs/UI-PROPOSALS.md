@@ -4,7 +4,7 @@ For the reviewers and their AI agents. The same proposals with pictures are in "
 
 **Nothing on this page may be built until its status is "Approved".** Only the director of ARIA approves.
 
-This copy belongs to the trial version **Recommended**. He approved proposals 1 to 10 for trial versions only; the live tool is unchanged. What was built, and how it differs: [UI-DEVIATIONS.md](UI-DEVIATIONS.md).
+This copy belongs to the trial version **All proposed**. He approved proposals 1 to 10 for trial versions only; the live tool is unchanged. What was built, and how it differs: [UI-DEVIATIONS.md](UI-DEVIATIONS.md).
 
 ## Status
 
@@ -15,9 +15,9 @@ This copy belongs to the trial version **Recommended**. He approved proposals 1 
 | 3 | One navigation on every survivorship page | `look` for the bar; then `landing-learn`, `late-effects-pages`, `regimen-pages`, `generator` and `care-plan` for one line in each | Approved (27 December 2026), trial version only; built here | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/3-module-navigation.html) |
 | 4 | The care plan form in three short steps | `generator` | Approved (27 December 2026), trial version only; built here | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/4-generator-steps.html) |
 | 5 | The overview on one screen | `care-plan` | Approved (27 December 2026), trial version only; built here | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/5-overview-one-screen.html) |
-| 6 | Late effects: filters above, answers in the list | `late-effects-pages` | Approved (27 December 2026), trial version only; filters built here | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/6-late-effects-filters.html) |
+| 6 | Late effects: filters above, answers in the list | `late-effects-pages` | Approved (27 December 2026), trial version only; built here, table not yet checked by the content panel | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/6-late-effects-filters.html) |
 | 7 | Larger buttons for phones, and a skip link | `look` | Approved (27 December 2026), trial version only; built here | None |
-| 8 | "Hand over" with three ready-made choices | `care-plan` | Approved (27 December 2026), trial version only; not in this version | None |
+| 8 | "Hand over" with three ready-made choices | `care-plan` | Approved (27 December 2026), trial version only; built here | None |
 | 9 | Clear messages when a page is loading or offline | `host`, and `look` for the messages | Approved (27 December 2026), trial version only; built here | None |
 | 10 | The survivorship page of a disease | `regimen-pages` | Approved (27 December 2026), trial version only; built here | [Open](https://nbhakta82.github.io/aria-survivorship/proposals/10-disease-page.html) |
 

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppCrumbs from '../components/AppCrumbs.vue'
 import ModuleNav from '../components/ModuleNav.vue'
+import BasisTag from '../components/BasisTag.vue'
 import { useSurvivorship } from '../context.js'
 import { stay } from '../address.js'
 
@@ -70,6 +71,19 @@ const groupCount = (g) => {
 
 const underReview = (t) => /panel review/i.test(t.ariaStatus || '')
 const help = ref(false)
+/* The words for a test say how firm the advice is, so that a short table cannot read as "test everybody" */
+function testsOf(topic) {
+  return [...new Set(topic.surveillance.map((x) => x.test))].map((id) => {
+    const all = topic.surveillance.filter((x) => x.test === id).map((x) => x.schedule)
+    const name = content.testById[id].name
+    const firm = all.filter((s) => !s.none && !s.shared && !s.context && !s.onModifier)
+    if (firm.length) return firm.length < all.length ? `${name} (depends on the risk group)` : name
+    if (all.some((s) => s.shared)) return `${name} (shared decision)`
+    if (all.some((s) => s.context || s.onModifier)) return `${name} (in specific circumstances)`
+    return `${name}: not routinely recommended`
+  })
+}
+const basesOf = (topic) => [...new Set(topic.surveillance.map((x) => x.basis))]
 /* A short search word and an organ system can arrive in the address, from the landing page */
 const system = computed(() => content.systems.find((s) => s.id === route.query.system))
 const listed = computed(() => (system.value ? systems.value.filter((s) => s.id === system.value.id) : systems.value))
@@ -127,28 +141,39 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
       </div>
     </div>
 
-    <div class="list s-menu">
+    <div class="list s-card">
       <h2 class="s-band">Survivorship</h2>
       <p class="s-small s-muted" role="status" aria-live="polite">Showing {{ totals.shown }} of {{ content.topics.length }} late effects with a guideline, and {{ totals.pending }} pending.</p>
       <div v-if="!listed.length" class="s-note"><p>Nothing matches. Clear the search or the filter.</p><button type="button" class="btn btn-outline-primary" @click="clearAll">Clear the filter</button></div>
-      <div class="systems">
-        <section v-for="s in listed" :key="s.id">
-          <h3>{{ s.name }}</h3>
-          <ul>
-            <li v-for="t in s.topics" :key="t.id" data-kind="topic">
-              <RouterLink :to="{ name: 'surv-topic', params: { topic: t.id } }"><template v-if="underReview(t)"><span aria-hidden="true">*</span></template>{{ t.name }}</RouterLink><span v-if="underReview(t)" class="visually-hidden"> (currently under content panel review)</span>
-              <span v-if="t.filters.includes('any')" class="d-block s-small s-muted">Applies to all survivors</span>
-            </li>
-            <li v-for="t in s.during" :key="t.id" data-kind="during">
-              <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}<i class="fas fa-external-link-alt ms-1 s-small" aria-hidden="true"></i><span class="visually-hidden"> (IGHG website, opens in a new tab)</span></a>
-              <span class="d-block s-small s-muted">{{ t.note }}</span>
-            </li>
-            <li v-for="t in s.pending" :key="t.id" class="off" data-kind="pending">
-              <span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span>
-            </li>
-          </ul>
-        </section>
-      </div>
+      <template v-if="listed.length">
+        <p class="s-note warn s-small">A summary, not yet checked by the content panel. Which tests are needed, and how often, depends on dose, age and risk group: open the late effect before you decide.</p>
+        <table class="s-table s-stack effects">
+          <thead><tr><th scope="col" class="what">Late effect</th><th scope="col" class="risk">Risk factors</th><th scope="col">Tests and checks</th><th scope="col" class="from">Source</th></tr></thead>
+          <tbody v-for="s in listed" :key="s.id">
+            <tr class="s-group"><th colspan="4" scope="colgroup">{{ s.name }}</th></tr>
+            <tr v-for="t in s.topics" :key="t.id">
+              <th scope="row" data-kind="topic">
+                <RouterLink :to="{ name: 'surv-topic', params: { topic: t.id } }"><template v-if="underReview(t)"><span aria-hidden="true">*</span></template>{{ t.name }}</RouterLink><span v-if="underReview(t)" class="visually-hidden"> (currently under content panel review)</span>
+                <span v-if="t.filters.includes('any')" class="d-block s-small s-muted">Applies to all survivors</span>
+              </th>
+              <td data-label="Risk factors"><ul class="list-unstyled mb-0"><li v-for="r in t.riskFactors" :key="r.text">{{ r.text }}</li></ul></td>
+              <td data-label="Tests and checks"><ul class="list-unstyled mb-0"><li v-for="x in testsOf(t)" :key="x">{{ x }}</li></ul></td>
+              <td data-label="Source"><BasisTag v-for="b in basesOf(t)" :key="b" :basis="b" class="me-1" /></td>
+            </tr>
+            <tr v-for="t in s.during" :key="t.id">
+              <th scope="row" data-kind="during">
+                <a :href="t.url" target="_blank" rel="noopener">{{ t.name }}<i class="fas fa-external-link-alt ms-1 s-small" aria-hidden="true"></i><span class="visually-hidden"> (IGHG website, opens in a new tab)</span></a>
+                <span class="d-block s-small s-muted">{{ t.note }}</span>
+              </th>
+              <td data-label="Risk factors">During treatment</td><td data-label="Tests and checks">See the IGHG website</td><td data-label="Source"><span class="s-tag ighg">IGHG</span></td>
+            </tr>
+            <tr v-for="t in s.pending" :key="t.id" class="off">
+              <th scope="row" data-kind="pending"><span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span></th>
+              <td data-label="Risk factors">{{ t.why }}</td><td data-label="Tests and checks">{{ t.note }}</td><td data-label="Source"><span class="s-muted">None yet</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
       <p class="disclaimer">*Currently under content panel review <span>**Pending finalized recommendations</span></p>
     </div>
 
@@ -172,7 +197,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
 .menu .panel { position: absolute; z-index: 1020; top: calc(100% + .25rem); left: 0; width: min(20rem, 80vw); max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid var(--s-line); border-radius: .35rem; box-shadow: 0 .4rem .9rem #0003; padding: .75rem; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
 .list { margin-bottom: 1rem; }
-.systems { columns: 3 17rem; column-gap: 1.5rem; } .systems section { break-inside: avoid; }
+.effects .what { width: 18%; } .effects .risk { width: 34%; } .effects .from { width: 14%; } @media (max-width: 991.98px) { .effects th, .effects td { overflow-wrap: anywhere; hyphens: auto; } .effects .s-tag { white-space: normal; } .effects .from { width: 18%; } } .effects li + li { margin-top: .15rem; } .effects .off th, .effects .off td { color: #6c757d; }
 .disclaimer { font-size: .9rem; border-top: 1px solid #dee2e6; margin: 1.5rem 0 0; padding-top: .75rem; font-style: italic; } .disclaimer span { border-left: 1px solid #ced4da; margin-left: 10px; padding-left: 10px; }
 .info { font-size: 1.2rem; min-width: 44px; min-height: 44px; text-align: center; }
 @media (max-width: 767.98px) {

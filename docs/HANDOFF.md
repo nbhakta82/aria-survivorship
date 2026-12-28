@@ -54,7 +54,7 @@ npm run check        # content check, unit tests, site build, library build
 | Survivorship by cancer | `surv-regimens`, `surv-disease` | Picks stratum, subtype and ARIA plan; sees total doses, expected risks and tests. 256 treatments, 7 cancers |
 | Care plan generator | `surv-plan-intro`, `surv-generator` | Enters a treatment history, or fills it from an ARIA plan. Risks update while typing |
 | Care plan | `surv-plan` | Sees first what is due this year, then the rest of the visit, a lifetime overview and the risks. Can change stratum, coordinator, dates done and shared decisions |
-| Export | in `surv-plan` | Downloads a fillable PDF with a QR code, or copies a link |
+| Export | in `surv-plan` | Downloads a fillable PDF with a QR code (three ready-made sets, or chosen pages), or copies a link |
 | Tools and resources | `surv-resources` | Uses the anthracycline dose calculator and links |
 
 ## 3. How it works

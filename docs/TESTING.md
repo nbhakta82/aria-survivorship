@@ -28,7 +28,7 @@ The site and the mock-ups use ARIA's own font, St. Jude Sans, from `public/fonts
 | `tests/integration.test.js` | The module inside a copy of ARIA's routes, sign-in guard, scrolling and stores |
 | `tests/pdf.test.js` | The PDF |
 | `tests/content-pages.test.js` | Topic pages and tools |
-| `tests/screens.test.js` | The care plan: the due table holds every due test, "Mark done" stores the year only and can be undone, paper keeps every test |
+| `tests/screens.test.js` | The care plan: the due table holds every due test, "Mark done" stores the year only and can be undone, paper keeps every test. The late effects table never lists a test as advised when it is not |
 | `tests/design.test.js` | Only ARIA's text sizes and weights |
 | `tests/review.test.js` | The questions for experts: every open question is asked, each can be decided from the page, notes are required |
 | `tests/rules.test.js` | The rules that can be read from the code: colors, no network, no storage, separate from the stand-in site |

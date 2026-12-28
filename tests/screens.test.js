@@ -71,3 +71,29 @@ describe('the care plan, what is due first', () => {
     expect(document.querySelector('#plan-details #sum').textContent).toBe('Treatment summary')
   }, 30000)
 })
+
+describe('the late effects table', () => {
+  test('a test that is not advised is never listed as if it were', async () => {
+    window.scrollTo = vi.fn()
+    const module = createSurvivorship()
+    const router = createRouter({ history: createMemoryHistory(), routes: module.routes })
+    app = createApp({ render: () => h(RouterView) }).use(createPinia()).use(router).use(module)
+    document.body.innerHTML = '<div id="app"></div>'
+    await router.push('/care-book/survivorship/late-effects')
+    app.mount('#app')
+    await vi.waitFor(() => expect(document.querySelector('table.effects')).toBeTruthy(), { timeout: 15000 })
+    let checked = 0
+    for (const row of document.querySelectorAll('table.effects tr')) {
+      const href = row.querySelector('[data-kind=topic] a')?.getAttribute('href')
+      if (!href) continue
+      const topic = content.topicById[href.split('/').pop()]
+      const words = [...row.querySelectorAll('[data-label="Tests and checks"] li')].map((li) => li.textContent)
+      for (const id of new Set(topic.surveillance.map((x) => x.test))) {
+        const never = topic.surveillance.filter((x) => x.test === id).every((x) => x.schedule.none)
+        const name = content.testById[id].name
+        if (never) { expect(words).toContain(`${name}: not routinely recommended`); checked++ } else expect(words).not.toContain(`${name}: not routinely recommended`)
+      }
+    }
+    expect(checked).toBeGreaterThan(0)
+  }, 30000)
+})

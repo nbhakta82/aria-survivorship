@@ -93,6 +93,9 @@ for (const engine of engines) {
 
   // Export and link
   await button('Export or print').first().click()
+  const [short] = await Promise.all([page.waitForEvent('download'), button(/^For this visit/).click()])
+  ok('the ready-made visit set downloads', statSync(await short.path()).size > 5000)
+  await button('Choose the pages').click()
   const [file] = await Promise.all([page.waitForEvent('download'), button('Download PDF').click()])
   ok('the PDF downloads', statSync(await file.path()).size > 10000)
   const link = await page.locator('#plan-link').inputValue()
