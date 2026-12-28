@@ -169,7 +169,17 @@ def overrides(comments, owners, since):
     return out
 
 
-def report(breaches, given):
+def approvals(reviews, owners, sha, covered):
+    """{rule: (who, reason, link)} for the rules that an owner's Approve of this very version also covers."""
+    latest = {}
+    for r in reviews:
+        if r["state"] != "COMMENTED" and r["user"]["login"].lower() in {o.lower() for o in owners}:
+            latest[r["user"]["login"]] = r
+    return {rule: (who, "approved this version", r.get("html_url", "")) for who, r in latest.items()
+            if r["state"] == "APPROVED" and r["commit_id"] == sha for rule in covered}
+
+
+def report(breaches, given, covered=()):
     if not breaches:
         return "**The fixed rules are kept.**"
     open_rules = [r for r in dict.fromkeys(r for r, _ in breaches) if r not in given]
@@ -178,7 +188,10 @@ def report(breaches, given):
         who = f"overridden by {given[rule][0]}: {given[rule][1]}" if rule in given else "stops this change"
         lines.append(f"**{rule}. {NAMES.get(rule, rule)}** ({who})")
         lines += [f"- {text}" for r, text in breaches if r == rule][:12] + [""]
-    if open_rules:
+    if open_rules and set(open_rules) <= set(covered):  # a colleague's change: one click, nothing to type
+        lines += ["The director's **Approve** of this version is enough; nothing needs to be typed. "
+                  "Or undo the change."]
+    elif open_rules:
         lines += ["Undo the change, or ask the director. Only he can override, for this version of the change, with a new comment here (an edited one does not count):", "",
                   "```", *[f"OVERRIDE {r}: the reason in a few words" for r in open_rules], "```", "",
                   "Agents: never write this comment unless the director has just said yes to it in his own words. See RULES.md."]
@@ -248,18 +261,21 @@ def check_pull(args):
         last = run(["git", "log", "-1", "--format=%cI", head], cwd=args.root).stdout.strip()
         since = max([utc(last), *arrived(gh, head)])
         comments = gh.comments(args.pull)
-        given = overrides(comments, rules["owners"], since)
+        reviews = gh._list(f"repos/{gh.repo}/pulls/{args.pull}/reviews")
+        given = {**approvals(reviews, rules["owners"], head, rules.get("approval_covers", [])),
+                 **overrides(comments, rules["owners"], since)}
         open_rules = [r for r in dict.fromkeys(r for r, _ in found) if r not in given]
         state = "failure" if open_rules else "success"
         used = [r for r in dict.fromkeys(r for r, _ in found) if r in given]
         words = f"Stopped by {', '.join(open_rules)}. See the comment" if open_rules else f"Overridden: {', '.join(used)}" if used else "The fixed rules are kept"
-        text = report(found, given)
+        theirs = pull["user"]["login"].lower() not in {o.lower() for o in rules["owners"]}
+        text = report(found, given, rules.get("approval_covers", []) if theirs else [])
         print(text)
         mine = next((c for c in comments if c["body"].startswith(MARK)), None)
         body = f"{MARK}\n{text}"
         if mine and mine["body"] != body:
             gh._api(f"repos/{gh.repo}/issues/comments/{mine['id']}", "PATCH", {"body": body})
-        elif not mine and found:
+        elif not mine and open_rules:  # a new comment sends email, so only when something is stopped
             gh.comment(args.pull, body)
     finally:
         gh._api(f"repos/{gh.repo}/statuses/{head}", "POST", {"state": state, "context": "rules", "description": words[:140]})

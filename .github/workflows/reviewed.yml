@@ -1,0 +1,15 @@
+name: reviewed
+
+# A review arrived. This does nothing itself: it starts "rules" from the approved version, so that the lead's Approve
+# can cover the rules listed under "approval_covers" without a typed override.
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The rules are checked again."
