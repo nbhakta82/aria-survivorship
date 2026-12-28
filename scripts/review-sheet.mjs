@@ -3,6 +3,7 @@
 // and writes a fillable PDF.
 //   npm run build && npm run review:sheet                        -> review-form.pdf
 //   npm run review:sheet -- --out ~/Desktop/form.pdf --title "Full version"
+//   npm run review:sheet -- --only T,F       only these kinds of number (LIVE: the live tool's differences)
 // What to picture for each number is set in scripts/review-pictures.json; a number without an entry has no picture.
 // Choices that are not differences (questions for the director) can be added with --questions file.json,
 // a list of { "id": "Q-01", "question": "...", "advice": "..." }.
@@ -33,7 +34,8 @@ export function rowsOf(markdown) {
   return out
 }
 
-const items = ['docs/ARIA-DIFFERENCES.md', 'docs/UI-DEVIATIONS.md'].map((f) => join(ROOT, f)).filter(existsSync).flatMap((f) => rowsOf(readFileSync(f, 'utf8')))
+const only = arg('--only', '').split(',').filter(Boolean)
+const items = ['docs/ARIA-DIFFERENCES.md', 'docs/UI-DEVIATIONS.md'].map((f) => join(ROOT, f)).filter(existsSync).flatMap((f) => rowsOf(readFileSync(f, 'utf8'))).filter((i) => !only.length || only.includes(i.id.split('-')[0]))
 const questions = arg('--questions') ? JSON.parse(readFileSync(resolve(arg('--questions')), 'utf8')) : []
 for (const q of questions) items.push({ id: q.id, fields: [['Question', q.question], ['Advice', q.advice || '']], ask: true })
 if (!items.length) throw new Error('No numbered rows found in docs/ARIA-DIFFERENCES.md or docs/UI-DEVIATIONS.md.')

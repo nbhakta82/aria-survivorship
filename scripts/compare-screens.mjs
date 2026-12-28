@@ -79,6 +79,15 @@ function build(dir, out) {
   execFileSync(process.execPath, [join(vite, 'bin/vite.js'), 'build', '--outDir', out, '--emptyOutDir', '--logLevel', 'error'], { cwd: dir, stdio: 'inherit' })
 }
 
+/* When every word of the approved version is still there in the same order, the words that were added; otherwise null */
+function onlyAdds(was, is) {
+  if (typeof was !== 'string' || typeof is !== 'string') return null
+  const a = was.split(' '), b = is.split(' '), added = []
+  let i = 0
+  for (const word of b) if (word === a[i]) i++; else added.push(word)
+  return i === a.length ? added.join(' ') : null
+}
+
 const failures = []
 const counts = {}
 function same(kind, name, was, is) {
@@ -87,7 +96,7 @@ function same(kind, name, was, is) {
   if (a === b) return
   let i = 0
   while (a[i] === b[i]) i++
-  failures.push({ kind, name, was: a.slice(Math.max(0, i - 80), i + 200), is: b.slice(Math.max(0, i - 80), i + 200) })
+  failures.push({ kind, name, added: onlyAdds(was, is), was: a.slice(Math.max(0, i - 80), i + 200), is: b.slice(Math.max(0, i - 80), i + 200) })
 }
 
 let browser, sites = []
@@ -104,6 +113,7 @@ try {
 
   const pair = async () => Promise.all(sites.map(async (site) => {
     const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })).newPage()
+    page.setDefaultTimeout(90000)
     page.on('pageerror', (e) => failures.push({ kind: 'page error', name: site.url, was: '', is: e.message }))
     await page.goto(`${site.url}#/care-book/survivorship`)
     await page.locator('main h1').waitFor()
@@ -202,9 +212,14 @@ try {
 
   console.log(`## The same facts on screen and paper?\n\n${chosen.length} of ${patients.length} invented survivors, compared with ${base}.\n`)
   for (const [kind, n] of Object.entries(counts)) console.log(`- ${kind}: ${n} compared`)
-  console.log(`\n**${failures.length ? `${failures.length} differences` : 'No differences'}.**`)
+  const lost = failures.filter((f) => !f.added)
+  console.log(`\n**${failures.length ? `${failures.length} differences: ${lost.length} remove or change something, ${failures.length - lost.length} only add words` : 'No differences'}.**`)
   const seen = {}
-  for (const f of failures) if ((seen[f.kind] = (seen[f.kind] || 0) + 1) <= 3) console.log(`\n### ${f.kind}: ${f.name}\n\nApproved: ${f.was}\n\nThis version: ${f.is}`)
+  for (const f of [...lost, ...failures.filter((x) => x.added)]) {
+    const key = `${f.kind}${f.added ? ', only adds words' : ''}`
+    if ((seen[key] = (seen[key] || 0) + 1) > 3) continue
+    console.log(f.added ? `\n### ${key}: ${f.name}\n\nAdded: ${f.added.slice(0, 400)}` : `\n### ${key}: ${f.name}\n\nApproved: ${f.was}\n\nThis version: ${f.is}`)
+  }
   process.exitCode = failures.length ? 1 : 0
 } finally {
   await browser?.close()
