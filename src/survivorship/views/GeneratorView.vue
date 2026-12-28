@@ -25,6 +25,8 @@ const { history: h, ask, stratumChanged } = storeToRefs(store)
 const ex = content.exposures
 const editing = Boolean(planCode(route))
 useTopOfPage()
+/* The history is kept while the site is open, so say so before it is taken for the next patient's */
+const held = ref(!editing && Boolean(h.value.sex || h.value.yob || h.value.regimen || h.value.chemo.status || h.value.rt.status || Object.keys(h.value.lastDone).length))
 if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 
@@ -121,7 +123,7 @@ async function goTo(id) {
   await nextTick()
   e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true })
 }
-function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; step.value = 'patient'; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+function startAgain() { store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; step.value = 'patient'; notKnown.value = { diagnosis: false, yod: false, eot: false } }
 </script>
 <template>
   <div class="ag-surv container">
@@ -129,6 +131,7 @@ function startAgain() { store.reset(site.value.stratum); planId.value = ''; befo
     <h1>{{ editing ? 'Edit the treatment history' : 'Generate a survivorship care plan' }}</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Generate a survivorship care plan" />
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
+    <div v-if="held" class="s-note warn"><p class="mb-2"><strong>The form already holds answers</strong><template v-if="h.yob || h.regimen"> ({{ [h.yob && `born ${h.yob}`, h.regimen && `ARIA plan ${h.regimen}`].filter(Boolean).join(', ') }})</template>. Check all three steps, or clear the form if this is another patient.</p><button type="button" class="btn btn-outline-primary" @click="startAgain">Clear the form</button></div>
     <nav id="gen-steps" class="s-steps" aria-label="Steps of the form">
       <button v-for="(s, i) in STEPS" :key="s.id" type="button" :aria-current="step === s.id ? 'step' : undefined" @click="show(s.id)">{{ i + 1 }}. {{ s.name }}<span v-if="openIn(s.id).length" class="d-block s-small fw-normal">{{ openIn(s.id).length }} still needed</span></button>
     </nav>

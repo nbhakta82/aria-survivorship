@@ -71,15 +71,20 @@ const groupCount = (g) => {
 
 const underReview = (t) => /panel review/i.test(t.ariaStatus || '')
 const help = ref(false)
-/* The words for a test say how firm the advice is, so that a short table cannot read as "test everybody" */
+/* The words for a test say how firm the advice is and whether it applies to everybody at risk, so that a short
+   table cannot read as "test everybody". Each wording of the guideline keeps its own name. */
 function testsOf(topic) {
-  return [...new Set(topic.surveillance.map((x) => x.test))].map((id) => {
-    const all = topic.surveillance.filter((x) => x.test === id).map((x) => x.schedule)
-    const name = content.testById[id].name
-    const firm = all.filter((s) => !s.none && !s.shared && !s.context && !s.onModifier)
-    if (firm.length) return firm.length < all.length ? `${name} (depends on the risk group)` : name
-    if (all.some((s) => s.shared)) return `${name} (shared decision)`
-    if (all.some((s) => s.context || s.onModifier)) return `${name} (in specific circumstances)`
+  const named = (x) => x.testName || content.testById[x.test].name
+  const groups = topic.risk.map((r) => r.id)
+  return [...new Set(topic.surveillance.map(named))].map((name) => {
+    const all = topic.surveillance.filter((x) => named(x) === name)
+    const firm = all.filter((x) => !x.schedule.none && !x.schedule.shared && !x.schedule.context && !x.schedule.onModifier)
+    const reached = (list) => list.some((x) => !x.when || x.when.always) || groups.every((g) => list.some((x) => Object.keys(x.when || {}).join() === 'tier' && x.when.tier.includes(g)))
+    const only = (list) => (reached(list) ? '' : ', only after some exposures or in some risk groups')
+    if (firm.length) return `${name}${reached(firm) ? '' : ' (only after some exposures or in some risk groups)'}`
+    const shared = all.filter((x) => x.schedule.shared)
+    if (shared.length) return `${name} (shared decision${only(shared)})`
+    if (all.some((x) => x.schedule.context || x.schedule.onModifier)) return `${name} (only in specific circumstances)`
     return `${name}: not routinely recommended`
   })
 }

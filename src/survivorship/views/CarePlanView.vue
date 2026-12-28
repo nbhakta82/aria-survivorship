@@ -27,6 +27,15 @@ const loaded = computed(() => { try { return { history: decodePlan(code.value, c
 const plan = computed(() => (loaded.value.history ? buildPlan(loaded.value.history, content) : null))
 watch(() => (plan.value ? code.value : ''), (c) => { if (c) routeState.plan = c }, { immediate: true })
 const details = ref(false)
+/* Keyboard focus is never left under the fixed patient line or the fixed year headings */
+function keepInSight(event) {
+  const target = event.target
+  if (target.closest('.stuck, thead, dialog')) return
+  const covers = [document.querySelector('.stuck'), target.closest('table.screen tbody') && document.querySelector('table.screen thead th')].filter((c) => c && getComputedStyle(c).position !== 'static')
+  const covered = Math.max(0, ...covers.map((c) => c.getBoundingClientRect().bottom))
+  const top = target.getBoundingClientRect().top
+  if (covered && top < covered) window.scrollBy({ top: top - covered - 8, behavior: 'instant' })
+}
 async function skipToDue() {
   if (tab.value !== 'visit') await go({ tab: 'visit' })
   for (let i = 0; i < 20 && !document.getElementById('due'); i++) await new Promise((done) => setTimeout(done, 50))
@@ -51,7 +60,7 @@ const labels = computed(() => {
 function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return; const next = TABS[(TABS.indexOf(tab.value) + step + 3) % 3]; go({ tab: next }); document.getElementById(`tab-${next}`)?.focus() }
 </script>
 <template>
-  <div class="ag-surv container">
+  <div class="ag-surv container" @focusin="keepInSight">
     <ModuleNav />
     <h1>Survivorship care plan</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />

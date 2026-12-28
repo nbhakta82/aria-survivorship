@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useSurvivorship } from '../../context.js'
 import { planRoute } from '../../address.js'
 import { useOpenForPrint } from '../../print.js'
@@ -25,18 +25,29 @@ const providerOf = (row) => content.providers.find((p) => p.id === (props.plan.h
 const topicsOf = (cell) => [...new Map(cell.entries.filter((e) => e.assessment).map((e) => [e.assessment.topic.id, e.assessment.topic])).values()]
 const dueRows = (list) => list.map((entry) => {
   const via = entry.modality
-  return { entry, id: entry.row.test.id, line: lineOf(entry), topics: topicsOf(entry.cell), placeholder: via?.basis === 'placeholder' && via.higher?.length ? via : null }
+  return { entry, id: entry.row.test.id, line: lineOf(entry), topics: topicsOf(entry.cell), placeholder: via?.basis === 'placeholder' ? via : null }
 })
 const groups = computed(() => [
   { id: 'tests', name: 'Tests, vaccines and referrals', rows: dueRows(visit.value.due) },
   { id: 'bedside', name: 'Questions and examination', rows: dueRows(bedside.value) }
 ].filter((g) => g.rows.length))
 const heading = computed(() => `Due in ${props.year}: ${count(visit.value.due.length, 'test')}${bedside.value.length ? ` and ${count(bedside.value.length, 'question or examination', 'questions or examinations')}` : ''}`)
-const unknown = computed(() => ({
-  names: visit.value.unknown.map((e) => lineOf(e).name),
-  missing: [...new Set(visit.value.unknown.flatMap((e) => e.cell.check || []))]
-}))
-const based = computed(() => patientFactors(props.plan.history, props.year).map((f) => `${f.name}: ${f.value === null ? 'not recorded' : f.value ? 'yes' : 'no'}`).join(' · '))
+/* A test that no answer can make advisable is not counted as waiting for one */
+const never = (e) => e.cell.entries.every((x) => x.item.schedule.none)
+const unknown = computed(() => {
+  const open = visit.value.unknown.filter((e) => !never(e))
+  const missing = [...new Set(open.flatMap((e) => e.cell.check || []))]
+  const puberty = (m) => /puberty/i.test(m)
+  const dated = (m) => m.startsWith('Whether the test planned for')
+  return { open: open.length, names: open.map((e) => lineOf(e).name), notAdvised: visit.value.unknown.filter(never).map((e) => lineOf(e).name), missing, factors: missing.some(puberty), date: missing.some(dated), form: missing.some((m) => !puberty(m) && !dated(m)) }
+})
+async function setFactors() {
+  factors.value = true
+  await nextTick()
+  const panel = document.getElementById('factors')
+  panel.scrollIntoView({ block: 'center' }); panel.querySelector('button')?.focus({ preventScroll: true })
+}
+const based = computed(() => patientFactors(props.plan.history, props.year).map((f) => `${f.name}: ${f.value === null || f.asked ? 'not recorded' : f.value ? 'yes' : 'no'}`).join(' · '))
 const factors = ref(false)
 function toUnanswered() { const note = document.getElementById('unanswered'); note.scrollIntoView({ block: 'start' }); note.focus({ preventScroll: true }) }
 const expanded = reactive({})
@@ -44,14 +55,19 @@ const expanded = reactive({})
 /* "Last done" holds a year and nothing else, and never a year that has not come */
 const canMark = computed(() => props.year <= Math.max(new Date().getFullYear(), props.plan.history.start) && props.year >= (props.plan.history.eot ?? props.plan.history.yod ?? props.year))
 const done = ref([])
+/* Undo belongs to the plan and year it was made in: any other change of the plan, such as another patient's link, ends it */
+let own = false
 watch(() => props.year, () => { done.value = [] })
+watch(() => props.code, () => { if (!own) done.value = []; own = false })
+function change(edit) { own = true; emit('update', edit) }
 function markDone(row) {
-  done.value = [...done.value, { id: row.id, name: row.line.name, previous: props.plan.history.lastDone[row.id] }]
-  emit('update', (h) => { h.lastDone[row.id] = props.year })
+  done.value = [...done.value, { id: row.id, name: row.line.name, year: props.year, previous: props.plan.history.lastDone[row.id] }]
+  change((h) => { h.lastDone[row.id] = props.year })
 }
 function undo(item) {
   done.value = done.value.filter((d) => d !== item)
-  emit('update', (h) => { if (item.previous === undefined) delete h.lastDone[item.id]; else h.lastDone[item.id] = item.previous })
+  if (props.plan.history.lastDone[item.id] !== item.year) return
+  change((h) => { if (item.previous === undefined) delete h.lastDone[item.id]; else h.lastDone[item.id] = item.previous })
 }
 
 const marked = computed(() => visit.value.systems.reduce((n, s) => n + targeted(s).length, 0))
@@ -73,7 +89,7 @@ useOpenForPrint(root)
 
     <section class="s-card no-print" aria-labelledby="due">
       <div class="head"><h2 id="due" tabindex="-1">{{ heading }}</h2><YearStepper compact :history="plan.history" :year="year" @change="(y) => emit('year', y)" /></div>
-      <p v-if="visit.unknown.length" class="mb-2"><button type="button" class="btn btn-link s-small" @click="toUnanswered"><i class="fas fa-question-circle me-1" aria-hidden="true"></i>{{ count(visit.unknown.length, 'more', 'more') }} may be due: a missing answer decides</button></p>
+      <p v-if="unknown.open" class="mb-2"><button type="button" class="btn btn-link s-small" @click="toUnanswered"><i class="fas fa-question-circle me-1" aria-hidden="true"></i>{{ count(unknown.open, 'test waits', 'tests wait') }} for a missing answer</button></p>
       <div role="status">
         <p v-for="d in done" :key="d.id" class="s-note">Marked as done in {{ year }}: <strong>{{ d.name }}</strong>. The plan link holds the year only; save the new link. <button type="button" class="btn btn-link" @click="undo(d)">Undo<span class="visually-hidden"> for {{ d.name }}</span></button></p>
       </div>
@@ -87,7 +103,7 @@ useOpenForPrint(root)
             <tr :data-test="r.id">
               <th scope="row"><span>{{ r.line.name }}</span> <BasisTag :basis="r.line.main.basis" />
                 <span class="d-block fw-normal s-small">{{ r.line.text }}</span>
-                <span v-if="r.placeholder" class="d-block fw-normal s-small">Stratum {{ r.placeholder.stratum }}: {{ r.placeholder.name }}. Recommended: {{ r.placeholder.higher[r.placeholder.higher.length - 1].name }}. Refer if it is not available here</span>
+                <span v-if="r.placeholder" class="d-block fw-normal s-small">Stratum {{ r.placeholder.stratum }}: {{ r.placeholder.name }} <BasisTag basis="placeholder" /><template v-if="r.placeholder.higher?.length"> Recommended: {{ r.placeholder.higher[r.placeholder.higher.length - 1].name }}. Refer if it is not available here</template></span>
                 <span v-if="r.line.missing.length" class="d-block fw-normal s-small"><strong>{{ r.line.note }}:</strong> {{ r.line.missing.join('; ') }}</span>
               </th>
               <td data-label="Because of"><template v-for="(t, i) in r.topics" :key="t.id"><button type="button" class="btn btn-link s-small" @click="emit('open', t.id)">{{ t.name }}</button><br v-if="i < r.topics.length - 1"></template><span v-if="!r.topics.length" class="s-small">Every survivor</span></td>
@@ -100,9 +116,16 @@ useOpenForPrint(root)
       </table>
 
       <div v-if="visit.unknown.length" id="unanswered" class="s-note warn mt-3" tabindex="-1">
-        <p class="mb-1"><strong>{{ visit.unknown.length }} more may be due, and a missing answer decides:</strong> {{ unknown.missing.join('; ') }}.</p>
-        <p class="mb-2 s-small">{{ unknown.names.join(' · ') }}</p>
-        <RouterLink class="btn btn-outline-primary" :to="planRoute(code, {}, 'surv-generator')">Answer now</RouterLink>
+        <template v-if="unknown.open">
+          <p class="mb-1"><strong>{{ count(unknown.open, 'test waits', 'tests wait') }} for a missing answer:</strong> {{ unknown.missing.join('; ') }}. Some may be needed.</p>
+          <p class="mb-2 s-small">{{ unknown.names.join(' · ') }}</p>
+          <div class="d-flex flex-wrap gap-2 align-items-center">
+            <RouterLink v-if="unknown.form" class="btn btn-outline-primary" :to="planRoute(code, {}, 'surv-generator')">Answer now</RouterLink>
+            <button v-if="unknown.factors" type="button" class="btn btn-outline-primary" @click="setFactors">Set patient factors</button>
+            <span v-if="unknown.date" class="s-small">Record when a test was done under "Last done" in the Surveillance overview.</span>
+          </div>
+        </template>
+        <p v-if="unknown.notAdvised.length" class="s-small mt-2 mb-0">Not routinely recommended, whatever the answer: {{ unknown.notAdvised.join(' · ') }}</p>
         <details class="s-fold mt-2"><summary class="s-small">Needs more history: show each test ({{ visit.unknown.length }})</summary><ul class="list-unstyled mb-0"><TestLine v-for="e in visit.unknown" :key="e.row.test.id" :entry="e" :plan="plan" :year="year" v-bind="forward" /></ul></details>
       </div>
 
