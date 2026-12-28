@@ -21,7 +21,8 @@ with two AI models. Each rule below is a fault that was really found, or a check
      survivors and lists every difference in words, links and printouts
 4. Look at the pictures. Measurements miss what a person sees (white headings on white paper, a title under a bar).
 5. For anything a person must judge, have **two different AI models** review page by page, one of them from scratch.
-   Ask for findings with a way to reproduce them, most harmful first.
+   Ask for findings with a way to reproduce them, most harmful first. **Then have one of them check the fixes**:
+   repairs bring their own faults.
 6. Number every new difference from ARIA in the differences page, say what ARIA does and why, and make the review
    form: `npm run review:sheet`. A person accepts or rejects; an AI never does.
 
@@ -32,7 +33,8 @@ with two AI models. Each rule below is a fault that was really found, or a check
 - Two answers that count once (two doses for one field) must say so.
 - An entry that cannot be right is refused aloud; it never stays on screen unsaved and never wipes the saved value.
 - The mouse wheel must not change a focused number.
-- Unticking "No …" gives back what was entered.
+- Unticking "No …" gives back what was entered, **and only into the same plan**: a kept copy must die when the plan,
+  or the patient, changes. (Our first repair brought one plan's radiation dose into another.)
 - A question nobody answered shows neither Yes nor No.
 
 **Between patients**
@@ -43,7 +45,9 @@ with two AI models. Each rule below is a fault that was really found, or a check
 **Print and export**
 - Print uses the whole page width, opens folded parts, and keeps headings readable without background colors.
 - The testing warning is on the paper, not only the screen.
-- A visit note cannot be downloaded without a visit year.
+- A visit note cannot be downloaded without a visit year, and the file is named for the years it holds.
+- Wide tables (year by year, strata) keep every column: check a real PDF, not only the screen in print mode.
+- Icons on paper need a printed key.
 
 **Keyboard, touch and focus**
 - When a button disappears after use, the focus moves to what it opened.
@@ -54,6 +58,7 @@ with two AI models. Each rule below is a fault that was really found, or a check
 - A search word or filter is kept in the address, so reload and Back give the same list.
 
 **The ARIA look**
+- Do not give the module's own parts a class name Bootstrap uses (`placeholder` greyed out a source tag).
 - Buttons are normal weight (ARIA uses bold only in its treatment summary) with 15 px corners; dropdowns use
   ARIA's arrow; the link color is ARIA's unless contrast needs the darker approved shade.
 - If a difference is not needed, match ARIA instead of writing it down.
@@ -64,6 +69,8 @@ with two AI models. Each rule below is a fault that was really found, or a check
 
 ## Traps
 
+- A browser check can pass on the wrong page. The plan's tab is read from before the `#` in a link; our check of
+  "overview" and "risks" tested the visit tab instead. Assert something only that page has.
 - jsdom has no `scrollIntoView` or `scrollTo`: call them with `?.`.
 - A busy computer makes tests time out: rerun the one file with `--testTimeout=600000` before calling it broken.
 - A "Filters" or tab name in a browser check must match the page's own words.
