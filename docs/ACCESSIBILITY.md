@@ -32,7 +32,9 @@ A module cannot set these; they belong to the page around it. The stand-in site 
 
 ## What the module does
 
-- Every control has a name, works with the keyboard and shows a focus ring (3 px). Tabs use the arrow keys.
+- Every control has a name, works with the keyboard and shows a focus ring (3 px). Tabs use the arrow keys; the care plan's tabs also take Home and End.
+- On a phone, choosing a late effect moves the focus to its details. When a button goes away after use, the focus moves to the form or field it cleared.
+- A long window keeps its close button in reach, and the page behind it does not scroll.
 - A care plan starts with a link "Skip to what is due" for keyboard users. The fixed patient line never covers the item that has the focus.
 - Links are `#456db2`, so that they pass on the tinted panels. The measurements above were made with ARIA's `#4871b7`.
 - A page that cannot be loaded is announced, with a button to try again.
