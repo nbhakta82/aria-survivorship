@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useSurvivorship } from '../context.js'
 import { useHistoryStore } from '../store.js'
-import { applyRegimen, missingEssentials, yearProblems } from '../engine/history.js'
+import { applyRegimen, emptyHistory, missingEssentials, yearProblems } from '../engine/history.js'
 import { likelyExposures } from '../engine/estimate.js'
 import { encodePlan, decodePlan } from '../engine/codec.js'
 import { planCode, planRoute, useTopOfPage } from '../address.js'
@@ -26,7 +26,8 @@ const ex = content.exposures
 const editing = Boolean(planCode(route))
 useTopOfPage()
 /* The history is kept while the site is open, so say so before it is taken for the next patient's */
-const held = ref(!editing && Boolean(h.value.sex || h.value.yob || h.value.regimen || h.value.chemo.status || h.value.rt.status || Object.keys(h.value.lastDone).length))
+const patientOnly = ({ v, start, stratum, ...rest }) => JSON.stringify(rest)
+const held = ref(!editing && patientOnly(h.value) !== patientOnly(emptyHistory()))
 if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 

@@ -61,6 +61,10 @@ Seen while checking, not changed:
 
 - After a plan is opened or made, "Create a plan" still holds that patient's answers, including the years tests were done. These trial versions warn about it; the live tool does not.
 
+## Seen on the live tool
+
+- After a plan is opened or made, "Create a plan" still holds that patient's answers, including the years tests were done. These trial versions warn about it; the live tool does not.
+
 ## Not checked
 
 No clinician has tried these screens. Not tested on real phones, in Microsoft Edge or with a screen reader user.
