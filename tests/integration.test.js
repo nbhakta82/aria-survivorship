@@ -130,6 +130,68 @@ describe('inside ARIA', () => {
     expect(document.querySelector('#yob').value).toBe('')
   })
 
+  test('a PDF with a visit note cannot be made without a visit year', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, chemo: { status: 'no', agents: {} }, rt: { status: 'no', sites: [], end: null } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect(document.querySelector('[role=tab]')).toBeTruthy(), { timeout: 15000 })
+    const button = (text) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === text)
+    button('Export or print').click()
+    await settle()
+    const year = document.querySelector('dialog input[id^=y-]:checked')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(true)
+    expect(document.querySelector('dialog [role=alert]').textContent).toContain('Choose at least one visit year')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(false)
+  })
+
+  test('adding one offered radiation field keeps the question about the others', async () => {
+    await start('/care-book/survivorship/care-plan/new')
+    const select = document.querySelector('#plan-id')
+    select.value = 'HOD-C-3'; select.dispatchEvent(new Event('change'))
+    await settle()
+    const offered = () => [...document.querySelectorAll('.s-note.warn button')].filter((b) => b.textContent.startsWith('Add '))
+    const before = offered().length
+    expect(before).toBeGreaterThan(1)
+    offered()[0].click()
+    await settle()
+    expect(offered()).toHaveLength(before - 1)
+  })
+
+  test('a "last done" year that cannot be one is refused and keeps the saved year', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, diagnosis: 'HOD', yod: 2019, eot: 2020, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } }, rt: { status: 'no', sites: [], end: null }, lastDone: { echo: 2024 } }
+    const { router } = await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}`, query: { tab: 'overview' } })
+    await vi.waitFor(() => expect(document.querySelector('[data-test=echo] button.name')).toBeTruthy(), { timeout: 15000 })
+    document.querySelector('[data-test=echo] button.name').click()
+    await settle()
+    const link = router.currentRoute.value.fullPath
+    const field = document.querySelector('#last-echo')
+    expect(field.value).toBe('2024')
+    field.value = '2099'; field.dispatchEvent(new Event('change'))
+    await settle()
+    expect(router.currentRoute.value.fullPath).toBe(link)
+    expect(field.value).toBe('2024')
+    expect(document.querySelector('.wrong').textContent).toContain('Not saved')
+  })
+
+  test('unticking "No chemotherapy" gives the drugs back', async () => {
+    await start('/care-book/survivorship/care-plan/new')
+    const select = document.querySelector('#plan-id')
+    select.value = 'HOD-C-3'; select.dispatchEvent(new Event('change'))
+    await settle()
+    const doses = () => document.querySelectorAll('#chemo input[id^=chemo-]:not([type=checkbox])').length
+    const before = doses()
+    expect(before).toBeGreaterThan(0)
+    document.querySelector('#chemo-none').click()
+    await settle()
+    expect(doses()).toBe(0)
+    document.querySelector('#chemo-none').click()
+    await settle()
+    expect(doses()).toBe(before)
+  })
+
   test('a page left open during an update loads the new version and goes on, once', () => {
     const store = {}
     const page = { sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, history: { state: {}, replaceState: vi.fn() }, location: { reload: vi.fn() }, alert: vi.fn() }

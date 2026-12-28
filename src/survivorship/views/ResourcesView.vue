@@ -36,7 +36,7 @@ const audiences = [
     <section class="s-card" aria-labelledby="surv-strata">
       <h2 id="surv-strata">Resource strata</h2>
       <p class="s-note warn">{{ content.strata.note }}</p>
-      <div class="s-scroll">
+      <div class="s-scroll" tabindex="0" role="region" aria-label="Resource strata table">
         <table class="s-table">
           <thead><tr><th scope="col">Stratum</th><th scope="col">What is available</th></tr></thead>
           <tbody>

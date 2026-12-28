@@ -1,6 +1,6 @@
 <script setup>
 /* One test in the visit: what, how in this stratum, why, who. */
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { useSurvivorship } from '../../context.js'
 import BasisTag from '../BasisTag.vue'
 import StatusPill from '../StatusPill.vue'
@@ -11,6 +11,7 @@ import { lineOf } from './line.js'
 const props = defineProps({ entry: { type: Object, required: true }, plan: { type: Object, required: true }, year: { type: Number, required: true }, brief: { type: Boolean, default: false } })
 const emit = defineEmits(['update', 'modality', 'open'])
 const { content } = useSurvivorship()
+const uid = useId()
 const test = computed(() => props.entry.row.test)
 const line = computed(() => lineOf(props.entry))
 const via = computed(() => modality(test.value, props.plan.history, props.year, content))
@@ -30,10 +31,10 @@ const canChoose = computed(() => props.entry.cell.status === 'shared' || Boolean
       <div v-if="!brief && line.missing.length" class="s-small"><strong>{{ line.note }}:</strong> {{ line.missing.join('; ') }}</div>
       <div v-if="canChoose" class="d-flex flex-wrap align-items-center gap-2 mt-1 no-print">
         <button type="button" class="btn btn-sm btn-outline-primary" :aria-pressed="Boolean(choice)" @click="choose(choice ? null : true)">{{ choice ? 'Survivor chose this. Undo' : 'Survivor chooses this test' }}</button>
-        <template v-if="choice"><label class="s-small" :for="`often-${test.id}`">How often</label><select :id="`often-${test.id}`" class="form-select form-select-sm w-auto" :value="choice === true ? '' : choice" @change="choose(Number($event.target.value) || true)"><option value="">{{ entry.cell.needsInterval ? 'Agree how often' : 'As in the guideline' }}</option><option v-for="n in [1, 2, 3, 5]" :key="n" :value="n">{{ n === 1 ? 'Every year' : `Every ${n} years` }}</option></select></template>
+        <template v-if="choice"><label class="s-small" :for="`${uid}-often`">How often</label><select :id="`${uid}-often`" class="form-select form-select-sm w-auto" :value="choice === true ? '' : choice" @change="choose(Number($event.target.value) || true)"><option value="">{{ entry.cell.needsInterval ? 'Agree how often' : 'As in the guideline' }}</option><option v-for="n in [1, 2, 3, 5]" :key="n" :value="n">{{ n === 1 ? 'Every year' : `Every ${n} years` }}</option></select></template>
       </div>
     </div>
-    <div class="who no-print"><label :for="`who-${test.id}`" class="s-small">Who</label><select :id="`who-${test.id}`" class="form-select form-select-sm" :value="plan.history.providers[test.id] || test.provider" @change="emit('update', (h) => { h.providers[test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select></div>
+    <div class="who no-print"><label :for="`${uid}-who`" class="s-small">Who</label><select :id="`${uid}-who`" class="form-select form-select-sm" :value="plan.history.providers[test.id] || test.provider" @change="emit('update', (h) => { h.providers[test.id] = $event.target.value })"><option v-for="p in content.providers" :key="p.id" :value="p.id">{{ p.name }}</option></select></div>
   </li>
 </template>
 <style scoped>

@@ -49,7 +49,11 @@ const TABS = ['visit', 'overview', 'risks']
 const tab = computed(() => (TABS.includes(route.query.tab) ? route.query.tab : 'visit'))
 const go = (change, next = code.value) => stay(router, { name: 'surv-plan', query: { ...route.query, p: undefined, ...change }, hash: planHash(next) })
 /** Every change rewrites the link, so the address bar always holds the current plan. */
-function update(change) { const next = JSON.parse(JSON.stringify(history.value)); change(next); go({}, encodePlan(next)) }
+function update(change) { const next = JSON.parse(JSON.stringify(history.value)); change(next); const coded = encodePlan(next); mine = coded; go({}, coded) }
+/* Another plan's link in the same window starts with fresh tabs: no filter, sort or open row carried over */
+let mine = ''
+const person = ref(0)
+watch(code, (now) => { if (now !== mine) person.value++; mine = '' })
 const link = computed(() => (planUrl ? planUrl(code.value) : new URL(router.resolve(planRoute(code.value)).href, window.location.href).href))
 const dialog = ref('')
 const modalityRow = ref(null)
@@ -57,7 +61,13 @@ const labels = computed(() => {
   const n = followUpYear(history.value, year.value); const a = ageIn(history.value, year.value)
   return { visit: `Visit ${year.value}${a !== null || n !== null ? ` (${[a !== null && `age ${a}`, n !== null && `year ${n}`].filter(Boolean).join(', ')})` : ''}`, overview: 'Surveillance overview', risks: 'Late effects risks' }
 })
-function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return; const next = TABS[(TABS.indexOf(tab.value) + step + 3) % 3]; go({ tab: next }); document.getElementById(`tab-${next}`)?.focus() }
+function keys(e) {
+  const at = TABS.indexOf(tab.value)
+  const next = TABS[{ ArrowRight: (at + 1) % 3, ArrowLeft: (at + 2) % 3, Home: 0, End: 2 }[e.key]]
+  if (!next) return
+  e.preventDefault()
+  go({ tab: next }); document.getElementById(`tab-${next}`)?.focus({ preventScroll: true })
+}
 </script>
 <template>
   <div class="ag-surv container" @focusin="keepInSight">
@@ -77,9 +87,9 @@ function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!st
       </div>
       <div class="s-tabs no-print" role="tablist" aria-label="Views of the care plan" @keydown="keys"><button v-for="t in TABS" :id="`tab-${t}`" :key="t" type="button" role="tab" class="s-tab" :aria-selected="tab === t" :tabindex="tab === t ? 0 : -1" aria-controls="plan-panel" @click="go({ tab: t })">{{ labels[t] }}</button></div>
       <div id="plan-panel" role="tabpanel" :aria-labelledby="`tab-${tab}`">
-        <VisitTab v-if="tab === 'visit'" :plan="plan" :year="year" :code="code" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
-        <OverviewTab v-else-if="tab === 'overview'" :plan="plan" :year="year" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
-        <RisksTab v-else :plan="plan" :year="year" :code="code" :topic="String(route.query.topic || '')" @select="(id) => go({ topic: id })" />
+        <VisitTab v-if="tab === 'visit'" :key="`visit-${person}`" :plan="plan" :year="year" :code="code" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
+        <OverviewTab v-else-if="tab === 'overview'" :key="`overview-${person}`" :plan="plan" :year="year" @year="(y) => go({ year: y })" @update="update" @modality="(r) => (modalityRow = r)" @open="(id) => go({ tab: 'risks', topic: id })" />
+        <RisksTab v-else :key="`risks-${person}`" :plan="plan" :year="year" :code="code" :topic="String(route.query.topic || '')" @select="(id) => go({ topic: id })" />
       </div>
       <div class="d-flex justify-content-center mt-4 no-print"><CommentLink :id="`care-plan/${tab}`" kind="design" label="Comment on this view" /></div>
       <AdjustDialog v-if="dialog === 'adjust'" :plan="plan" :year="year" @update="update" @close="dialog = ''" />

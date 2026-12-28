@@ -25,6 +25,8 @@
 .ag-surv h2.h6 { font-size: 1rem; }
 .ag-surv h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 .5rem; }
 .ag-surv a:not(.btn):not(.s-tile):not(.s-tab) { color: var(--s-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; font-weight: 400; } .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab):hover, .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab):hover { text-decoration: underline; }
+/* ARIA's link blue is too faint on the pink of an error and the lilac of a card: one of the approved darker shades */
+.ag-surv .s-note.error a:not(.btn), .ag-surv .s-note.error .btn-link, .ag-surv .prep a:not(.btn) { color: #2b4a80; }
 .ag-surv.container { padding-top: 2rem; } .ag-surv h1.s-topic { font-size: 1.6rem; color: var(--s-link); display: inline-block; margin-right: .5rem; }
 .ag-surv :focus-visible { outline: 3px solid var(--s-info); outline-offset: 2px; }
 .ag-surv .s-lead { color: var(--s-muted); font-size: 1rem; max-width: 46rem; }
@@ -110,6 +112,8 @@
 }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } .ag-surv .s-crumbs li { display: flex; align-items: center; } }
+/* Paper gets the whole width, folded parts open, and no narrow column */
+@media print { .ag-surv.container { max-width: none; width: 100%; } .ag-surv details::details-content { content-visibility: visible; display: block; } }
 @media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */

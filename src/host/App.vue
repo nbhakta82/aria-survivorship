@@ -46,6 +46,8 @@ watch(
 <template>
   <a class="skip-link d-print-none" href="#main-content" @click.prevent="skip">Skip to main content</a>
   <AriaHeader />
+  <!-- The header does not print, so paper needs its own warning -->
+  <p class="d-none d-print-block print-warning">Prototype for testing. Not for clinical use.</p>
   <main id="main-content" ref="main" tabindex="-1">
     <RouterView v-slot="{ Component }">
       <DiseaseFrame v-if="frame" v-bind="frame">
@@ -73,6 +75,19 @@ watch(
 @media (min-width: 1270px) {
   #app .container {
     max-width: 1270px;
+  }
+}
+@media print {
+  .print-warning {
+    margin: 0 0 .5rem;
+    font-weight: 600;
+  }
+  /* Repeats on every page where the browser supports it (Chrome, Edge) */
+  @page {
+    @bottom-center {
+      content: 'Prototype for testing. Not for clinical use.';
+      font: .8rem Arial, sans-serif;
+    }
   }
 }
 .skip-link {
