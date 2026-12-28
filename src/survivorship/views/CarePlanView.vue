@@ -53,7 +53,7 @@ function keys(e) {
 }
 </script>
 <template>
-  <div class="ag-surv container">
+  <div class="ag-surv container" :class="{ 'print-wide': tab === 'overview' }">
     <h1>Survivorship care plan</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />
     <div v-if="!plan" class="s-note error" role="alert"><strong>{{ code ? loaded.error : 'No care plan is open.' }}</strong><p><RouterLink :to="{ name: 'surv-generator' }">Make a care plan</RouterLink></p></div>
