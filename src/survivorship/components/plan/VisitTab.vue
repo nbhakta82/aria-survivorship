@@ -39,7 +39,9 @@ const unknown = computed(() => {
   const missing = [...new Set(open.flatMap((e) => e.cell.check || []))]
   const puberty = (m) => /puberty/i.test(m)
   const dated = (m) => m.startsWith('Whether the test planned for')
-  return { open: open.length, names: open.map((e) => lineOf(e).name), notAdvised: visit.value.unknown.filter(never).map((e) => lineOf(e).name), missing, factors: missing.some(puberty), date: missing.some(dated), form: missing.some((m) => !puberty(m) && !dated(m)) }
+  // The form has no question for what a radiation field reached: only the record can say
+  const record = (m) => m.includes(' field reached the ')
+  return { open: open.length, names: open.map((e) => lineOf(e).name), notAdvised: visit.value.unknown.filter(never).map((e) => lineOf(e).name), missing, factors: missing.some(puberty), date: missing.some(dated), record: missing.some(record), form: missing.some((m) => !puberty(m) && !dated(m) && !record(m)) }
 })
 async function setFactors() {
   factors.value = true
@@ -122,6 +124,7 @@ useOpenForPrint(root)
           <div class="d-flex flex-wrap gap-2 align-items-center">
             <RouterLink v-if="unknown.form" class="btn btn-outline-primary" :to="planRoute(code, {}, 'surv-generator')">Answer now</RouterLink>
             <button v-if="unknown.factors" type="button" class="btn btn-outline-primary" @click="setFactors">Set patient factors</button>
+            <span v-if="unknown.record" class="s-small">Check the radiation record for what each field reached.</span>
             <span v-if="unknown.date" class="s-small">Record when a test was done under "Last done" in the Surveillance overview.</span>
           </div>
         </template>

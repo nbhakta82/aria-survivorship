@@ -45,7 +45,10 @@ function later(row) {
   if (!h.value.yob) return []
   const first = testName(row, row.cell(props.year))
   const out = []
-  for (let age = ageIn(h.value, props.year + 5) + 1; age <= 100; age++) {
+  const after = ageIn(h.value, props.year + 5) + 1
+  // Far enough for the oldest survivor too: where the looking stops is not where the advice stops
+  const until = Math.max(100, after + 30)
+  for (let age = after; age <= until; age++) {
     const cell = row.cell(h.value.yob + age)
     if (!cell.label) continue
     const name = testName(row, cell)
@@ -54,7 +57,7 @@ function later(row) {
     if (before && before.text === text && before.to === age - 1) before.to = age
     else out.push({ from: age, to: age, text })
   }
-  if (out.length && out[out.length - 1].to === 100) out[out.length - 1].to = null
+  if (out.length && out[out.length - 1].to === until) out[out.length - 1].to = null
   return out
 }
 /* A panel that grows later, such as LH added to testosterone, is named with the year it starts */
