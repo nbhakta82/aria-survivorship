@@ -15,15 +15,16 @@ ARIA's arrow.
 | LIVE-01 | Links are underlined and bold | Links not underlined | Without the underline, links among text are told apart by color alone ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)) | Yes for the underline; the bold is a choice |
 | LIVE-02 | Less space inside cards, rounded corners and a shadow | More space inside cards | Clinical tables need the width | Yes |
 | LIVE-03 | Tables use slightly smaller text, pale green headings and purple group bands | White tables with grey lines | A year-by-year schedule of many tests stays readable | Yes |
-| LIVE-04 | Status pills, stratum dots, source tags, and notes with a colored left edge | No patient plan in ARIA to copy | "Due", "unknown" and the source are shown by words and shape, not color alone | Yes |
+| LIVE-04 | Status pills, stratum dots and source tags | No patient plan in ARIA to copy | "Due", "unknown" and the source are shown by words and shape, not color alone | Yes |
 | LIVE-05 | Landing page with lilac section bands and purple-topped cards with round icons | Compact link lists in one panel (User Guides) | Makes the separate tools plain | Partly: the icons and edges are decoration |
 | LIVE-06 | Disease and late-effect steps show as a labelled two-column grid on phones | One row of icons | Words say what each step is | Partly |
 | LIVE-07 | On phones the dark side panel moves above the content | The side menu stands beside it | A phone is too narrow for both | Yes |
 | LIVE-08 | On wide screens the box beside the form, and beside the late-effects list, has its own scroll bar | No such box | Keeps the choice and its detail side by side | Partly |
-| LIVE-09 | Calculator, strata cards, export window with link and QR code, expert review form | Not in ARIA | New tools | Yes; the review form is for the trial only |
+| LIVE-09 | New tools: the export window with link and QR code (pictured), the dose calculator, strata cards and the expert review form | Not in ARIA | New tools | Yes; the review form is for the trial only |
 | LIVE-14 | On phones, some tables turn into stacked cards, each value with its heading | Tables scroll sideways | Nothing is out of sight | Yes |
 | LIVE-15 | Sections that open and close show the browser's triangle | They show + and - | Standard part; could be matched | Partly |
 | LIVE-16 | The learning page draws the years after treatment as a numbered timeline | No timeline | Shows the journey at a glance | Partly |
+| LIVE-17 | Notes and warnings have a colored left edge | No such notes in the pages compared | A warning is seen before the text around it | Yes |
 
 ## The stand-in shell (ARIA's own header and footer replace it)
 
