@@ -28,12 +28,12 @@ ARIA Guide 6.3.0 stylesheet. No new color or text size is used: the automatic lo
 | ID | Difference | What ARIA does | Why | Evidence |
 |---|---|---|---|---|
 | T-01 | A patient line fixed to the top of the window while scrolling a plan | No fixed bar on its pages | Who the plan is for stays in view. Keyboard focus is kept below it | [Sticky headers](https://www.nngroup.com/articles/sticky-headers/); [WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) |
-| T-02 | A bar with five places on the survivorship pages (on a disease page it stands under ARIA's own step bar). It takes the yellow line of the User Guides tabs, adds a lilac fill under the open one and stands apart from the page body | No bar for a module | Any tool is one click away | Proposal 3 |
+| T-02 | A row of five buttons on the survivorship pages (on a disease page under ARIA's own step bar). The open one has a yellow underline and a lilac background, and the row stands apart from the page | No such row for a module | Any tool is one click away | Proposal 3 |
 | T-03 | Choices in a panel across the top of the disease page, not a side menu. On a phone a long plan name is cut short with "…" | Side menu, 25 to 30% wide | The full plan name fits on wider screens and the schedule starts higher | Proposal 10 |
 | T-04 | Buttons, dropdowns, tabs, fold headings and links that stand alone are at least 44 px high on phones. Links inside a sentence are smaller | Smaller controls | Easier to hit | [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) asks for 24 px and excepts links in text |
-| T-05 | Links inside the module are `#456db2`, one shade darker (already on the approved list). ARIA's header and footer are unchanged | `#4871b7` | ARIA's blue has a contrast of 4.4:1 on tinted panels; 4.5:1 is needed | [ACCESSIBILITY.md](ACCESSIBILITY.md) |
+| T-05 | Links inside the module are a slightly darker blue. ARIA's header and footer are unchanged | A lighter blue | Easier to read on tinted boxes: ARIA's blue falls just short of the accessibility standard there | [ACCESSIBILITY.md](ACCESSIBILITY.md) |
 | T-06 | Less space above the care plan; plan and disease tabs share the width on phones | Larger margins | The first test due is on the first screen at 1440×900 and 390×844. **Not** at 1024×768, 1280×600 or a phone held sideways | Proposal 1 |
-| T-07 | Late effects: filters are dropdowns in a row above the list | Side menu (`.ag-sidebar`) | The list gets the full width | Proposal 6 |
+| T-07 | Late effects: filters are dropdowns in a row above the list | Side menu | The list gets the full width | Proposal 6 |
 | T-08 | The visit tab is one column; the live tool's side column (year, patient factors, coming up) is gone | Side menu | What is due gets the width and comes first | Proposal 1 |
 | T-09 | On wide screens the year headings of the overview stay in view while scrolling | No sticky headings | A long table keeps its columns named | Useful, not essential |
 | T-10 | Folded sections on the visit tab open with the browser's triangle | Folds show + and − | Standard part; could be matched | |
