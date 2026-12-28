@@ -21,7 +21,8 @@ const choices = [
     text: 'Start from treatment plan HOD-A-2 and follow the link into survivorship care.'
   },
   { to: '/team', icon: 'fa-users', title: 'Who is working', text: 'The people building and checking this section.' },
-  { to: '/review', icon: 'fa-check-double', title: 'Questions for experts', text: 'Clinical questions that wait for your answer.' }
+  { to: '/review', icon: 'fa-check-double', title: 'Questions for experts', text: 'Clinical questions that wait for your answer.' },
+  { to: '/review/screens', icon: 'fa-desktop', title: 'Questions on the screens', text: 'For content and design experts: which screens to build on, and each difference from ARIA.' }
 ]
 </script>
 
