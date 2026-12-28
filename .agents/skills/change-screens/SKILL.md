@@ -26,6 +26,34 @@ with two AI models. Each rule below is a fault that was really found, or a check
 6. Number every new difference from ARIA in the differences page, say what ARIA does and why, and make the review
    form: `npm run review:sheet`. A person accepts or rejects; an AI never does.
 
+## Choosing a design
+
+From the outside research behind the trial designs (sources in `docs/UI-PROPOSALS.md`):
+
+- Fold only what few users need. What is due stays open, folds show a count, there is "Open all", and paper always
+  prints everything ([GOV.UK](https://design-system.service.gov.uk/components/accordion/)).
+- A fixed bar is small and never hides the focused item ([WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
+- A form in steps lets any step be opened, keeps every answer, and is filled from the ARIA plan first
+  ([wizards](https://www.nngroup.com/articles/wizards/); Passport for Care, doi 10.1002/pbc.30070).
+- Chosen filters stay visible as removable chips with a count, also on phones.
+- Messages that appear (loading, saved, refused) are announced to screen readers (WCAG 4.1.3).
+- Measure the live tool before changing it (where the first test sits, how many controls are small), so the gain is
+  shown, not claimed. Open a source before citing it; an AI's summary of a source is not the source.
+
+## Trial versions and sending changes
+
+- A proposed screen change is built only after the director approves it (`docs/UI-PROPOSALS.md`). Proposals 1 to 10
+  were approved in December 2026 for trial builds only: draft pull requests 29 (recommended) and 30 (full), never
+  merged. The rules check fails on them by design.
+- After each merge into `main`, merge `main` into the trial branches. While they conflict, their preview websites stop
+  updating.
+- A change that touches several areas needs a check-out for each (`tools/work.py start`). Commit in one of the work
+  folders, send one pull request, and release the other check-outs after it is merged.
+- In the review form, picture live-tool rows from the live build and trial rows from the trial build. Have a second
+  model look at the form's pictures: ours first showed the wrong page or cut off the point of several rows.
+- When comparing versions, separate "only adds words" from "removes or changes words". Only the second needs
+  explaining to a clinician.
+
 ## Faults to look for, all found here
 
 **Answers**
@@ -75,3 +103,4 @@ with two AI models. Each rule below is a fault that was really found, or a check
 - A busy computer makes tests time out: rerun the one file with `--testTimeout=600000` before calling it broken.
 - A "Filters" or tab name in a browser check must match the page's own words.
 - A browser check written for one layout (a trial) can fail on another; read the failure before believing it.
+- Longer wording in a table cell can push a page past the screen at 576 px: run `npm run e2e` after any change of words.
