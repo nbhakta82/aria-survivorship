@@ -13,15 +13,17 @@ ARIA's arrow.
 | ID | Difference | What ARIA does | Why | Needed? |
 |---|---|---|---|---|
 | LIVE-01 | Links are underlined and bold | Links not underlined | Without the underline, links among text are told apart by color alone ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)) | Yes for the underline; the bold is a choice |
-| LIVE-02 | Cards have 20 px inside; corners 8 px and a shadow | Cards have 32 px inside | Clinical tables need the width | Yes |
-| LIVE-03 | Tables use smaller type (0.8 to 0.9rem), pale green headings and purple group bands | White tables with grey lines | A year-by-year schedule of many tests stays readable | Yes |
+| LIVE-02 | Less space inside cards, rounded corners and a shadow | More space inside cards | Clinical tables need the width | Yes |
+| LIVE-03 | Tables use slightly smaller text, pale green headings and purple group bands | White tables with grey lines | A year-by-year schedule of many tests stays readable | Yes |
 | LIVE-04 | Status pills, stratum dots, source tags, and notes with a colored left edge | No patient plan in ARIA to copy | "Due", "unknown" and the source are shown by words and shape, not color alone | Yes |
-| LIVE-05 | Landing page with lilac section bands, purple-topped cards with round icons, and a numbered timeline | Compact link lists in one panel (User Guides) | Makes the separate tools and the journey plain | Partly: the icons and edges are decoration |
+| LIVE-05 | Landing page with lilac section bands and purple-topped cards with round icons | Compact link lists in one panel (User Guides) | Makes the separate tools plain | Partly: the icons and edges are decoration |
 | LIVE-06 | Disease and late-effect steps show as a labelled two-column grid on phones | One row of icons | Words say what each step is | Partly |
-| LIVE-07 | Dark side panels move above the content on phones; folds use the browser's triangle | ARIA folds show + and − | Built with standard parts | Partly: could be matched |
-| LIVE-08 | On wide screens the side panel of the form and of a late effect scrolls on its own | No such panel | Keeps the choice and its detail side by side | Partly |
+| LIVE-07 | On phones the dark side panel moves above the content | The side menu stands beside it | A phone is too narrow for both | Yes |
+| LIVE-08 | On wide screens the box beside the form, and beside the late-effects list, has its own scroll bar | No such box | Keeps the choice and its detail side by side | Partly |
 | LIVE-09 | Calculator, strata cards, export window with link and QR code, expert review form | Not in ARIA | New tools | Yes; the review form is for the trial only |
 | LIVE-14 | On phones, some tables turn into stacked cards, each value with its heading | Tables scroll sideways | Nothing is out of sight | Yes |
+| LIVE-15 | Sections that open and close show the browser's triangle | They show + and - | Standard part; could be matched | Partly |
+| LIVE-16 | The learning page draws the years after treatment as a numbered timeline | No timeline | Shows the journey at a glance | Partly |
 
 ## The stand-in shell (ARIA's own header and footer replace it)
 
