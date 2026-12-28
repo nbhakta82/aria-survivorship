@@ -4,6 +4,7 @@ import { createPinia } from 'pinia'
 import { createMemoryHistory, createRouter, RouterView } from 'vue-router'
 import { createSurvivorship } from '../src/survivorship/index.js'
 import { useHistoryStore } from '../src/survivorship/store.js'
+import BasisTag from '../src/survivorship/components/BasisTag.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -117,6 +118,12 @@ describe('topic pages', () => {
 })
 
 describe('other pages', () => {
+  test('the placeholder source tag is not greyed out by Bootstrap\'s own "placeholder" class', () => {
+    const tag = mount(BasisTag, { props: { basis: 'placeholder' } })
+    expect(tag.classes()).not.toContain('placeholder')
+    expect(tag.text()).toContain('Placeholder')
+  })
+
   test('landing page opens a pasted plan link and explains a bad one', async () => {
     const { wrapper, router } = await open(base)
     const submit = async (value) => {
