@@ -1,1 +1,0 @@
-import{o as i,c as l,i as n,t,u as a,a0 as e,a as c,A as r}from"./index-DtXNFaih.js";const o=["title"],u={class:"visually-hidden"},B={__name:"BasisTag",props:{basis:{type:String,required:!0}},setup(s){return(d,b)=>(i(),l("span",{class:r(["s-tag",s.basis]),title:a(e)[s.basis].title},[n(t(a(e)[s.basis].label),1),c("span",u,": "+t(a(e)[s.basis].title),1)],10,o))}};export{B as _};
