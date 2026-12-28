@@ -75,15 +75,16 @@ const help = ref(false)
    table cannot read as "test everybody". Each wording of the guideline keeps its own name. */
 function testsOf(topic) {
   const named = (x) => x.testName || content.testById[x.test].name
-  const groups = topic.risk.map((r) => r.id)
+  /* Does a rule of this list apply to a risk group: by naming it, by having the group's own condition, or to all? */
+  const reaches = (x, group) => !x.when || x.when.always || x.when.tier?.includes(group.id) || JSON.stringify(x.when) === JSON.stringify(group.when)
+  const everyGroup = (list) => topic.risk.every((group) => list.some((x) => reaches(x, group)))
+  const some = 'only after some exposures or in some risk groups'
   return [...new Set(topic.surveillance.map(named))].map((name) => {
     const all = topic.surveillance.filter((x) => named(x) === name)
     const firm = all.filter((x) => !x.schedule.none && !x.schedule.shared && !x.schedule.context && !x.schedule.onModifier)
-    const reached = (list) => list.some((x) => !x.when || x.when.always) || groups.every((g) => list.some((x) => Object.keys(x.when || {}).join() === 'tier' && x.when.tier.includes(g)))
-    const only = (list) => (reached(list) ? '' : ', only after some exposures or in some risk groups')
-    if (firm.length) return `${name}${reached(firm) ? '' : ' (only after some exposures or in some risk groups)'}`
     const shared = all.filter((x) => x.schedule.shared)
-    if (shared.length) return `${name} (shared decision${only(shared)})`
+    if (firm.length) return everyGroup(firm) ? name : `${name} (${some}${shared.length ? '; otherwise it may be a shared decision' : ''})`
+    if (shared.length) return everyGroup(shared) ? `${name} (shared decision)` : `${name} (shared decision, ${some})`
     if (all.some((x) => x.schedule.context || x.schedule.onModifier)) return `${name} (only in specific circumstances)`
     return `${name}: not routinely recommended`
   })

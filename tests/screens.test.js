@@ -100,6 +100,7 @@ describe('the late effects table', () => {
     // Electrolytes follow ifosfamide or cisplatin only, and LH belongs to the test in men
     expect(words('nephrotoxicity')).toContain(`${content.testById.electrolytes.name} (only after some exposures or in some risk groups)`)
     expect(words('hypothalamic-pituitary-dysfunction')).toContain('Morning testosterone and LH')
+    expect(words('metabolic-syndrome')).not.toContain(`${content.testById.lipids.name} (only`)
   }, 30000)
 })
 

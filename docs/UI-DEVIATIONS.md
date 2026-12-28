@@ -39,6 +39,7 @@ Compared with the live ARIA Guide 6.3.0 stylesheet. No new color or text size is
 | Questions that are still open stand just below the due table, with a count and a jump link in the heading. A test that no answer can make advisable is listed as not recommended, not as waiting | Above the table they pushed the first test off the screen |
 | "Answer now" goes to the form, "Set patient factors" opens the factors on the page; a pregnancy or fertility question nobody answered reads "not recorded", not "no" | The answer is given where it is asked |
 | "Later in life" is worked out age by age, and a panel that grows (LH added to testosterone) is named with its year | A range must not run past the last year a test is advised |
+| Pregnancy and fertility show neither Yes nor No until somebody answers | The live tool shows No pressed for a question nobody answered |
 | The form says so when it still holds the answers of an earlier plan | On the live tool they are kept without a word (see below) |
 | Review of systems, psychosocial, examination and guidance are folded, with a count each and "Open all" | Proposal 1. Nothing due is folded, and printing opens them ([GOV.UK](https://design-system.service.gov.uk/components/accordion/): do not hide what everyone needs) |
 | "See your plan" stays on every step of the form, and any step can be opened directly | Frequent users are not made to click through ([wizards](https://www.nngroup.com/articles/wizards/)) |
