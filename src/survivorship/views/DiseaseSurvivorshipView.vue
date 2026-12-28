@@ -73,6 +73,7 @@ function makePlan() {
   if (added.value.length) r.history.rt = { status: 'yes', sites: [...r.history.rt.sites, ...added.value], end: null }
   store.stratumChanged = false
   store.set(r.history, { radiation: r.radiationToConfirm, surgery: r.surgeryToConfirm, addOns: r.addOns })
+  store.carried = true
   router.push({ name: 'surv-generator' })
 }
 const exposures = ref(false)

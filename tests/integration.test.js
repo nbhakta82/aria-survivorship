@@ -58,6 +58,20 @@ describe('inside ARIA', () => {
     expect(router.resolve(diseaseLink(stores.globalSearch, 'HOD-C-3')).path).toBe('/hodgkin-lymphoma/survivorship/HOD-C-3')
   })
 
+  test('doses carried over from a disease page are not reported as an earlier patient\'s answers', async () => {
+    const { router } = await start('/hodgkin-lymphoma/survivorship/HOD-C-3')
+    ;[...document.querySelectorAll('button')].find((b) => b.textContent.includes('Generate a survivorship care plan')).click()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('surv-generator'), { timeout: 15000 })
+    await settle()
+    expect(document.body.textContent).not.toContain('The form already holds answers')
+    // Coming back later, the answers are old, and it says so
+    await router.push('/hodgkin-lymphoma/survivorship/HOD-C-3')
+    await settle()
+    await router.push({ name: 'surv-generator' })
+    await settle()
+    expect(document.body.textContent).toContain('The form already holds answers')
+  })
+
   test('a plan ID that ARIA uses for several treatments opens, and the treatment can be chosen', async () => {
     await start('/medulloblastoma/survivorship/MED-B-1')
     expect(document.querySelector('#d-p').value).toBe('MED-B-1')
