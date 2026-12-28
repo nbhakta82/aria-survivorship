@@ -178,7 +178,7 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
             </tr>
             <tr v-for="t in s.pending" :key="t.id" class="off">
               <th scope="row" data-kind="pending"><span aria-hidden="true">**</span>{{ t.name }}<span class="visually-hidden"> (pending finalized recommendations)</span></th>
-              <td data-label="Risk factors">{{ t.why }}</td><td data-label="Tests and checks">{{ t.note }}</td><td data-label="Source"><span class="s-muted">IGHG awaited</span></td>
+              <td data-label="Risk factors">{{ t.why }}</td><td data-label="Tests and checks">{{ t.note }}</td><td data-label="Source"><span class="s-muted">{{ /ARIA/.test(t.note) ? 'ARIA guideline (in the note); IGHG awaited' : 'IGHG awaited' }}</span></td>
             </tr>
           </tbody>
         </table>

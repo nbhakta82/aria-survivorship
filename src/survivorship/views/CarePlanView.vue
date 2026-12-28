@@ -72,7 +72,7 @@ function keys(e) {
 }
 </script>
 <template>
-  <div class="ag-surv container" @focusin="keepInSight">
+  <div class="ag-surv container" :class="{ 'print-wide': tab === 'overview' }" @focusin="keepInSight">
     <ModuleNav />
     <h1>Survivorship care plan</h1>
     <AppCrumbs :trail="[{ label: 'Care plans', to: { name: 'surv-plan-intro' } }]" current="Care plan" />

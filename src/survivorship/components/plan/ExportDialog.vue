@@ -24,6 +24,8 @@ const needYear = computed(() => !years.value.length && (parts.value.includes('vi
 const state = ref('')
 const copied = ref(false)
 async function copy() { try { await navigator.clipboard.writeText(props.link); copied.value = true } catch { document.getElementById('plan-link').select() } }
+/* The file is named for the visit years it holds, not for the year on screen */
+const named = (which, held) => (held.length && (which.includes('visit') || which.includes('ros')) ? [...held].sort().join('-') : props.year)
 async function download(which = parts.value, visitYears = years.value) {
   track('Survivorship care plan', 'exported')
   state.value = 'busy'
@@ -31,7 +33,7 @@ async function download(which = parts.value, visitYears = years.value) {
     const { buildCarePlanPdf } = await import('../../pdf/index.js')
     const bytes = await buildCarePlanPdf({ plan: props.plan, url: props.link, years: [...visitYears].sort(), parts: which, pageSize: size.value })
     const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
-    const a = Object.assign(document.createElement('a'), { href: url, download: `survivorship-care-plan-${props.year}.pdf` })
+    const a = Object.assign(document.createElement('a'), { href: url, download: `survivorship-care-plan-${named(which, visitYears)}.pdf` })
     a.click(); setTimeout(() => URL.revokeObjectURL(url), 10000); state.value = 'done'
   } catch (e) { console.error(e); state.value = 'error' }
 }

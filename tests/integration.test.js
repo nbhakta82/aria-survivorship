@@ -174,6 +174,25 @@ describe('inside ARIA', () => {
     expect(offered()).toHaveLength(before - 1)
   })
 
+  test('unticking "No radiation" never brings back the doses of a plan chosen before', async () => {
+    await start('/care-book/survivorship/care-plan/new')
+    const select = document.querySelector('#plan-id')
+    const choose = async (id) => { select.value = id; select.dispatchEvent(new Event('change')); await settle() }
+    await choose('HOD-C-3')
+    ;[...document.querySelectorAll('.s-note.warn button')].find((b) => b.textContent.startsWith('Add ')).click()
+    await settle()
+    const fields = () => document.querySelectorAll('input[id^=rt-]:not([type=checkbox]):not(#rt-end)').length
+    expect(fields()).toBeGreaterThan(0)
+    document.querySelector('#rt-none').click()
+    await settle()
+    await choose('HOD-A-2')
+    const none = document.querySelector('#rt-none')
+    if (!none.checked) { none.click(); await settle() }
+    none.click()
+    await settle()
+    expect(fields()).toBe(0)
+  })
+
   test('a "last done" year that cannot be one is refused and keeps the saved year', async () => {
     const history = { ...emptyHistory(), sex: 'female', yob: 2007, diagnosis: 'HOD', yod: 2019, eot: 2020, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } }, rt: { status: 'no', sites: [], end: null }, lastDone: { echo: 2024 } }
     const { router } = await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}`, query: { tab: 'overview' } })
