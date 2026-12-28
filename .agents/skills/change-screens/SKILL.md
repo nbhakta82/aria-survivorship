@@ -24,7 +24,9 @@ with two AI models. Each rule below is a fault that was really found, or a check
    Ask for findings with a way to reproduce them, most harmful first. **Then have one of them check the fixes**:
    repairs bring their own faults.
 6. Number every new difference from ARIA in the differences page, say what ARIA does and why, and make the review
-   form: `npm run review:sheet`. A person accepts or rejects; an AI never does.
+   form: `npm run review:sheet`. A person accepts or rejects; an AI never does. Experts answer on the site
+   (`#/review/screens`): add each new difference to `src/host/screens-form.json` with its picture in
+   `public/review-screens/` (`npm run review:sheet -- --pictures public/review-screens`). A test checks this.
 
 ## Choosing a design
 

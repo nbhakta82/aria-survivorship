@@ -72,6 +72,7 @@ const STATES = [
   { id: 'resources', path: `${S}/resources`, shot: 1 },
   { id: 'site-settings', path: '#/site-settings' },
   { id: 'review', path: '#/review', shot: 1 },
+  { id: 'review-screens', path: '#/review/screens', shot: 1 },
   { id: 'treatment', path: '#/hodgkin-lymphoma/treatment/HOD-C-3' }
 ].filter((s) => !only.length || only.some((w) => s.id.includes(w)))
 const SIZES = [['desktop', 1440, 900], ['tablet', 1024, 768], ['phone', 390, 844], ['small', 320, 640]]

@@ -4,10 +4,11 @@
 //   npm run build && npm run review:sheet                        -> review-form.pdf
 //   npm run review:sheet -- --out ~/Desktop/form.pdf --title "Full version"
 //   npm run review:sheet -- --only T,F       only these kinds of number (LIVE: the live tool's differences)
+//   ... --pictures public/review-screens     also keep the pictures, one file per number, for the web questionnaire
 // What to picture for each number is set in scripts/review-pictures.json; a number without an entry has no picture.
 // Choices that are not differences (questions for the director) can be added with --questions file.json,
 // a list of { "id": "Q-01", "question": "...", "advice": "..." }.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
@@ -18,6 +19,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback }
 const out = resolve(arg('--out', join(ROOT, 'review-form.pdf')))
 const title = arg('--title', 'ARIA survivorship screens')
+const keep = arg('--pictures', '') && resolve(arg('--pictures'))
+if (keep) mkdirSync(keep, { recursive: true })
 
 const plainText = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '').replace(/−/g, '-').replace(/≥/g, 'at least ').replace(/⋮/g, '...').replace(/[^\x20-\x7E\u00A0-\u00FF…–—’‘“”•]/g, '?').trim()
 
@@ -119,7 +122,11 @@ const ASK = ['Accept', 'Change', 'Reject']
 for (const item of items) {
   let image = null
   if (shots[item.id]) {
-    try { image = await pdf.embedJpg(await picture(shots[item.id])) } catch (e) { missing.push(`${item.id}: ${e.message.split('\n')[0]}`) }
+    try {
+      const shot = await picture(shots[item.id])
+      if (keep) writeFileSync(join(keep, `${item.id}.jpg`), shot)
+      image = await pdf.embedJpg(shot)
+    } catch (e) { missing.push(`${item.id}: ${e.message.split('\n')[0]}`) }
   }
   const size = image ? image.scaleToFit(W - 2 * M, 300) : null
   newPage()

@@ -12,6 +12,10 @@ Everything there is public. **Never include patient information**, also not in s
 https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, download them and send them by email. Nickhill's agent puts them together, and he decides.
 How such questions are written: [rules for questions](../.agents/skills/update-guideline/references/questions.md).
 
+## Content and design experts: answer the questions on the screens
+
+https://nbhakta82.github.io/aria-survivorship/#/review/screens asks which screens to build on, how they should behave, and whether each difference from the ARIA Guide may stay, with a picture of each. No account is needed. Answers come back the same way.
+
 ## Three ways to take part
 
 | You want to | You need |
