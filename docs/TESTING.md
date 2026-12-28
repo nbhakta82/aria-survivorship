@@ -63,3 +63,4 @@ Do this in ARIA's staging environment, once in each of Chrome, Edge, Firefox and
 | 12 | Use a screen reader: open a late effect from the list | The new page is announced, in English, with the title "Late effect guideline" |
 | 13 | Publish a new version while a page is open, then click on | The page reloads once and goes on |
 | 14 | Open other ARIA pages: treatment, calculator, library | They look and work as before |
+| 15 | Print a care plan (all three views) on A4 | Full width, the current year readable, the testing warning on the paper |

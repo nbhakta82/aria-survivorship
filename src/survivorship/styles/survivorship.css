@@ -24,6 +24,8 @@
 .ag-surv h2.h6 { font-size: 1rem; }
 .ag-surv h3 { font-size: 1.2rem; font-weight: 600; margin: 0 0 .5rem; }
 .ag-surv a:not(.btn):not(.s-tile):not(.s-tab) { color: var(--s-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; font-weight: 400; } .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab) { text-decoration: none; } .ag-surv .s-crumbs a:not(.btn):not(.s-tile):not(.s-tab):hover, .ag-surv .s-menu a:not(.btn):not(.s-tile):not(.s-tab):hover { text-decoration: underline; }
+/* ARIA's link blue is too faint on the pink of an error and the lilac of a card: one of the approved darker shades */
+.ag-surv .s-note.error a:not(.btn), .ag-surv .s-note.error .btn-link, .ag-surv .prep a:not(.btn) { color: #2b4a80; }
 .ag-surv.container { padding-top: 2rem; } .ag-surv h1.s-topic { font-size: 1.6rem; color: var(--s-link); display: inline-block; margin-right: .5rem; }
 .ag-surv :focus-visible { outline: 3px solid var(--s-info); outline-offset: 2px; }
 .ag-surv .s-lead { color: var(--s-muted); font-size: 1rem; max-width: 46rem; }
@@ -31,7 +33,7 @@
 .ag-surv .badge { font-size: .8rem; font-weight: 600; }
 .ag-surv .s-small { font-size: .9rem; }
 .ag-surv ul.s-list { padding-left: 1.15rem; margin: 0; } .ag-surv ul.s-list li { margin-bottom: .35rem; list-style: square; line-height: 1.6; } .ag-surv ul.s-list li::marker { color: #adb5bd; }
-.ag-surv .btn { border-radius: 15px; font-weight: 600; } .ag-surv .btn-primary { background: var(--s-primary); border-color: var(--s-primary); }
+.ag-surv .btn { border-radius: 15px; font-weight: 400; } .ag-surv .btn-primary { background: var(--s-primary); border-color: var(--s-primary); }
 .ag-surv .btn-outline-primary { color: var(--s-primary); border-color: var(--s-primary); background: #fff; } .ag-surv .btn-outline-primary:hover { background: var(--s-primary); color: #fff; }
 .ag-surv .btn-link { text-decoration: underline !important; /* ARIA has .btn { text-decoration: none !important } */ text-underline-offset: 2px; color: var(--s-link); padding: 0; border: 0; text-align: left; font-weight: 600; border-radius: 3px; }
 
@@ -58,7 +60,8 @@
 .s-tile:hover { box-shadow: 0 .4rem .9rem #0003; } .s-tile i { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--s-lilac); color: var(--s-primary); font-size: 1.6rem; } .s-tile strong { color: #343a40; font-size: 1.2rem; font-weight: 600; }
 .s-dark { background: #495057; color: #fff; padding: 1.5rem; } .ag-surv .s-dark h2, .ag-surv .s-dark h3 { color: #fff; font-size: 1rem; font-weight: 600; } .s-dark .s-dark-head { text-transform: uppercase; margin: -1.5rem -1.5rem 1.5rem; padding: 1.5rem; border-bottom: 1px solid #6c757d; } .ag-surv .s-dark h2.s-dark-head { margin-bottom: 1.5rem; } .s-dark label { font-weight: 600; margin-bottom: .35rem; } .s-dark .form-select, .ag-surv .s-dark input.form-control { background-color: transparent !important; color: #fff; border-color: #dee2e6; padding: .5rem .75rem; } .s-dark option, .s-dark optgroup { background: #495057; color: #fff; } .ag-surv .s-dark a:not(.btn):not(.s-tile):not(.s-tab), .ag-surv .s-dark .btn-link { color: #fff; }
 .s-or { border-top: 1px solid #6c757d; margin: 2rem 0; text-align: center; height: 0; } .s-or span { position: relative; top: -.8rem; background: #495057; padding: 0 1rem; color: #ced4da; font-weight: 800; font-size: .9rem; letter-spacing: 1px; }
-.ag-surv .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%236c757d' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); padding-right: 2.25rem; text-overflow: ellipsis; } .ag-surv .s-dark .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23ced4da' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); }
+/* The dropdown arrow is ARIA's (Bootstrap's own); on the dark panel it is the light one */
+.ag-surv .form-select { text-overflow: ellipsis; } .ag-surv .s-dark .form-select { --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
 
 .s-tabs { display: flex; gap: .25rem; border-bottom: 1px solid #ced4da; margin: 1.5rem 0 1.5rem; overflow-x: auto; } .s-tab { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: .5rem 1rem; font-weight: 600; color: #712d91; white-space: nowrap; min-height: 44px; text-decoration: none; } .s-tab:hover { border-bottom-color: #d4c0de; }
 .s-tab[aria-selected='true'], .s-tab[aria-current] { border-bottom-color: #712d91; }
@@ -68,7 +71,7 @@
 @media (max-width: 767.98px) { .s-steps { flex-wrap: wrap; } .s-steps button { flex: 1 1 45%; min-height: 44px; padding: .6rem .5rem; border-bottom: 1px solid #712d9133; } .s-steps button::before, .s-steps button::after { display: none; } }
 
 .s-tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border-radius: .25rem; border: 1px solid; white-space: nowrap; vertical-align: middle; }
-.s-tag.ighg { color: #2b4a80; background: var(--s-info-soft); border-color: #9db5da; } .s-tag.aria-amg { color: var(--s-dark); background: var(--s-lilac-soft); border-color: #b896c8; } .s-tag.cog { color: #343a40; background: #e9ecef; border-color: #adb5bd; } .s-tag.placeholder { color: #5c4400; background: var(--s-yellow-soft); border-color: #d6a50f; border-style: dashed; }
+.s-tag.ighg { color: #2b4a80; background: var(--s-info-soft); border-color: #9db5da; } .s-tag.aria-amg { color: var(--s-dark); background: var(--s-lilac-soft); border-color: #b896c8; } .s-tag.cog { color: #343a40; background: #e9ecef; border-color: #adb5bd; } .s-tag.is-placeholder { color: #5c4400; background: var(--s-yellow-soft); border-color: #d6a50f; border-style: dashed; }
 .s-pill { display: inline-flex; align-items: center; gap: .35rem; border-radius: 1rem; padding: .15rem .65rem; font-size: .8rem; font-weight: 600; border: 1px solid transparent; line-height: 1.35; } .s-pill i { font-size: .8rem; }
 .is-due { background: #fff; border-color: #495057 !important; color: #212529; } .is-context { background: var(--s-lilac); color: var(--s-dark); } .is-shared { background: #cfe6f7; color: #123f63; } .is-not { background: #dee2e6; color: #343a40; } .is-unknown { background: var(--s-yellow-soft); color: #5c4400; border-color: #d6a50f !important; }
 .s-level { display: inline-block; border-radius: .75rem; padding: .3rem .9rem; font-weight: 600; } .s-level.green { background: var(--s-green-soft); color: #2c4d14; } .s-level.yellow { background: var(--s-yellow); color: #212529; } .s-level.red { background: var(--s-red); color: #fff; }
@@ -85,6 +88,8 @@
 .ag-surv fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; } .ag-surv legend { font-weight: 600; float: none; margin-bottom: .5rem; } .ag-surv legend:not(.h2, .fs-6) { font-size: 1.2rem; } .ag-surv .form-label { font-weight: 600; margin-bottom: .25rem; } .ag-surv .form-check-input { width: 1.2em; height: 1.2em; background-color: #fff; border-color: #6c757d; } .ag-surv .form-check-input:checked { background-color: var(--s-primary); border-color: var(--s-primary); } .ag-surv .form-check { margin-bottom: .35rem; min-height: 1.75rem; } .ag-surv .form-check-label { padding-left: .25rem; }
 .s-yesno { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid #6c757d; border-radius: .35rem; overflow: hidden; } .s-yesno button { border: 0; background: #fff; padding: .4rem .9rem; min-height: 40px; font-weight: 600; color: #343a40; } .s-yesno button + button { border-left: 1px solid #6c757d; } .s-yesno button[aria-pressed='true'] { background: var(--s-primary); color: #fff; }
 .ag-surv dialog { border: 0; border-radius: .5rem; box-shadow: 0 1rem 3rem #0005; padding: 1.5rem; width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); overflow: auto; } .ag-surv dialog .btn-close { box-sizing: border-box; flex: none; width: 44px; height: 44px; padding: 14px; margin: -.5rem -.5rem 0 0; background-size: 16px; } .ag-surv dialog .d-flex { flex-wrap: wrap; } .ag-surv dialog :is(input, select, label, .btn) { max-width: 100%; white-space: normal; } .ag-surv dialog .d-flex:first-child { flex-wrap: nowrap; } .ag-surv dialog h2 { font-size: 1.2rem; } .ag-surv dialog h3 { font-size: 1rem; } .ag-surv dialog::backdrop { background: #2129; }
+/* The close button stays in reach while a long window scrolls */
+.ag-surv dialog > .d-flex:first-child { position: sticky; top: -1.5rem; margin-top: -1.5rem; padding-top: 1.5rem; background: #fff; z-index: 3; }
 @media (max-width: 767.98px) { .s-swipe::before { content: 'Swipe the table to see more \2192'; display: block; font-size: .9rem; color: var(--s-muted); position: sticky; left: 0; } }
 @media (max-width: 575.98px) {
   .s-tabs { flex-wrap: wrap; }
@@ -96,6 +101,12 @@
 }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
 @media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } }
+/* Paper gets the whole width, folded parts open, and no narrow column */
+@media print { .ag-surv.container { max-width: none; width: 100%; } .ag-surv details::details-content { content-visibility: visible; display: block; } .ag-surv table th.now { color: #000 !important; border-bottom: 3px solid #000; }
+  .ag-surv .s-side { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-scroll { overflow: visible; }
+  /* The year-by-year overview is printed sideways, so that words are not broken */
+  body:has(.ag-surv.print-wide) { page: wide; } }
+@page wide { size: landscape; }
 @media print { .ag-surv { padding: 0; } .s-sticky, .ag-surv aside.s-sticky { position: static; max-height: none; overflow: visible; } .s-two { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-card { box-shadow: none; border: 1px solid #adb5bd; break-inside: avoid; } .no-print { display: none !important; } }
 
 /* Rows and entries that appear or leave while the user changes a choice */

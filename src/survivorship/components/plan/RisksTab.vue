@@ -8,7 +8,7 @@ const emit = defineEmits(['select'])
 const all = computed(() => [...props.plan.atRisk, ...props.plan.possible])
 const chosen = computed(() => all.value.find((a) => a.topic.id === props.topic) || all.value[0])
 const select = (id) => (id === chosen.value?.topic.id ? showOnSmallScreen('topic-detail') : emit('select', id))
-watch(() => props.topic, () => showOnSmallScreen('topic-detail'), { flush: 'post' })
+watch(() => props.topic, () => { document.getElementById('topic-detail')?.scrollTo?.(0, 0); showOnSmallScreen('topic-detail') }, { flush: 'post' })
 </script>
 <template>
   <div class="s-two">
@@ -17,6 +17,6 @@ watch(() => props.topic, () => showOnSmallScreen('topic-detail'), { flush: 'post
       <template v-if="plan.possible.length"><h2 class="s-band mt-4">Possible: the history is incomplete</h2><p class="s-muted">Something is missing that would settle these. They are kept here so they are not overlooked.</p><SystemRiskList :assessments="plan.possible" :selected="chosen?.topic.id" @select="select" /></template>
       <template v-if="plan.pending.length"><h2 class="s-band mt-4">Awaiting IGHG recommendations</h2><ul class="s-list"><li v-for="p in plan.pending" :key="p.id"><strong>{{ p.name }}</strong> ({{ p.why.toLowerCase() }}). {{ p.note }}</li></ul></template>
     </div>
-    <div id="topic-detail" class="s-sticky detail"><TopicSummary v-if="chosen" :assessment="chosen" :history="plan.history" :year="year" :back-to-plan="code" /></div>
+    <div id="topic-detail" class="s-sticky detail" tabindex="-1"><TopicSummary v-if="chosen" :assessment="chosen" :history="plan.history" :year="year" :back-to-plan="code" /></div>
   </div>
 </template>

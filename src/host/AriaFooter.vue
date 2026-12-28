@@ -133,7 +133,8 @@ const feedbackUrl = computed(() => {
 }
 .ag-footer__bottom {
   margin-top: 1rem;
-  padding: 1rem;
+  /* room below the last line for the floating Feedback button */
+  padding: 1rem 1rem 4.5rem;
   background: #491367;
   color: #fff;
 }

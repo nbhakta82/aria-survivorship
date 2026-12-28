@@ -56,7 +56,7 @@ function useInPlan() {
     <component :is="heading" :id="`${uid}-title`" class="title">Anthracycline dose calculator</component>
     <p>Enter the total dose of each drug received. Leave blank if not given.</p>
     <form novalidate @submit.prevent>
-      <div class="s-scroll">
+      <div class="s-scroll" tabindex="0" role="region" aria-label="Anthracycline conversion table">
         <table class="s-table">
           <thead>
             <tr><th scope="col">Drug</th><th scope="col">Total dose (mg/m2)</th><th scope="col">Factor</th><th scope="col">Doxorubicin equivalent</th></tr>

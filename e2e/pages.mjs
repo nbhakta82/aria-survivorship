@@ -9,7 +9,7 @@ export const PLAN = encodePlan({
   surgery: { status: 'no', items: [] }, hct: { status: 'no', type: null }, conditions: { status: 'no', items: [] }
 })
 const BASE = '#/care-book/survivorship'
-export const planPage = (code, tab = 'visit') => `${BASE}/care-plan/view#p=${code}&tab=${tab}`
+export const planPage = (code, tab = 'visit') => `${BASE}/care-plan/view?tab=${tab}#p=${code}`
 
 export const PAGES = {
   landing: BASE,
