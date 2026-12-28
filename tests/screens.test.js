@@ -43,7 +43,8 @@ describe('the care plan, what is due first', () => {
     expect(visit.unknown.length).toBeGreaterThan(0)
     const note = document.querySelector('#unanswered').textContent
     for (const e of visit.unknown) expect(note).toContain(e.cell.name || e.row.test.name)
-    expect(document.querySelector('[aria-labelledby=due]').textContent).toContain(`${visit.unknown.length} more may be due`)
+    const waiting = visit.unknown.filter((e) => !e.cell.entries.every((x) => x.item.schedule.none)).length
+    expect(document.querySelector('[aria-labelledby=due]').textContent).toContain(`${waiting} tests wait for a missing answer`)
   }, 30000)
 
   test('"Mark done" records the year only and can be undone', async () => {
@@ -69,5 +70,34 @@ describe('the care plan, what is due first', () => {
     const paper = document.querySelector('#v4').closest('section')
     expect(paper.querySelectorAll('li.line')).toHaveLength(visit.due.length + visit.unknown.length + visit.selective.length + visit.notAdvised.length)
     expect(document.querySelector('#plan-details #sum').textContent).toBe('Treatment summary')
+  }, 30000)
+})
+
+describe('what the second review found', () => {
+  test('"Undo" does not survive a change to another plan', async () => {
+    const { router } = await open(patient())
+    button(document.querySelector('table.due tr[data-test]'), 'Mark done').click()
+    await settle()
+    const other = { ...patient(), yob: now - 30, lastDone: { [rows()[0]]: now - 1 } }
+    await router.replace(planRoute(encodePlan(other)))
+    await settle()
+    expect(button(document.body, 'Undo')).toBeUndefined()
+  }, 30000)
+
+  test('"Later in life" stops where the advice stops', async () => {
+    const history = { ...patient(), yob: now - 10, yod: now - 6, eot: now - 5 }
+    const { router } = await open(history)
+    await router.replace({ ...planRoute(encodePlan(history)), query: { tab: 'overview' } })
+    await vi.waitFor(() => expect(document.querySelector('table.screen')).toBeTruthy())
+    const plan = buildPlan(history, content)
+    let spans = 0
+    for (const tr of document.querySelectorAll('table.screen tr[data-test]')) {
+      const row = plan.rows.find((r) => r.test.id === tr.dataset.test)
+      for (const [, from, to] of tr.querySelector('.later').textContent.matchAll(/Age (\d+) to (\d+):/g)) {
+        for (let age = Number(from); age <= Number(to); age++) expect(row.cell(history.yob + age).label, `${tr.dataset.test} at ${age}`).toBeTruthy()
+        spans++
+      }
+    }
+    expect(spans).toBeGreaterThan(0)
   }, 30000)
 })

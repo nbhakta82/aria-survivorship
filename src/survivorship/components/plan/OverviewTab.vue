@@ -25,7 +25,8 @@ function allGroups(rows = props.plan.rows) {
   const list = by(content.systems, (r) => r.system, (s) => s.name)
   return [...list.filter((g) => g.id === 'general'), ...list.filter((g) => g.id !== 'general')]
 }
-const groups = computed(() => allGroups(props.plan.rows.filter((r) => !only.value || years.value.some((y) => r.cell(y).status === only.value))))
+/* Paper shows the same tests as the screen, also when the key filters them */
+const groups = computed(() => allGroups(props.plan.rows.filter((r) => !only.value || six.value.some((y) => r.cell(y).status === only.value))))
 const via = (row) => modality(row.test, h.value, props.year, content)
 const last = (row) => h.value.lastDone[row.test.id] ?? ''
 const setLast = (row, v) => emit('update', (x) => { const n = Number(v); if (n >= 1950 && n <= new Date().getFullYear()) x.lastDone[row.test.id] = n; else delete x.lastDone[row.test.id] })
@@ -39,19 +40,28 @@ const screenGroups = computed(() => {
   const keep = (row) => (only.value ? six.value.some((y) => row.cell(y).status === only.value) : showUndecided.value || !undecided(row))
   return allGroups().map((g) => ({ ...g, rows: g.rows.filter(keep) })).filter((g) => g.rows.length)
 })
+/* Age by age, so that a range never runs past the last year a test is advised */
 function later(row) {
   if (!h.value.yob) return []
-  const after = ageIn(h.value, props.year + 5) + 1
+  const first = testName(row, row.cell(props.year))
   const out = []
-  for (const [from, to] of AGE_BANDS) {
-    if (to !== null && to < after) continue
-    const text = bandLabel(row, h.value, Math.max(from, after), to).map((l) => l.label).join('; ')
-    const span = { from: Math.max(from, after), to, text }
+  for (let age = ageIn(h.value, props.year + 5) + 1; age <= 100; age++) {
+    const cell = row.cell(h.value.yob + age)
+    if (!cell.label) continue
+    const name = testName(row, cell)
+    const text = name === first ? cell.label : `${cell.label} (${name})`
     const before = out[out.length - 1]
-    if (before && before.text === text && before.to !== null && before.to + 1 === span.from) before.to = to
-    else out.push(span)
+    if (before && before.text === text && before.to === age - 1) before.to = age
+    else out.push({ from: age, to: age, text })
   }
-  return out.filter((s) => s.text)
+  if (out.length && out[out.length - 1].to === 100) out[out.length - 1].to = null
+  return out
+}
+/* A panel that grows later, such as LH added to testosterone, is named with the year it starts */
+function renamed(row) {
+  const first = testName(row, row.cell(props.year))
+  const year = six.value.find((y) => row.cell(y).status === 'due' && testName(row, row.cell(y)) !== first)
+  return year ? `From ${year}: ${testName(row, row.cell(year))}` : ''
 }
 const ages = (s) => (s.to === null ? `From age ${s.from}` : s.from === s.to ? `Age ${s.from}` : `Age ${s.from} to ${s.to}`)
 const open = reactive({})
@@ -78,7 +88,7 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
           <tr class="s-group"><th colspan="9" scope="colgroup">{{ g.name }}</th></tr>
           <template v-for="row in g.rows" :key="row.test.id">
             <tr :data-test="row.test.id">
-              <th scope="row" class="test"><button type="button" class="name" :aria-expanded="Boolean(open[row.test.id])" @click="open[row.test.id] = !open[row.test.id]"><i class="fas" :class="open[row.test.id] ? 'fa-caret-down' : 'fa-caret-right'" aria-hidden="true"></i><span>{{ testName(row, row.cell(year)) }}</span></button></th>
+              <th scope="row" class="test"><button type="button" class="name" :aria-expanded="Boolean(open[row.test.id])" @click="open[row.test.id] = !open[row.test.id]"><i class="fas" :class="open[row.test.id] ? 'fa-caret-down' : 'fa-caret-right'" aria-hidden="true"></i><span>{{ testName(row, row.cell(year)) }}</span></button><span v-if="renamed(row)" class="d-block fw-normal s-small">{{ renamed(row) }}</span></th>
               <td v-for="y in six" :key="y" class="yr" :class="{ now: y === year }"><template v-if="row.cell(y).status !== 'none' && row.cell(y).status !== 'past'"><span class="s-pill" :class="STATUS[row.cell(y).status].cls" :title="row.cell(y).label"><i class="fas" :class="STATUS[row.cell(y).status].icon" aria-hidden="true"></i><span class="visually-hidden">{{ row.cell(y).label || STATUS[row.cell(y).status].label }}</span></span><span v-if="checks(row, y)" class="d-block s-small" :title="checks(row, y).join('; ')">check history</span></template><span v-else class="s-muted"><span aria-hidden="true">–</span><span class="visually-hidden">Not due</span></span></td>
               <td class="later s-small"><span v-for="s in later(row)" :key="s.from" class="d-block">{{ ages(s) }}: {{ s.text }}</span><span v-if="!h.yob">Year of birth not known</span><span v-else-if="!later(row).length" class="s-muted">Nothing planned</span></td>
               <td class="s-small">{{ content.providers.find((p) => p.id === provider(row))?.name }}</td>
