@@ -22,6 +22,7 @@ A front-end module for the existing Vue 3 app. No back end, no new service, no s
 | [Architecture](docs/ARCHITECTURE.md) | Diagrams and design decisions |
 | [Security and privacy](SECURITY.md) | Data, threats and controls, policy, checklist |
 | [Accessibility](docs/ACCESSIBILITY.md) | Standard, results, what ARIA must supply |
+| [Differences from ARIA](docs/ARIA-DIFFERENCES.md) | Where the screens differ from the ARIA Guide, for a person to accept or reject |
 | [Add or update a guideline](.agents/skills/update-guideline/SKILL.md) | Tools and procedure for new AMG, IGHG or other guideline versions, for people and AI agents |
 | [Fixed rules](RULES.md), [version control](docs/VERSION-CONTROL.md) | What may not change without an override; branches, releases, going back |
 | [Testing](docs/TESTING.md) | Tests, and the acceptance test in ARIA |
