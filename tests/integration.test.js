@@ -130,6 +130,23 @@ describe('inside ARIA', () => {
     expect(document.querySelector('#yob').value).toBe('')
   })
 
+  test('a PDF with a visit note cannot be made without a visit year', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2007, chemo: { status: 'no', agents: {} }, rt: { status: 'no', sites: [], end: null } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect(document.querySelector('[role=tab]')).toBeTruthy(), { timeout: 15000 })
+    const button = (text) => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === text)
+    button('Export or print').click()
+    await settle()
+    const year = document.querySelector('dialog input[id^=y-]:checked')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(true)
+    expect(document.querySelector('dialog [role=alert]').textContent).toContain('Choose at least one visit year')
+    year.click()
+    await settle()
+    expect(button('Download PDF').disabled).toBe(false)
+  })
+
   test('a page left open during an update loads the new version and goes on, once', () => {
     const store = {}
     const page = { sessionStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v } }, history: { state: {}, replaceState: vi.fn() }, location: { reload: vi.fn() }, alert: vi.fn() }
