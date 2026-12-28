@@ -26,7 +26,9 @@ const editing = Boolean(planCode(route))
 useTopOfPage()
 /* The history is kept while the site is open, so say so before it is taken for the next patient's */
 const patientOnly = ({ v, start, stratum, ...rest }) => JSON.stringify(rest)
-const held = ref(!editing && patientOnly(h.value) !== patientOnly(emptyHistory()))
+/* Doses just carried over from a disease page are this patient's: no warning on that first arrival */
+const held = ref(!editing && !store.carried && patientOnly(h.value) !== patientOnly(emptyHistory()))
+store.carried = false
 if (editing) { try { store.set(decodePlan(planCode(route), content)) } catch { store.reset(site.value.stratum) } stratumChanged.value = h.value.stratum !== site.value.stratum } else if (!stratumChanged.value) h.value.stratum = site.value.stratum
 function setStratum(id) { h.value.stratum = id; stratumChanged.value = id !== site.value.stratum; track('Stratum', `Stratum ${id}`) }
 

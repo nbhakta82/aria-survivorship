@@ -47,7 +47,9 @@ function keys(e) {
   const next = TABS[{ ArrowRight: (at + 1) % 3, ArrowLeft: (at + 2) % 3, Home: 0, End: 2 }[e.key]]
   if (!next) return
   e.preventDefault()
-  go({ tab: next }); document.getElementById(`tab-${next}`)?.focus({ preventScroll: true })
+  go({ tab: next })
+  const tabEl = document.getElementById(`tab-${next}`)
+  tabEl?.focus({ preventScroll: true }); tabEl?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
 }
 </script>
 <template>
