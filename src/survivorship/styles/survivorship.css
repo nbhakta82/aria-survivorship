@@ -33,7 +33,7 @@
 .ag-surv .badge { font-size: .8rem; font-weight: 600; }
 .ag-surv .s-small { font-size: .9rem; }
 .ag-surv ul.s-list { padding-left: 1.15rem; margin: 0; } .ag-surv ul.s-list li { margin-bottom: .35rem; list-style: square; line-height: 1.6; } .ag-surv ul.s-list li::marker { color: #adb5bd; }
-.ag-surv .btn { border-radius: 15px; font-weight: 600; } .ag-surv .btn-primary { background: var(--s-primary); border-color: var(--s-primary); }
+.ag-surv .btn { border-radius: 15px; font-weight: 400; } .ag-surv .btn-primary { background: var(--s-primary); border-color: var(--s-primary); }
 .ag-surv .btn-outline-primary { color: var(--s-primary); border-color: var(--s-primary); background: #fff; } .ag-surv .btn-outline-primary:hover { background: var(--s-primary); color: #fff; }
 .ag-surv .btn-link { text-decoration: underline !important; /* ARIA has .btn { text-decoration: none !important } */ text-underline-offset: 2px; color: var(--s-link); padding: 0; border: 0; text-align: left; font-weight: 600; border-radius: 3px; }
 
@@ -60,7 +60,8 @@
 .s-tile:hover { box-shadow: 0 .4rem .9rem #0003; } .s-tile i { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--s-lilac); color: var(--s-primary); font-size: 1.6rem; } .s-tile strong { color: #343a40; font-size: 1.2rem; font-weight: 600; }
 .s-dark { background: #495057; color: #fff; padding: 1.5rem; } .ag-surv .s-dark h2, .ag-surv .s-dark h3 { color: #fff; font-size: 1rem; font-weight: 600; } .s-dark .s-dark-head { text-transform: uppercase; margin: -1.5rem -1.5rem 1.5rem; padding: 1.5rem; border-bottom: 1px solid #6c757d; } .ag-surv .s-dark h2.s-dark-head { margin-bottom: 1.5rem; } .s-dark label { font-weight: 600; margin-bottom: .35rem; } .s-dark .form-select, .ag-surv .s-dark input.form-control { background-color: transparent !important; color: #fff; border-color: #dee2e6; padding: .5rem .75rem; } .s-dark option, .s-dark optgroup { background: #495057; color: #fff; } .ag-surv .s-dark a:not(.btn):not(.s-tile):not(.s-tab), .ag-surv .s-dark .btn-link { color: #fff; }
 .s-or { border-top: 1px solid #6c757d; margin: 2rem 0; text-align: center; height: 0; } .s-or span { position: relative; top: -.8rem; background: #495057; padding: 0 1rem; color: #ced4da; font-weight: 800; font-size: .9rem; letter-spacing: 1px; }
-.ag-surv .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%236c757d' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); padding-right: 2.25rem; text-overflow: ellipsis; } .ag-surv .s-dark .form-select { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='%23ced4da' d='M3 6h10l-5 5z'/%3e%3c/svg%3e"); }
+/* The dropdown arrow is ARIA's (Bootstrap's own); on the dark panel it is the light one */
+.ag-surv .form-select { text-overflow: ellipsis; } .ag-surv .s-dark .form-select { --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e"); }
 
 .s-tabs { display: flex; gap: .25rem; border-bottom: 1px solid #ced4da; margin: 1.5rem 0 1.5rem; overflow-x: auto; } .s-tab { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: .5rem 1rem; font-weight: 600; color: #712d91; white-space: nowrap; min-height: 44px; text-decoration: none; } .s-tab:hover { border-bottom-color: #d4c0de; }
 .s-tab[aria-selected='true'], .s-tab[aria-current] { border-bottom-color: #712d91; }
