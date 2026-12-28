@@ -64,7 +64,7 @@ Seen while checking, not changed:
 
 ## Seen on the live tool
 
-- After a plan is opened or made, "Create a plan" still holds that patient's answers, including the years tests were done. These trial versions warn about it; the live tool does not.
+- After a plan is made or edited in the form, "Create a plan" still holds that patient's answers until the page is reloaded. After "Edit inputs" that includes the years tests were done, which the form does not show. These trial versions warn about it; the live tool does not.
 
 ## Not checked
 
