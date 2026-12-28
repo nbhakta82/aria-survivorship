@@ -116,6 +116,7 @@ const checks = (row, y) => (row.cell(y).status === 'due' && row.cell(y).check?.l
     <p v-if="!screenGroups.length" class="s-note mt-3 no-print">Nothing of this kind in these six years.<template v-if="only"> <button type="button" class="btn btn-link" @click="only = ''">Show every test</button></template></p>
 
     <!-- Paper keeps the table as it was: the years around this one, then every age band -->
+    <p class="d-none d-print-flex flex-wrap gap-2 align-items-center s-small mb-2"><span>Key:</span><StatusPill v-for="(x, id) in STATUS" :key="id" :status="id" /></p>
     <div class="s-scroll d-none d-print-block">
       <table class="s-table paper">
         <thead><tr><th scope="col" class="test">Test</th><th v-for="y in years" :key="y" scope="col" class="yr" :class="{ now: y === year }"><template v-if="followUpYear(h, y) !== null">Year {{ followUpYear(h, y) }}<br></template>{{ y }}<template v-if="ageIn(h, y) !== null"><br>age {{ ageIn(h, y) }}</template></th><th v-for="b in bands" :key="b[0]" scope="col">Age {{ b[1] === null ? 'over 60' : b[0] === 0 ? 'under 20' : `${b[0]} to ${b[1]}` }}</th></tr></thead>
@@ -150,6 +151,7 @@ thead .test { background: #e2eedb; } .test { position: sticky; left: 0; z-index:
 @media (max-width: 575.98px) { .screen .test { min-width: 9.5rem; max-width: 9.5rem; } .wide { scroll-padding-left: 10rem; } .more { max-width: calc(100vw - 4rem); } }
 @media print {
   .test { position: static; min-width: 0; width: 24%; } .s-scroll { overflow: visible; }
-  .s-table { font-size: .8rem; table-layout: fixed; } .s-table th, .s-table td { min-width: 0; padding: .2rem .15rem; overflow-wrap: anywhere; hyphens: auto; } .yr { min-width: 0; }
+  .s-table { font-size: .8rem; table-layout: fixed; } .s-table th, .s-table td { min-width: 0; padding: .2rem .15rem; overflow-wrap: break-word; } .yr { min-width: 0; }
+  .s-table .btn { padding: 0; color: #000; text-decoration: none !important; }
 }
 </style>
