@@ -57,7 +57,7 @@ A `planId` that the module does not know shows a message and a list to choose fr
 
 ## 4. State
 
-One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link, and keeps it while the site is open: the generator says so when it still holds an earlier patient's answers, with a button to clear them. Everything the care plan shows comes from its address, so reload, back and bookmarks work. The link of the plan last opened is also held in memory, so that the person can return to it; a reload forgets it.
+One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link, and keeps it while the site is open: the generator says so when it still holds an earlier patient's answers, with a button to clear them (not on arriving from a disease page, whose doses are carried over). Unticking "No chemotherapy" (or surgery, radiation, other history) gives back what was entered. Another plan's link in the same window starts with fresh tabs: no filter, sort or open row carried over. Everything the care plan shows comes from its address, so reload, back and bookmarks work. The link of the plan last opened is also held in memory, so that the person can return to it; a reload forgets it.
 
 `sessionStorage` is used in one case only: if a page's file cannot be loaded, usually because a new version was published while the page was open. The key `survivorship-reloaded` then holds the time of the last reload, to prevent a loop. This handler listens to the whole router, so it also reloads when a file of one of ARIA's own pages is missing. Without a connection nothing is reloaded: the page stays and says so.
 
@@ -217,6 +217,9 @@ Sent through the option `track(category, label)`. No patient detail is ever pass
 | A page takes more than a moment to arrive | "Loading the page." |
 | PDF cannot be made | A message; the error is written to the browser console. It holds no patient data |
 | Unknown plan ID | A message and a list; no doses |
+| A "last done" year that cannot be one | Refused with a message; the saved year stays |
+| A visit note asked for without a visit year | "Download" is off until a year is chosen |
+| The same radiation field ticked at two doses (disease page) | The higher dose is counted, and the page says so |
 | Hospital has no profile | Stratum A, and the page says so |
 
 There is no error reporting service. Connect ARIA's own if it has one, and leave out the address after `#`.
@@ -236,7 +239,7 @@ A plan is calculated in the browser each time an answer changes.
 
 ## 11. Layout and accessibility
 
-- Screen widths follow ARIA: 576, 768, 992, 1200 and 1400 px. Where there is a side menu, it stands beside the content from 576 px (30%) and takes 25% from 992 px; the disease page has its choices across the top instead. Pages fit from 320 px. A care plan keeps one line about the patient fixed at the top while scrolling. Differences from ARIA's look: [UI-DEVIATIONS.md](UI-DEVIATIONS.md).
+- Screen widths follow ARIA: 576, 768, 992, 1200 and 1400 px. Where there is a side menu, it stands beside the content from 576 px (30%) and takes 25% from 992 px; the disease page has its choices across the top instead. Pages fit from 320 px. Paper gets the whole width, folded parts are printed open, and on the trial website every printed page says "Prototype for testing. Not for clinical use." (the line at the foot of each page needs Chrome or Edge 131 or later; other browsers print it once; the warning belongs to the trial site, not to the module). The mouse wheel does not change a year field. The page behind a window does not scroll. The plan's tabs take the arrow keys, Home and End. A care plan keeps one line about the patient fixed at the top while scrolling. Differences from ARIA's look: [UI-DEVIATIONS.md](UI-DEVIATIONS.md).
 - The module's own classes begin with `s-`, `is-`, `tone-`, `cell-` or `ag-surv`. Bootstrap's and ARIA's classes are changed only inside `.ag-surv`. **The module's own classes are not limited to `.ag-surv`**; none of them exists in ARIA 6.3.0 (compared on 22 December 2026), so check this again when ARIA adds classes. The module inherits its font from ARIA (St. Jude Sans); the stand-in site loads its own copies of the same font from `public/fonts/` (licensed to St. Jude, see [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES.md)), with adjusted Open Sans as the fallback. It also inherits the size of page titles (h1) and h2: ARIA's own rules, 2rem and 1.5rem from 1200 px and smaller below. All other text uses 1.6, 1.2, 1, .9 or .8rem in weights 400, 600 or 800.
 - Accessibility: WCAG 2.2 level AA is the aim. Results, and four things ARIA must supply, are in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 

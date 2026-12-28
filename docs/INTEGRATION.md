@@ -60,6 +60,7 @@ start()
 - The stores are read when a page needs them, not when this code runs, so Pinia only has to be installed before the first page opens.
 - In ARIA's own pages, import the link helpers from **`./survivorship/aria/links.js`**, never from `./survivorship`: that would download the whole module (690 kB) on ARIA's first page, even with the flag off. Show the links only when the flag is on.
 - If ARIA's router is created in a file of its own, use `router.addRoute(route)` for each of `survivorship.routes` before `app.use(router)`.
+- Installing the module adds one passive `wheel` listener to the document. It only takes the focus off a number field inside `.ag-surv`, so that scrolling does not change a year.
 - `profile` is the address of the page where a hospital sets its resources. The page links to it beside the stratum.
 - `/:cancer/survivorship/:planId?` has a fixed second part and does not collide with `/:cancer?/treatment-plan/:id?`.
 - If the content comes from ARIA's document service, load it first (`const documents = await loadThem()`) and pass it as `content`. It cannot be added later.
