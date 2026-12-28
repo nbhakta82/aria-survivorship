@@ -37,6 +37,7 @@ const via = (row) => modality(row.test, h.value, props.year, content)
     </div>
     <div class="s-card stepcard no-print"><YearStepper :history="h" :year="year" @change="(y) => emit('year', y)" /></div>
     <p class="s-small s-muted no-print mb-1">Scroll the table sideways for older ages <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i></p>
+    <p class="d-none d-print-flex flex-wrap gap-2 align-items-center s-small mb-2"><span>Key:</span><StatusPill v-for="(x, id) in STATUS" :key="id" :status="id" /></p>
     <div class="s-scroll" tabindex="0" role="region" aria-label="Surveillance table, scrolls sideways">
       <table class="s-table">
         <thead><tr><th scope="col" class="test">Test</th><th scope="col" class="no-print">Who coordinates</th><th v-for="y in years" :key="y" scope="col" class="yr" :class="{ now: y === year }"><template v-if="followUpYear(h, y) !== null">Year {{ followUpYear(h, y) }}<br></template>{{ y }}<template v-if="ageIn(h, y) !== null"><br>age {{ ageIn(h, y) }}</template></th><th v-for="b in bands" :key="b[0]" scope="col">Age {{ b[1] === null ? 'over 60' : b[0] === 0 ? 'under 20' : `${b[0]} to ${b[1]}` }}</th></tr></thead>
@@ -69,7 +70,7 @@ thead .test { background: #e2eedb; } .test { position: sticky; left: 0; z-index:
 @media (min-width: 1600px) { .s-scroll { overflow: visible; } thead th { position: sticky; top: 0; z-index: 2; background: #e2eedb; } thead th.now { background: #712d91; } }
 @media print {
   .test { position: static; min-width: 0; width: 24%; } .s-scroll { overflow: visible; }
-  .s-table { font-size: .8rem; table-layout: fixed; } .s-table th, .s-table td { min-width: 0; padding: .2rem .15rem; overflow-wrap: anywhere; hyphens: auto; } .yr { min-width: 0; }
+  .s-table { font-size: .8rem; table-layout: fixed; } .s-table th, .s-table td { min-width: 0; padding: .2rem .15rem; overflow-wrap: break-word; } .yr { min-width: 0; }
   .s-table .btn { padding: 0; color: #000; text-decoration: none !important; }
 }
 </style>

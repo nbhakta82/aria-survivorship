@@ -80,17 +80,17 @@ const listRows = (key) => computed(() => h.value[key].items.map((id) => ({ id })
 const surgeryRows = listRows('surgery')
 const conditionRows = listRows('conditions')
 const settle = (section, count) => { if (section.status !== 'unknown') section.status = count ? 'yes' : null }
-/* "No chemotherapy" empties the list; unticking it gives the list back */
+/* "No chemotherapy" empties the list; unticking it gives the list back, but never into another plan's history */
 let kept = {}
 const entries = (key) => Object.keys(h.value[key].agents || h.value[key].sites || h.value[key].items).length
 const setStatus = (key, v) => {
   const section = h.value[key]
   if (v === 'no') {
-    if (entries(key)) kept[key] = JSON.stringify(section)
+    if (entries(key)) kept[key] = { of: h.value, data: JSON.stringify(section) }
     if (key === 'chemo') section.agents = {}
     else if (key === 'rt') { section.sites = []; section.end = null } else section.items = []
-  } else if (kept[key] && !entries(key)) {
-    Object.assign(section, JSON.parse(kept[key]))
+  } else if (kept[key]?.of === h.value && !entries(key)) {
+    Object.assign(section, JSON.parse(kept[key].data))
     delete kept[key]
     if (v !== 'unknown') v = 'yes'
   }
