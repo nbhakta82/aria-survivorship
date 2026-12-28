@@ -133,6 +133,8 @@ async function submit() {
 function skipAll() { live.value.forEach((p) => p.skip()); submit() }
 function goTo(id) { const e = document.getElementById(id); e?.scrollIntoView({ block: 'center' }); (e?.matches('input, select, button') ? e : e?.querySelector('button, input'))?.focus({ preventScroll: true }) }
 function startAgain() { kept = {}; store.reset(site.value.stratum); planId.value = ''; before.value = null; asked.value = false; held.value = false; notKnown.value = { diagnosis: false, yod: false, eot: false } }
+/* The button goes with its note, so the keyboard is put at the start of the form */
+async function clearHeld() { startAgain(); await nextTick(); document.getElementById('sex')?.focus() }
 </script>
 <template>
   <div class="ag-surv container">
@@ -141,7 +143,7 @@ function startAgain() { kept = {}; store.reset(site.value.stratum); planId.value
     <p class="s-lead">Enter what you know. Anything left unknown is carried into the plan as a question, not as "no risk". Do not enter names or other identifying details; there is no field for them.</p>
     <div v-if="held" class="s-note warn">
       <p class="mb-2"><strong>The form already holds answers</strong><template v-if="h.yob || h.regimen"> ({{ [h.yob && `born ${h.yob}`, h.regimen && `ARIA plan ${h.regimen}`].filter(Boolean).join(', ') }})</template>. Check them, or clear the form if this is another patient.<template v-if="Object.keys(h.lastDone).length"> It also holds when tests were last done, which the form does not show: clear it unless this is the same patient.</template></p>
-      <button type="button" class="btn btn-outline-primary" @click="startAgain">Clear the form</button>
+      <button type="button" class="btn btn-outline-primary" @click="clearHeld">Clear the form</button>
     </div>
     <div class="s-side">
       <aside class="s-dark s-sticky" aria-label="Help, autofill and live plan">
