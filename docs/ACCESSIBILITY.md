@@ -33,9 +33,12 @@ A module cannot set these; they belong to the page around it. The stand-in site 
 ## What the module does
 
 - Every control has a name, works with the keyboard and shows a focus ring (3 px). Tabs use the arrow keys.
+- A care plan starts with a link "Skip to what is due" for keyboard users. The fixed patient line never covers the item that has the focus.
+- Links are `#456db2`, so that they pass on the tinted panels. The measurements above were made with ARIA's `#4871b7`.
+- A page that cannot be loaded is announced, with a button to try again.
 - Status is given in words or a symbol as well as in color.
 - Results that change while typing are announced politely; missing answers are announced at once and receive the focus.
-- Text can be enlarged to 200%. Pages fit from 320 px wide. Touch targets are 44 px high for the main controls.
+- Text can be enlarged to 200%. Pages fit from 320 px wide. On phones, buttons, dropdowns, tabs and fold-out headings are at least 44 px high.
 - Animations stop when the user has asked for less motion.
 - Fields for doses accept a point or a comma and do not zoom the page on a phone.
 - The PDF has a title and a language, and its fields have names. It is **not** a tagged PDF; a screen reader may read its tables poorly. The same content is on the web page.

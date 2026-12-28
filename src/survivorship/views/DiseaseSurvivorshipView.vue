@@ -119,7 +119,7 @@ const given = computed(() => regimen.value.exposures.length + regimen.value.radi
         <p v-if="set.status === 'steering-committee-draft'" class="s-note warn">These doses come from a guideline draft for the ARIA Steering Committee ({{ set.source.date }}). They may still change.</p>
         <div class="views">
           <div class="s-tabs" role="tablist" aria-label="Survivorship views" @keydown.left.right.prevent="otherTab"><button v-for="t in [['schedule','Surveillance schedule'],['risks','Late effects risks']]" :key="t[0]" type="button" role="tab" class="s-tab" :id="`d-tab-${t[0]}`" :tabindex="tab === t[0] ? 0 : -1" :aria-selected="tab === t[0]" @click="setTab(t[0])">{{ t[1] }}</button></div>
-          <div v-if="tab === 'schedule'" class="d-flex align-items-center gap-2 no-print"><label class="form-label mb-0" for="d-sort">Sort by</label><select id="d-sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option></select></div>
+          <div v-if="tab === 'schedule'" class="d-flex flex-wrap align-items-center gap-2 no-print"><label class="form-label mb-0" for="d-sort">Sort by</label><select id="d-sort" v-model="sort" class="form-select"><option value="system">Organ system</option><option value="frequency">Frequency</option></select></div>
         </div>
         <p v-show="changed" class="s-note" role="status"><strong>With this radiation.</strong> {{ changed }}</p>
         <template v-if="tab === 'schedule'">
@@ -137,8 +137,8 @@ const given = computed(() => regimen.value.exposures.length + regimen.value.radi
 .choose { padding: .75rem 1.25rem; border-radius: .25rem; }
 .selects { display: flex; flex-wrap: wrap; gap: .75rem 1rem; } .selects > div { flex: 1 1 16rem; } .selects > .plan { flex: 3 1 22rem; } .selects label { display: block; }
 .make { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .6rem 1rem 0 0; } .make p { line-height: 1.35; } .folds { display: inline-flex !important; vertical-align: top; margin-top: .6rem; }
-.views { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; border-bottom: 1px solid #ced4da; margin-bottom: .75rem; } .views .s-tabs { margin: 0; border: 0; } .views .form-select { width: auto; margin-block: .25rem; }
-@media (max-width: 575.98px) { .views .s-tabs { flex: 1 1 100%; flex-wrap: nowrap; } .views .s-tab { flex: 1 1 0; white-space: normal; font-size: .9rem; line-height: 1.25; padding: .25rem; } }
+.views { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; border-bottom: 1px solid #ced4da; margin-bottom: .75rem; } .views .s-tabs { margin: 0; border: 0; } .views .form-select { width: auto; max-width: 100%; margin-block: .25rem; }
+@media (max-width: 575.98px) { .views .s-tabs { flex: 1 1 100%; } .views .s-tab { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; white-space: normal; font-size: .9rem; line-height: 1.25; padding: .25rem; } }
 .fold-button { background: transparent; color: #fff; border: 1px solid #dee2e6; border-radius: .25rem; font-weight: 600; font-size: .9rem; padding: .35rem .75rem; min-height: 44px; text-align: left; } .fold-button[aria-expanded='true'] { background: #6c757d; }
 .doses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: 2rem; } .doses .s-dose { padding-block: .2rem; }
 @media print { .folded { display: block !important; } }

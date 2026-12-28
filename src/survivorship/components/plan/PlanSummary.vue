@@ -21,15 +21,21 @@ const oneLine = computed(() => [
 
 const bar = ref(null)
 const passed = ref(false)
-let watcher
+/* A scroll listener, not an observer: a jump from below the window to above it must be noticed too */
+const follow = () => { passed.value = bar.value.getBoundingClientRect().bottom <= 0 }
 onMounted(() => {
-  if (!props.compact || typeof IntersectionObserver === 'undefined') return
-  watcher = new IntersectionObserver(([e]) => { passed.value = !e.isIntersecting && e.boundingClientRect.bottom <= 0 })
-  watcher.observe(bar.value)
+  if (!props.compact) return
+  window.addEventListener('scroll', follow, { passive: true })
+  window.addEventListener('resize', follow)
   // The keyboard focus must never end up under the fixed line
   document.documentElement.style.scrollPaddingTop = '4rem'
 })
-onBeforeUnmount(() => { watcher?.disconnect(); if (props.compact) document.documentElement.style.scrollPaddingTop = '' })
+onBeforeUnmount(() => {
+  if (!props.compact) return
+  window.removeEventListener('scroll', follow)
+  window.removeEventListener('resize', follow)
+  document.documentElement.style.scrollPaddingTop = ''
+})
 function showDetails() { emit('details', true); bar.value.scrollIntoView({ block: 'start' }) }
 </script>
 <template>

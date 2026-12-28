@@ -165,10 +165,11 @@ const dropSystem = () => stay(router, { query: { ...route.query, system: undefin
 <style scoped>
 .filters { padding: .85rem 1.25rem; } .search { flex: 1 1 14rem; max-width: 22rem; } .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .toggle { display: none; }
-.menu { position: relative; }
+.menu { position: relative; } .bar, .menu, .panel .form-check-label { min-width: 0; } .panel { overflow-wrap: anywhere; }
+@media (min-width: 768px) { .menu:nth-of-type(n+3) .panel { left: auto; right: 0; } }
 .menu summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 44px; padding: 0 .75rem; border: 1px solid var(--s-line); border-radius: .35rem; background: #fff; font-weight: 600; cursor: pointer; list-style: none; }
 .menu summary::after { content: '\25BE'; } .menu summary::-webkit-details-marker { display: none; } .menu[open] summary::after { content: '\25B4'; }
-.menu .panel { position: absolute; z-index: 1020; top: calc(100% + .25rem); left: 0; width: 20rem; max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid var(--s-line); border-radius: .35rem; box-shadow: 0 .4rem .9rem #0003; padding: .75rem; }
+.menu .panel { position: absolute; z-index: 1020; top: calc(100% + .25rem); left: 0; width: min(20rem, 80vw); max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid var(--s-line); border-radius: .35rem; box-shadow: 0 .4rem .9rem #0003; padding: .75rem; }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
 .list { margin-bottom: 1rem; }
 .systems { columns: 3 17rem; column-gap: 1.5rem; } .systems section { break-inside: avoid; }

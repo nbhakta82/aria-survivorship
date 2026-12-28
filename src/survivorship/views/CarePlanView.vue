@@ -82,7 +82,7 @@ function keys(e) { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!st
 <style scoped>
 /* The plan starts higher than other pages: what is due should be on the first screen */
 .ag-surv.container { padding-top: 1rem; } .ag-surv h1 { margin-bottom: .25rem; } :deep(.s-crumbs) { padding: .35rem 0; margin-bottom: .75rem; } .s-tabs { margin: .5rem 0 .75rem; }
-@media (max-width: 575.98px) { .s-tabs { flex-wrap: nowrap; gap: 0; } .ag-surv .s-tab { flex: 1 1 0; white-space: normal; font-size: .9rem; line-height: 1.25; padding: .25rem; } }
+@media (max-width: 575.98px) { .s-tabs { gap: 0; } .ag-surv .s-tab { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; white-space: normal; font-size: .9rem; line-height: 1.25; padding: .25rem; } }
 .s-skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; padding: 0; background: #fff; color: var(--s-link); font-weight: 600; }
 .s-skip:focus { position: static; width: auto; height: auto; clip-path: none; padding: .5rem 1rem; margin-bottom: .5rem; border-radius: .25rem; }
 </style>

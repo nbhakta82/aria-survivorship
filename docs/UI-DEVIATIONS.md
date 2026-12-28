@@ -1,0 +1,52 @@
+# Screen changes in the trial versions: what differs from ARIA, and why
+
+Trial version **Recommended**. Approved by the director of ARIA on 27 December 2026 for trial builds only. The live tool does not change, and nothing here may be merged into it without his decision.
+
+**Unchanged:** the rules engine, the clinical content, the PDF, plan links and identifiers. The printed care plan says the same as the live one.
+
+## What is in this version
+
+| Proposal | Built |
+|---|---|
+| 1 What is due this year comes first | Yes |
+| 2 One short patient line that stays in view | Yes |
+| 3 One navigation on every page | Yes |
+| 4 The care plan form in three steps | Yes |
+| 5 The overview on one screen | Yes |
+| 6 Late effects: filters above the list | Filters yes; the table is in the Full version |
+| 7 Larger buttons for phones, and a skip link | Yes |
+| 8 Three ready-made exports | No, in the Full version |
+| 9 Messages while loading or offline | Yes |
+| 10 The survivorship page of a disease | Yes |
+
+## Where it differs from the ARIA Guide
+
+Compared with the live ARIA Guide 6.3.0 stylesheet. No new color or text size is used: the automatic look tests are unchanged and pass.
+
+| Difference | What ARIA does | Why | Evidence |
+|---|---|---|---|
+| A patient line fixed to the top of the window while scrolling a plan | No fixed bar on its pages | Who the plan is for stays in view. Keyboard focus is kept below it | [Sticky headers](https://www.nngroup.com/articles/sticky-headers/); [WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) |
+| A bar with five places on every survivorship page | No bar for a module. The look copies the tabs of the User Guides page (yellow line under the open one) | Any tool is one click away | Proposal 3 |
+| Choices in a panel across the top of the disease page, not a side menu | Side menu, 25 to 30% wide | The full plan name fits and the schedule starts higher | Proposal 10 |
+| Buttons, dropdowns, tabs and headings at least 44 px high on phones | Smaller controls | Easier to hit | [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) asks for 24 px; 44 px is its stricter level |
+| Links are `#456db2`, one shade darker (already on the approved list) | `#4871b7` | ARIA's blue has a contrast of 4.4:1 on tinted panels; 4.5:1 is needed | [ACCESSIBILITY.md](ACCESSIBILITY.md) |
+| Less space above the care plan; plan and disease tabs share the width on phones | Larger margins | The first test due is on the first screen | Proposal 1 |
+
+## Where it differs from the proposals and their mock-ups
+
+| Difference | Why |
+|---|---|
+| Questions that are still open stand just below the due table, with a count and a jump link in the heading | Above the table they pushed the first test off the screen |
+| Review of systems, psychosocial, examination and guidance are folded, with a count each and "Open all" | Proposal 1. Nothing due is folded, and printing opens them ([GOV.UK](https://design-system.service.gov.uk/components/accordion/): do not hide what everyone needs) |
+| "See your plan" stays on every step of the form, and any step can be opened directly | Frequent users are not made to click through ([wizards](https://www.nngroup.com/articles/wizards/)) |
+| "Country of treatment" is not shown; a country already in a plan link is kept | It changes nothing yet (proposal 4) |
+| "Mark done" records the year only, can be undone, and is not offered for a year to come | A plan link holds years only |
+| The overview shows the chosen year and five more; earlier years stay on paper | Proposal 5 |
+
+## For the content panel: seen while checking, not changed
+
+- The thyroid advice reads "TSH and serum T4" (`thyroid-dysfunction.json`) while the test is named "TSH and free T4". Both are shown together, on the live tool too.
+
+## Not checked
+
+No clinician has tried these screens. Not tested on real phones, in Microsoft Edge or with a screen reader user.
