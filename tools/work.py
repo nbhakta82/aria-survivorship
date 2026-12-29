@@ -2,6 +2,7 @@
 """Check-outs, so that people and their AI agents never overwrite each other.
 
     python3 tools/work.py status      who is working on what
+    python3 tools/work.py publish     check on GitHub and put the change live
     python3 tools/work.py --help      all commands
 """
 import argparse
@@ -12,20 +13,32 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from urllib.parse import quote
 
 DEFAULT_REPO = "nbhakta82/aria-survivorship"
+SETTINGS = ".github/team.json"
 LABEL = "check-out"
 STALE_HOURS = 48
+PAUSE, TRIES = 15, 60  # seconds between looks at GitHub's checks, and how often: 15 minutes
 ME = "python3 tools/work.py"
 SAFE_BRANCH = re.compile(r"work/(?!.*\.\.)[A-Za-z0-9._/-]+")
 # Files that may hold passwords or patient data; the repository is public.
-RISKY_FILE = re.compile(r"(^|/)(\.env(\..*)?|id_rsa[^/]*)$|\.(pem|key|p12|xlsx?|xlsm|csv)$", re.I)
+RISKY_FILE = re.compile(r"(^|/)(\.env(\..*)?|id_rsa[^/]*)$|\.(pem|key|p12|xlsx?|xlsm|csv|sav|dta|sas7bdat|rds)$", re.I)
 
 
 class Stop(Exception):
     """A problem to show in plain words, including what to do next."""
+
+
+def settings(root=Path(__file__).resolve().parent.parent):
+    """The lead, the trusted publishers and the preview address."""
+    file = Path(root) / SETTINGS
+    return json.loads(file.read_text(encoding="utf-8")) if file.exists() else {}
+
+
+LEAD = settings().get("lead_name") or "the project lead"
 
 
 def run(args, cwd=None, data=None):
@@ -86,6 +99,106 @@ class GitHub:
     def close_issue(self, number):
         self._api(f"repos/{self.repo}/issues/{number}", "PATCH", {"state": "closed"})
 
+    def set_body(self, number, body):
+        self._api(f"repos/{self.repo}/issues/{number}", "PATCH", {"body": body})
+
+    def review_issues(self):
+        found = self._list(f"repos/{self.repo}/issues?state=open")
+        return [i for i in found if "pull_request" not in i and i["title"].startswith(("[review", "[screens", "[answers"))]
+
+    def pull(self, number):
+        return self._api(f"repos/{self.repo}/pulls/{int(number)}")
+
+    def required_checks(self):
+        p = run(["gh", "api", f"repos/{self.repo}/rules/branches/main"])
+        if p.returncode:  # a private project on a free account has no rules
+            return []
+        return [c["context"] for r in json.loads(p.stdout) if r["type"] == "required_status_checks"
+                for c in r["parameters"]["required_status_checks"]]
+
+    def checks(self, sha):
+        """{name: "success", "failure", "cancelled" or "pending"} for one version."""
+        out = {}
+        for r in self._api(f"repos/{self.repo}/commits/{sha}/check-runs?per_page=100&filter=latest")["check_runs"]:
+            state = ("pending" if r["status"] != "completed" else
+                     "success" if r["conclusion"] in ("success", "skipped", "neutral") else
+                     "cancelled" if r["conclusion"] == "cancelled" else "failure")
+            if out.get(r["name"]) != "failure":
+                out[r["name"]] = state
+        for s in self._api(f"repos/{self.repo}/commits/{sha}/status")["statuses"]:
+            out[s["context"]] = {"success": "success", "pending": "pending"}.get(s["state"], "failure")
+        return out
+
+    def approved_by(self, number, login, sha):
+        states = [r["state"] for r in self._list(f"repos/{self.repo}/pulls/{int(number)}/reviews")
+                  if same(r["user"]["login"], login) and r["commit_id"] == sha and r["state"] != "COMMENTED"]
+        return bool(states) and states[-1] == "APPROVED"
+
+    def merge(self, number, sha):
+        """(merged, GitHub's words)."""
+        p = run(["gh", "api", f"repos/{self.repo}/pulls/{int(number)}/merge", "--method", "PUT",
+                 "-f", f"sha={sha}", "-f", "merge_method=merge"])
+        return p.returncode == 0, (p.stderr or p.stdout).strip()
+
+    def status_words(self, sha, context):
+        found = [s for s in self._api(f"repos/{self.repo}/commits/{sha}/status")["statuses"] if s["context"] == context]
+        return found[0].get("description") or "" if found else ""
+
+    def request_review(self, number, login):
+        run(["gh", "api", f"repos/{self.repo}/pulls/{int(number)}/requested_reviewers", "--method", "POST",
+             "-f", f"reviewers[]={login}"])
+
+    def close_pull(self, number):
+        self._api(f"repos/{self.repo}/pulls/{int(number)}", "PATCH", {"state": "closed"})
+
+    def person(self, login):
+        return self._api(f"users/{quote(login, safe='')}", missing_ok=True)
+
+    def is_member(self, login):
+        return run(["gh", "api", f"repos/{self.repo}/collaborators/{quote(login, safe='')}"]).returncode == 0
+
+    def has_rules(self):
+        """False where GitHub offers no rules (a private project on a free account)."""
+        return run(["gh", "api", f"repos/{self.repo}/rulesets"]).returncode == 0
+
+    def approval_rule(self):
+        """The one rule on main that asks for the code owner's approval (never the checks), or None."""
+        p = run(["gh", "api", f"repos/{self.repo}/rulesets"])
+        if p.returncode:
+            return None
+        found = []
+        for r in json.loads(p.stdout):
+            rule = self._api(f"repos/{self.repo}/rulesets/{r['id']}")
+            kinds = {x["type"]: x.get("parameters", {}) for x in rule["rules"]}
+            on_main = {"~DEFAULT_BRANCH", "refs/heads/main"} & set(rule.get("conditions", {}).get("ref_name", {}).get("include", []))
+            if (rule["enforcement"] == "active" and on_main and "required_status_checks" not in kinds
+                    and kinds.get("pull_request", {}).get("require_code_owner_review")):
+                found.append(rule)
+        return found[0] if len(found) == 1 else None
+
+    def trusted_ids(self):
+        rule = self.approval_rule()
+        return [a["actor_id"] for a in rule.get("bypass_actors", []) if a["actor_type"] == "User"] if rule else []
+
+    def set_trusted(self, ids):
+        """Make the people who may skip the approval exactly these. False where GitHub has no rules."""
+        rule = self.approval_rule()
+        if not rule:
+            return False
+        actors = [a for a in rule.get("bypass_actors", []) if a["actor_type"] != "User"]
+        actors += [{"actor_id": i, "actor_type": "User", "bypass_mode": "pull_request"} for i in ids]
+        body = {k: rule[k] for k in ("name", "target", "enforcement", "conditions", "rules")}
+        self._api(f"repos/{self.repo}/rulesets/{rule['id']}", "PUT", {**body, "bypass_actors": actors})
+        if sorted(self.trusted_ids()) != sorted(ids):
+            raise Stop("GitHub did not take over the list of trusted people. Ask your AI agent to check the settings.")
+        return True
+
+    def auto_merge(self, node_id):
+        """Ask GitHub to publish by itself once the approval is there."""
+        query = ("mutation($id:ID!){enablePullRequestAutoMerge(input:{pullRequestId:$id,mergeMethod:MERGE})"
+                 "{clientMutationId}}")
+        return run(["gh", "api", "graphql", "-f", f"query={query}", "-f", f"id={node_id}"]).returncode == 0
+
     def comments(self, number):
         return self._list(f"repos/{self.repo}/issues/{number}/comments")
 
@@ -111,8 +224,9 @@ class GitHub:
 
 
 def repo_name(cwd="."):
-    if os.environ.get("ARIA_REPO"):
-        return os.environ["ARIA_REPO"]
+    for name in ("TEAM_REPO", "ARIA_REPO"):
+        if os.environ.get(name):
+            return os.environ[name]
     url = run(["git", "remote", "get-url", "origin"], cwd=cwd).stdout.strip()
     found = re.search(r"github\.com[:/]([\w.-]+/[\w.-]+?)(\.git)?/?$", url)
     return found.group(1) if found else DEFAULT_REPO
@@ -169,9 +283,13 @@ def parse_checkout(issue):
         data = {}
     title = re.match(r"\[check-out\]\s*([^:]+):\s*(.*)", issue["title"])
     branch = str(data.get("branch") or "")
+    area = str(data.get("area") or (title.group(1).strip() if title else ""))
+    more = data.get("areas") if isinstance(data.get("areas"), list) else []
     return {
         "number": issue["number"],
-        "area": str(data.get("area") or (title.group(1).strip() if title else "")),
+        "area": area,
+        "areas": list(dict.fromkeys([area, *map(str, more)])),
+        "data": data,
         "what": title.group(2) if title else issue["title"],
         "person": (issue.get("assignees") or [issue["user"]])[0]["login"],
         "branch": branch if SAFE_BRANCH.fullmatch(branch) else "",
@@ -189,7 +307,22 @@ def checkouts(gh):
 
 def holder(items, area):
     """The lowest issue number holds the area."""
-    return next((c for c in items if c["area"] == area), None)
+    return next((c for c in items if area in c["areas"]), None)
+
+
+def checkout_body(login, what, data):
+    listed = ", ".join(f"`{a}`" for a in data["areas"])
+    return (f"**{login}** is working on {listed}: {what}\n\n"
+            "Please do not change this while the check-out is open. "
+            "To ask about it, comment here.\n\n"
+            f"```json\n{json.dumps(data, indent=2)}\n```\n")
+
+
+def lead_owned(codeowners, files):
+    """The files CODEOWNERS gives to the lead: whole folders ("/content/") or single files."""
+    patterns = [line.split()[0].lstrip("/") for line in codeowners.splitlines()
+                if line.strip() and not line.startswith("#")]
+    return [f for f in files if any(f == p or (p.endswith("/") and f.startswith(p)) for p in patterns)]
 
 
 def same(a, b):
@@ -254,9 +387,10 @@ class Work:
         return p
 
     def fetch(self):
-        if self.git("fetch", "--prune", "origin", check=False).returncode:
+        p = self.git("fetch", "--prune", "origin", check=False)
+        if p.returncode:
             raise Stop("Could not get the latest version from GitHub. Check your internet connection. "
-                       "If it asks for a password, run: gh auth setup-git")
+                       f"If it asks for a password, run: gh auth setup-git\n{p.stderr.strip()}")
         if not self.has_ref("origin/main"):
             raise Stop("GitHub has no 'main' branch yet. Ask Nickhill to publish the project first.")
         self.refresh_main()
@@ -345,6 +479,16 @@ class Work:
                      "If they are yours, move them into the work folder.")
         return folder, co["branch"]
 
+    def pull_state(self, pull):
+        sha = pull["head"].get("sha")
+        states = self.gh.checks(sha) if sha else {}
+        failed = sorted(n for n, s in states.items() if s == "failure" and n != "rules")
+        if failed:
+            return f"stopped by a failed check ({', '.join(failed)})"
+        if pull.get("auto_merge") or pull.get("requested_reviewers"):
+            return f"waiting for {LEAD}'s Approve" + (", then publishes itself" if pull.get("auto_merge") else "")
+        return "held, still being checked, or stopped"
+
     # ---- commands
 
     def status(self):
@@ -356,24 +500,30 @@ class Work:
             self.out("\n  Nobody has anything checked out. Every area is free.")
         for co in items:
             active, pull = last_activity(self.gh, co), open_pull(pulls, co)
-            flag = f"   [waiting for approval: #{pull['number']}]" if pull else ""
+            flag = f"   [#{pull['number']} {self.pull_state(pull)}]" if pull else ""
             if is_stale(active, pull, self.now):
                 flag = f"   [STALE: quiet for more than {STALE_HOURS} hours]"
-            self.out(f"\n  {co['area']}  -  {co['person']}{flag}")
+            self.out(f"\n  {', '.join(co['areas'])}  -  {co['person']}{flag}")
             self.out(f"      doing: {co['what']}")
             self.out(f"      since {co['created'][:10]} ({ago(when(co['created']), self.now)}), "
                      f"last activity {ago(active, self.now)}"
                      + (f", using {co['agent']}" if co["agent"] else ""))
             self.out(f"      {co['url']}")
-            first = holder(items, co["area"])
-            if first is not co:
-                self.out(f"      Came second: #{first['number']} holds this area. This one should be released.")
-        self.out("\nChanges waiting for approval (pull requests)")
+            for area in co["areas"]:
+                first = holder(items, area)
+                if first is not co:
+                    self.out(f"      Came second for {area}: #{first['number']} holds it.")
+        self.out("\nSent but not published yet")
         for p in pulls:
             draft = " (draft)" if p.get("draft") else ""
-            self.out(f"  #{p['number']} {p['title']} - {p['user']['login']}{draft}\n      {p['html_url']}")
+            self.out(f"  #{p['number']} {p['title']} - {p['user']['login']}{draft}: {self.pull_state(p)}\n      {p['html_url']}")
         if not pulls:
             self.out("  None.")
+        answers = self.gh.review_issues()
+        if answers:
+            self.out("\nAnswers from experts, not yet handled")
+            for i in answers:
+                self.out(f"  #{i['number']} {i['title']} - {i['user']['login']}\n      {i['html_url']}")
 
     def list_areas(self):
         items = checkouts(self.gh)
@@ -453,13 +603,9 @@ class Work:
 
     def claim(self, area, what, login, agent):
         branch = self.new_branch(area, login)
-        block = {"area": area, "branch": branch, "agent": agent or "",
+        block = {"area": area, "areas": [area], "branch": branch, "agent": agent or "",
                  "started": self.now.strftime("%Y-%m-%dT%H:%M:%SZ"), "note": what}
-        body = (f"**{login}** is working on `{area}`: {what}\n\n"
-                "Please do not change this area while this check-out is open. "
-                "To ask about it, comment here.\n\n"
-                f"```json\n{json.dumps(block, indent=2)}\n```\n")
-        issue = self.gh.create_issue(f"[check-out] {area}: {what}", body, login)
+        issue = self.gh.create_issue(f"[check-out] {area}: {what}", checkout_body(login, what, block), login)
         number = issue["number"]
         if LABEL not in [label["name"] for label in issue.get("labels", [])]:
             self.give_back(number, "Closing: the check-out label could not be added.")
@@ -478,7 +624,7 @@ class Work:
         self.out(f"Done. {area} is yours (check-out #{number}): {issue['html_url']}\n\n"
                  f"Make your changes ONLY inside this folder:\n  {folder}\n\n"
                  f'From that folder:  {ME} save "what you changed"\n'
-                 f'When ready:        {ME} finish "summary for the reviewer"')
+                 f'When ready:        {ME} publish "what changed, for a reader"')
         return folder
 
     def give_back(self, number, reason):
@@ -503,14 +649,17 @@ class Work:
         if risky:
             raise Stop("Not saved. These files could hold passwords or patient data, and the project is public:\n  "
                        + "\n  ".join(risky) + "\nMove them out of the project folder and save again.")
-        if changed:
+        import instructions as rule
+        # A check can ask for words after the files were saved, so words alone are saved too
+        if changed or (effect and effect.strip()) or rule.explained(instructions):
             note = self.instructions_note(folder, [path for _, path in changed], instructions)
             self.git("add", "-A", cwd=folder)
             if effect and effect.strip():
                 note += ["-m", f"Clinical-effect: {' '.join(effect.split())}"]
             # One block at the end, so that git and the checks find both lines
             note = ["-m", "\n".join(n for n in note if n != "-m")] if note else []
-            self.git(*self.identity(folder, login), "commit", "-m", message, *note, cwd=folder)
+            empty = [] if changed else ["--allow-empty"]
+            self.git(*self.identity(folder, login), "commit", *empty, "-m", message, *note, cwd=folder)
         else:
             self.out("No new changes since your last save.")
         if not self.ahead(folder):
@@ -518,7 +667,22 @@ class Work:
             return
         self.push(folder, branch)
         self.out(f"Saved and sent to GitHub (branch {branch}).")
+        self.widen(folder, branch, login)
         self.warn_outside(folder, branch, login)
+
+    def widen(self, folder, branch, login):
+        """One check-out for each task: free areas the change reaches into are added to it."""
+        items = checkouts(self.gh)
+        co = next((c for c in items if c["branch"] == branch and same(c["person"], login)), None)
+        if not co:
+            return
+        shared = {a["id"] for a in self.areas if a.get("shared")}
+        touched = dict.fromkeys(area_of(f, self.areas) for f in self.branch_files(folder))
+        added = [a for a in touched if a not in co["areas"] and a not in shared and not holder(items, a)]
+        if added:
+            data = {**co["data"], "area": co["area"], "areas": co["areas"] + added}
+            self.gh.set_body(co["number"], checkout_body(co["person"], co["what"], data))
+            self.out(f"Also reserved for you: {', '.join(added)}")
 
     def instructions_note(self, folder, files, instructions):
         """The rule of 22 December 2026: at every save the instructions are reviewed, and updated where needed."""
@@ -541,13 +705,14 @@ class Work:
         outside = {}
         for path in self.branch_files(folder):
             area = area_of(path, self.areas)
-            if area != co["area"] and not next((a.get("shared") for a in self.areas if a["id"] == area), False):
+            if area not in co["areas"] and not next((a.get("shared") for a in self.areas if a["id"] == area), False):
                 outside.setdefault(area, []).append(path)
         if outside:
-            self.out(f"\nWARNING: you changed files outside your area ({co['area']}):")
+            self.out(f"\nWARNING: you changed files outside your check-out ({', '.join(co['areas'])}):")
         for area, paths in outside.items():
             other = holder(items, area)
-            owner = ("yours too" if other and same(other["person"], login) else
+            owner = (f"held by your other task #{other['number']}; finish that first"
+                     if other and same(other["person"], login) else
                      f"TAKEN by {other['person']} - undo these changes or talk to them: {other['url']}"
                      if other else "nobody has it; keep such changes small")
             self.out(f"  {area}: {owner}\n    " + "\n    ".join(paths))
@@ -611,15 +776,16 @@ class Work:
                            f"this, save, and run finish again.\n\n{tail}")
         self.out("Checks passed.")
 
-    def show_rules(self, folder):
-        """Say now what GitHub would stop later."""
-        tool = folder / "tools" / "rules.py"
+    def ask_tool(self, folder, name):
+        """Run one of GitHub's checks here first. Returns what it says when the change does not pass."""
+        tool = folder / "tools" / name
         if tool.exists():
             p = run([sys.executable, str(tool), "--base", "origin/main", "--root", str(folder)], cwd=folder)
             if p.returncode:
-                self.out("\n" + (p.stdout or p.stderr).strip())
+                return (p.stdout or p.stderr).strip()
+        return ""
 
-    def finish(self, summary):
+    def finish(self, summary, check=False):
         folder, branch = self.workspace()
         summary = summary.strip()
         if not summary:
@@ -632,33 +798,140 @@ class Work:
         self.bring_up_to_date(folder, branch)
         if not self.ahead(folder):
             raise Stop("There are no changes to send for approval yet.")
-        self.run_checks(folder)
-        self.show_rules(folder)
+        missing = self.ask_tool(folder, "instructions.py")
+        if missing:
+            raise Stop(f"Not sent for approval yet.\n{missing}")
+        if check:  # GitHub runs them once; here only on request
+            self.run_checks(folder)
+        self.out(self.ask_tool(folder, "rules.py"))  # not a stop: the lead may override it on the pull request
         self.push(folder, branch)
+        self.widen(folder, branch, login)
         pull = open_pull(self.gh.open_pulls(), co)
         if not pull:
             files = self.branch_files(folder)
             body = (f"{summary}\n\nArea: `{co['area']}`\n\nFiles changed:\n"
                     + "".join(f"- `{f}`\n" for f in files[:100]) + f"\nCloses #{co['number']}\n")
             pull = self.gh.create_pull(f"{co['area']}: {summary.splitlines()[0]}"[:200], body, branch)
-        owner, name = self.gh.repo.split("/")
-        self.out(f"\nSent for approval: {pull['html_url']}\n"
-                 f"Preview (ready in a few minutes): https://{owner}.github.io/{name}/pr/{pull['number']}/\n"
-                 "Your check-out closes by itself when the change is approved and merged.")
+        preview = settings(folder).get("preview", "").replace("NUMBER", str(pull["number"]))
+        self.out(f"\nSent: {pull['html_url']}\n"
+                 + (f"Preview (ready in a few minutes): {preview}\n" if preview else "") +
+                 "Your check-out closes by itself when the change is published.")
         self.warn_outside(folder, branch, login)
+        return pull
+
+    def publish(self, summary=None, pause=time.sleep):
+        """Send the change, wait for GitHub's checks, and put it live; or leave it to publish itself after approval."""
+        folder, branch = self.workspace()
+        summary = summary or self.git("log", "-1", "--format=%s", cwd=folder).stdout.strip()
+        number = self.finish(summary)["number"]
+        login, pull = self.gh.login(), self.gh.pull(number)
+        sha = pull["head"]["sha"]
+        required = self.gh.required_checks() or ["app", "tools", "guard", "instructions", "rules"]
+        files = self.branch_files(folder)
+        lead = self.approved_json(SETTINGS).get("lead", "")  # never from the change itself
+        trusted = [t.lower() for t in self.approved_json(SETTINGS).get("trusted", [])]
+        covered = set(self.approved_json(".github/rules.json").get("approval_covers", []))
+        self.out("\nWaiting for the checks on GitHub (usually a few minutes)...")
+        for _ in range(TRIES):
+            states = self.gh.checks(sha)
+            failed = sorted(n for n in required if states.get(n) in ("failure", "cancelled"))
+            if failed == ["rules"] and lead and not same(login, lead):
+                stopped = set(re.findall(r"R\d+", self.gh.status_words(sha, "rules")))
+                if stopped and stopped <= covered:  # the lead's Approve is all it needs
+                    return self.wait_for_lead(number, pull, lead)
+            if failed:
+                raise Stop(f"Not published: these checks failed: {', '.join(failed)}. See {pull['html_url']}\n"
+                           "Nothing is lost. Fix it, save, and publish again. If it is 'rules', a fixed rule stands "
+                           "in the way: see RULES.md before anything else.")
+            if all(states.get(n) == "success" for n in required):
+                break
+            pause(PAUSE)
+        else:
+            raise Stop(f"The checks are still running: {pull['html_url']}\nRun publish again in a while.")
+
+        owners = self.git("show", "origin/main:.github/CODEOWNERS", check=False).stdout
+        if (lead and not same(login, lead) and login.lower() not in trusted and lead_owned(owners, files)
+                and not any(self.gh.approved_by(number, a, sha) for a in [lead, *trusted] if not same(a, login))):
+            return self.wait_for_lead(number, pull, lead)
+        merged, words = self.gh.merge(number, sha)
+        if not merged:
+            if "review" in words.lower():
+                return self.wait_for_lead(number, pull, lead)
+            raise Stop(f"Not published: {words}\n{pull['html_url']}")
+        live = settings(folder).get("preview", "").split("pr/")[0]
+        self.out(f"\nPublished: {pull['html_url']}" + (f"\nThe website catches up in a few minutes: {live}" if live else ""))
+        self.fetch()
+        if same(login, lead) and SETTINGS in files:
+            self.sync_trust()
+        return True
+
+    def approved_json(self, path):
+        """A settings file as approved, not as the change being sent has it."""
+        p = self.git("show", f"origin/main:{path}", check=False)
+        return json.loads(p.stdout) if p.returncode == 0 else {}
+
+    def wait_for_lead(self, number, pull, lead):
+        self.gh.request_review(number, lead)
+        itself = self.gh.auto_merge(pull["node_id"])
+        self.out(f"\nWaiting for {LEAD}'s Approve: {pull['html_url']}\n"
+                 + ("It publishes itself after that. There is nothing more for you to do." if itself else
+                    "After the approval, run publish again."))
+        return False
 
     def release(self, issue=None):
         login = self.gh.login()
         co = self.mine(checkouts(self.gh), login, issue)
         pull = open_pull(self.gh.open_pulls(), co)
+        if pull:  # closed first, so that nothing abandoned can publish itself
+            self.gh.close_pull(pull["number"])
+            self.out(f"Closed the open change #{pull['number']}; it can be opened again: {pull['html_url']}")
         self.give_back(co["number"], f"Released by {login}.")
-        self.out(f"Released {co['area']} (#{co['number']}). It is free for others now.")
+        self.out(f"Released {', '.join(co['areas'])} (#{co['number']}). Free for others now.")
         folder = self.worktree_of(co["branch"]) if co["branch"] else None
         if folder:
             self.out(f"Nothing was deleted. Your files are still in {folder}")
-        if pull:
-            self.out(f"Your pull request #{pull['number']} is still open. Close it unless it should still "
-                     f"be merged: {pull['html_url']}")
+
+    def trust(self, login, stop=False):
+        """Let a colleague publish without the lead's approval, or end that. The checks still apply to them."""
+        folder, _ = self.workspace()
+        facts = settings(folder)
+        lead = facts.get("lead", "")
+        if not same(self.gh.login(), lead):
+            raise Stop(f"Only {LEAD} can give or end this.")
+        person = self.gh.person(login)
+        if not person:
+            raise Stop(f"There is no GitHub user '{login}'.")
+        login = person["login"]
+        if same(login, lead):
+            raise Stop("The lead needs no permission.")
+        if not stop and not self.gh.is_member(login):
+            raise Stop(f"{login} is not invited to {self.gh.repo} yet, or has not accepted.")
+        others = [t for t in facts.get("trusted", []) if not same(t, login)]
+        facts["trusted"] = others if stop else others + [login]
+        (folder / SETTINGS).write_text(json.dumps(facts, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        owners_file = folder / ".github" / "CODEOWNERS"
+        if owners_file.exists():  # so that their Approve counts on other people's changes
+            names = [f"@{n}" for n in [lead, *facts["trusted"]]]
+            lines = [f"{line.split()[0]} {' '.join(names)}" if line.strip() and not line.startswith("#") else line
+                     for line in owners_file.read_text(encoding="utf-8").splitlines()]
+            owners_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        applied, ruled = True, self.gh.has_rules()
+        if stop and ruled:  # ending trust takes effect at once; giving it, only once the approved list says so
+            applied = self.gh.set_trusted([i for i in self.gh.trusted_ids() if i != person["id"]])
+        self.out(f"{login} {'can no longer publish' if stop else 'will be able to publish'} without your approval"
+                 f"{'' if stop and ruled else ', once you publish this list'}." if applied else
+                 f"COULD NOT change GitHub for {login}: there is no single approval rule for main. "
+                 "Ask your AI agent to check the rules now; they may still be able to publish.")
+        self.out(f"Save and publish this work folder:\n  {folder}\n"
+                 "It changes safeguards, so it needs your OVERRIDE R9 line, with your words.")
+
+    def sync_trust(self):
+        """Give GitHub exactly the trusted people of the approved list."""
+        approved = self.git("show", f"origin/main:{SETTINGS}", check=False)
+        names = json.loads(approved.stdout).get("trusted", []) if approved.returncode == 0 else []
+        ids = [p["id"] for p in map(self.gh.person, names) if p]
+        if self.gh.set_trusted(ids):
+            self.out("Publishing without approval is now allowed for: " + (", ".join(names) or "nobody else"))
 
     def takeover(self, area, what=None, agreed=False, agent=None):
         self.check_area(area)
@@ -679,7 +952,7 @@ class Work:
         reason = "as agreed" if agreed else f"quiet for more than {STALE_HOURS} hours"
         kept = f" Saved work stays on branch `{co['branch']}`; nothing was deleted." if co["branch"] else ""
         self.gh.comment(co["number"], f"@{co['person']}: {login} is taking over `{area}` ({reason}).{kept}")
-        for old in [c for c in items if c["area"] == area]:
+        for old in [c for c in items if area in c["areas"]]:
             self.gh.close_issue(old["number"])
         folder = self.claim(area, what, login, agent)
         if co["branch"] and self.has_ref(f"refs/remotes/origin/{co['branch']}"):
@@ -709,8 +982,15 @@ def main(argv=None):
     p.add_argument("--instructions", help="what you updated in the instructions, or why nothing needs changing")
     p.add_argument("--effect", help="if the tool now recommends something else for a patient: what changes, for whom, and why")
     command("sync", "bring the latest approved version into your work folder")
-    command("finish", "send your change for approval").add_argument("summary")
+    p = command("publish", "send, wait for the checks and put the change live (or after the lead's approval)")
+    p.add_argument("summary", nargs="?", help="one line for the reader of the change")
+    p = command("finish", "send your change without publishing it, to show it first")
+    p.add_argument("summary")
+    p.add_argument("--check", action="store_true", help="also run the checks on this computer")
     command("release", "give up your check-out").add_argument("--issue", type=int)
+    p = command("trust", "lead only: let a colleague publish without your approval (--stop ends it)")
+    p.add_argument("login")
+    p.add_argument("--stop", action="store_true")
     p = command("takeover", "take an area from someone who is quiet or has agreed")
     p.add_argument("area")
     p.add_argument("what", nargs="?")

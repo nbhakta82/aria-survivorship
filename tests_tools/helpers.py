@@ -31,6 +31,9 @@ class FakeGitHub:
     def __init__(self, user="maria"):
         self.user, self.issues, self.notes, self.pulls, self.branch_dates = user, {}, {}, [], {}
         self.next, self.drop_label, self.rival = 1, False, None
+        self.states = {name: "success" for name in ("app", "tools", "guard", "instructions", "rules")}
+        self.merged, self.waiting, self.asked = [], [], []
+        self.bypass, self.words = set(), ""
 
     def add_issue(self, title, body, person, hours_ago=0, labels=("check-out",)):
         number, self.next = self.next, self.next + 1
@@ -77,6 +80,58 @@ class FakeGitHub:
 
     def branch_date(self, branch):
         return self.branch_dates.get(branch)
+
+    def set_body(self, number, body):
+        self.issues[number]["body"] = body
+
+    def review_issues(self):
+        return [i for i in self.issues.values() if i["state"] == "open" and i["title"].startswith("[review")]
+
+    def pull(self, number):
+        found = next(p for p in self.pulls if p["number"] == number)
+        return {**found, "head": {**found["head"], "sha": "abc"}, "node_id": number}
+
+    def required_checks(self):
+        return []
+
+    def checks(self, sha):
+        return self.states
+
+    def approved_by(self, number, login, sha):
+        return False
+
+    def merge(self, number, sha):
+        self.merged.append(number)
+        return True, ""
+
+    def status_words(self, sha, context):
+        return self.words
+
+    def request_review(self, number, login):
+        self.asked.append(login)
+
+    def close_pull(self, number):
+        self.pulls = [p for p in self.pulls if p["number"] != number]
+
+    def person(self, login):
+        return {"login": login, "id": login}
+
+    def is_member(self, login):
+        return True
+
+    def has_rules(self):
+        return True
+
+    def trusted_ids(self):
+        return sorted(self.bypass)
+
+    def set_trusted(self, ids):
+        self.bypass = set(ids)
+        return True
+
+    def auto_merge(self, node_id):
+        self.waiting.append(node_id)
+        return True
 
 
 def sh(cwd, *args):

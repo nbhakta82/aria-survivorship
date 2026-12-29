@@ -1,0 +1,17 @@
+{
+  "comment": "The facts the team tools need. 'trusted': people the lead lets publish without his approval (change it with: python3 tools/work.py trust LOGIN). 'preview': address of the preview of a change.",
+  "project": "ARIA survivorship tool",
+  "repo": "nbhakta82/aria-survivorship",
+  "lead": "nbhakta82",
+  "lead_name": "Nickhill",
+  "visibility": "public",
+  "assistants": {},
+  "trusted": [
+    "mehrhardt06",
+    "kepperm"
+  ],
+  "checks": [
+    ["npm", "run", "check"]
+  ],
+  "preview": "https://nbhakta82.github.io/aria-survivorship/pr/NUMBER/"
+}

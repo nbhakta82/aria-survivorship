@@ -11,3 +11,17 @@ tests_tools/.scratch/
 .cache/
 # Built by `npm run preview:file`
 preview/
+# Built by `npm run audit:screens` and `npm run review:sheet`
+screen-audit/
+review-form.pdf
+# Without the slash, so that a link to the installed packages is ignored too
+node_modules
+# A private status page. It is never published
+STATUS.md
+# Guideline files never go into this public repository (the update-guideline skill), and office files could hold patient
+# data (RULES.md, R7). The save tool refuses spreadsheets; these it would take
+*.[pP][dD][fF]
+*.[dD][oO][cC]
+*.[dD][oO][cC][xX]
+*.[pP][pP][tT]
+*.[pP][pP][tT][xX]

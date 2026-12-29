@@ -1,4 +1,7 @@
 /* The answers of an expert to the review form: when a question counts as answered, and the text that is sent. */
+
+/* A difference from ARIA always asks the same thing with the same choices; those are written once. */
+export const complete = (form) => ({ ...form, items: form.items.map((i) => ({ type: 'choice', ...(i.ref ? form.difference : {}), ...i })) })
 export const blank = (item) => (item.type === 'multi' ? { picks: [], notes: {}, comment: '' } : item.type === 'longtext' ? { text: '', comment: '' } : { pick: null, notes: {}, comment: '' })
 
 const chosen = (item, a) => (item.type === 'multi' ? a.picks || [] : a.pick === null || a.pick === undefined ? [] : [a.pick])
@@ -23,10 +26,10 @@ function answerText(item, a) {
 const same = (item, a) => item.recommended !== null && item.type !== 'longtext' && answered(item, a) && JSON.stringify([...chosen(item, a)].sort()) === JSON.stringify([item.recommended].flat().sort())
 
 /** Plain text for the director, readable by an agent too: the id of each question stands behind its number. */
-export function report(form, person, answers, now) {
+export function report(form, person, answers, now, heading = 'Answers to the questions for clinical experts, ARIA survivorship tool') {
   const done = form.items.filter((i) => answered(i, answers[i.id]))
   const lines = [
-    'Answers to the questions for clinical experts, ARIA survivorship tool', `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
+    heading, `Name: ${person.name}`, `Role: ${person.role}`, `Date: ${[now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-")}`,
     `Answered: ${done.length} of ${form.items.length}`, ''
   ]
   for (const item of form.items) {

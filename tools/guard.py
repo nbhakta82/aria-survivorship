@@ -31,6 +31,11 @@ def evaluate(files, author, branch, items, areas):
             unheld.append(area)
             rows.append((area, paths, "nobody", "not checked out"))
         elif same(co["person"], author):
+            if area not in shared and branch.startswith("work/") and co["branch"] and branch != co["branch"]:
+                rows.append((area, paths, f"#{co['number']} {co['person']}", "BLOCKED"))
+                problems.append(f"{area} is held by your other task ({co['url']}). Finish that one first, "
+                                "or put this change there.")
+                continue
             owns_one = True
             rows.append((area, paths, f"#{co['number']} {co['person']}", "OK"))
             if branch and co["branch"] and branch != co["branch"]:

@@ -5,7 +5,7 @@ name: rules
 # text, so a change cannot loosen the rules it is judged by. No code of the change is run here.
 on:
   workflow_run:
-    workflows: [guard]
+    workflows: [guard, reviewed]
     types: [completed]
   issue_comment:
     types: [created, edited, deleted]
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   evaluate:
     if: >-
-      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event_name == 'workflow_run' && startsWith(github.event.workflow_run.event, 'pull_request')) ||
       (github.event.issue.pull_request && (contains(github.event.comment.body, 'OVERRIDE R') || contains(github.event.changes.body.from, 'OVERRIDE R')) && github.event.comment.user.type != 'Bot')
     runs-on: ubuntu-latest
     steps:

@@ -1,3 +1,9 @@
-# Clinical content and the rules engine need the owner's approval.
-src/survivorship/content/** @nbhakta82
-src/survivorship/engine/** @nbhakta82
+# Clinical content, the rules engine and the safeguards need the approval of the director or a publisher he trusts.
+/src/survivorship/content/ @nbhakta82 @mehrhardt06 @kepperm
+/src/survivorship/engine/ @nbhakta82 @mehrhardt06 @kepperm
+/src/host/review-form.json @nbhakta82 @mehrhardt06 @kepperm
+/scripts/ @nbhakta82 @mehrhardt06 @kepperm
+/tests/ @nbhakta82 @mehrhardt06 @kepperm
+/RULES.md @nbhakta82 @mehrhardt06 @kepperm
+/.github/ @nbhakta82 @mehrhardt06 @kepperm
+/tools/ @nbhakta82 @mehrhardt06 @kepperm
