@@ -6,6 +6,7 @@ import ReviewView from '../src/host/ReviewView.vue'
 import form from '../src/host/review-form.json'
 import screens from '../src/host/screens-form.json'
 import ScreensReviewView from '../src/host/ScreensReviewView.vue'
+import AriaHeader from '../src/host/AriaHeader.vue'
 import { answered, blank, complete, report, waiting } from '../src/host/review.js'
 import { VERSION, VERSIONS, versionLink } from '../src/host/versions.js'
 import { createSurvivorship } from '../src/survivorship/index.js'
@@ -137,5 +138,18 @@ describe('the three versions', () => {
     for (const v of VERSIONS.filter((x) => x.at)) expect(readFileSync(`public/${v.id}/index.html`, 'utf8')).toContain(`url=../${v.at}`)
     expect(VERSIONS.map((v) => v.id)).toContain(VERSION)
     expect(versionLink(VERSIONS[1], '/a?b=1#p=x')).toBe('https://nbhakta82.github.io/aria-survivorship/pr/29/#/a?b=1#p=x')
+  })
+
+  test('the header names this version and links to the same page in the others, but not from the questionnaires', async () => {
+    const Blank = { template: '<div />' }
+    const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: Blank }, { path: '/care-book/survivorship/late-effects', component: Blank }, { path: '/review', name: 'host-review', component: Blank }, { path: '/:rest(.*)*', component: Blank }] })
+    await router.push('/care-book/survivorship/late-effects?f=site:chest')
+    const page = mount(AriaHeader, { global: { plugins: [router] } })
+    const strip = () => page.find('.ag-notice')
+    expect(strip().text()).toContain(VERSIONS.find((v) => v.id === VERSION).name)
+    expect(strip().findAll('a').map((a) => a.attributes('href'))).toEqual(VERSIONS.filter((v) => v.id !== VERSION).map((v) => versionLink(v, '/care-book/survivorship/late-effects?f=site:chest')))
+    await router.push('/review')
+    expect(strip().findAll('a')).toHaveLength(0)
+    page.unmount()
   })
 })
