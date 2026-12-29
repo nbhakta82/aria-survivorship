@@ -5,7 +5,7 @@
 | `npm run check:content` | Every rule, reference, dose and source in the content files | Every change |
 | `npm test` | Engine, content pages, PDF, integration, design rules, and that these documents match the code (Vitest, jsdom) | Every change |
 | `npm run build`, `npm run build:lib` | Both builds | Every change |
-| `npm run check` | All of the above, with the longest set of treatment combinations | |
+| `npm run check` | All of the above, and the PDF test makes a plan for every treatment, not only every eighth one of each cancer | No. GitHub runs the three rows above, with every eighth one |
 | `npm run clinical:effect` | What a change of content or engine means for more than 700 invented patients, compared with the approved version | Every change; a difference must be explained in words |
 | `python3 tools/guideline.py check-doses` | Recalculates every dose from the calculation beside it | Every change |
 | `python3 tools/rules.py` | The fixed rules of [RULES.md](../RULES.md) | Every change, with the approved version of the rules |
@@ -27,7 +27,7 @@ The site and the mock-ups use ARIA's own font, St. Jude Sans, from `public/fonts
 | File | Subject |
 |---|---|
 | `tests/engine.test.js` | Rules, dose limits, schedules, plan links |
-| `tests/combinations.test.js` and the two after it | Cases from the independent reviews: several treatments, unknown answers, dates in the past. **Add one whenever a wrong plan is found** |
+| `tests/combinations.test.js` and the two after it | Cases from the independent reviews: several treatments, unknown answers, dates in the past. **Add one whenever a wrong plan is found**, and write it into [LESSONS.md](LESSONS.md) |
 | `tests/integration.test.js` | The module inside a copy of ARIA's routes, sign-in guard, scrolling and stores |
 | `tests/pdf.test.js` | The PDF |
 | `tests/content-pages.test.js` | Topic pages and tools |

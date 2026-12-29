@@ -52,7 +52,7 @@ python3 tools/guideline.py changes hodgkin-1.4 hodgkin-1.5 --for hodgkin-lymphom
 
 ## 3. Draft twice, separately
 
-Two readers fill in the same facts without seeing each other's work: two agents, best on two different AI models, or an agent and a person. Give each the text file, the page list, the format (`schemas/`) and [references/how-to-read.md](references/how-to-read.md). Each returns JSON with a page for every value.
+Two readers fill in the same facts without seeing each other's work. The second is an AI model from another company than the first, or a person, because models of one company can share a blind spot. The director chooses the models. Give each the text file, the page list, the format (`schemas/`) and [references/how-to-read.md](references/how-to-read.md). Each returns JSON with a page for every value.
 
 Compare the two field by field. For every difference go to the page and settle it by what stands there. Record how many differed. If it cannot be settled, it is a question for the expert.
 
