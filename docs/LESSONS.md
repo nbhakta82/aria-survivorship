@@ -19,6 +19,7 @@ Each group of faults is described in [change-screens](../.agents/skills/change-s
 | Traps: for example, a browser check can pass on the wrong page | Step: change-screens, "Traps" |
 | Longer words can push a page past a narrow screen | Check: `e2e/journey.mjs` (the pages in `e2e/pages.mjs` at 7 widths), run by GitHub's job `journey` when a page changes. Not a required check yet |
 | On a 320 px phone a label stuck out of its card. On one computer it was still just inside the screen, so the width check passed; on another, in the same browser, the letters were a fraction wider and the page was 3 px too wide | Check: GitHub's job `journey` runs the width check on Linux. A title beside a label lets the label move under it, and a word wider than the card breaks (`src/host/ReviewView.vue`) |
+| A width check measured the page after a fixed wait, perhaps before its lettering had loaded | Check: `e2e/journey.mjs` waits for the lettering and fails if it does not load |
 | Bootstrap's class `placeholder` greyed out a source tag | Check: `tests/content-pages.test.js` |
 | A kept radiation dose must never come back into another plan | Check: `tests/integration.test.js` |
 | Unticking "No chemotherapy" gives the drugs back | Check: `tests/integration.test.js` |

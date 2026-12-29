@@ -18,7 +18,7 @@
 
 The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
 
-On GitHub the job `journey` in `.github/workflows/checks.yml` runs the two `e2e` commands when `src/`, `public/`, `e2e/`, `index.html`, `package*.json`, `vite*.js` or that file has changed. It is not a required check yet: a red `journey` does not stop publishing, and `publish` does not wait for it, so look at its result on the pull request.
+On GitHub the job `journey` in `.github/workflows/checks.yml` runs the two `e2e` commands when `src/`, `public/`, `e2e/`, `index.html`, `package*.json`, `vite*.js` or that file has changed. It is not a required check yet: a red `journey` does not stop publishing, and `publish` does not wait for it, so look at its result on the pull request. The director decided on 29 December 2026 that it becomes a required check after about ten green runs on GitHub.
 
 ## The lettering
 
