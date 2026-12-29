@@ -9,7 +9,7 @@ Everything there is public. **Never include patient information**, also not in s
 
 ## Clinical experts: answer the open questions
 
-https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, download them and send them by email. Nickhill's agent puts them together, and he decides.
+https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, type your name and role, and press **Send** (or download them and email them). Nickhill's agent puts them together, and he decides.
 How such questions are written: [rules for questions](../.agents/skills/update-guideline/references/questions.md).
 
 ## Content and design experts: answer the questions on the screens
@@ -20,7 +20,7 @@ https://nbhakta82.github.io/aria-survivorship/#/review/screens asks which screen
 
 | You are | You do | You need |
 |---|---|---|
-| **A reviewer** (most people) | Answer the question forms, or comment | A free GitHub account to send them; none if you download and email |
+| **A reviewer** (most people) | Answer the question forms, or comment | Nothing to send a form; a free GitHub account to comment |
 | **An editor** | Tell your AI agent what to change | An account, an invitation, and an AI agent that can open files and run commands |
 | **A trusted publisher** (named by Nickhill) | As an editor, but your changes publish without waiting, and you may approve others' | As an editor |
 | **The director** (Nickhill) | Approve colleagues' clinical changes, settle disagreements between experts, invite and trust people | |
@@ -29,7 +29,7 @@ https://nbhakta82.github.io/aria-survivorship/#/review/screens asks which screen
 
 ## Reviewers
 
-Choose your answers on a question form and press **Send through GitHub**, then **Submit new issue**. Within a few minutes GitHub replies under it: what arrived, what is still open, and anything that differs from what you said before. Answer in a comment there, on the website; a reply by email would publish your signature.
+Choose your answers on a question form, type your name and role, and press **Send**. No account is needed; the answers go privately to Nickhill, and the form says what is still unanswered. If Send does not work, press **Download my answers** and email the file to Nickhill. To change an answer, send again with the same name.
 
 To say something else is wrong or missing: open the item on the live page and use its comment link, or go to the project page, **Issues**, **New issue**. Say what is wrong, what you suggest, and the source.
 
