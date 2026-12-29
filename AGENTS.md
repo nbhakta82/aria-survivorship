@@ -24,7 +24,7 @@ Clinicians and designers in several cities improve this prototype, each with the
 ## Publishing: a request to change is a request to publish
 
 - **When the change is done: `python3 tools/work.py publish "what changed, for a reader"`.** Do not ask whether to send or merge. It sends the change, waits for GitHub's checks and puts it live. A colleague's change to clinical content, the rules engine, the questions or the safeguards waits for the director's Approve (or a trusted publisher's) and then publishes itself.
-- **Hold it only if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new or updated guideline, and any source that becomes public for the first time, is always shown first (`finish`) and needs the director's yes.
+- **Hold it only if your person asked to see it first** ("show me first"): use `finish` instead, give the preview link, and `publish` when they say so. A new or updated guideline, and any source that becomes public for the first time, needs the director's yes: ask before the first `save`, because everything saved is public at once; `finish`, not `publish`, then holds it for his approval before it goes live.
 - **A fixed rule in the way is settled before you start, not after.** Say so then, in one question. If your person is the director and says yes, post the override line yourself after `finish` or a failed `publish`, quoting his words, and publish. Anybody else: tell them it needs the director.
 - Then report in a few lines: what changed, what a patient would now be told differently, where to see it, and how to take it back ("revert pull request N").
 
@@ -109,12 +109,13 @@ Check and review **what changed**, not everything. Before you start, propose the
 | **Major.** What everything rests on (the format of the content, the rules engine, what all screens share), every page at once, or a release. | Every check the project has, also those that GitHub does not run. | Numbers, look, use, and method where it applies. |
 
 - **GitHub runs these on every change:** the content check (`npm run check:content`), `npm test`, both builds (`npm run build`, `npm run build:lib`), the test of the team page and the tool tests (`python3 -m unittest discover -s tests_tools`). On a pull request it also checks the check-outs, the fixed rules and that the instructions were reviewed, and reports what changes for patients.
-- **GitHub does not run** the browser tests (`npm run e2e`, `npm run e2e:security`, `npm run audit:screens`) or the full run that `npm run check` does on a computer. In the full run the PDF test makes a plan for every treatment; on GitHub it takes every eighth one of each cancer.
+- **GitHub also runs two browser tests** (`npm run e2e`, `npm run e2e:security`, in Chromium, job `journey`) when something a page is made of, or `.github/workflows/checks.yml`, has changed. `journey` is **not a required check yet**: a red one does not stop publishing, and `publish` does not wait for it, so look at its result on the pull request.
+- **GitHub does not run** the screen audit (`npm run audit:screens`), the browser test in WebKit or Firefox (`npm run e2e -- all`) or the full run that `npm run check` does on a computer. In the full run the PDF test makes a plan for every treatment; on GitHub it takes every eighth one of each cancer.
 - **Do not run the whole set on your computer as well,** unless a skill asks for it or before a release. While you work, run only the test of the part you changed, if it helps you (`npm ci` once first).
 - **Who decides the size.** You propose it; your person may always ask for more. A change to what everything rests on is always major.
 - **Unsure between two sizes: take the larger.** A change that grows gets the checks of its new size. After `sync` brought in somebody else's change to the same part, check again.
 - **Focused means chosen before, never narrowed after.** When a check fails, repair the fault and run at least the same checks again.
-- **A review has limits.** Give the reviewer the change itself, a frozen copy, and the question. It reviews that and not the rest. One round; a second only on the points the first found. One page.
+- **The second look at a routine change has limits.** Give the reviewer the change itself, a frozen copy, and the question. It reviews that and not the rest. One round; a second only on the points the first found. One page. The readers of the update-guideline skill and the two AI models of the change-screens skill have their own rules.
 - **Before a release:** everything once, whatever the size of the changes in it.
 - **Say what ran,** and what did not, in your save and in the summary you give to `publish`.
 - **Which model:** a different one from the model that built the change.
