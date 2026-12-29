@@ -70,10 +70,10 @@ function print() {
   <header class="ag-header d-print-none">
     <div class="ag-notice">
       <p class="container">
-        <span class="ag-notice__pill">{{ here.id === 'current' ? 'New' : 'Trial' }}</span>
-        <strong>Prototype for testing. Not for clinical use.</strong>
-        <span class="ag-notice__version">You are on the <strong>{{ here.name }}</strong>.
-          <span v-if="!['host-review', 'host-screens'].includes(route.name)" class="d-block d-md-inline">This page in: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
+        <span class="ag-notice__pill d-none d-sm-inline-block">{{ here.id === 'current' ? 'New' : 'Trial' }}</span>
+        <strong>Prototype<span class="d-none d-sm-inline"> for testing</span>. Not for clinical use.</strong>
+        <span class="ag-notice__version"><span class="d-none d-sm-inline">You are on the </span><strong>{{ here.name }}</strong>.
+          <span v-if="!['host-review', 'host-screens'].includes(route.name)" class="d-block d-md-inline"><span class="d-none d-sm-inline">This page in</span><span class="d-sm-none">See also</span>: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
         </span>
       </p>
     </div>
@@ -213,6 +213,10 @@ function print() {
 .ag-notice__version {
   display: inline-block;
   margin-left: 0.75rem;
+}
+@media (max-width: 575.98px) {
+  .ag-notice p { padding-block: 0.25rem; font-size: 0.8rem; line-height: 1.35; }
+  .ag-notice__version { margin-left: 0.25rem; }
 }
 .ag-notice__version a {
   color: #491367;
