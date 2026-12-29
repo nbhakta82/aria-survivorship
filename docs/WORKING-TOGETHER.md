@@ -12,6 +12,10 @@ Everything there is public. **Never include patient information**, also not in s
 https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, type your name and role, and press **Send** (or download them and email them). Nickhill's agent puts them together, and he decides.
 How such questions are written: [rules for questions](../.agents/skills/update-guideline/references/questions.md).
 
+## The three versions
+
+The current screens: https://nbhakta82.github.io/aria-survivorship/ . Two trials: https://nbhakta82.github.io/aria-survivorship/recommended/ and https://nbhakta82.github.io/aria-survivorship/full/ . The trials live in draft pull requests 29 and 30; closing one removes its website. If a number changes, change `src/host/versions.js`, `public/recommended` and `public/full`; a trial branch names itself in `src/host/this-version.js`.
+
 ## Content and design experts: answer the questions on the screens
 
 https://nbhakta82.github.io/aria-survivorship/#/review/screens asks which screens to build on, how they should behave, and whether each difference from the ARIA Guide may stay, with a picture of each. No account is needed. Answers come back the same way.

@@ -1,5 +1,13 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import clinical from './review-form.json'
+import screens from './screens-form.json'
+import { VERSION, VERSIONS, versionLink } from './versions'
+
+const questions = [
+  { to: '/review/screens', who: 'Content and design experts', title: 'Questions on screens and design', text: `Which version to build on, and where it may differ from the ARIA Guide. ${screens.items.length} questions with pictures.` },
+  { to: '/review', who: 'Clinical experts', title: 'Questions on clinical content', text: `Places where the guidelines leave a choice open. ${clinical.items.length} questions.` }
+]
 
 const choices = [
   {
@@ -20,9 +28,7 @@ const choices = [
     title: 'Hodgkin lymphoma example',
     text: 'Start from treatment plan HOD-A-2 and follow the link into survivorship care.'
   },
-  { to: '/team', icon: 'fa-users', title: 'Who is working', text: 'The people building and checking this section.' },
-  { to: '/review', icon: 'fa-check-double', title: 'Questions for experts', text: 'Clinical questions that wait for your answer.' },
-  { to: '/review/screens', icon: 'fa-desktop', title: 'Questions on the screens', text: 'For content and design experts: which screens to build on, and each difference from ARIA.' }
+  { to: '/team', icon: 'fa-users', title: 'Who is working', text: 'The people building and checking this section.' }
 ]
 </script>
 
@@ -34,6 +40,27 @@ const choices = [
       try it and say what should change. The menus and page frame around it are a stand-in, not the real ARIA Guide.
       <strong>Do not use it to care for patients.</strong>
     </p>
+
+    <h2 class="home-step">1. Look at the three versions</h2>
+    <ul class="home-choices">
+      <li v-for="v in VERSIONS" :key="v.id" class="card">
+        <h3>{{ v.name }} <span v-if="v.id === VERSION" class="home-here">You are here</span></h3>
+        <p>{{ v.what }}</p>
+        <p class="home-links"><a v-if="v.id !== VERSION" class="btn btn-outline-primary" :href="versionLink(v)">Open {{ v.name }}</a>
+          <a :href="versionLink(v, '/care-book/survivorship/care-plan')">Care plan example<span class="visually-hidden"> in {{ v.name }}</span></a></p>
+      </li>
+    </ul>
+
+    <h2 class="home-step">2. Answer our questions</h2>
+    <ul class="home-choices">
+      <li v-for="q in questions" :key="q.to" class="card">
+        <span class="home-who">For {{ q.who.toLowerCase() }}</span>
+        <h3><RouterLink class="stretched-link" :to="q.to">{{ q.title }}</RouterLink></h3>
+        <p>{{ q.text }} No account needed.</p>
+      </li>
+    </ul>
+
+    <h2 class="home-step">Parts of the tool</h2>
     <ul class="home-choices">
       <li v-for="choice in choices" :key="choice.to" class="card">
         <span class="home-choices__icon" aria-hidden="true"><i class="fas" :class="choice.icon"></i></span>
@@ -56,6 +83,8 @@ const choices = [
   list-style: none;
 }
 .home-choices .card {
+  display: flex;
+  flex-direction: column;
   position: relative;
   flex: 1 1 20rem;
   padding: 1.5rem;
@@ -75,9 +104,37 @@ const choices = [
   color: #712d91;
   font-size: 2rem;
 }
-.home-choices h2 {
+.home-step {
+  margin: 2rem 0 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.home-choices h2,
+.home-choices h3 {
   font-size: 1.2rem;
   font-weight: 600;
+}
+.home-who {
+  color: #495057;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.home-here {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 1rem;
+  background: #e3d5e9;
+  color: #491367;
+  font-size: 0.8rem;
+}
+.home-choices .home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 .home-choices a {
   color: #491367;

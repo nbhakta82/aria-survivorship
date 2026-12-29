@@ -10,8 +10,14 @@ import { bundledContent as c } from '../survivorship/content/index.js'
 import clinical from './review-form.json'
 import { answered, asksFirst, blank, report, waiting } from './review.js'
 import { sendAnswers } from './send.js'
+import { VERSIONS, versionLink } from './versions.js'
 
+const SETS = [
+  { name: 'screens', to: '/review/screens', label: 'Screens and design' },
+  { name: 'clinical', to: '/review', label: 'Clinical content' }
+]
 const CLINICAL = {
+  name: 'clinical',
   form: clinical,
   key: 'aria-survivorship-review-1',
   title: 'Questions for clinical experts',
@@ -23,8 +29,7 @@ const CLINICAL = {
   file: 'survivorship-review',
   roles: ['Oncologist', 'Survivorship or primary care physician', 'Cardiologist', 'Endocrinologist', 'Radiation oncologist', 'Nurse', 'Pharmacist', 'Psychologist or social worker', 'Survivor or family', 'Other'],
   infoTitle: 'Points to know about the guidelines',
-  pages: true,
-  other: { to: '/review/screens', text: 'Questions on the screens and design are on a second page.' }
+  pages: true
 }
 const props = defineProps({ set: { type: Object, default: null } })
 const set = props.set || CLINICAL
@@ -107,6 +112,14 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
   <div class="ag-surv container review">
     <h1>{{ set.title }}</h1>
     <p class="s-lead">{{ set.lead }}</p>
+    <nav class="s-tabs no-print" aria-label="The two sets of questions">
+      <RouterLink v-for="q in SETS" :key="q.to" class="s-tab" :to="q.to" :aria-current="q.name === set.name ? 'page' : undefined">{{ q.label }}</RouterLink>
+    </nav>
+    <section v-if="set.versions" class="s-card no-print" aria-labelledby="look">
+      <h2 id="look">First, look at the three versions</h2>
+      <p>Each opens in a new tab at the care plan. Press "Open the example" there, then come back here.</p>
+      <ul class="list-unstyled mb-0"><li v-for="v in VERSIONS" :key="v.id" class="look"><a class="btn btn-outline-primary" :href="versionLink(v, '/care-book/survivorship/care-plan')" target="_blank" rel="noopener">{{ v.name }} version<span class="visually-hidden"> (new tab)</span></a><span>{{ v.what }}</span></li></ul>
+    </section>
 
     <section class="s-card" aria-labelledby="how">
       <h2 id="how">How to answer</h2>
@@ -121,7 +134,6 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
       <div class="who no-print"><div><label class="form-label" for="r-name">Your name</label><input id="r-name" v-model="person.name" class="form-control" autocomplete="name"></div>
         <div><label class="form-label" for="r-role">Your role</label><select id="r-role" v-model="person.role" class="form-select"><option value="">Select</option><option v-for="r in ROLES" :key="r">{{ r }}</option></select></div></div>
       <details class="mt-3"><summary>Words used in the questions</summary><dl class="words"><template v-for="w in form.words" :key="w.term"><dt>{{ w.term }}</dt><dd>{{ w.meaning }}</dd></template></dl></details>
-      <p v-if="set.other" class="no-print mt-2 mb-0"><RouterLink :to="set.other.to">{{ set.other.text }}</RouterLink></p>
     </section>
 
     <div class="bar no-print" role="group" aria-label="Which questions to show">
@@ -178,6 +190,8 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
 
 <style scoped>
 .shots { display: flex; flex-wrap: wrap; gap: 1rem; margin: .25rem 0 1rem; } .shot { display: block; flex: 1 1 18rem; max-width: 40rem; } .shot img { display: block; width: 100%; height: auto; max-height: 26rem; object-fit: contain; object-position: left top; border: 1px solid var(--s-line); border-radius: .25rem; }
+.s-tab[aria-current='page'] { border-bottom-color: var(--s-primary); }
+.look { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .75rem; } .look .btn { min-width: 13rem; } .look span { flex: 1 1 18rem; }
 .how { padding-left: 1.25rem; } .how li { margin-bottom: .4rem; }
 .who { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); max-width: 46rem; }
 .words { margin: .75rem 0 0; } .words dt { font-weight: 600; } .words dd { margin: 0 0 .5rem; }

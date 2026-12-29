@@ -43,7 +43,7 @@ const router = createRouter({
       component: () => import('./ReviewView.vue'),
       meta: { title: 'Questions for clinical experts' }
     },
-    { path: '/review/screens', name: 'host-screens', component: () => import('./ScreensReviewView.vue'), meta: { title: 'Questions on the screens' } },
+    { path: '/review/screens', name: 'host-screens', component: () => import('./ScreensReviewView.vue'), meta: { title: 'Questions on screens and design' } },
     { path: '/:pathMatch(.*)*', name: 'host-missing', component: NotInPrototype }
   ],
   scrollBehavior(to, from, saved) {
