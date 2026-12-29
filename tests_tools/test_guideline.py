@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import unittest
 
 from helpers import ROOT, Scratch
 
@@ -10,6 +13,25 @@ PAGE = "Doxorubicin 25 mg/m2 on days 1 and 15 of each cycle, four cycles, for ch
 
 def pages(*texts):
     return [f"{LINE}\n{t}\n{n}" for n, t in enumerate(texts, 1)]
+
+
+def ignored(name):
+    # Only the project's own list counts. Case matters, as on GitHub; --no-index judges saved files by the list too.
+    return subprocess.run(["git", "-c", f"core.excludesFile={os.devnull}", "-c", "core.ignorecase=false",
+                           "check-ignore", "-q", "--no-index", name], cwd=ROOT).returncode
+
+
+class NeverSaved(unittest.TestCase):
+    def test_links_status_pages_and_guideline_files_cannot_be_saved_by_accident(self):
+        for name in ("node_modules", "elsewhere/node_modules", "STATUS.md", "docs/Hodgkin AMG.PDF", "x/Tables.Docx",
+                     "x/old.Doc", "x/slides.pptX", "x/talk.Ppt"):
+            with self.subTest(name=name):
+                self.assertEqual(ignored(name), 0)
+
+    def test_ordinary_files_are_still_saved(self):
+        for name in ("README.md", "src/survivorship/content/tests.json"):
+            with self.subTest(name=name):
+                self.assertEqual(ignored(name), 1)
 
 
 class Guideline(Scratch):

@@ -24,5 +24,6 @@ export const PAGES = {
   'plan: overview': planPage(PLAN, 'overview'),
   'plan: risks': planPage(PLAN, 'risks'),
   resources: `${BASE}/resources`,
-  'questions for experts': '#/review'
+  'questions for experts': '#/review',
+  'questions on the screens': '#/review/screens'
 }

@@ -139,8 +139,13 @@ for (const engine of engines) {
       await page.goto(site.url + path)
       await page.locator('main h1').first().waitFor()
       await page.waitForTimeout(150)
-      const { over, titles } = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, titles: document.querySelectorAll('main h1').length }))
-      if (over > 0 || titles !== 1) bad.push(`${name}: ${over}px too wide, ${titles} main titles`)
+      const { over, titles, widest } = await page.evaluate(() => {
+        // Which parts stick out, innermost first, so that the failure says where to look
+        const out = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5 && ![...e.children].some((c) => c.getBoundingClientRect().right > innerWidth + 0.5))
+        const say = (e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}${typeof e.className === 'string' && e.className ? `.${e.className.trim().split(/\s+/).join('.')}` : ''} "${(e.textContent || '').trim().slice(0, 40)}" to ${Math.round(e.getBoundingClientRect().right)}px`
+        return { over: document.documentElement.scrollWidth - innerWidth, titles: document.querySelectorAll('main h1').length, widest: out.slice(0, 4).map(say).join(' | ') }
+      })
+      if (over > 0 || titles !== 1) bad.push(`${name}: ${over}px too wide${widest ? ` (${widest})` : ''}, ${titles} main titles`)
     }
     ok(`every page fits a screen ${width}px wide`, !bad.length, bad.join('; '))
   }

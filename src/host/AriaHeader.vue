@@ -3,9 +3,11 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import HostMenu from './HostMenu.vue'
 import { MENU, diseaseName, isDisease } from './diseases'
+import { VERSION, VERSIONS, versionLink } from './versions'
 
 const route = useRoute()
-const VERSION = 'Recommended'
+const here = VERSIONS.find((v) => v.id === VERSION)
+const others = VERSIONS.filter((v) => v.id !== VERSION)
 const base = import.meta.env.BASE_URL
 
 const topLinks = [
@@ -68,9 +70,11 @@ function print() {
   <header class="ag-header d-print-none">
     <div class="ag-notice">
       <p class="container">
-        <span class="ag-notice__pill">Trial</span>
-        <strong>{{ VERSION }} changes. Not for clinical use.</strong>
-        <a href="https://nbhakta82.github.io/aria-survivorship/">Original</a>
+        <span class="ag-notice__pill">{{ here.id === 'current' ? 'New' : 'Trial' }}</span>
+        <strong>Prototype for testing. Not for clinical use.</strong>
+        <span class="ag-notice__version">You are on the <strong>{{ here.name }}</strong>.
+          <span v-if="!['host-review', 'host-screens'].includes(route.name)" class="d-block d-md-inline">This page in: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
+        </span>
       </p>
     </div>
 
@@ -200,16 +204,20 @@ function print() {
 .ag-notice {
   background: #edf1f9;
 }
-.ag-notice a {
-  margin-left: 0.5rem;
-  color: #2b4a80;
-  font-weight: 600;
-}
 .ag-notice p {
   margin-bottom: 0;
   padding-block: 0.5rem;
   font-size: 0.9rem;
   text-align: center;
+}
+.ag-notice__version {
+  display: inline-block;
+  margin-left: 0.75rem;
+}
+.ag-notice__version a {
+  color: #491367;
+  font-weight: 600;
+  text-decoration: underline;
 }
 .ag-notice__pill {
   display: inline-block;

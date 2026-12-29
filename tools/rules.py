@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from work import GitHub, Stop, glob_re, repo_name, run
+from work import RISKY_FILE, GitHub, Stop, glob_re, repo_name, run
 
 RULES = ".github/rules.json"
 MARK = "<!-- aria-rules -->"
@@ -56,6 +56,20 @@ def identifiers(data):
 def blocks(text):
     """The fixed parts of a document: <!-- fixed: R9 --> ... <!-- /fixed -->"""
     return re.findall(r"<!-- fixed: (R\d+) -->(.*?)<!-- /fixed -->", text or "", re.S)
+
+
+def count(text, what):
+    return len(re.findall(what, text or ""))
+
+
+# How tests, and switched-off tests, look in JavaScript and Python
+CASES = r"\b(?:test|it)(?:\.each)?\s*\(|\bdef test_"
+CLAIMS = r"\b(?:expect|ok)\s*\(|\bassert\b|\bself\.assert\w+\("
+OFF = r"\b(?:test|it|describe)\.(?:skip|only|todo)\b|\bskip(?:If|Unless|Test|if)?\s*\(|\bxfail\b"
+# Also counted on their own, so that an added "assert" or a removed "skip(" cannot make up for a lost JavaScript one
+JS_CASES = r"\b(?:test|it)(?:\.each)?\s*\("
+JS_CLAIMS = r"\b(?:expect|ok)\s*\("
+JS_OFF = r"\b(?:test|it|describe)\.(?:skip|only|todo)\b"
 
 
 def pick(item, keys):
@@ -122,6 +136,12 @@ def evaluate(files, before, after, rules):
             if matches(path, group["files"]):
                 out.append((group["rule"], f"{path} is fixed."))
         old, new = before(path), after(path)
+        if new is not None and RISKY_FILE.search(path):
+            out.append(("R7", f"{path} is a kind of file that may hold patient data or passwords."))
+        if path.startswith(CONTENT) and path.endswith(".json"):
+            a, b = parse(old), parse(new)
+            if isinstance(b, dict) and b.get("reviewed") is True and not (isinstance(a, dict) and a.get("reviewed") is True):
+                out.append(("R3", f"{path} is marked as reviewed. The director confirms that an expert reviewed it."))
         if old is None:
             continue
         if path.endswith(".md") and blocks(old) != blocks(new):
@@ -131,16 +151,12 @@ def evaluate(files, before, after, rules):
             if gone:
                 out.append(("R6", f"{path}: identifiers are gone: {', '.join(gone[:8])}{' and others' if len(gone) > 8 else ''}."))
         if path.startswith(CONTENT) and path.endswith(".json"):
-            a, b = parse(old), parse(new)
-            if isinstance(b, dict) and b.get("reviewed") is True and (a or {}).get("reviewed") is not True:
-                out.append(("R3", f"{path} is marked as reviewed. The director confirms that an expert reviewed it."))
-            out += sources(path, a, b)
+            out += sources(path, parse(old), parse(new))
         if matches(path, rules["tests"]):
-            count = lambda t, what: len(re.findall(what, t or ""))
-            cases, claims = r"\b(?:test|it)(?:\.each)?\s*\(", r"\b(?:expect|ok)\s*\("
-            if count(new, cases) < count(old, cases) or count(new, claims) < count(old, claims):
+            if any(count(new, what) < count(old, what) for what in (JS_CASES, JS_CLAIMS, CASES, CLAIMS)):
+                claims = JS_CLAIMS if count(new, JS_CLAIMS) < count(old, JS_CLAIMS) else CLAIMS
                 out.append(("R5", f"{path}: there are fewer tests than before ({count(old, claims)} checks, now {count(new, claims)})."))
-            if count(new, r"\b(?:test|it|describe)\.(?:skip|only|todo)\b") > count(old, r"\b(?:test|it|describe)\.(?:skip|only|todo)\b"):
+            if any(count(new, what) > count(old, what) for what in (JS_OFF, OFF)):
                 out.append(("R5", f"{path}: a test is switched off."))
         if path == "docs/UI-PROPOSALS.md":
             out += proposals(old, new)
@@ -169,7 +185,17 @@ def overrides(comments, owners, since):
     return out
 
 
-def report(breaches, given):
+def approvals(reviews, owners, sha, covered):
+    """{rule: (who, reason, link)} for the rules that an owner's Approve of this very version also covers."""
+    latest = {}
+    for r in reviews:
+        if r["state"] != "COMMENTED" and r["user"]["login"].lower() in {o.lower() for o in owners}:
+            latest[r["user"]["login"]] = r
+    return {rule: (who, "approved this version", r.get("html_url", "")) for who, r in latest.items()
+            if r["state"] == "APPROVED" and r["commit_id"] == sha for rule in covered}
+
+
+def report(breaches, given, covered=()):
     if not breaches:
         return "**The fixed rules are kept.**"
     open_rules = [r for r in dict.fromkeys(r for r, _ in breaches) if r not in given]
@@ -178,7 +204,10 @@ def report(breaches, given):
         who = f"overridden by {given[rule][0]}: {given[rule][1]}" if rule in given else "stops this change"
         lines.append(f"**{rule}. {NAMES.get(rule, rule)}** ({who})")
         lines += [f"- {text}" for r, text in breaches if r == rule][:12] + [""]
-    if open_rules:
+    if open_rules and set(open_rules) <= set(covered):  # a colleague's change: one click, nothing to type
+        lines += ["The director's **Approve** of this version is enough; nothing needs to be typed. "
+                  "Or undo the change."]
+    elif open_rules:
         lines += ["Undo the change, or ask the director. Only he can override, for this version of the change, with a new comment here (an edited one does not count):", "",
                   "```", *[f"OVERRIDE {r}: the reason in a few words" for r in open_rules], "```", "",
                   "Agents: never write this comment unless the director has just said yes to it in his own words. See RULES.md."]
@@ -248,18 +277,21 @@ def check_pull(args):
         last = run(["git", "log", "-1", "--format=%cI", head], cwd=args.root).stdout.strip()
         since = max([utc(last), *arrived(gh, head)])
         comments = gh.comments(args.pull)
-        given = overrides(comments, rules["owners"], since)
+        reviews = gh._list(f"repos/{gh.repo}/pulls/{args.pull}/reviews")
+        given = {**approvals(reviews, rules["owners"], head, rules.get("approval_covers", [])),
+                 **overrides(comments, rules["owners"], since)}
         open_rules = [r for r in dict.fromkeys(r for r, _ in found) if r not in given]
         state = "failure" if open_rules else "success"
         used = [r for r in dict.fromkeys(r for r, _ in found) if r in given]
         words = f"Stopped by {', '.join(open_rules)}. See the comment" if open_rules else f"Overridden: {', '.join(used)}" if used else "The fixed rules are kept"
-        text = report(found, given)
+        theirs = pull["user"]["login"].lower() not in {o.lower() for o in rules["owners"]}
+        text = report(found, given, rules.get("approval_covers", []) if theirs else [])
         print(text)
         mine = next((c for c in comments if c["body"].startswith(MARK)), None)
         body = f"{MARK}\n{text}"
         if mine and mine["body"] != body:
             gh._api(f"repos/{gh.repo}/issues/comments/{mine['id']}", "PATCH", {"body": body})
-        elif not mine and found:
+        elif not mine and open_rules:  # a new comment sends email, so only when something is stopped
             gh.comment(args.pull, body)
     finally:
         gh._api(f"repos/{gh.repo}/statuses/{head}", "POST", {"state": state, "context": "rules", "description": words[:140]})

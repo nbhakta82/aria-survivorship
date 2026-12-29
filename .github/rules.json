@@ -1,8 +1,9 @@
 {
   "comment": "The machine-readable part of RULES.md. 'fixed' lists files that only change with an override of the rule beside them. Owners may override.",
   "owners": ["nbhakta82"],
+  "approval_covers": ["R4"],
   "fixed": [
-    { "rule": "R9", "files": ["RULES.md", ".github/rules.json", ".github/CODEOWNERS", ".github/workflows/**", "tools/rules.py", "tools/guard.py", "tools/instructions.py", "scripts/check-content.mjs", "scripts/clinical-effect.mjs", "tests/rules.test.js"] },
+    { "rule": "R9", "files": ["RULES.md", ".github/rules.json", ".github/team.json", ".github/CODEOWNERS", ".github/workflows/**", "tools/rules.py", "tools/guard.py", "tools/instructions.py", "tools/work.py", "tools/answers.py", "scripts/check-content.mjs", "scripts/clinical-effect.mjs", "tests/rules.test.js"] },
     { "rule": "R4", "files": [".github/aria-look.json", "tests/design.test.js", "public/fonts/**"] },
     { "rule": "R8", "files": ["src/survivorship/aria/**"] }
   ],
@@ -10,6 +11,6 @@
     "comment": "Files whose 'id' values are permanent, and where they stand",
     "files": ["src/survivorship/content/late-effects/*.json", "src/survivorship/content/regimens/*.json", "src/survivorship/content/tests.json", "src/survivorship/content/exposures.json", "src/survivorship/content/diagnoses.json", "src/survivorship/content/providers.json", "src/survivorship/content/strata.json"]
   },
-  "tests": ["tests/*.test.js", "e2e/*.mjs"],
+  "tests": ["tests/*.test.js", "e2e/*.mjs", "tests_tools/**"],
   "libraries": ["vue", "vue-router", "pinia", "bootstrap"]
 }

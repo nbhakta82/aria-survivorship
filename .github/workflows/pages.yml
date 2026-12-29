@@ -83,10 +83,14 @@ jobs:
             if [ "$turn" = 12 ] || [ "$state" = "errored" ]; then gh api --method POST "repos/$REPO/pages/builds" || true; fi
           done
           echo "::warning::GitHub Pages has not finished publishing. The files are in the gh-pages branch; it usually follows within minutes."
-      - name: Comment the preview link once
+        # In the description, not a comment: a comment would send everybody involved an email.
+      - name: Put the preview link in the description once
         if: needs.build.result == 'success' && github.event_name == 'pull_request'
         run: |
-          if ! gh api --paginate "repos/$REPO/issues/$PR/comments" --jq '.[].body' | grep -qF '<!-- aria-preview -->'; then
-            gh api "repos/$REPO/issues/$PR/comments" -f body="<!-- aria-preview -->
-          Preview of this change: https://$OWNER.github.io/$NAME/pr/$PR/ (ready in a minute or two; it updates when the change does)."
+          body=$(gh api "repos/$REPO/pulls/$PR" --jq '.body // ""')
+          if ! grep -qF '<!-- aria-preview -->' <<<"$body"; then
+            gh api -X PATCH "repos/$REPO/pulls/$PR" -f body="$body
+
+          <!-- aria-preview -->
+          **Preview of this change:** https://$OWNER.github.io/$NAME/pr/$PR/ (ready in a minute or two; it updates when the change does)." >/dev/null
           fi

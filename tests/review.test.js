@@ -1,9 +1,13 @@
 import { mount } from '@vue/test-utils'
+import { existsSync, readFileSync } from 'node:fs'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import ReviewView from '../src/host/ReviewView.vue'
 import form from '../src/host/review-form.json'
-import { answered, blank, report, waiting } from '../src/host/review.js'
+import screens from '../src/host/screens-form.json'
+import ScreensReviewView from '../src/host/ScreensReviewView.vue'
+import { answered, blank, complete, report, waiting } from '../src/host/review.js'
+import { VERSION, VERSIONS, versionLink } from '../src/host/versions.js'
 import { createSurvivorship } from '../src/survivorship/index.js'
 
 const { routes, content } = createSurvivorship()
@@ -80,5 +84,62 @@ describe('the form on the screen', () => {
     await again.find('#r-show').setValue('all')
     expect(again.findAll('.question')).toHaveLength(form.items.length)
     again.unmount()
+  })
+})
+
+describe('the questions on the screens', () => {
+  const items = complete(screens).items
+
+  test('each can be decided from the page, and each numbered difference from ARIA is asked with its picture', () => {
+    expect(items.map((i) => i.number)).toEqual(items.map((_, n) => n + 1))
+    expect(new Set(items.map((i) => i.id)).size).toBe(items.length)
+    expect(items.filter((i) => i.matters).length).toBeLessThanOrEqual(8)
+    for (const i of items) {
+      for (const part of ['title', 'now', 'ask', 'same', 'why', 'more', 'example', 'detail']) expect(i[part]?.length, `${i.id}: ${part}`).toBeGreaterThan(5)
+      expect(i.options.length, i.id).toBeGreaterThan(1)
+      for (const n of [i.recommended].flat()) if (n !== null) expect(i.options[n], i.id).toBeTruthy()
+      for (const part of ['title', 'now', 'ask', 'same', 'why', 'more', 'example']) expect(i[part], i.id).not.toMatch(/`|\.json|[a-z]_[a-z]/)
+      for (const p of i.pictures || (i.ref ? [i.ref] : [])) expect(existsSync(`public/review-screens/${p}.jpg`), p).toBe(true)
+    }
+    const listed = [...readFileSync('docs/ARIA-DIFFERENCES.md', 'utf8').matchAll(/^\| (LIVE-\d+) \|/gm)].map((m) => m[1])
+    expect(listed.length).toBeGreaterThan(10)
+    expect(listed.filter((id) => !items.some((i) => i.ref === id))).toEqual([])
+  })
+
+  test('the page keeps its answers apart from the clinical ones and sends them as answers to the screens', async () => {
+    const kept = new Map()
+    vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)) })
+    const sent = vi.fn(async () => ({ ok: true, json: async () => ({ answered: 1 }) }))
+    vi.stubGlobal('fetch', sent)
+    document.body.innerHTML = ''
+    const router = createRouter({ history: createMemoryHistory(), routes: [...routes, { path: '/', component: { template: '<div />' } }, { path: '/review', component: { template: '<div />' } }, { path: '/s', name: 'host-site', component: { template: '<div />' } }] })
+    await router.push('/')
+    const page = mount(ScreensReviewView, { global: { plugins: [router] }, attachTo: document.body })
+    expect(page.findAll('.question')).toHaveLength(items.filter((i) => i.matters).length)
+    expect(page.findAll('input:checked')).toHaveLength(0)
+    await page.find('#which-version-1').setValue(true)
+    await page.find('#r-name').setValue('Ana'); await page.find('#r-role').setValue('UI or UX designer')
+    await page.findAll('button').find((b) => b.text() === 'Send').trigger('click')
+    const body = JSON.parse(sent.mock.calls[0][1].body)
+    expect(body).toMatchObject({ project: 'aria-survivorship', form: 'screens', name: 'Ana', website: '' })
+    expect(body.text).toContain('(which-version)')
+    await vi.waitFor(() => expect(localStorage.getItem('aria-survivorship-screens-1')).toContain('which-version'))
+    expect(localStorage.getItem('aria-survivorship-review-1')).toBeNull()
+    page.unmount()
+    vi.unstubAllGlobals()
+  })
+})
+
+describe('the three versions', () => {
+  test('each has a permanent address that goes where the site links, and the front page names it with the right counts', () => {
+    const readme = readFileSync('README.md', 'utf8')
+    for (const v of VERSIONS.filter((x) => x.at)) {
+      expect(readFileSync(`public/${v.id}/index.html`, 'utf8')).toContain(`url=../${v.at}`)
+      expect(readme).toContain(`/aria-survivorship/${v.id}/`)
+    }
+    expect(VERSIONS.map((v) => v.id)).toContain(VERSION)
+    expect(readme).toContain(`| ${screens.items.length} questions with pictures`)
+    expect(readme).toContain(`| ${form.items.length} questions where`)
+    expect(versionLink(VERSIONS[1], '/a?b=1#p=x')).toBe('https://nbhakta82.github.io/aria-survivorship/pr/29/#/a?b=1#p=x')
   })
 })

@@ -1,0 +1,25 @@
+name: answers
+
+# Replies to answers sent from the question form. Runs the approved version; the answers are only read as text.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: answers-${{ github.event.issue.number }}
+
+jobs:
+  reply:
+    if: startsWith(github.event.issue.title, '[review') || startsWith(github.event.issue.title, '[screens') || startsWith(github.event.issue.title, '[answers')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/answers.py --issue "$NUMBER"
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ github.token }}
+          TEAM_REPO: ${{ github.repository }}

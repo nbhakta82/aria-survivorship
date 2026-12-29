@@ -1,12 +1,31 @@
 # ARIA Guide: survivorship prototype
 
-A working prototype of the survivorship section for the [ARIA Guide](https://aria.stjude.org): late effects guidelines, survivorship by treatment plan, and a care plan generator.
+**New to working together on this? [Start here](https://nbhakta82.github.io/multiplayer-guide/):** a short video and plain answers. No programming needed.
 
-**For testing only. Not for clinical use.** The content was taken from published IGHG recommendations (July 2026) and ARIA guidelines, and has not been reviewed by ARIA panels.
+Survivorship pages for the [ARIA Guide](https://aria.stjude.org): late effects guidelines, survivorship by treatment plan, and a care plan generator.
 
-- **Try it:** https://nbhakta82.github.io/aria-survivorship/
-- **See who is working on what:** https://nbhakta82.github.io/aria-survivorship/#/team
-- **Clinical experts, please answer:** https://nbhakta82.github.io/aria-survivorship/#/review
+**A prototype for testing. Not for clinical use.** The content was taken from published IGHG recommendations (July 2026) and ARIA guidelines, and has not been reviewed by ARIA panels.
+
+## Open a version
+
+| Version | What it is | Open it |
+|---|---|---|
+| **Current version** | The approved screens | **[Open the current version](https://nbhakta82.github.io/aria-survivorship/)** |
+| **Recommended trial** | What is due this year comes first, one line about the patient, a bar with five places, the care plan form in three steps | **[Open the Recommended trial](https://nbhakta82.github.io/aria-survivorship/recommended/)** |
+| **Full trial** | Everything in the Recommended trial, plus a late effects table and three ready-made exports | **[Open the Full trial](https://nbhakta82.github.io/aria-survivorship/full/)** |
+
+All three use the same clinical content. The trials are for comparison; the clinicians have not tried them yet.
+
+## Answer our questions
+
+| If you are | What we ask | Open it |
+|---|---|---|
+| **A content or design (UI) expert** | 38 questions with pictures: which version to build on, and where it may differ from the ARIA Guide | **[Questions on screens and design](https://nbhakta82.github.io/aria-survivorship/#/review/screens)** |
+| **A clinical expert** | 40 questions where the guidelines leave a choice open | **[Questions on clinical content](https://nbhakta82.github.io/aria-survivorship/#/review)** |
+
+Answer as many as you like, then press **Send**. No account is needed. Your answers go to a private inbox that only the director of ARIA reads. You can also download them and email them.
+
+**Also:** [who is working on what](https://nbhakta82.github.io/aria-survivorship/#/team) | [how to comment or change something](docs/WORKING-TOGETHER.md)
 
 ## For the ARIA software engineer
 
@@ -36,6 +55,7 @@ A front-end module for the existing Vue 3 app. No back end, no new service, no s
 | See, build or test the proposed screen changes | [Proposals for the screens](docs/UI-PROPOSALS.md), [mock-ups](https://nbhakta82.github.io/aria-survivorship/proposals/) |
 | Know what nobody may change in passing | [Fixed rules](RULES.md) |
 | Understand versions, and go back | [Version control](docs/VERSION-CONTROL.md) |
+| See what has gone wrong before, and what stops it now | [Lessons](docs/LESSONS.md) |
 | Know the rules for AI agents | [AGENTS.md](AGENTS.md) |
 
 ## Run it on your computer

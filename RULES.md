@@ -29,7 +29,7 @@ Decided by the director of ARIA, 22 December 2026. When sources disagree, the fi
 ### R3. Only experts approve content
 
 - `"reviewed": true` stands only beside a record of who reviewed it, in which role, when, and where the answer is kept.
-- Content and the rules engine need the director's approval.
+- Content and the rules engine need the director's approval, or that of a publisher he trusts (the list is in `.github/team.json`). Everything else is published once the checks pass.
 
 ### R4. The look is ARIA's
 
@@ -65,9 +65,11 @@ If a change alters what the tool recommends for any of the reference patients, t
 
 Only the director of ARIA can. It is meant to be rare.
 
-1. The pull request shows which rule stops it and why.
-2. The director writes a **new comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`. One line for each rule.
+1. **Before the work starts**, his agent says which rule the request would break and why, and asks once. A colleague's agent says it needs the director.
+2. A yes is written as a **new comment on that pull request**, on a line of its own: `OVERRIDE R4: reason in a few words`, with the words of the yes. One line for each rule.
 3. The check runs again by itself and records who overrode what, and why. The comment stays as the record.
+
+For a change of look (R4) by a colleague, the director's **Approve** is enough: no line is needed.
 
 An override counts for that pull request only, and only for the version the director saw: if the files change afterwards, it must be written again. An edited comment does not count, because everybody with write access can edit a comment of the director and it keeps his name.
 
@@ -83,7 +85,7 @@ To change a rule itself, change this page and `.github/rules.json` in a pull req
 | R4 | `tests/rules.test.js`, `tools/rules.py` |
 | R5 | `tools/rules.py` counts the tests; the tests themselves |
 | R6 | `tools/rules.py` compares the identifiers |
-| R7, R8 | `tests/rules.test.js`, `e2e/security.mjs` |
+| R7, R8 | `tests/rules.test.js`, `e2e/security.mjs`; for R7 also `tools/rules.py` (kinds of file that may hold patient data) |
 | R9 | `tools/rules.py`, `CODEOWNERS`, the branch rules on GitHub |
 | R10 | `scripts/clinical-effect.mjs` |
 
