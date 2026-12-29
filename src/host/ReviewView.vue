@@ -9,8 +9,8 @@ import { computed, reactive, ref, watch } from 'vue'
 import { bundledContent as c } from '../survivorship/content/index.js'
 import clinical from './review-form.json'
 import { answered, asksFirst, blank, report, waiting } from './review.js'
+import { sendAnswers } from './send.js'
 
-const REPO = 'https://github.com/nbhakta82/aria-survivorship'
 const CLINICAL = {
   form: clinical,
   key: 'aria-survivorship-review-1',
@@ -62,7 +62,7 @@ function pick(item, n, on = true) {
 }
 const pictures = (item) => item.pictures || (item.ref ? [item.ref] : [])
 const suggested = (item, n) => [item.recommended].flat().includes(n)
-const extra = (item) => [...(item.type === 'multi' ? [{ n: 'none', text: 'None of these' }] : []), { n: 'other', text: 'Something else', note: 'Say what' }, { n: 'explain', text: 'Explain this one to me first', changes: 'This is not an answer. Send the form with this choice, and the explanation comes back to you the same way.' }]
+const extra = (item) => [...(item.type === 'multi' ? [{ n: 'none', text: 'None of these' }] : []), { n: 'other', text: 'Something else', note: 'Say what' }, { n: 'explain', text: 'Explain this one to me first', changes: 'This is not an answer. Send the form with this choice, and the explanation is sent to you.' }]
 const choices = (item) => [...item.options.map((o, n) => ({ ...o, n })), ...extra(item)]
 const state = (item) => (answered(item, answers[item.id]) ? ['Answered', 'text-bg-success'] : asksFirst(item, answers[item.id]) ? ['Explanation requested', 'text-bg-warning'] : waiting(item, answers[item.id]) ? ['A note is needed', 'text-bg-warning'] : ['Not answered', 'text-bg-light border'])
 const link = (to) => (!to ? null : to.path ? to.path : to.topic ? { name: 'surv-topic', params: { topic: to.topic }, query: to.section ? { section: to.section } : {} } : to.cancer ? { name: 'surv-disease', params: { cancer: to.cancer, planId: to.planId } } : { name: { generator: 'surv-generator', learn: 'surv-learn', site: 'host-site' }[to.page] || 'surv-landing', params: to.page === 'learn' ? { slug: 'what' } : {} })
@@ -74,8 +74,9 @@ async function goTo(id) {
 }
 
 const message = ref('')
+const sending = ref(false)
+const website = ref('') // a hidden field only robots fill in
 const text = () => report(form, person, answers, new Date(), set.heading)
-async function copy() { try { await navigator.clipboard.writeText(text()); return true } catch { return false } }
 function download() {
   const url = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' }))
   Object.assign(document.createElement('a'), { href: url, download: `${set.file}-${(person.name || 'answers').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.txt` }).click()
@@ -83,14 +84,11 @@ function download() {
   message.value = 'The file is in your downloads. Attach it to an email to Nickhill Bhakta, or to the person who invited you.'
 }
 async function send() {
-  const title = `${set.tag} ${person.name || 'Answers'}: ${done.value} of ${form.items.length} questions`
-  const address = (body) => `${REPO}/issues/new?${new URLSearchParams({ title, labels: set.label, body })}`
-  const full = address(text())
-  if (full.length < 7500) { window.open(full, '_blank', 'noopener'); message.value = 'GitHub has opened in a new tab. Press "Submit new issue" there, or nothing is sent.'; return }
-  const ok = await copy()
-  if (!ok) { message.value = 'Your answers are too long to pass on by themselves. Use "Download my answers" and attach the file on GitHub or to an email.'; return }
-  window.open(address('Please click here, delete this line, and paste (Ctrl+V, or Command+V on a Mac). Your answers have been copied.'), '_blank', 'noopener')
-  message.value = 'Your answers have been copied. Paste them into the box on GitHub, then press "Submit new issue".'
+  sending.value = true
+  message.value = ''
+  const out = await sendAnswers({ form: set.tag.slice(1, -1), name: person.name, role: person.role, text: text(), website: website.value })
+  message.value = out.message
+  sending.value = false
 }
 function startAgain() {
   if (!window.confirm('Delete all your answers on this computer?')) return
@@ -116,10 +114,10 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
         <li>Start with the <strong>{{ first.length }} questions that matter most</strong>. {{ set.firstWhy }}</li>
         <li>Choose one answer, or several where the question says so. Where a source supports one, it is marked <span class="s-tag aria-amg">Suggested</span>. Nothing is chosen for you: please decide yourself.</li>
         <li>Not sure what is meant? Open "More information and an example", or choose "Explain this one to me first".</li>
-        <li>At the end, send or download your answers. Your name, role and answers stay in this browser, so you can stop and come back; on a shared computer, press "Delete my answers" when you finish.</li>
+        <li>At the end, press Send (no account needed), or download your answers and email them. Your name, role and answers stay in this browser, so you can stop and come back; on a shared computer, press "Delete my answers" when you finish.</li>
       </ol>
       <p class="no-print"><button type="button" class="btn btn-link" @click="goTo(visible[0]?.id || form.items[0].id)">Go to the first question</button></p>
-      <p class="s-note mb-3">Do not write anything about a real patient. Answers sent through GitHub are public, with your name. To answer in private, download them and send them by email.</p>
+      <p class="s-note mb-3">Do not write anything about a real patient. Send passes your name, role and answers through a web service (Cloudflare) to a private inbox on GitHub that only the director of ARIA reads. If an answer changes the tool, your name may be recorded in this public project.</p>
       <div class="who no-print"><div><label class="form-label" for="r-name">Your name</label><input id="r-name" v-model="person.name" class="form-control" autocomplete="name"></div>
         <div><label class="form-label" for="r-role">Your role</label><select id="r-role" v-model="person.role" class="form-select"><option value="">Select</option><option v-for="r in ROLES" :key="r">{{ r }}</option></select></div></div>
       <details class="mt-3"><summary>Words used in the questions</summary><dl class="words"><template v-for="w in form.words" :key="w.term"><dt>{{ w.term }}</dt><dd>{{ w.meaning }}</dd></template></dl></details>
@@ -164,7 +162,8 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
       <p>You have answered {{ done }} of {{ form.items.length }}<template v-if="wishes">, and asked for an explanation of {{ wishes }}</template>. Unanswered questions are sent as "not answered"; that is fine.</p>
       <p v-if="incomplete.length" class="s-note warn">A note is still needed for <template v-for="(i, n) in incomplete" :key="i.id">{{ n ? ', ' : '' }}<button type="button" class="btn btn-link" @click="goTo(i.id)">question {{ i.number }}</button></template>.</p>
       <p v-if="!person.name || !person.role" class="s-note">Please fill in your name and role at the top of the page, so that we know whose answers these are.</p>
-      <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" :disabled="!ready" @click="download">Download my answers, to send by email</button><button type="button" class="btn btn-outline-primary" :disabled="!ready" @click="send">Send through GitHub (public)</button><button type="button" class="btn btn-link ms-auto" @click="startAgain">Delete my answers</button></div>
+      <input v-model="website" type="text" name="hp-check" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-primary" :disabled="!ready || sending" @click="send">{{ sending ? 'Sending…' : 'Send' }}</button><button type="button" class="btn btn-outline-primary" :disabled="!ready" @click="download">Download my answers, to send by email</button><button type="button" class="btn btn-link ms-auto" @click="startAgain">Delete my answers</button></div>
       <p role="status" class="mt-2 mb-0">{{ message }}</p>
       <p class="s-small s-muted mt-2 mb-0">Your answers do not change the tool by themselves. The director of ARIA reads all of them and decides, and each change says where it comes from.</p>
     </section>
