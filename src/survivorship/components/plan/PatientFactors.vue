@@ -1,17 +1,10 @@
 <script setup>
 import { computed, useId } from 'vue'
-import { ageIn, isGrowing, isPubertyComplete } from '../../engine/schedule.js'
+import { patientFactors } from './factors.js'
 const props = defineProps({ history: { type: Object, required: true }, year: { type: Number, required: true } })
 const emit = defineEmits(['update'])
 const uid = useId()
-const age = computed(() => ageIn(props.history, props.year))
-const list = computed(() => [
-  { id: 'growing', name: 'Still growing', value: isGrowing(props.history, props.year), show: age.value === null || age.value < 22 },
-  { id: 'puberty_complete', name: 'Puberty complete', value: isPubertyComplete(props.history, props.year), ask: true, show: age.value === null || (age.value >= 8 && age.value < 22) },
-  { id: 'pregnant', name: 'Pregnant', value: Boolean(props.history.mods[props.year]?.pregnant), show: props.history.sex === 'female' && (age.value ?? 20) >= 10 && (age.value ?? 20) <= 60 },
-  { id: 'planning_pregnancy', name: 'Planning pregnancy', value: Boolean(props.history.mods[props.year]?.planning_pregnancy), show: props.history.sex === 'female' && (age.value ?? 20) >= 16 && (age.value ?? 20) <= 60 },
-  { id: 'fertility_question', name: 'Asks about fertility', value: Boolean(props.history.mods[props.year]?.fertility_question), show: true }
-].filter((f) => f.show).map((f) => ({ ...f, asked: ['pregnant', 'planning_pregnancy', 'fertility_question'].includes(f.id) && props.history.mods[props.year]?.[f.id] === undefined })))
+const list = computed(() => patientFactors(props.history, props.year))
 const set = (id, v) => emit('update', (h) => { (h.mods[props.year] ||= {})[id] = v })
 </script>
 <template>

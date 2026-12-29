@@ -15,7 +15,14 @@
     <noscript>This prototype needs JavaScript.</noscript>
     <div id="app">
       <p style="margin: 0; padding: 1rem; background: #491367; color: #fff; font: 600 1rem Arial, sans-serif">ARIA Guide: Survivorship prototype</p>
-      <p style="padding: 0 1rem; font: 1rem Arial, sans-serif" role="status">Loading. This can take half a minute on a slow connection.</p>
+      <div style="max-width: 72rem; margin: 0 auto; padding: 1rem">
+        <p style="margin: 0 0 1rem; font: 1rem Arial, sans-serif" role="status">Loading. This can take half a minute on a slow connection.</p>
+        <div aria-hidden="true">
+          <div style="height: 3.5rem; margin-bottom: 1rem; border-radius: .25rem; background: #e9ecef"></div>
+          <div style="height: 2rem; width: 60%; margin-bottom: 1rem; border-radius: .25rem; background: #e9ecef"></div>
+          <div style="height: 10rem; border-radius: .25rem; background: #e9ecef"></div>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/host/main.js"></script>
   </body>

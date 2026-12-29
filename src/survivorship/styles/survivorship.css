@@ -9,7 +9,8 @@
  * Page titles (h1) and h2 have no size here: ARIA's own rule applies (2rem and 1.5rem from 1200px, smaller below, h2 1.4rem in print).
  */
 .ag-surv {
-  --s-primary: #712d91; --s-dark: #491367; --s-lilac: #e3d5e9; --s-lilac-soft: #f6f1f8; --s-link: #4871b7; --s-info: #4871b7; --s-info-soft: #dfe8f5;
+  /* Links are one shade darker than ARIA's #4871b7, which falls short of 4.5:1 on tinted panels: docs/UI-DEVIATIONS.md */
+  --s-primary: #712d91; --s-dark: #491367; --s-lilac: #e3d5e9; --s-lilac-soft: #f6f1f8; --s-link: #456db2; --s-info: #4871b7; --s-info-soft: #dfe8f5;
   --s-green: #3f6b1f; --s-green-soft: #e3eed9; --s-yellow: #fac013; --s-yellow-soft: #fef2cf; --s-red: #c12026; --s-red-soft: #f7dcdd; --s-orange: #ec7c35;
   --s-text: var(--bs-body-color, #000); --s-muted: #495057; --s-line: #ced4da; --s-panel: #fff; --s-slate: #495057;
   color: var(--s-text); padding-bottom: 3rem;
@@ -67,7 +68,7 @@
 .s-tab[aria-selected='true'], .s-tab[aria-current] { border-bottom-color: #712d91; }
 .s-steps { display: flex; background: #fff; border-radius: .25rem; box-shadow: 0 .2rem .4rem #00000026; margin: 1rem 0 1.5rem; } .s-steps button { position: relative; flex: 1 1 0; border: 0; border-right: 1px solid #712d9133; background: #fff; color: #712d91; font-weight: 600; padding: 1rem .75rem; min-height: 56px; } .s-steps button:first-child { border-radius: .25rem 0 0 .25rem; } .s-steps button:last-child { border-right: 0; border-radius: 0 .25rem .25rem 0; } .s-steps i { margin-right: .35rem; }
 @media (min-width: 1200px) { .s-steps button { flex: 1 1 auto; white-space: nowrap; } }
-.s-steps button[aria-selected='true'] { background: #e3d5e9; } .s-steps button[aria-selected='true']:not(:last-child)::after { content: ''; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); border: 11px solid transparent; border-left-color: #e3d5e9; border-right: 0; z-index: 2; } .s-steps button[aria-selected='true']:not(:first-child)::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); border: 11px solid transparent; border-left-color: #fff; border-right: 0; }
+.s-steps button[aria-selected='true'], .s-steps button[aria-current='step'] { background: #e3d5e9; } .s-steps button:is([aria-selected='true'], [aria-current='step']):not(:last-child)::after { content: ''; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); border: 11px solid transparent; border-left-color: #e3d5e9; border-right: 0; z-index: 2; } .s-steps button:is([aria-selected='true'], [aria-current='step']):not(:first-child)::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); border: 11px solid transparent; border-left-color: #fff; border-right: 0; }
 @media (max-width: 767.98px) { .s-steps { flex-wrap: wrap; } .s-steps button { flex: 1 1 45%; min-height: 44px; padding: .6rem .5rem; border-bottom: 1px solid #712d9133; } .s-steps button::before, .s-steps button::after { display: none; } }
 
 .s-tag { display: inline-block; font-size: .8rem; font-weight: 600; padding: .1rem .45rem; border-radius: .25rem; border: 1px solid; white-space: nowrap; vertical-align: middle; }
@@ -99,8 +100,25 @@
   .s-stack th, .s-stack td { border: 0; padding: .3rem .65rem; } .s-stack tr > :first-child { padding-top: .6rem; } .s-stack tr > :last-child { padding-bottom: .6rem; }
   .s-stack td[data-label]::before { content: attr(data-label) ': '; font-weight: 600; color: var(--s-muted); }
 }
+/* A button that looks like a fold-out, with the words ARIA uses on its own cards */
+.ag-surv .s-toggle { background: #fff; border: 1px solid var(--s-primary); border-radius: .25rem; color: var(--s-primary); font-weight: 600; padding: .3rem .7rem; min-height: 36px; }
+.ag-surv .s-toggle[aria-expanded='true'] { background: var(--s-lilac); }
+.ag-surv .s-fold > summary { font-weight: 600; cursor: pointer; min-height: 28px; }
+.ag-surv .s-chip { display: inline-flex; align-items: center; gap: .4rem; background: var(--s-lilac); color: var(--s-dark); border: 1px solid #b896c8; border-radius: 1rem; padding: .15rem .75rem; font-weight: 600; font-size: .9rem; min-height: 32px; }
+/* Phones and fingers: buttons, dropdowns, tabs and fold-out headings are at least 44px high */
+@media (max-width: 575.98px), (pointer: coarse) {
+  .ag-surv .btn:not(.btn-link):not(.btn-close), .ag-surv .form-select, .ag-surv .form-control, .ag-surv summary, .ag-surv .s-toggle, .ag-surv .s-chip, .ag-surv .s-pick, .ag-surv .s-yesno button, .ag-surv .s-tab, .ag-surv .s-steps button { min-height: 44px; }
+  .ag-surv summary:not(.d-flex) { padding-block: .6rem; }
+  .ag-surv .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; padding-left: 0; }
+  .ag-surv .form-check .form-check-input { margin: 0; flex: none; }
+  .ag-surv .form-check .form-check-label { padding: .6rem 0; }
+  .ag-surv .s-tap, .ag-surv button.key, .ag-surv .s-fold > summary { min-height: 44px; }
+  .ag-surv .s-tap { display: inline-flex; align-items: center; }
+}
+/* On the plan page the panel stays below the patient line */
+@media (min-width: 992px) { .ag-surv #topic-detail.s-sticky { top: 3.75rem; max-height: calc(100vh - 4.5rem); } }
 /* Fingers: larger targets, and 16px text so that an iPhone does not zoom in on a field */
-@media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } }
+@media (pointer: coarse) { .ag-surv .form-control-sm, .ag-surv .form-select-sm { font-size: 1rem; min-height: 44px; } .ag-surv .btn-sm { min-height: 44px; } .ag-surv .btn-link, .ag-surv .s-list a, .ag-surv .s-menu a, .ag-surv .s-crumbs a { display: inline-block; padding-block: .3rem; } .ag-surv .s-crumbs li { display: flex; align-items: center; } }
 /* Paper gets the whole width, folded parts open, and no narrow column */
 @media print { .ag-surv.container { max-width: none; width: 100%; } .ag-surv details::details-content { content-visibility: visible; display: block; } .ag-surv table th.now { color: #000 !important; border-bottom: 3px solid #000; }
   .ag-surv .s-side { grid-template-columns: minmax(0, 1fr); } .ag-surv .s-scroll { overflow: visible; }

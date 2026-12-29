@@ -2,6 +2,7 @@ import './styles/survivorship.css'
 import { bundledContent, buildContent } from './content/index.js'
 import { SURVIVORSHIP } from './context.js'
 import { readSite } from './engine/site.js'
+import { isLoadError, watchRoutes } from './route-state.js'
 
 const page = (name, title, path, load, meta = {}) => ({ name, path, component: load, meta: { survivorship: true, requiresAuth: true, title, ...meta } })
 
@@ -10,7 +11,7 @@ const page = (name, title, path, load, meta = {}) => ({ name, path, component: l
  * nothing. Load the new version and continue to the page the user asked for; the plan is in its address.
  */
 export function reloadIfOutdated(error, to, _from, page = window) {
-  if (!/dynamically imported module|importing a module script|module script failed|preload CSS/i.test(error?.message || '')) return
+  if (!isLoadError(error)) return
   const key = 'survivorship-reloaded'
   let last = 0
   try { last = Number(page.sessionStorage.getItem(key)); page.sessionStorage.setItem(key, String(Date.now())) } catch { /* storage is off */ }
@@ -56,7 +57,7 @@ export function createSurvivorship(options = {}) {
       app.provide(SURVIVORSHIP, context)
       // Scrolling over a number field that has the focus would change the year in it
       globalThis.document?.addEventListener('wheel', (e) => { if (e.target === document.activeElement && e.target.matches?.('.ag-surv input[type=number]')) e.target.blur() }, { passive: true })
-      app.config.globalProperties.$router?.onError(reloadIfOutdated)
+      watchRoutes(app.config.globalProperties.$router, reloadIfOutdated)
     }
   }
 }
