@@ -25,7 +25,7 @@ PAUSE, TRIES = 15, 60  # seconds between looks at GitHub's checks, and how often
 ME = "python3 tools/work.py"
 SAFE_BRANCH = re.compile(r"work/(?!.*\.\.)[A-Za-z0-9._/-]+")
 # Files that may hold passwords or patient data; the repository is public.
-RISKY_FILE = re.compile(r"(^|/)(\.env(\..*)?|id_rsa[^/]*)$|\.(pem|key|p12|xlsx?|xlsm|csv)$", re.I)
+RISKY_FILE = re.compile(r"(^|/)(\.env(\..*)?|id_rsa[^/]*)$|\.(pem|key|p12|xlsx?|xlsm|csv|sav|dta|sas7bdat|rds)$", re.I)
 
 
 class Stop(Exception):

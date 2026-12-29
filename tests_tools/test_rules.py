@@ -48,6 +48,37 @@ class Rules(Scratch):
         self.assertEqual(self.broken("AGENTS.md", "x <!-- fixed: R9 -->never<!-- /fixed -->", "y <!-- fixed: R9 -->never<!-- /fixed -->"), [])
         self.assertEqual(self.broken("package.json", '{"dependencies":{"vue":"3.5.47"}}', '{"dependencies":{"vue":"3.6.0"}}'), ["R8"])
 
+    def test_a_new_content_file_cannot_arrive_already_reviewed(self):
+        path = "src/survivorship/content/late-effects/new.json"
+        self.assertEqual(self.broken(path, None, '{"reviewed": true}'), ["R3"])
+        self.assertEqual(self.broken(path, None, '{"reviewed": false}'), [])
+
+    def test_files_that_may_hold_patient_data_are_stopped(self):
+        for path in ("data/patients.xlsx", "x.csv", ".env", "study.dta", "a/b.sas7bdat", "study.SAV", "study.rds"):
+            self.assertEqual(self.broken(path, None, ""), ["R7"], path)
+            self.assertEqual(self.broken(path, "a", "b"), ["R7"], path)
+            self.assertEqual(self.broken(path, "a", None), [], path)
+        for path in ("data/patients.json", "docs/notes.md"):
+            self.assertEqual(self.broken(path, None, "a"), [], path)
+
+    def test_the_tool_tests_are_protected_too(self):
+        path = "tests_tools/test_x.py"
+        before = "def test_a(self):\n    assert x\n    self.assertEqual(y, 1)\n"
+        for now in (before.replace("assert x", "pass"), before.replace("self.assertEqual(y, 1)", "pass"), before.replace("def test_a", "def a"), None):
+            self.assertEqual(self.broken(path, before, now), ["R5"], now)
+        # The markers are split so that these examples are not counted as switched-off tests of this file
+        skip = "sk" + "ip"
+        for now in (f'@unittest.{skip}("later")\n' + before, before + f'    self.{skip}Test("later")\n'):
+            self.assertEqual(self.broken(path, before, now), ["R5"], now)
+        self.assertEqual(self.broken(path, before, before + "def test_b(self):\n    self.assertTrue(z)\n"), [])
+        team = "test('a', () => { assert.equal(a, 1); assert.deepEqual(b, c); });"
+        self.assertEqual(self.broken("tests_tools/test_team.mjs", team, team.replace("assert.equal(a, 1);", "")), ["R5"])
+
+    def test_the_python_patterns_do_not_make_up_for_a_lost_javascript_check(self):
+        self.assertEqual(self.broken("tests/engine.test.js", "expect(a)", "// assert\n"), ["R5"])
+        only = "on" + "ly"
+        self.assertEqual(self.broken("tests/engine.test.js", "list.sk" + "ip(1)", f"it.{only}('a')"), ["R5"])
+
     def test_only_the_director_approves_a_proposal(self):
         page = lambda state: f"## Status\n\n| # | Proposal | Section | Status | Mock-up |\n|---|---|---|---|---|\n| 1 | Due first | `care-plan` | {state} | None |\n\n## How\n"
         path = "docs/UI-PROPOSALS.md"

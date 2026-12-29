@@ -11,6 +11,6 @@
     "comment": "Files whose 'id' values are permanent, and where they stand",
     "files": ["src/survivorship/content/late-effects/*.json", "src/survivorship/content/regimens/*.json", "src/survivorship/content/tests.json", "src/survivorship/content/exposures.json", "src/survivorship/content/diagnoses.json", "src/survivorship/content/providers.json", "src/survivorship/content/strata.json"]
   },
-  "tests": ["tests/*.test.js", "e2e/*.mjs"],
+  "tests": ["tests/*.test.js", "e2e/*.mjs", "tests_tools/**"],
   "libraries": ["vue", "vue-router", "pinia", "bootstrap"]
 }
