@@ -123,6 +123,7 @@ Each row was checked against the 6.3.0 bundle. `tests/integration.test.js` runs 
 | Browser storage | Some stores are kept with `pinia-plugin-persistedstate` | Nothing. The module's store has `persist: false`, because it holds treatment history |
 | Bare HTML tags | ARIA styles `section`, `article`, `p`, `ol li` and `input.form-control` everywhere | Nothing. The prototype carries the same rules, and the module was compared element by element under ARIA's own stylesheet |
 | Dialogs | Bootstrap modals | Nothing. The module uses the browser's own `<dialog>` and does not need Bootstrap's JavaScript |
+| Router | One error handler for pages that cannot be loaded | Nothing. `app.use(survivorship)` also adds `beforeEach`, `afterEach` and `onError` to ARIA's router, to say "Loading" or "could not be loaded" on the module's own pages |
 | Print and Export menu | Prints the page | Works. The care plan also has its own PDF export |
 | Releases | Content documents are versioned under `/r6.3.0/` and kept with Dexie | Optional: serve the files in `content/` as documents and pass them as `content`. Then also remove the bundled content from `index.js`, or it is still downloaded |
 

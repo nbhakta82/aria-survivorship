@@ -1,2 +1,2 @@
 /* Which of the screen versions in versions.js this build is. */
-export const VERSION = 'current'
+export const VERSION = 'full'

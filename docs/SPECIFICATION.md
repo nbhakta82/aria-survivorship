@@ -44,7 +44,7 @@ All have `meta.survivorship = true`, `meta.requiresAuth = true` and a `meta.titl
 |---|---|---|
 | `surv-landing` | `/care-book/survivorship` | |
 | `surv-learn` | `/care-book/survivorship/learn/:slug` | |
-| `surv-late-effects` | `/care-book/survivorship/late-effects` | `f`: chosen filters, separated by commas |
+| `surv-late-effects` | `/care-book/survivorship/late-effects` | `f`: chosen filters, separated by commas; `q`: search word; `system`: one organ system |
 | `surv-topic` | `/care-book/survivorship/late-effects/:topic` | `section` |
 | `surv-regimens` | `/care-book/survivorship/regimens` | |
 | `surv-plan-intro` | `/care-book/survivorship/care-plan` | |
@@ -57,9 +57,9 @@ A `planId` that the module does not know shows a message and a list to choose fr
 
 ## 4. State
 
-One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link, and keeps it while the site is open: the generator says so when it still holds an earlier patient's answers, with a button to clear them (not on arriving from a disease page, whose doses are carried over). Unticking "No chemotherapy" (or surgery, radiation, other history) gives back what was entered. Another plan's link in the same window starts with fresh tabs: no filter, sort or open row carried over. The care plan page has no other state: everything it shows comes from its address, so reload, back and bookmarks work.
+One Pinia store, `survivorshipHistory`, with `persist: false`. It holds the history being edited until it is turned into a link, and keeps it while the site is open: the generator says so when it still holds an earlier patient's answers, with a button to clear them (not on arriving from a disease page, whose doses are carried over). Unticking "No chemotherapy" (or surgery, radiation, other history) gives back what was entered. Another plan's link in the same window starts with fresh tabs: no filter, sort or open row carried over. Everything the care plan shows comes from its address, so reload, back and bookmarks work. The link of the plan last opened is also held in memory, so that the person can return to it; a reload forgets it.
 
-`sessionStorage` is used in one case only: if a page's file cannot be loaded, usually because a new version was published while the page was open. The key `survivorship-reloaded` then holds the time of the last reload, to prevent a loop. This handler listens to the whole router, so it also reloads when a file of one of ARIA's own pages is missing.
+`sessionStorage` is used in one case only: if a page's file cannot be loaded, usually because a new version was published while the page was open. The key `survivorship-reloaded` then holds the time of the last reload, to prevent a loop. This handler listens to the whole router, so it also reloads when a file of one of ARIA's own pages is missing. Without a connection nothing is reloaded: the page stays and says so.
 
 ## 5. Treatment history
 
@@ -213,7 +213,8 @@ Sent through the option `track(category, label)`. No patient detail is ever pass
 |---|---|
 | Damaged, cut or too long plan link | A message, and a box to paste the link again |
 | Answers missing in the generator | Listed beside the button, each with a link to its question |
-| A file of the module cannot be loaded | One reload; if that fails, a message. Nothing is lost, because the plan is in the address |
+| A file of the module cannot be loaded | Offline: a message with "Try again". Otherwise one reload; if that fails, a message. Nothing is lost, because the plan is in the address |
+| A page takes more than a moment to arrive | "Loading the page." |
 | PDF cannot be made | A message; the error is written to the browser console. It holds no patient data |
 | Unknown plan ID | A message and a list; no doses |
 | A "last done" year that cannot be one | Refused with a message; the saved year stays |
@@ -238,7 +239,7 @@ A plan is calculated in the browser each time an answer changes.
 
 ## 11. Layout and accessibility
 
-- Screen widths follow ARIA: 576, 768, 992, 1200 and 1400 px. The side menu stands beside the content from 576 px (30%) and takes 25% from 992 px. Pages fit from 320 px. Paper gets the whole width, folded parts are printed open, and on the trial website every printed page says "Prototype for testing. Not for clinical use." (the line at the foot of each page needs Chrome or Edge 131 or later; other browsers print it once; the warning belongs to the trial site, not to the module). The mouse wheel does not change a year field. The page behind a window does not scroll. The plan's tabs take the arrow keys, Home and End.
+- Screen widths follow ARIA: 576, 768, 992, 1200 and 1400 px. Where there is a side menu, it stands beside the content from 576 px (30%) and takes 25% from 992 px; the disease page has its choices across the top instead. Pages fit from 320 px. Paper gets the whole width, folded parts are printed open, and on the trial website every printed page says "Prototype for testing. Not for clinical use." (the line at the foot of each page needs Chrome or Edge 131 or later; other browsers print it once; the warning belongs to the trial site, not to the module). The mouse wheel does not change a year field. The page behind a window does not scroll. The plan's tabs take the arrow keys, Home and End. A care plan keeps one line about the patient fixed at the top while scrolling. Differences from ARIA's look: [UI-DEVIATIONS.md](UI-DEVIATIONS.md).
 - The module's own classes begin with `s-`, `is-`, `tone-`, `cell-` or `ag-surv`. Bootstrap's and ARIA's classes are changed only inside `.ag-surv`. **The module's own classes are not limited to `.ag-surv`**; none of them exists in ARIA 6.3.0 (compared on 22 December 2026), so check this again when ARIA adds classes. The module inherits its font from ARIA (St. Jude Sans); the stand-in site loads its own copies of the same font from `public/fonts/` (licensed to St. Jude, see [THIRD-PARTY-NOTICES](../THIRD-PARTY-NOTICES.md)), with adjusted Open Sans as the fallback. It also inherits the size of page titles (h1) and h2: ARIA's own rules, 2rem and 1.5rem from 1200 px and smaller below. All other text uses 1.6, 1.2, 1, .9 or .8rem in weights 400, 600 or 800.
 - Accessibility: WCAG 2.2 level AA is the aim. Results, and four things ARIA must supply, are in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 

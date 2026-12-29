@@ -48,13 +48,13 @@ npm run check        # content check, unit tests, site build, library build
 
 | Feature | Route name | What the user does |
 |---|---|---|
-| Landing page | `surv-landing` | Chooses a tool |
+| Landing page | `surv-landing` | Makes or opens a care plan, looks up a late effect, or goes to a cancer or a learning page |
 | Learn | `surv-learn` | Reads what survivorship care is, why and for whom |
 | Late effects | `surv-late-effects`, `surv-topic` | Finds a late effect by treatment, reads risk groups, surveillance, actions and sources. 19 topics, and 9 more listed as pending |
 | Survivorship by cancer | `surv-regimens`, `surv-disease` | Picks stratum, subtype and ARIA plan; sees total doses, expected risks and tests. 256 treatments, 7 cancers |
 | Care plan generator | `surv-plan-intro`, `surv-generator` | Enters a treatment history, or fills it from an ARIA plan. Risks update while typing |
-| Care plan | `surv-plan` | Works through this year's visit, a lifetime overview and the risks. Can change stratum, coordinator, dates done and shared decisions |
-| Export | in `surv-plan` | Downloads a fillable PDF with a QR code, or copies a link |
+| Care plan | `surv-plan` | Sees first what is due this year, then the rest of the visit, a lifetime overview and the risks. Can change stratum, coordinator, dates done and shared decisions |
+| Export | in `surv-plan` | Downloads a fillable PDF with a QR code (three ready-made sets, or chosen pages), or copies a link |
 | Tools and resources | `surv-resources` | Uses the anthracycline dose calculator and links |
 
 ## 3. How it works
@@ -143,12 +143,12 @@ If the name of a store or of a field in a store differs, change it in `src/survi
 | `pdf-lib` had its last release in 2021 | No known vulnerability today, but fixes may not come | Keep it isolated in `pdf/`; watch advisories |
 | Text is in English and written in the components and content files | Cannot be translated by configuration | Extract texts when ARIA adds languages |
 | The PDF font covers Western European characters only | Other scripts typed into the form fields may not display | Embed a wider font when translation starts |
-| ARIA's link blue `#4871b7` on tinted backgrounds has a contrast of about 4.4:1; WCAG AA asks for 4.5:1 | Fails one accessibility rule | [ACCESSIBILITY.md](ACCESSIBILITY.md): one color in ARIA's theme |
+| ARIA's link blue `#4871b7` on tinted backgrounds has a contrast of about 4.4:1; WCAG AA asks for 4.5:1 | The module's links are one shade darker; ARIA's own are unchanged | [ACCESSIBILITY.md](ACCESSIBILITY.md): one color in ARIA's theme |
 | No type definitions | Less help in the editor | The formats are in SPECIFICATION.md |
 | Tested in browser engines, not on physical phones, and not in Microsoft Edge | Unknown | Include both in the acceptance test |
 | 22 of ARIA's plan IDs are not linked, and no IDs are known for acute lymphoblastic leukemia | Those plans open a page that asks which treatment was given | [INTEGRATION.md, step 4](INTEGRATION.md#4-connect-the-places-in-the-table-below) |
 | `estimateExposures` option | Reserved; does nothing yet | Ignore |
-| "Country of treatment" field | Kept in the plan, not used by any rule | Ignore |
+| Country of treatment | Not asked; a plan link can hold it, and no rule uses it | Ignore |
 
 ## 9. Working with this repository after the handoff
 

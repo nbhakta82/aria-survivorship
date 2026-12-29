@@ -196,9 +196,12 @@ describe('inside ARIA', () => {
   test('a "last done" year that cannot be one is refused and keeps the saved year', async () => {
     const history = { ...emptyHistory(), sex: 'female', yob: 2007, diagnosis: 'HOD', yod: 2019, eot: 2020, chemo: { status: 'yes', agents: { doxorubicin: { dose: 300 } } }, rt: { status: 'no', sites: [], end: null }, lastDone: { echo: 2024 } }
     const { router } = await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}`, query: { tab: 'overview' } })
-    await vi.waitFor(() => expect(document.querySelector('td.who')).toBeTruthy(), { timeout: 15000 })
+    await vi.waitFor(() => expect(document.querySelector('[data-test=echo] button.name')).toBeTruthy(), { timeout: 15000 })
+    document.querySelector('[data-test=echo] button.name').click()
+    await settle()
     const link = router.currentRoute.value.fullPath
-    const field = [...document.querySelectorAll('td.who input')].find((i) => i.value === '2024')
+    const field = document.querySelector('#last-echo')
+    expect(field.value).toBe('2024')
     field.value = '2099'; field.dispatchEvent(new Event('change'))
     await settle()
     expect(router.currentRoute.value.fullPath).toBe(link)
@@ -220,6 +223,16 @@ describe('inside ARIA', () => {
     document.querySelector('#chemo-none').click()
     await settle()
     expect(doses()).toBe(before)
+  })
+
+  test('"Answer now" opens the step of the form that holds the missing answer and names it', async () => {
+    const history = { ...emptyHistory(), sex: 'female', yob: 2012, diagnosis: 'HOD', yod: 2020, eot: 2021, chemo: { status: 'yes', agents: { doxorubicin: { dose: 200 } } }, rt: { status: 'no', sites: [], end: null }, surgery: { status: 'no', items: {} }, hct: { status: 'unknown', type: null }, conditions: { status: 'no', items: {} } }
+    await start({ name: 'surv-plan', hash: `#p=${encodePlan(history)}` })
+    await vi.waitFor(() => expect([...document.querySelectorAll('a')].some((a) => a.textContent.trim() === 'Answer now')).toBe(true), { timeout: 15000 })
+    ;[...document.querySelectorAll('a')].find((a) => a.textContent.trim() === 'Answer now').click()
+    await vi.waitFor(() => expect(document.body.textContent).toContain('The plan is waiting for'), { timeout: 15000 })
+    expect(document.querySelector('[data-step=treatment]').style.display).not.toBe('none')
+    expect(document.querySelector('[data-step=patient]').style.display).toBe('none')
   })
 
   test('a page left open during an update loads the new version and goes on, once', () => {

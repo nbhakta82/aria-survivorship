@@ -3,6 +3,7 @@ import { computed, useId } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AnthracyclineCalculator from '../components/AnthracyclineCalculator.vue'
 import AppCrumbs from '../components/AppCrumbs.vue'
+import ModuleNav from '../components/ModuleNav.vue'
 import BasisTag from '../components/BasisTag.vue'
 import CommentLink from '../components/CommentLink.vue'
 import DoseTable from '../components/DoseTable.vue'
@@ -160,6 +161,7 @@ const pdfLink = computed(() => `${topic.value.source.pdf}${topic.value.source.pa
 
 <template>
   <div class="ag-surv container">
+    <ModuleNav />
     <h1 :class="{ 's-topic': topic }">{{ name }}</h1><span v-if="topic" class="badge" style="background:#4b7a2b">{{ topic.source.org }} {{ topic.source.year }}</span>
     <AppCrumbs :trail="[{ label: 'Late effects', to: { name: 'surv-late-effects' } }]" :current="name" />
     <p v-if="planOpen" class="no-print">

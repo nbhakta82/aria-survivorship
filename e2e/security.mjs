@@ -35,6 +35,7 @@ for (const [name, path] of Object.entries(PAGES)) {
   const page = await open(path)
   if (name === 'plan: visit') {
     await page.getByRole('button', { name: 'Export or print' }).first().click()
+    await page.getByRole('button', { name: 'Choose the pages' }).click()
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download PDF' }).click()])
     ok('the PDF is made in the browser under the strict policy', Boolean(await file.path()))
     const kept = await page.evaluate(async () => [localStorage.length, sessionStorage.length, document.cookie.length, (await indexedDB.databases()).length])
