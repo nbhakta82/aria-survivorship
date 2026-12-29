@@ -3,8 +3,11 @@ import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import HostMenu from './HostMenu.vue'
 import { MENU, diseaseName, isDisease } from './diseases'
+import { VERSION, VERSIONS, versionLink } from './versions'
 
 const route = useRoute()
+const here = VERSIONS.find((v) => v.id === VERSION)
+const others = VERSIONS.filter((v) => v.id !== VERSION)
 const base = import.meta.env.BASE_URL
 
 const topLinks = [
@@ -67,8 +70,11 @@ function print() {
   <header class="ag-header d-print-none">
     <div class="ag-notice">
       <p class="container">
-        <span class="ag-notice__pill">New</span>
-        <strong>Prototype for testing. Not for clinical use.</strong>
+        <span class="ag-notice__pill d-none d-sm-inline-block">{{ here.id === 'current' ? 'New' : 'Trial' }}</span>
+        <strong>Prototype<span class="d-none d-sm-inline"> for testing</span>. Not for clinical use.</strong>
+        <span class="ag-notice__version"><span class="d-none d-sm-inline">You are on the </span><strong>{{ here.name }}</strong>.
+          <span v-if="!['host-review', 'host-screens'].includes(route.name)" class="d-block d-md-inline"><span class="d-none d-sm-inline">This page in</span><span class="d-sm-none">See also</span>: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
+        </span>
       </p>
     </div>
 
@@ -203,6 +209,19 @@ function print() {
   padding-block: 0.5rem;
   font-size: 0.9rem;
   text-align: center;
+}
+.ag-notice__version {
+  display: inline-block;
+  margin-left: 0.75rem;
+}
+@media (max-width: 575.98px) {
+  .ag-notice p { padding-block: 0.25rem; font-size: 0.8rem; line-height: 1.35; }
+  .ag-notice__version { margin-left: 0.25rem; }
+}
+.ag-notice__version a {
+  color: #491367;
+  font-weight: 600;
+  text-decoration: underline;
 }
 .ag-notice__pill {
   display: inline-block;

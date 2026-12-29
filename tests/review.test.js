@@ -7,6 +7,7 @@ import form from '../src/host/review-form.json'
 import screens from '../src/host/screens-form.json'
 import ScreensReviewView from '../src/host/ScreensReviewView.vue'
 import { answered, blank, complete, report, waiting } from '../src/host/review.js'
+import { VERSION, VERSIONS, versionLink } from '../src/host/versions.js'
 import { createSurvivorship } from '../src/survivorship/index.js'
 
 const { routes, content } = createSurvivorship()
@@ -126,5 +127,19 @@ describe('the questions on the screens', () => {
     expect(localStorage.getItem('aria-survivorship-review-1')).toBeNull()
     page.unmount()
     vi.unstubAllGlobals()
+  })
+})
+
+describe('the three versions', () => {
+  test('each has a permanent address that goes where the site links, and the front page names it with the right counts', () => {
+    const readme = readFileSync('README.md', 'utf8')
+    for (const v of VERSIONS.filter((x) => x.at)) {
+      expect(readFileSync(`public/${v.id}/index.html`, 'utf8')).toContain(`url=../${v.at}`)
+      expect(readme).toContain(`/aria-survivorship/${v.id}/`)
+    }
+    expect(VERSIONS.map((v) => v.id)).toContain(VERSION)
+    expect(readme).toContain(`| ${screens.items.length} questions with pictures`)
+    expect(readme).toContain(`| ${form.items.length} questions where`)
+    expect(versionLink(VERSIONS[1], '/a?b=1#p=x')).toBe('https://nbhakta82.github.io/aria-survivorship/pr/29/#/a?b=1#p=x')
   })
 })

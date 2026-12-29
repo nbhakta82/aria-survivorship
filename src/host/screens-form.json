@@ -5,8 +5,8 @@
       "meaning": "The website of the ARIA program, where this survivorship section would sit. It sets how screens should look."
     },
     {
-      "term": "Live version and trial versions",
-      "meaning": "The live version is what the survivorship site shows today. Two trial versions try out new screens: Recommended, and Full (Recommended plus a late effects table and three ready-made exports)."
+      "term": "Current version and trial versions",
+      "meaning": "The current version is what the survivorship site shows today. Two trial versions try out new screens: Recommended, and Full (Recommended plus a late effects table and three ready-made exports)."
     },
     {
       "term": "Stratum",
@@ -40,7 +40,7 @@
     },
     {
       "what": "The trial versions are for comparison only.",
-      "why": "Nothing from them goes into the live version unless the director decides so.",
+      "why": "Nothing from them goes into the current version unless the director decides so.",
       "covers": []
     }
   ],
@@ -63,12 +63,12 @@
       "area": "Start here",
       "title": "Which screens should we build on?",
       "matters": true,
-      "now": "There are three versions: the live one, and two trials with new screens. Open each and try the example care plan.",
+      "now": "There are three versions: the current one, and two trials with new screens. Open each and try the example care plan.",
       "ask": "Which should the survivorship section be built on?",
       "same": "The guideline content and the advice for a patient are the same in all three.",
       "options": [
         {
-          "text": "The live version",
+          "text": "The current version",
           "changes": "No new screens. Faults are still fixed."
         },
         {
@@ -87,13 +87,13 @@
       ],
       "recommended": null,
       "why": "No clinician has tried the trial versions, so we have nothing to suggest yet. Your answers are how we find out.",
-      "more": "The pictures show the example patient: the live version first, then the trial, on a desktop and then on a phone. The trial screens were built from ten written proposals, each naming the standard behind it.",
-      "example": "On the live version a clinician scrolls past other cards to find the first test due. On the trials it is on the first screen of a desktop and of a tall phone.",
+      "more": "The pictures show the example patient: the current version first, then the trial, on a desktop and then on a phone. The trial screens were built from ten written proposals, each naming the standard behind it.",
+      "example": "On the current version a clinician scrolls past other cards to find the first test due. On the trials it is on the first screen of a desktop and of a tall phone.",
       "detail": "Proposals: docs/UI-PROPOSALS.md. Trials: draft pull requests 29 and 30.",
       "linked": [],
       "links": [
         {
-          "label": "Live version",
+          "label": "Current version",
           "url": "https://nbhakta82.github.io/aria-survivorship/#/care-book/survivorship/care-plan"
         },
         {
@@ -110,6 +110,12 @@
         "V-02",
         "V-03",
         "V-04"
+      ],
+      "captions": [
+        "Current version, computer",
+        "Recommended and Full trials, computer",
+        "Current version, phone",
+        "Recommended and Full trials, phone"
       ],
       "covers": []
     },
@@ -419,7 +425,7 @@
       "id": "live-01",
       "ref": "LIVE-01",
       "number": 11,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Underlined, bold links",
       "matters": true,
       "now": "Links in the survivorship pages are underlined and bold. ARIA's links are neither.",
@@ -457,7 +463,7 @@
       "id": "live-02",
       "ref": "LIVE-02",
       "number": 12,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Less space inside cards",
       "matters": false,
       "now": "Cards have less space inside than ARIA's, with rounded corners and a shadow.",
@@ -476,7 +482,7 @@
       "id": "live-03",
       "ref": "LIVE-03",
       "number": 13,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Coloured tables with smaller text",
       "matters": false,
       "now": "Tables use slightly smaller text, pale green headings and purple bands for organ systems. ARIA's tables are white with grey lines.",
@@ -495,7 +501,7 @@
       "id": "live-04",
       "ref": "LIVE-04",
       "number": 14,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Status labels, stratum dots and source tags",
       "matters": false,
       "now": "Tests on a plan carry a status such as \"Due\" or \"Needs more history\". Some also show dots for the resource level and a tag for the source of the advice. ARIA has no patient plan to copy.",
@@ -530,7 +536,7 @@
       "id": "live-05",
       "ref": "LIVE-05",
       "number": 15,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Landing page with icon cards",
       "matters": false,
       "now": "The survivorship landing page has lilac bands and purple-topped cards with round icons. ARIA uses compact lists of links in one panel.",
@@ -549,7 +555,7 @@
       "id": "live-06",
       "ref": "LIVE-06",
       "number": 16,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Steps in two columns on phones",
       "matters": false,
       "now": "On phones, the steps of a disease or late effect page show as a labelled grid of two columns. ARIA shows one row of icons.",
@@ -569,7 +575,7 @@
       "id": "live-07",
       "ref": "LIVE-07",
       "number": 17,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Dark side panel above the content on phones",
       "matters": false,
       "now": "On phones the dark side panel moves above the content. In ARIA the side menu stays beside it.",
@@ -588,7 +594,7 @@
       "id": "live-08",
       "ref": "LIVE-08",
       "number": 18,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Side boxes that scroll on their own",
       "matters": false,
       "now": "On wide screens the box beside the form, and beside the late effects of a disease, has its own scroll bar. ARIA has no such box.",
@@ -607,7 +613,7 @@
       "id": "live-09",
       "ref": "LIVE-09",
       "number": 19,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Export window: link and QR code",
       "matters": false,
       "now": "The export window gives a link to the plan and a QR code. ARIA has no such window.",
@@ -641,7 +647,7 @@
       "id": "live-14",
       "ref": "LIVE-14",
       "number": 20,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Tables turned into cards on phones",
       "matters": false,
       "now": "On phones, some tables turn into stacked cards, each value with its heading. ARIA's tables scroll sideways.",
@@ -661,7 +667,7 @@
       "id": "live-15",
       "ref": "LIVE-15",
       "number": 21,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Triangles on sections that open",
       "matters": false,
       "now": "Sections that open and close show the browser's triangle. ARIA shows + and -.",
@@ -680,7 +686,7 @@
       "id": "live-16",
       "ref": "LIVE-16",
       "number": 22,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "A timeline of the years after treatment",
       "matters": false,
       "now": "The learning page draws the years after treatment as a numbered timeline. ARIA has no timeline.",
@@ -714,7 +720,7 @@
       "id": "live-17",
       "ref": "LIVE-17",
       "number": 23,
-      "area": "Look: the live version",
+      "area": "Look: the current version",
       "title": "Warnings with a coloured edge",
       "matters": false,
       "now": "Notes and warnings have a coloured left edge. We saw no such notes on the ARIA pages compared.",
@@ -935,7 +941,7 @@
       "area": "Look: the trial versions",
       "title": "The visit tab in one column",
       "matters": false,
-      "now": "The visit tab is one column. The live version's side column (year, patient factors, what is coming) is gone; those are now in the page.",
+      "now": "The visit tab is one column. The current version's side column (year, patient factors, what is coming) is gone; those are now in the page.",
       "recommended": null,
       "why": "No standard settles this. What is due gets the width and comes first.",
       "more": "The year and patient factors can still be changed.",
