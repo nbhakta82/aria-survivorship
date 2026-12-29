@@ -131,15 +131,11 @@ describe('the questions on the screens', () => {
 })
 
 describe('the three versions', () => {
-  test('each has a permanent address that goes where the site links, and the front page names it with the right counts', () => {
-    const readme = readFileSync('README.md', 'utf8')
-    for (const v of VERSIONS.filter((x) => x.at)) {
-      expect(readFileSync(`public/${v.id}/index.html`, 'utf8')).toContain(`url=../${v.at}`)
-      expect(readme).toContain(`/aria-survivorship/${v.id}/`)
-    }
+  /* The front page's words are not tested: the director edits them straight on GitHub, and a test on them would then
+     fail everybody else's change */
+  test('each has a permanent address that goes where the site links', () => {
+    for (const v of VERSIONS.filter((x) => x.at)) expect(readFileSync(`public/${v.id}/index.html`, 'utf8')).toContain(`url=../${v.at}`)
     expect(VERSIONS.map((v) => v.id)).toContain(VERSION)
-    expect(readme).toContain(`| ${screens.items.length} questions with pictures`)
-    expect(readme).toContain(`| ${form.items.length} questions where`)
     expect(versionLink(VERSIONS[1], '/a?b=1#p=x')).toBe('https://nbhakta82.github.io/aria-survivorship/pr/29/#/a?b=1#p=x')
   })
 })

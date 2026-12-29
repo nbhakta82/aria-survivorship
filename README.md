@@ -11,7 +11,7 @@ Survivorship pages for the [ARIA Guide](https://aria.stjude.org): late effects g
 | Version | What it is | Open it |
 |---|---|---|
 | **Original version** | The screens generated directly from the provided wireframes | **[Open the current version](https://nbhakta82.github.io/aria-survivorship/)** |
-| **Partial rebuild** | AI review of wireframes and top five priorities rebuilt to improve UI functionality | **[Open the Recommended trial](https://nbhakta82.github.io/aria-survivorship/recommended/)** |
+| **Partial rebuild** | AI review of wireframes and nine of the ten proposals rebuilt to improve UI functionality | **[Open the Recommended trial](https://nbhakta82.github.io/aria-survivorship/recommended/)** |
 | **Full trial** | Everything in the partial rebuild, plus a late effects table and three ready-made exports | **[Open the Full trial](https://nbhakta82.github.io/aria-survivorship/full/)** |
 
 All three use the same clinical content. The trials are for comparison; the clinicians have not tried them yet.

@@ -4,6 +4,8 @@ These rules hold for everybody who changes this project: people, AI agents, and 
 
 **They are checked by GitHub on every change. A change that breaks one cannot be merged, by anybody, unless the director of ARIA overrides that rule for that change.**
 
+One exception, decided by the director on 29 December 2026: he may commit straight to `main` on GitHub, for his own edits. No check stops such a commit; the checks run afterwards and show what broke. AI agents never do this, although some work through his account. Force-pushing and deleting `main` stay blocked for everybody.
+
 ## The rules
 
 ### R1. The sources come first, in this order

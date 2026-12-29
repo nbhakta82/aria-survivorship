@@ -12,6 +12,10 @@ Everything there is public. **Never include patient information**, also not in s
 https://nbhakta82.github.io/aria-survivorship/#/review is a form. No account is needed: choose your answers, type your name and role, and press **Send** (or download them and email them). Nickhill's agent puts them together, and he decides.
 How such questions are written: [rules for questions](../.agents/skills/update-guideline/references/questions.md).
 
+## Editing text yourself on GitHub (director only)
+
+Open the file, press the pencil, change the words, press **Commit changes**, choose **Commit directly to the main branch**. It is live at once (the website in a few minutes). No check stops it, so keep to text. To undo, open the file's history and put the old words back.
+
 ## The three versions
 
 The current screens: https://nbhakta82.github.io/aria-survivorship/ . Two trials: https://nbhakta82.github.io/aria-survivorship/recommended/ and https://nbhakta82.github.io/aria-survivorship/full/ . The trials live in draft pull requests 29 and 30; closing one removes its website. If a number changes, change `src/host/versions.js`, `public/recommended` and `public/full`; a trial branch names itself in `src/host/this-version.js`.
