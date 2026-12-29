@@ -100,6 +100,9 @@ class SaveSyncFinish(Project):
         write(self.folder, "patients.xlsx", "x")
         with self.assertRaisesRegex(work.Stop, "patients.xlsx"):
             self.work(self.folder).save("oops")
+        write(self.folder, "study.dta", "x")
+        with self.assertRaisesRegex(work.Stop, "study.dta"):
+            self.work(self.folder).save("oops")
         self.assertEqual(sh(self.remote, "branch", "--list", "work/*"), "")
 
     def test_sync_conflict_is_explained_and_undone(self):

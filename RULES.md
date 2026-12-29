@@ -85,7 +85,7 @@ To change a rule itself, change this page and `.github/rules.json` in a pull req
 | R4 | `tests/rules.test.js`, `tools/rules.py` |
 | R5 | `tools/rules.py` counts the tests; the tests themselves |
 | R6 | `tools/rules.py` compares the identifiers |
-| R7, R8 | `tests/rules.test.js`, `e2e/security.mjs` |
+| R7, R8 | `tests/rules.test.js`, `e2e/security.mjs`; for R7 also `tools/rules.py` (kinds of file that may hold patient data) |
 | R9 | `tools/rules.py`, `CODEOWNERS`, the branch rules on GitHub |
 | R10 | `scripts/clinical-effect.mjs` |
 

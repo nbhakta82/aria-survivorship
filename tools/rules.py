@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from work import GitHub, Stop, glob_re, repo_name, run
+from work import RISKY_FILE, GitHub, Stop, glob_re, repo_name, run
 
 RULES = ".github/rules.json"
 MARK = "<!-- aria-rules -->"
@@ -56,6 +56,20 @@ def identifiers(data):
 def blocks(text):
     """The fixed parts of a document: <!-- fixed: R9 --> ... <!-- /fixed -->"""
     return re.findall(r"<!-- fixed: (R\d+) -->(.*?)<!-- /fixed -->", text or "", re.S)
+
+
+def count(text, what):
+    return len(re.findall(what, text or ""))
+
+
+# How tests, and switched-off tests, look in JavaScript and Python
+CASES = r"\b(?:test|it)(?:\.each)?\s*\(|\bdef test_"
+CLAIMS = r"\b(?:expect|ok)\s*\(|\bassert\b|\bself\.assert\w+\("
+OFF = r"\b(?:test|it|describe)\.(?:skip|only|todo)\b|\bskip(?:If|Unless|Test|if)?\s*\(|\bxfail\b"
+# Also counted on their own, so that an added "assert" or a removed "skip(" cannot make up for a lost JavaScript one
+JS_CASES = r"\b(?:test|it)(?:\.each)?\s*\("
+JS_CLAIMS = r"\b(?:expect|ok)\s*\("
+JS_OFF = r"\b(?:test|it|describe)\.(?:skip|only|todo)\b"
 
 
 def pick(item, keys):
@@ -122,6 +136,12 @@ def evaluate(files, before, after, rules):
             if matches(path, group["files"]):
                 out.append((group["rule"], f"{path} is fixed."))
         old, new = before(path), after(path)
+        if new is not None and RISKY_FILE.search(path):
+            out.append(("R7", f"{path} is a kind of file that may hold patient data or passwords."))
+        if path.startswith(CONTENT) and path.endswith(".json"):
+            a, b = parse(old), parse(new)
+            if isinstance(b, dict) and b.get("reviewed") is True and not (isinstance(a, dict) and a.get("reviewed") is True):
+                out.append(("R3", f"{path} is marked as reviewed. The director confirms that an expert reviewed it."))
         if old is None:
             continue
         if path.endswith(".md") and blocks(old) != blocks(new):
@@ -131,16 +151,12 @@ def evaluate(files, before, after, rules):
             if gone:
                 out.append(("R6", f"{path}: identifiers are gone: {', '.join(gone[:8])}{' and others' if len(gone) > 8 else ''}."))
         if path.startswith(CONTENT) and path.endswith(".json"):
-            a, b = parse(old), parse(new)
-            if isinstance(b, dict) and b.get("reviewed") is True and (a or {}).get("reviewed") is not True:
-                out.append(("R3", f"{path} is marked as reviewed. The director confirms that an expert reviewed it."))
-            out += sources(path, a, b)
+            out += sources(path, parse(old), parse(new))
         if matches(path, rules["tests"]):
-            count = lambda t, what: len(re.findall(what, t or ""))
-            cases, claims = r"\b(?:test|it)(?:\.each)?\s*\(", r"\b(?:expect|ok)\s*\("
-            if count(new, cases) < count(old, cases) or count(new, claims) < count(old, claims):
+            if any(count(new, what) < count(old, what) for what in (JS_CASES, JS_CLAIMS, CASES, CLAIMS)):
+                claims = JS_CLAIMS if count(new, JS_CLAIMS) < count(old, JS_CLAIMS) else CLAIMS
                 out.append(("R5", f"{path}: there are fewer tests than before ({count(old, claims)} checks, now {count(new, claims)})."))
-            if count(new, r"\b(?:test|it|describe)\.(?:skip|only|todo)\b") > count(old, r"\b(?:test|it|describe)\.(?:skip|only|todo)\b"):
+            if any(count(new, what) > count(old, what) for what in (JS_OFF, OFF)):
                 out.append(("R5", f"{path}: a test is switched off."))
         if path == "docs/UI-PROPOSALS.md":
             out += proposals(old, new)
