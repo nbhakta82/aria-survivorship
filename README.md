@@ -39,6 +39,7 @@ A front-end module for the existing Vue 3 app. No back end, no new service, no s
 | See, build or test the proposed screen changes | [Proposals for the screens](docs/UI-PROPOSALS.md), [mock-ups](https://nbhakta82.github.io/aria-survivorship/proposals/) |
 | Know what nobody may change in passing | [Fixed rules](RULES.md) |
 | Understand versions, and go back | [Version control](docs/VERSION-CONTROL.md) |
+| See what has gone wrong before, and what stops it now | [Lessons](docs/LESSONS.md) |
 | Know the rules for AI agents | [AGENTS.md](AGENTS.md) |
 
 ## Run it on your computer

@@ -9,7 +9,7 @@
     {"changed": ["src/survivorship/views/**", "src/survivorship/components/**"], "review": ["docs/HANDOFF.md", "docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"]},
     {"changed": ["src/survivorship/styles/**"], "review": ["docs/SPECIFICATION.md", "docs/ACCESSIBILITY.md"]},
     {"changed": ["package.json", "package-lock.json", "vite*.js"], "review": ["docs/HANDOFF.md", "SECURITY.md", "THIRD-PARTY-NOTICES.md"]},
-    {"changed": ["tests/**", "e2e/**", "scripts/**"], "review": ["docs/TESTING.md", "docs/HANDOFF.md"]},
+    {"changed": ["tests/**", "e2e/**", "scripts/**", "tests_tools/**"], "review": ["docs/TESTING.md", "docs/HANDOFF.md", "docs/LESSONS.md"]},
     {"changed": ["tools/**", ".github/**"], "review": ["docs/WORKING-TOGETHER.md", "docs/VERSION-CONTROL.md", "AGENTS.md"]},
     {"changed": ["schemas/**", "tools/guideline.py"], "review": [".agents/skills/update-guideline/SKILL.md", "docs/SPECIFICATION.md"]}
   ]
