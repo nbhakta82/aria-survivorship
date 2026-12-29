@@ -11,7 +11,7 @@ const set = {
   key: 'aria-survivorship-screens-1',
   title: 'Questions on screens and design',
   lead: `For content and design experts. Which screens should the survivorship section be built on, and where may it differ from the ARIA Guide? ${form.items.length} questions; answer as many or as few as you like. No account needed.`,
-  firstWhy: 'They decide the most.',
+  firstWhy: 'Your answers to these change the most.',
   heading: 'Answers to the questions on the screens, ARIA survivorship tool',
   tag: '[screens]',
   label: 'design-comment',

@@ -72,9 +72,8 @@ function print() {
       <p class="container">
         <span class="ag-notice__pill">New</span>
         <strong>Prototype for testing. Not for clinical use.</strong>
-        <span class="ag-notice__version">You are on the <strong>{{ here.name }}</strong> version.
-          <span class="d-none d-md-inline">This page in: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
-          <RouterLink class="d-md-none" to="/">Other versions</RouterLink>
+        <span class="ag-notice__version">You are on the <strong>{{ here.name }}</strong>.
+          <span v-if="!['host-review', 'host-screens'].includes(route.name)" class="d-block d-md-inline">This page in: <template v-for="(v, n) in others" :key="v.id"><template v-if="n"> | </template><a :href="versionLink(v, route.fullPath)">{{ v.name }}</a></template></span>
         </span>
       </p>
     </div>

@@ -20,7 +20,7 @@ const CLINICAL = {
   name: 'clinical',
   form: clinical,
   key: 'aria-survivorship-review-1',
-  title: 'Questions for clinical experts',
+  title: 'Questions on clinical content',
   lead: `The survivorship tool is a draft. In ${clinical.items.length} places the guidelines leave a choice open, or do not agree. Please tell us what is right. You can answer as many or as few as you like.`,
   firstWhy: 'They change care for the most survivors.',
   heading: 'Answers to the questions for clinical experts, ARIA survivorship tool',
@@ -148,7 +148,7 @@ const infoAreas = [...new Set(form.information.map((i) => i.area))]
       <h2 class="s-band">{{ a }}</h2>
       <article v-for="i in items" :id="`q-${i.id}`" :key="i.id" class="s-card question" tabindex="-1" :aria-labelledby="`t-${i.id}`">
         <div class="head"><h3 :id="`t-${i.id}`">{{ i.number }}. {{ i.title }}</h3><span class="badge" :class="state(i)[1]">{{ state(i)[0] }}</span></div>
-        <div v-if="pictures(i).length" class="shots"><a v-for="(p, n) in pictures(i)" :key="p" class="shot" :href="`${base}review-screens/${p}.jpg`" target="_blank" rel="noopener"><img :src="`${base}review-screens/${p}.jpg`" :alt="`Picture ${n + 1} for: ${i.title}. Opens larger in a new tab.`" loading="lazy"><span class="s-small">Open larger</span></a></div>
+        <div v-if="pictures(i).length" class="shots"><a v-for="(p, n) in pictures(i)" :key="p" class="shot" :href="`${base}review-screens/${p}.jpg`" target="_blank" rel="noopener"><img :src="`${base}review-screens/${p}.jpg`" :alt="`Picture ${n + 1} for: ${i.title}. Opens larger in a new tab.`" loading="lazy"><span class="s-small d-block">{{ i.captions?.[n] ? `${i.captions[n]}. ` : '' }}Open larger</span></a></div>
         <dl class="parts"><dt>What the tool does now</dt><dd>{{ i.now }}</dd><dt class="ask">What we ask you</dt><dd class="ask">{{ i.ask }}</dd><dt>What does not change</dt><dd>{{ i.same }}</dd></dl>
 
         <fieldset v-if="i.type !== 'longtext'"><legend class="visually-hidden">Your answer: {{ i.ask }}</legend>

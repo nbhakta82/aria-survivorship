@@ -5,9 +5,11 @@ import screens from './screens-form.json'
 import { VERSION, VERSIONS, versionLink } from './versions'
 
 const questions = [
-  { to: '/review/screens', who: 'Content and design experts', title: 'Questions on screens and design', text: `Which version to build on, and where it may differ from the ARIA Guide. ${screens.items.length} questions with pictures.` },
-  { to: '/review', who: 'Clinical experts', title: 'Questions on clinical content', text: `Places where the guidelines leave a choice open. ${clinical.items.length} questions.` }
+  { to: '/review/screens', who: 'Content and design experts', title: 'Questions on screens and design', button: 'Answer the screen and design questions', text: `Which version to build on, and where it may differ from the ARIA Guide. ${screens.items.length} questions with pictures.` },
+  { to: '/review', who: 'Clinical experts', title: 'Questions on clinical content', button: 'Answer the clinical questions', text: `Places where the guidelines leave a choice open. ${clinical.items.length} questions.` }
 ]
+
+const jump = (id) => document.getElementById(id)?.scrollIntoView?.()
 
 const choices = [
   {
@@ -41,22 +43,28 @@ const choices = [
       <strong>Do not use it to care for patients.</strong>
     </p>
 
-    <h2 class="home-step">1. Look at the three versions</h2>
+    <p class="home-jump">Go to: <button type="button" class="btn btn-link" @click="jump('h-versions')">the three versions</button> | <button type="button" class="btn btn-link" @click="jump('h-questions')">our questions</button></p>
+
+    <h2 id="h-versions" class="home-step">1. Look at the three versions</h2>
     <ul class="home-choices">
       <li v-for="v in VERSIONS" :key="v.id" class="card">
-        <h3>{{ v.name }} <span v-if="v.id === VERSION" class="home-here">You are here</span></h3>
+        <h3>{{ v.name }}</h3>
         <p>{{ v.what }}</p>
-        <p class="home-links"><a v-if="v.id !== VERSION" class="btn btn-outline-primary" :href="versionLink(v)">Open {{ v.name }}</a>
-          <a :href="versionLink(v, '/care-book/survivorship/care-plan')">Care plan example<span class="visually-hidden"> in {{ v.name }}</span></a></p>
+        <p class="home-links">
+          <span v-if="v.id === VERSION" class="home-here">You are here</span>
+          <a v-else class="btn btn-outline-primary" :href="versionLink(v)">Open the {{ v.name }}</a>
+          <a :href="versionLink(v, '/care-book/survivorship/care-plan')">Care plan page: press “Open the example”<span class="visually-hidden"> ({{ v.name }})</span></a>
+        </p>
       </li>
     </ul>
 
-    <h2 class="home-step">2. Answer our questions</h2>
+    <h2 id="h-questions" class="home-step">2. Answer our questions</h2>
     <ul class="home-choices">
       <li v-for="q in questions" :key="q.to" class="card">
         <span class="home-who">For {{ q.who.toLowerCase() }}</span>
-        <h3><RouterLink class="stretched-link" :to="q.to">{{ q.title }}</RouterLink></h3>
+        <h3>{{ q.title }}</h3>
         <p>{{ q.text }} No account needed.</p>
+        <p class="home-links"><RouterLink class="btn btn-primary stretched-link" :to="q.to">{{ q.button }}</RouterLink></p>
       </li>
     </ul>
 
@@ -120,25 +128,25 @@ const choices = [
   font-weight: 600;
 }
 .home-here {
-  display: inline-block;
-  padding: 0 0.5rem;
-  border-radius: 1rem;
+  padding: 0.375rem 1rem;
+  border-radius: 15px;
   background: #e3d5e9;
   color: #491367;
-  font-size: 0.8rem;
+  font-weight: 600;
+}
+.home-jump {
+  margin: 0;
 }
 .home-choices .home-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.75rem;
   align-items: center;
   margin-top: auto;
   padding-top: 1rem;
 }
-.home-choices a {
+.home-choices a:not(.btn) {
   color: #491367;
-  text-decoration: none;
 }
 .home-choices a:focus-visible {
   outline: none;
