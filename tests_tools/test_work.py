@@ -154,6 +154,35 @@ class SaveSyncFinish(Project):
         self.work(self.folder).save("edit", effect="Echocardiograms every 2 years for more women")
         self.assertIn("Clinical-effect: Echocardiograms every 2 years", sh(self.folder, "log", "-1", "--format=%B"))
 
+    def saved_without_words(self):
+        write(self.folder, CARDIAC, "changed\n")
+        self.work(self.folder).save("edit")
+        return sh(self.folder, "rev-parse", "HEAD")
+
+    def assert_words_alone_sent(self, before, trailer):
+        self.assertEqual(sh(self.folder, "rev-parse", "HEAD^"), before)
+        self.assertEqual(sh(self.folder, "diff", "--name-only", before, "HEAD"), "")
+        self.assertEqual(sh(self.folder, "log", "-1", "--format=%(trailers:only)"), trailer)
+        branch = work.checkouts(self.gh)[0]["branch"]
+        self.assertEqual(sh(self.remote, "rev-parse", branch), sh(self.folder, "rev-parse", "HEAD"))
+
+    def test_words_can_be_added_after_the_files_were_saved(self):
+        before = self.saved_without_words()
+        self.work(self.folder).save("edit", effect="Echocardiograms every 2 years for more women")
+        self.assert_words_alone_sent(before, "Clinical-effect: Echocardiograms every 2 years for more women")
+
+    def test_the_review_of_the_instructions_can_be_added_alone(self):
+        before = self.saved_without_words()
+        self.work(self.folder).save("reviewed", instructions=REASON)
+        self.assert_words_alone_sent(before, f"Instructions-reviewed: {REASON}")
+
+    def test_a_save_with_no_change_and_no_words_makes_no_commit(self):
+        before = self.saved_without_words()
+        for words in ({}, {"effect": "  "}, {"instructions": "ok"}):
+            self.work(self.folder).save("again", **words)
+        self.assertEqual(sh(self.folder, "rev-parse", "HEAD"), before)
+        self.assertEqual(self.said().count("No new changes since your last save."), 3)
+
     def test_finish_opens_one_pull_request(self):
         write(self.folder, CARDIAC, "better\n")
         self.settings(preview="https://nbhakta82.github.io/aria-survivorship/pr/NUMBER/")

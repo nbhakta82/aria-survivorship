@@ -47,6 +47,7 @@ Each group of faults is described in [change-screens](../.agents/skills/change-s
 | A version can need packages that are not installed yet | Check, on a computer: `tools/work.py` installs them before it runs the checks there (`tests_tools/test_work.py` tests that they are noticed) |
 | Tests never touch the person's own browser | Step: [AGENTS.md](../AGENTS.md), "Code rules". Not yet covered by a check |
 | Slow computers need more time in the page tests | Check: `tests/integration.test.js` and `tests/content-pages.test.js` wait up to 15 seconds. Step: change-screens, "Traps" |
+| A check asked for words, and the save tool threw them away when no file had changed | Check: `tools/work.py` saves words alone (`tests_tools/test_work.py`) |
 
 ## Learned in the other ARIA projects
 

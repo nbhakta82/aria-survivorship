@@ -649,14 +649,17 @@ class Work:
         if risky:
             raise Stop("Not saved. These files could hold passwords or patient data, and the project is public:\n  "
                        + "\n  ".join(risky) + "\nMove them out of the project folder and save again.")
-        if changed:
+        import instructions as rule
+        # A check can ask for words after the files were saved, so words alone are saved too
+        if changed or (effect and effect.strip()) or rule.explained(instructions):
             note = self.instructions_note(folder, [path for _, path in changed], instructions)
             self.git("add", "-A", cwd=folder)
             if effect and effect.strip():
                 note += ["-m", f"Clinical-effect: {' '.join(effect.split())}"]
             # One block at the end, so that git and the checks find both lines
             note = ["-m", "\n".join(n for n in note if n != "-m")] if note else []
-            self.git(*self.identity(folder, login), "commit", "-m", message, *note, cwd=folder)
+            empty = [] if changed else ["--allow-empty"]
+            self.git(*self.identity(folder, login), "commit", *empty, "-m", message, *note, cwd=folder)
         else:
             self.out("No new changes since your last save.")
         if not self.ahead(folder):
