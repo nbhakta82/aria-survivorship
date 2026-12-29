@@ -17,6 +17,7 @@ Each group of faults is described in [change-screens](../.agents/skills/change-s
 | The ARIA look | Step: change-screens, "The ARIA look". Check: `tests/design.test.js` (text sizes and weights), `tests/rules.test.js` (colors) |
 | Words and claims: say only what was measured or checked | Step: change-screens, "Words and claims" |
 | Traps: for example, a browser check can pass on the wrong page | Step: change-screens, "Traps" |
+| Longer words can push a page past a narrow screen | Check: `e2e/journey.mjs` (the pages in `e2e/pages.mjs` at 7 widths), run by GitHub's job `journey` when a page changes. Not a required check yet |
 | Bootstrap's class `placeholder` greyed out a source tag | Check: `tests/content-pages.test.js` |
 | A kept radiation dose must never come back into another plan | Check: `tests/integration.test.js` |
 | Unticking "No chemotherapy" gives the drugs back | Check: `tests/integration.test.js` |
