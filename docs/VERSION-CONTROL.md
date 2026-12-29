@@ -68,7 +68,7 @@ A OneDrive folder may hold **a copy to read**, and the reports. It is not where 
 ## For engineers
 
 - Trunk-based: short branches `work/<section>-<login>-<date>`, pull request, merge commit. Branches are deleted after the merge.
-- `main` has two GitHub rulesets. **Checks**, without exception for anybody: pull request, required checks `app`, `tools`, `guard`, `instructions`, `effect`, `rules`; no force-push, no deletion. **Approval**: one review, and the owner's for content and engine; repository admins may bypass this one, because GitHub does not let an author approve his own change.
+- `main` has three GitHub rulesets. **History**, without exception for anybody: no force-push, no deletion. **Checks**: pull request and required checks `app`, `tools`, `guard`, `instructions`, `effect`, `rules`. **Approval**: the code owner's review for content, engine and safeguards. The repository admin (the director) may bypass Checks and Approval, so that he can commit straight to `main` (29 December 2026).
 - `rules` is a commit status written by `.github/workflows/rules.yml`. It starts after `guard` (`workflow_run`) or when somebody writes, edits or deletes an override comment, always in the approved version, and only reads the change. The others are jobs of `checks.yml` and `guard.yml`. `checks.yml` also has `journey` (the browser tests, when a page changes); it is not a required check yet, so a red `journey` does not stop a merge.
 - Worktrees: `tools/work.py` makes one for each check-out, under `.worktrees/`. The read-only copy is a worktree on `main`; its `.git` is a file that points to the history outside OneDrive.
 - `gh-pages` is written by the workflow only.

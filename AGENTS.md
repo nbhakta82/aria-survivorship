@@ -32,7 +32,7 @@ Clinicians and designers in several cities improve this prototype, each with the
 
 - If another person holds a part you need, stop. Say who has it and give the link. Do not edit it "just a little".
 - Use `takeover` only if the check-out is stale, or add `--agreed` only when the person tells you the holder said yes.
-- Never edit or commit on `main`. Never force-push. Never rewrite history.
+- Never edit or commit on `main`, also not through GitHub's web pages or API: the settings let the director's account do it, and that is for him alone. Never force-push. Never rewrite history.
 - Never edit, delete or run commands in another person's work folder or branch.
 - Save often: `python3 tools/work.py save "what changed"`. Heed warnings about files outside your check-out.
 - **At every save, review the instructions** (rule of the director of ARIA, 22 December 2026). See "Instructions stay true".
