@@ -31,7 +31,8 @@ jobs:
       - run: python3 -m unittest discover -s tests_tools
 
   # A clinician's path, security and accessibility, in a real browser. Slow steps only when a page or this file
-  # changed. Not a required check yet (the lead decides whether to require it), so red does not stop publishing.
+  # changed; otherwise the job still reports green, without the browser. A required check since 29 December 2026
+  # (the lead's decision), so red stops publishing.
   journey:
     runs-on: ubuntu-latest
     steps:

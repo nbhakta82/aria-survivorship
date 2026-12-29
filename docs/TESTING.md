@@ -9,8 +9,8 @@
 | `npm run clinical:effect` | What a change of content or engine means for more than 700 invented patients, compared with the approved version | Every change; a difference must be explained in words |
 | `python3 tools/guideline.py check-doses` | Recalculates every dose from the calculation beside it | Every change |
 | `python3 tools/rules.py` | The fixed rules of [RULES.md](../RULES.md) | Every change, with the approved version of the rules |
-| `npm run e2e` | A clinician's path in a real browser engine, and every page at 7 screen widths. Add `-- webkit`, `-- firefox` or `-- all` | When a page changes, in Chromium only; not a required check yet. Run WebKit and Firefox before a release |
-| `npm run e2e:security` | Network traffic, browser storage, Content Security Policy, hostile links, accessibility | When a page changes; not a required check yet |
+| `npm run e2e` | A clinician's path in a real browser engine, and every page at 7 screen widths. Add `-- webkit`, `-- firefox` or `-- all` | When a page changes, in Chromium only; a required check. Run WebKit and Firefox before a release |
+| `npm run e2e:security` | Network traffic, browser storage, Content Security Policy, hostile links, accessibility | When a page changes; a required check |
 | `npm run audit:screens` | Every page and window at four screen sizes: errors, cut-off or covered text, scrolling, repeated ids, accessibility rules, print width and the testing warning. Pictures and measured styles go to `screen-audit/` | No. Run after a change of screens |
 | `npm run screens:compare` | The words on the printed plan, every disease page, the late effects filter and the plan link, compared with the approved version | No. Run when a screen shows clinical facts differently |
 | `npm run review:sheet` | Writes a fillable form on which a person accepts or rejects each difference from the ARIA Guide | No. Run when the differences change |
@@ -18,7 +18,7 @@
 
 The browser tests need `npm run build` first, and once per computer `npx playwright install chromium webkit firefox`.
 
-On GitHub the job `journey` in `.github/workflows/checks.yml` runs the two `e2e` commands when `src/`, `public/`, `e2e/`, `index.html`, `package*.json`, `vite*.js` or that file has changed. It is not a required check yet: a red `journey` does not stop publishing, and `publish` does not wait for it, so look at its result on the pull request. The director decided on 29 December 2026 that it becomes a required check after about ten green runs on GitHub.
+On GitHub the job `journey` in `.github/workflows/checks.yml` runs the two `e2e` commands when `src/`, `public/`, `e2e/`, `index.html`, `package*.json`, `vite*.js` or that file has changed. It is a required check: a red `journey` stops a change from publishing, and `publish` waits for it. The job always reports. When none of those files has changed, it reports green without opening the browser, so a change of documents alone is not held up. The director decided on 29 December 2026 to require it. It was switched on that day, after twelve green runs on GitHub's computers since the fault it had found was repaired: eight set off by changes that were sent or went live, and four repeats of the check on the live version.
 
 ## The lettering
 
