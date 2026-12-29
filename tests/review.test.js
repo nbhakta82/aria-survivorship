@@ -105,11 +105,11 @@ describe('the questions on the screens', () => {
     expect(listed.filter((id) => !items.some((i) => i.ref === id))).toEqual([])
   })
 
-  test('the page keeps its answers apart from the clinical ones and sends them as design comments', async () => {
+  test('the page keeps its answers apart from the clinical ones and sends them as answers to the screens', async () => {
     const kept = new Map()
     vi.stubGlobal('localStorage', { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)) })
-    const opened = vi.fn()
-    vi.stubGlobal('open', opened)
+    const sent = vi.fn(async () => ({ ok: true, json: async () => ({ answered: 1 }) }))
+    vi.stubGlobal('fetch', sent)
     document.body.innerHTML = ''
     const router = createRouter({ history: createMemoryHistory(), routes: [...routes, { path: '/', component: { template: '<div />' } }, { path: '/review', component: { template: '<div />' } }, { path: '/s', name: 'host-site', component: { template: '<div />' } }] })
     await router.push('/')
@@ -118,10 +118,10 @@ describe('the questions on the screens', () => {
     expect(page.findAll('input:checked')).toHaveLength(0)
     await page.find('#which-version-1').setValue(true)
     await page.find('#r-name').setValue('Ana'); await page.find('#r-role').setValue('UI or UX designer')
-    await page.findAll('button').find((b) => b.text().startsWith('Send through GitHub')).trigger('click')
-    const address = new URL(opened.mock.calls[0][0])
-    expect(address.searchParams.get('labels')).toBe('design-comment')
-    expect(address.searchParams.get('title')).toContain('[screens] Ana')
+    await page.findAll('button').find((b) => b.text() === 'Send').trigger('click')
+    const body = JSON.parse(sent.mock.calls[0][1].body)
+    expect(body).toMatchObject({ project: 'aria-survivorship', form: 'screens', name: 'Ana', website: '' })
+    expect(body.text).toContain('(which-version)')
     await vi.waitFor(() => expect(localStorage.getItem('aria-survivorship-screens-1')).toContain('which-version'))
     expect(localStorage.getItem('aria-survivorship-review-1')).toBeNull()
     page.unmount()
