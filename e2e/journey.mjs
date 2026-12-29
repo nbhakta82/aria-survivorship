@@ -30,6 +30,23 @@ for (const engine of engines) {
     ok(name, false, seen.slice(0, 200))
   }
   const value = async (name, selector, expected) => { await page.locator(selector).waitFor(); ok(name, (await page.locator(selector).inputValue()) === expected, await page.locator(selector).inputValue()) }
+  /** Waits until the page is drawn in its own lettering, as a stand-in letter has other widths. Returns what is wrong, or ''. */
+  const lettering = async (timeout) => {
+    const wrong = await page.waitForFunction(() => {
+      document.body.getBoundingClientRect() // lays the page out, so that it has asked for every file its text needs
+      // Not document.fonts.check(): it also says yes to a family that the page does not have
+      const faces = [...document.fonts].filter((f) => f.family.replace(/["']/g, '') === 'St. Jude Sans')
+      // Judge only when nothing is on its way: WebKit calls a slow file 'error' while it still waits for it
+      if (document.fonts.status === 'loading') return false
+      if (faces.some((f) => f.status === 'error')) return 'a St. Jude Sans file could not be loaded'
+      return faces.some((f) => f.status === 'loaded') && 'nothing'
+    }, null, { timeout }).then((h) => h.jsonValue(), (e) => {
+      if (!(e instanceof playwright.errors.TimeoutError)) throw e
+      return `St. Jude Sans had not loaded after ${timeout / 1000} s`
+    })
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+    return wrong === 'nothing' ? '' : wrong
+  }
 
   // From the treatment page to the survivorship page of the same plan
   await page.goto(`${base}/hodgkin-lymphoma/treatment/HOD-C-2`)
@@ -92,6 +109,7 @@ for (const engine of engines) {
   await shows('the Stratum dropdown changes the page', /Ifosfamide/, 'aside')
   ok('and the address', /OST-B-1/.test(page.url()), page.url())
 
+  const unlettered = []
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 844 })
     const bad = []
@@ -100,6 +118,9 @@ for (const engine of engines) {
       await page.goto(site.url + path)
       await page.locator('main h1').first().waitFor()
       await page.waitForTimeout(150)
+      // Less patience after the first miss, so that lettering that never comes does not hold up every page
+      const wrong = await lettering(unlettered.length ? 2000 : 15000)
+      if (wrong) unlettered.push(`${name} at ${width}px: ${wrong}`)
       const { over, titles, widest } = await page.evaluate(() => {
         // Which parts stick out, innermost first, so that the failure says where to look
         const out = [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 0.5 && ![...e.children].some((c) => c.getBoundingClientRect().right > innerWidth + 0.5))
@@ -110,6 +131,7 @@ for (const engine of engines) {
     }
     ok(`every page fits a screen ${width}px wide`, !bad.length, bad.join('; '))
   }
+  ok('the lettering had loaded before each page was measured', !unlettered.length, `${unlettered.length} page views were drawn in a stand-in letter, as a reader would see them. ${unlettered.slice(0, 4).join('; ')}`)
   ok('no page errors', !errors.length, errors.join('\n'))
   await browser.close()
 }
