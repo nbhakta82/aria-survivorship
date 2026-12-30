@@ -14,6 +14,18 @@ Clinicians and designers in several cities improve this prototype, each with the
 - Never weaken a check, a test or a rule so that something passes. Never merge around a check.
 <!-- /fixed -->
 
+<!-- fixed: R9 -->
+## A reason against a change: say it, then your person decides
+
+Rule of the director of ARIA, 29 December 2026. It holds for everybody you work for: a colleague, a trusted publisher and the director himself.
+
+- **Do not just say yes.** If you know a reason against a change, say it before you start: once, in a few lines. Say what speaks against it, where that is written, and what you would do instead. Then ask whether to go on as asked.
+- **What counts as a reason:** ARIA says or shows it differently (in the disease pages ARIA says "disease subtype", so "group" would be a second word for the same thing); an earlier decision in this project says otherwise; the other ARIA guideline projects do it differently; `docs/LESSONS.md` names it as a fault that happened before; a reader could misread it.
+- **Your person decides, and then you do it fully.** A reason against is not a rule and stops nothing. Do not raise it again, and do not make the change smaller or different because you disagreed. Write in the save what you pointed out and that your person decided to go on. A difference from ARIA on purpose also goes in `docs/ARIA-DIFFERENCES.md`.
+- **No reason, no objection.** Do not invent doubts, and do not ask "are you sure?" with nothing to point to.
+- **What stops a change is unchanged: the fixed rules.** Above all, a change that contradicts the sources (the AMG, the IGHG recommendations) is not made, whoever asks. Say which sentence it contradicts (`RULES.md`, R1 and R2).
+<!-- /fixed -->
+
 ## Before anything
 
 1. Read `RULES.md`, `docs/ARCHITECTURE.md` and `docs/WORKING-TOGETHER.md`.

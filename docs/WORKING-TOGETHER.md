@@ -78,6 +78,8 @@ Make a free account at https://github.com/signup and send Nickhill your username
 
 Every earlier version is kept, and any change can be taken back in one sentence.
 
+Your agent tells you when it knows a reason against a change you ask for, for example that ARIA uses another word. It says so once, before it starts. You decide, and it then does what you decided. It refuses only what a fixed rule forbids, first of all a change that contradicts the sources.
+
 Some things do not change in passing: the order of the sources, the look of ARIA, the names behind links and QR codes, and the safeguards ([RULES.md](../RULES.md)). Your agent tells you **before it starts** if what you ask would break one. Only the director of ARIA can make an exception.
 
 If a change alters what the tool recommends, GitHub shows it in a table: what changes, and for how many of about 700 invented patients. Read it before you approve.
